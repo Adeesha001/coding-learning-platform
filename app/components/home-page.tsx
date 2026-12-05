@@ -159,7 +159,7 @@ export default function HomePage() {
               </a>
               <Link className="button button-secondary" href="/academy">
                 {t.exploreAcademy}
-              </a>
+              </Link>
             </div>
             <p className="hero-note">
               <span aria-hidden="true">✦</span>
