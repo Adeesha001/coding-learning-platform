@@ -81,9 +81,9 @@ export default function HomePage() {
             <a className="nav-link active" href="#home">
               {t.nav.home}
             </a>
-            <a className="nav-link" href="#free-courses">
+            <Link className="nav-link" href="/academy">
               {t.nav.academy}
-            </a>
+            </Link>
             <a className="nav-link" href="#features">
               {t.nav.practice}
             </a>
@@ -122,7 +122,7 @@ export default function HomePage() {
           </a>
           <a className="nav-link" href="#free-courses">
             {t.nav.academy}
-          </a>
+          </Link>
           <a className="nav-link" href="#features">
             {t.nav.practice}
           </a>
@@ -157,7 +157,7 @@ export default function HomePage() {
                 {t.getStarted}
                 <Icon name="arrow" />
               </a>
-              <a className="button button-secondary" href="#free-courses">
+              <Link className="button button-secondary" href="/academy">
                 {t.exploreAcademy}
               </a>
             </div>
