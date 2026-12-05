@@ -1,0 +1,83 @@
+"use client";
+
+import Link from "next/link";
+import { useParams } from "next/navigation";
+import { courses, categoryLabels } from "../course-data";
+import { useLanguage } from "@/app/components/language-provider";
+
+export default function CourseDetailPage() {
+  const params = useParams<{ courseSlug: string }>();
+  const { language } = useLanguage();
+  const si = language === "si";
+  const course = courses.find((item) => item.slug === params.courseSlug);
+
+  if (!course) {
+    return (
+      <main className="academy-page">
+        <div className="academy-container academy-not-found">
+          <p className="academy-eyebrow">{si ? "පාඨමාලාව" : "COURSE"}</p>
+          <h1>{si ? "පාඨමාලාව හමු වුණේ නැහැ" : "Course not found"}</h1>
+          <Link className="academy-primary-button" href="/academy">{si ? "Academy වෙත ආපසු" : "Back to Academy"}</Link>
+        </div>
+      </main>
+    );
+  }
+
+  const title = course.title[language];
+  const premium = course.access === "premium";
+  const level = course.level === "Beginner" ? (si ? "ආධුනික" : "Beginner") : course.level === "Intermediate" ? (si ? "මධ්‍යම" : "Intermediate") : (si ? "උසස්" : "Advanced");
+
+  return (
+    <main className="academy-page">
+      <section className="academy-detail-hero">
+        <div className="academy-container">
+          <Link href="/academy" className="academy-back">← {si ? "සියලු පාඨමාලා" : "All courses"}</Link>
+          <p className="academy-eyebrow">{categoryLabels[course.category][language]}</p>
+          <div className="academy-detail-heading">
+            <div>
+              <span className={premium ? "academy-access premium" : "academy-access preview"}>{premium ? "PREMIUM" : (si ? "නොමිලේ පෙරදසුන" : "FREE PREVIEW")}</span>
+              <h1>{title}</h1>
+              <p className="academy-intro">{course.description[language]}</p>
+              <div className="academy-detail-meta"><span>{level}</span><span>{course.lessons} {si ? "පාඩම්" : "lessons"}</span><span>{course.duration}</span></div>
+            </div>
+            <div className={`academy-detail-art art-${course.category}`} aria-hidden="true"><span>{course.category === "web" ? "</>" : course.category === "ai" ? "AI" : course.category === "games" ? "GAME" : course.category === "security" ? "SEC" : course.category === "data" ? "SQL" : course.category === "tools" ? "GIT" : "{" + " }"}</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section className="academy-container academy-detail-content">
+        <div className="academy-detail-main">
+          <section className="academy-detail-panel">
+            <p className="academy-eyebrow">{si ? "පාඨමාලා පෙරදසුන" : "COURSE PREVIEW"}</p>
+            <h2>{si ? "ඔබ ඉගෙනගන්නා දේ" : "What you’ll explore"}</h2>
+            <p className="academy-detail-copy">{si ? "මෙම පෙරදසුන් කොටස් මඟින් පාඨමාලාවේ ඉගැන්වීම් රටාව සහ අන්තර්ගතය හඳුනාගත හැකිය." : "Use these sample topics to understand the course structure and teaching approach."}</p>
+            <ul className="academy-topic-list">
+              {course.preview[language].map((topic) => <li key={topic}><span>✓</span>{topic}</li>)}
+            </ul>
+          </section>
+          <section className="academy-detail-panel">
+            <p className="academy-eyebrow">{si ? "සම්පූර්ණ විෂය නිර්දේශය" : "COMPLETE CURRICULUM"}</p>
+            <h2>{si ? "සම්පූර්ණ පාඨමාලා මාර්ගය" : "Full learning path"}</h2>
+            <p className="academy-detail-copy">{si ? "පහත දැක්වෙන්නේ සම්පූර්ණ පාඨමාලාවේ ප්‍රධාන මාතෘකා ලැයිස්තුවයි." : "The complete course is planned around the following major topics."}</p>
+            <ol className="academy-curriculum-list">
+              {course.curriculum[language].map((topic, index) => <li key={topic}><span>{String(index + 1).padStart(2, "0")}</span>{topic}<b>{premium ? "🔒" : "PREMIUM"}</b></li>)}
+            </ol>
+          </section>
+        </div>
+
+        <aside className="academy-enrol-card">
+          <span className="academy-access premium">{si ? "සම්පූර්ණ ඉගෙනුම" : "COMPLETE LEARNING"}</span>
+          <h2>{si ? "සම්පූර්ණ පාඨමාලාවට පිවිසෙන්න" : "Unlock the complete course"}</h2>
+          <p>{si ? "සියලු පාඩම්, ප්‍රායෝගික පුහුණුව, අභියෝග, ව්‍යාපෘති සහ අවසාන පරීක්ෂණය Premium තුළ ඇතුළත් වේ." : "Premium includes every lesson, practical exercises, challenges, projects and a final assessment."}</p>
+          <ul>
+            <li>✓ {si ? "සම්පූර්ණ පාඩම්" : "Complete lessons"}</li>
+            <li>✓ {si ? "ප්‍රායෝගික පුහුණුව" : "Hands-on practice"}</li>
+            <li>✓ {si ? "ව්‍යාපෘති හා පරීක්ෂණ" : "Projects and assessments"}</li>
+          </ul>
+          <Link href="/#premium" className="academy-primary-button">{si ? "Premium ගැන දැනගන්න" : "Explore Premium"} →</Link>
+          <Link href="/academy" className="academy-secondary-link">{si ? "වෙනත් පාඨමාලා බලන්න" : "Browse other courses"}</Link>
+        </aside>
+      </section>
+    </main>
+  );
+}
