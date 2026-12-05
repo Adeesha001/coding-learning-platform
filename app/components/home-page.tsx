@@ -120,7 +120,7 @@ export default function HomePage() {
           <a className="nav-link active" href="#home">
             {t.nav.home}
           </a>
-          <a className="nav-link" href="#free-courses">
+          <Link className="nav-link" href="/academy">
             {t.nav.academy}
           </Link>
           <a className="nav-link" href="#features">
