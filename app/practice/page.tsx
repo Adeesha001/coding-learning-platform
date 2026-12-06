@@ -44,6 +44,7 @@ export default function PracticePage() {
   const [code, setCode] = useState(challenges[0].starter);
   const [feedback, setFeedback] = useState<"success" | "error" | null>(null);
   const [showHint, setShowHint] = useState(false);
+  const [showPreview, setShowPreview] = useState(true);
   const selected = useMemo(() => challenges.find((item) => item.id === selectedId) ?? challenges[0], [selectedId]);
 
   function chooseChallenge(id: string) {
@@ -52,7 +53,10 @@ export default function PracticePage() {
     setCode(next.starter);
     setFeedback(null);
     setShowHint(false);
+    setShowPreview(true);
   }
+
+  const previewDocument = "<!doctype html><html><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><style>body{font-family:system-ui,sans-serif;padding:16px;color:#172033;line-height:1.6}img{max-width:100%}a{color:#245fce}</style></head><body>" + code + "</body></html>";
 
   function checkCode() {
     const normalized = code.toLowerCase();
@@ -93,6 +97,13 @@ export default function PracticePage() {
           <p className="practice-muted">{selected.description[language]}</p>
           <label className="practice-muted" htmlFor="practice-code">{si ? "ඔබේ HTML කේතය" : "Your HTML code"}</label>
           <textarea id="practice-code" className="practice-editor" spellCheck={false} value={code} onChange={(event) => { setCode(event.target.value); setFeedback(null); }} />
+          <section className="practice-preview">
+            <div className="practice-toolbar">
+              <div><p className="academy-eyebrow">{si ? "සජීවී ප්‍රතිඵලය" : "LIVE PREVIEW"}</p><h2>{si ? "ඔබේ වෙබ් පිටුව" : "Your web page"}</h2></div>
+              <button type="button" className="practice-preview-toggle" onClick={() => setShowPreview((value) => !value)}>{showPreview ? (si ? "සඟවන්න" : "Hide preview") : (si ? "පෙන්වන්න" : "Show preview")}</button>
+            </div>
+            {showPreview && <iframe title={si ? "කේතයේ පෙරදසුන" : "Code preview"} className="practice-preview-frame" sandbox="" referrerPolicy="no-referrer" srcDoc={previewDocument} />}
+          </section>
           <div className="practice-actions">
             <button className="primary" type="button" onClick={checkCode}>{si ? "කේතය පරීක්ෂා කරන්න" : "Check code"}</button>
             <button type="button" onClick={() => setShowHint((value) => !value)}>{showHint ? (si ? "Hint සඟවන්න" : "Hide hint") : (si ? "Hint එකක් බලන්න" : "Show hint")}</button>
