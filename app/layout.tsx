@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import { Geist, Geist_Mono } from "next/font/google";
 import { LanguageProvider } from "@/app/components/language-provider";
 import "./globals.css";
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
     "Build practical coding skills with clear, beginner-friendly lessons. Start learning for free and explore complete courses with Premium.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="en"
