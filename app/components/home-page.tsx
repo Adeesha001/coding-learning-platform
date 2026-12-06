@@ -84,9 +84,9 @@ export default function HomePage() {
             <Link className="nav-link" href="/academy">
               {t.nav.academy}
             </Link>
-            <a className="nav-link" href="#features">
+            <Link className="nav-link" href="/practice">
               {t.nav.practice}
-            </a>
+            </Link>
             <a className="nav-link" href="#features">
               {t.nav.aiTutor}
             </a>
@@ -123,9 +123,9 @@ export default function HomePage() {
           <Link className="nav-link" href="/academy">
             {t.nav.academy}
           </Link>
-          <a className="nav-link" href="#features">
+          <Link className="nav-link" href="/practice">
             {t.nav.practice}
-          </a>
+          </Link>
           <a className="nav-link" href="#features">
             {t.nav.aiTutor}
           </a>
@@ -329,7 +329,7 @@ export default function HomePage() {
                     <Link href="/academy/computer-coding-fundamentals" aria-label={`${t.courseStart}: ${course.title}`}>
                       {t.courseStart}
                       <Icon name="arrow" />
-                    </a>
+                    </Link>
                   </div>
                 </div>
               </article>
