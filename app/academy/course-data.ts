@@ -3,7 +3,7 @@ export type Course = {
   slug: string;
   category: CourseCategory;
   level: "Beginner" | "Intermediate" | "Advanced";
-  access: "preview" | "premium";
+  access: "free" | "premium";
   lessons: number;
   duration: string;
   title: { en: string; si: string };
@@ -29,49 +29,49 @@ export const categoryLabels: Record<CourseCategory, { en: string; si: string }> 
 
 export const courses: Course[] = [
   {
-    slug: "computer-coding-fundamentals", category: "fundamentals", level: "Beginner", access: "preview", lessons: 3, duration: "20 min",
+    slug: "computer-coding-fundamentals", category: "fundamentals", level: "Beginner", access: "free", lessons: 3, duration: "20 min",
     title: { en: "Computer & Coding Fundamentals", si: "පරිගණක හා කේතකරණ මූලික කරුණු" },
     description: { en: "Understand how computers work and what programming is before writing your first lines of code.", si: "පළමු කේත පේළි ලිවීමට පෙර පරිගණක ක්‍රියා කරන ආකාරය සහ ක්‍රමලේඛනය යනු කුමක්දැයි හඳුනාගන්න." },
     preview: { en: ["How computers process information", "What is a programming language?", "Your first simple algorithm"], si: ["පරිගණක තොරතුරු සකසන ආකාරය", "ක්‍රමලේඛන භාෂාවක් යනු කුමක්ද?", "ඔබේ පළමු සරල ඇල්ගොරිතමය"] },
     curriculum: { en: ["Computer systems and software", "Operating systems and files", "Binary and data representation", "Algorithms and flowcharts", "Programming concepts", "Problem-solving foundations"], si: ["පරිගණක පද්ධති හා මෘදුකාංග", "මෙහෙයුම් පද්ධති හා ගොනු", "ද්විමය හා දත්ත නිරූපණය", "ඇල්ගොරිතම හා ප්‍රවාහ සටහන්", "ක්‍රමලේඛන සංකල්ප", "ගැටලු විසඳීමේ මූලික කරුණු"] },
   },
   {
-    slug: "html", category: "web", level: "Beginner", access: "preview", lessons: 3, duration: "25 min",
+    slug: "html", category: "web", level: "Beginner", access: "premium", lessons: 3, duration: "25 min",
     title: { en: "HTML Essentials", si: "HTML මූලික කරුණු" },
     description: { en: "Explore the structure behind web pages and create a small sample page.", si: "වෙබ් පිටුවක ව්‍යුහය හඳුනාගෙන කුඩා ආදර්ශ පිටුවක් සාදන්න." },
     preview: { en: ["How the web page structure works", "Your first HTML document", "Headings, paragraphs and links"], si: ["වෙබ් පිටුවක ව්‍යුහය ක්‍රියා කරන ආකාරය", "ඔබේ පළමු HTML ලේඛනය", "ශීර්ෂ, ඡේද සහ සබැඳි"] },
     curriculum: { en: ["HTML document structure", "Text, links and lists", "Images and media", "Tables and forms", "Semantic HTML", "Accessibility and a complete page project"], si: ["HTML ලේඛන ව්‍යුහය", "පෙළ, සබැඳි හා ලැයිස්තු", "රූප හා මාධ්‍ය", "වගු හා පෝරම", "අර්ථවත් HTML", "ප්‍රවේශතාව සහ සම්පූර්ණ පිටු ව්‍යාපෘතිය"] },
   },
   {
-    slug: "css", category: "web", level: "Beginner", access: "preview", lessons: 3, duration: "25 min",
+    slug: "css", category: "web", level: "Beginner", access: "premium", lessons: 3, duration: "25 min",
     title: { en: "CSS Essentials", si: "CSS මූලික කරුණු" },
     description: { en: "See how styles transform plain HTML into readable, attractive layouts.", si: "සරල HTML පිටුවක් CSS මඟින් හැඩගස්වන ආකාරය ඉගෙන ගන්න." },
     preview: { en: ["What CSS does", "Your first CSS rule", "Colors, spacing and text"], si: ["CSS මඟින් සිදු කරන්නේ කුමක්ද?", "ඔබේ පළමු CSS නියමය", "වර්ණ, ඉඩකඩ සහ පෙළ"] },
     curriculum: { en: ["Selectors and the cascade", "Colors, units and typography", "Box model", "Flexbox and Grid", "Responsive design", "Transitions and a responsive website project"], si: ["තේරීම් හා කැස්කේඩ්", "වර්ණ, ඒකක හා අකුරු සැකසුම", "Box Model", "Flexbox හා Grid", "ප්‍රතිචාරාත්මක සැලසුම", "සංක්‍රාන්ති සහ ප්‍රතිචාරාත්මක වෙබ් ව්‍යාපෘතිය"] },
   },
   {
-    slug: "javascript-basics", category: "programming", level: "Beginner", access: "preview", lessons: 3, duration: "30 min",
+    slug: "javascript-basics", category: "programming", level: "Beginner", access: "premium", lessons: 3, duration: "30 min",
     title: { en: "JavaScript Basics", si: "JavaScript මූලික කරුණු" },
     description: { en: "Discover how JavaScript adds logic and interaction to websites.", si: "JavaScript මඟින් වෙබ් අඩවිවලට තර්කනය හා අන්තර්ක්‍රියා එක් කරන ආකාරය දැනගන්න." },
     preview: { en: ["What JavaScript is used for", "Variables in a tiny example", "Make a button respond"], si: ["JavaScript භාවිත කරන අවස්ථා", "කුඩා උදාහරණයක විචල්‍ය", "බොත්තමකට ප්‍රතිචාරයක් එක් කිරීම"] },
     curriculum: { en: ["Variables and data types", "Operators and expressions", "Conditions and loops", "Functions", "Arrays and objects", "DOM and events", "Async JavaScript and APIs", "Practical projects"], si: ["විචල්‍ය හා දත්ත වර්ග", "ක්‍රියාකාරක හා ප්‍රකාශන", "කොන්දේසි හා ලූප", "ශ්‍රිත", "අරා හා වස්තු", "DOM හා සිදුවීම්", "Async JavaScript හා APIs", "ප්‍රායෝගික ව්‍යාපෘති"] },
   },
   {
-    slug: "python-basics", category: "programming", level: "Beginner", access: "preview", lessons: 3, duration: "30 min",
+    slug: "python-basics", category: "programming", level: "Beginner", access: "premium", lessons: 3, duration: "30 min",
     title: { en: "Python Basics", si: "Python මූලික කරුණු" },
     description: { en: "Get a first look at Python syntax and the building blocks of a program.", si: "Python කේත රීති සහ වැඩසටහනක මූලික කොටස් හඳුනාගන්න." },
     preview: { en: ["Where Python is used", "Your first print statement", "Simple values and variables"], si: ["Python භාවිත කරන ක්ෂේත්‍ර", "ඔබේ පළමු print ප්‍රකාශය", "සරල අගයන් හා විචල්‍ය"] },
     curriculum: { en: ["Syntax and variables", "Data types and operators", "Conditions and loops", "Functions and modules", "Collections", "Files and errors", "Object-oriented foundations", "Practical projects"], si: ["කේත රීති හා විචල්‍ය", "දත්ත වර්ග හා ක්‍රියාකාරක", "කොන්දේසි හා ලූප", "ශ්‍රිත හා මොඩියුල", "දත්ත එකතු", "ගොනු හා දෝෂ", "වස්තු-නැඹුරු මූලික කරුණු", "ප්‍රායෝගික ව්‍යාපෘති"] },
   },
   {
-    slug: "sql-basics", category: "data", level: "Beginner", access: "preview", lessons: 2, duration: "20 min",
+    slug: "sql-basics", category: "data", level: "Beginner", access: "premium", lessons: 2, duration: "20 min",
     title: { en: "SQL Basics", si: "SQL මූලික කරුණු" },
     description: { en: "Learn what databases store and preview simple ways to query data.", si: "දත්ත සමුදායක ගබඩා කරන දේ සහ දත්ත විමසන සරල ක්‍රම හඳුනාගන්න." },
     preview: { en: ["What is a database?", "Read data with SELECT"], si: ["දත්ත සමුදායක් යනු කුමක්ද?", "SELECT මඟින් දත්ත කියවීම"] },
     curriculum: { en: ["Tables and relationships", "SELECT and filtering", "Sorting and grouping", "Joins", "Insert, update and delete", "Constraints and indexes", "Database project"], si: ["වගු හා සම්බන්ධතා", "SELECT හා පෙරීම", "අනුපිළිවෙළ හා කාණ්ඩ කිරීම", "Joins", "දත්ත එක් කිරීම, යාවත්කාලීන කිරීම හා මකා දැමීම", "සීමා හා Indexes", "දත්ත සමුදා ව්‍යාපෘතිය"] },
   },
   {
-    slug: "git-github", category: "tools", level: "Beginner", access: "preview", lessons: 2, duration: "18 min",
+    slug: "git-github", category: "tools", level: "Beginner", access: "premium", lessons: 2, duration: "18 min",
     title: { en: "Git & GitHub", si: "Git සහ GitHub" },
     description: { en: "Understand version control and how developers collaborate on code.", si: "Version Control සහ සංවර්ධකයන් කේතය සමඟ එක්ව වැඩ කරන ආකාරය දැනගන්න." },
     preview: { en: ["Why version control matters", "A first look at commits"], si: ["Version Control වැදගත් වන්නේ ඇයි?", "Commits පිළිබඳ පළමු හැඳින්වීම"] },
