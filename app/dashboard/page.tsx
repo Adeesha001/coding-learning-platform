@@ -37,7 +37,7 @@ export default function DashboardPage() {
   const totalCompleted = useMemo(() => Object.values(progress).reduce((sum, lessons) => sum + lessons.length, 0), [progress]);
   const freeCourse = courses.find((course) => course.slug === "computer-coding-fundamentals");
   const completedFree = progress["computer-coding-fundamentals"]?.length ?? 0;
-  const totalFree = 4;
+  const totalFree = freeCourse?.lessons ?? 0;
   const percent = Math.min(100, Math.round((completedFree / totalFree) * 100));
 
   function updateGoal(value: number) {
