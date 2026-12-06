@@ -41,7 +41,9 @@ export default function PracticePage() {
   const { language } = useLanguage();
   const si = language === "si";
   const [selectedId, setSelectedId] = useState(challenges[0].id);
-  const [code, setCode] = useState(challenges[0].starter);
+  const [files, setFiles] = useState({ html: challenges[0].starter, css: "body { font-family: Arial, sans-serif; }", js: "// JavaScript practice area\\n" });
+  const [activeFile, setActiveFile] = useState<"html" | "css" | "js">("html");
+  const code = files[activeFile];
   const [feedback, setFeedback] = useState<"success" | "error" | null>(null);
   const [showHint, setShowHint] = useState(false);
   const [showPreview, setShowPreview] = useState(true);
