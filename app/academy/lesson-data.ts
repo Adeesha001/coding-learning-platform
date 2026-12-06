@@ -52,7 +52,13 @@ const htmlLessons: Lesson[] = [
         code: "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <title>My first page</title>\n  </head>\n  <body>\n    <h1>Hello, web!</h1>\n    <p>My first page.</p>\n  </body>\n</html>"
       }
     ],
-    nextStep: { en: "Next, explore the basic HTML document structure and create your own small page.", si: "ඊළඟට HTML ලේඛනයක මූලික ව්‍යුහය අධ්‍යයනය කර ඔබේ කුඩා පිටුව සාදන්න." }
+    practice: {
+      question: { en: "Which element contains the visible content of an HTML page?", si: "HTML පිටුවක පෙනෙන අන්තර්ගතය අඩංගු වන්නේ කුමන Element එක තුළද?" },
+      options: { en: ["head", "body", "title"], si: ["head", "body", "title"] },
+      answerIndex: 1,
+      explanation: { en: "The body element contains the page content shown in the browser window.", si: "Browser එකේ පෙන්වන පිටු අන්තර්ගතය body Element එක තුළ අඩංගු වේ." }
+    },
+    nextStep: { en: "Continue to the next lesson and build a complete HTML document.", si: "ඊළඟ පාඩමට ගොස් සම්පූර්ණ HTML ලේඛනයක් සාදන්න." }
   },
   {
     id: "lesson-2",
@@ -84,6 +90,12 @@ const htmlLessons: Lesson[] = [
         code: "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>My website</title>\n</head>\n<body>\n  <h1>Welcome</h1>\n  <p>I am learning HTML.</p>\n</body>\n</html>"
       }
     ],
+    practice: {
+      question: { en: "Which element contains information such as the page title and character encoding?", si: "පිටුවේ Title සහ Character Encoding වැනි තොරතුරු අඩංගු වන්නේ කුමන Element එක තුළද?" },
+      options: { en: ["head", "body", "footer"], si: ["head", "body", "footer"] },
+      answerIndex: 0,
+      explanation: { en: "The head element contains document metadata, including the title and linked resources.", si: "head Element එක තුළ Title සහ සම්බන්ධිත සම්පත් ඇතුළු ලේඛන තොරතුරු අඩංගු වේ." }
+    },
     nextStep: { en: "Continue by adding headings, paragraphs and links to your page.", si: "ඔබේ පිටුවට ශීර්ෂ, ඡේද සහ සබැඳි එක් කරමින් ඉදිරියට යන්න." }
   },
   {
@@ -116,7 +128,13 @@ const htmlLessons: Lesson[] = [
         code: "<h1>My profile</h1>\n<h2>About me</h2>\n<p>I am learning web development.</p>\n<p>This is my first profile page.</p>\n<a href=\"https://example.com\">Learn more</a>"
       }
     ],
-    nextStep: { en: "You have completed the HTML Essentials learning path. Review all six lessons and practise building accessible pages.", si: "ඔබ HTML මූලික පාඨමාලාව සම්පූර්ණ කළා. පාඩම් හයම නැවත බලා ප්‍රවේශ විය හැකි වෙබ් පිටු සෑදීමට පුහුණු වන්න." }
+    practice: {
+      question: { en: "Which attribute specifies the destination of a link?", si: "සබැඳියක ගමනාන්තය සඳහන් කරන්නේ කුමන Attribute එකෙන්ද?" },
+      options: { en: ["src", "href", "alt"], si: ["src", "href", "alt"] },
+      answerIndex: 1,
+      explanation: { en: "The href attribute gives the destination URL for an anchor link.", si: "Anchor Link එකක ගමනාන්ත URL එක href Attribute එකෙන් සඳහන් කරයි." }
+    },
+    nextStep: { en: "Next, learn to add images and accessible media to your page.", si: "ඊළඟට ඔබේ පිටුවට රූප සහ ප්‍රවේශ විය හැකි මාධ්‍ය එක් කරන ආකාරය ඉගෙන ගන්න." }
   },
   {
     id: "lesson-4",
