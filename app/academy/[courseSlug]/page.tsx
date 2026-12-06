@@ -14,8 +14,16 @@ function CourseDetailContent() {
   const course = courses.find((item) => item.slug === params.courseSlug);
   const [completedLessons, setCompletedLessons] = useState<string[]>([]);
   useEffect(() => {
-    try { const raw = window.localStorage.getItem("clp-learning-progress-v1"); const saved = raw ? JSON.parse(raw) as Record<string, string[]> : {}; setCompletedLessons(saved[params.courseSlug] ?? []); }
-    catch { setCompletedLessons([]); }
+    try {
+      const raw = window.localStorage.getItem("clp-learning-progress-v1");
+      const saved = raw ? JSON.parse(raw) as Record<string, string[]> : {};
+      // Restore the saved course progress after the page mounts.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setCompletedLessons(saved[params.courseSlug] ?? []);
+    } catch {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setCompletedLessons([]);
+    }
   }, [params.courseSlug]);
 
   if (!course) {
