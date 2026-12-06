@@ -52,7 +52,8 @@ export default function PracticePage() {
   function chooseChallenge(id: string) {
     const next = challenges.find((item) => item.id === id) ?? challenges[0];
     setSelectedId(id);
-    setCode(next.starter);
+    setFiles({ html: next.starter, css: "body { font-family: Arial, sans-serif; }", js: "// JavaScript practice area\\n" });
+    setActiveFile("html");
     setFeedback(null);
     setShowHint(false);
     setShowPreview(true);
@@ -98,7 +99,7 @@ export default function PracticePage() {
           </div>
           <p className="practice-muted">{selected.description[language]}</p>
           <label className="practice-muted" htmlFor="practice-code">{si ? "ඔබේ HTML කේතය" : "Your HTML code"}</label>
-          <textarea id="practice-code" className="practice-editor" spellCheck={false} value={code} onChange={(event) => { setCode(event.target.value); setFeedback(null); }} />
+          <textarea id="practice-code" className="practice-editor" spellCheck={false} value={code} onChange={(event) => { setFiles((previous) => ({ ...previous, [activeFile]: event.target.value })); setFeedback(null); }} />
           <section className="practice-preview">
             <div className="practice-toolbar">
               <div><p className="academy-eyebrow">{si ? "සජීවී ප්‍රතිඵලය" : "LIVE PREVIEW"}</p><h2>{si ? "ඔබේ වෙබ් පිටුව" : "Your web page"}</h2></div>
@@ -109,7 +110,7 @@ export default function PracticePage() {
           <div className="practice-actions">
             <button className="primary" type="button" onClick={checkCode}>{si ? "කේතය පරීක්ෂා කරන්න" : "Check code"}</button>
             <button type="button" onClick={() => setShowHint((value) => !value)}>{showHint ? (si ? "Hint සඟවන්න" : "Hide hint") : (si ? "Hint එකක් බලන්න" : "Show hint")}</button>
-            <button type="button" onClick={() => { setCode(selected.starter); setFeedback(null); }}>{si ? "Reset" : "Reset"}</button>
+            <button type="button" onClick={() => { setFiles((previous) => ({ ...previous, [activeFile]: activeFile === "html" ? selected.starter : "" })); setFeedback(null); }}>{si ? "Reset" : "Reset"}</button>
           </div>
           {showHint && <div className="practice-feedback">{selected.hint[language]}</div>}
           {feedback && <div className={feedback === "success" ? "practice-feedback success" : "practice-feedback error"} role="status">{feedback === "success" ? selected.success[language] : selected.retry[language]}</div>}
