@@ -52,7 +52,7 @@ const translations = {
         icon: "shield",
         title: "Start free, grow further",
         description:
-          "Explore honest course previews, then unlock the complete learning experience with Premium.",
+          "Start with a complete free fundamentals course, then unlock advanced learning paths with Premium.",
       },
     ],
     freeEyebrow: "A GREAT PLACE TO BEGIN",
@@ -70,8 +70,8 @@ const translations = {
         title: "Computer & Coding Fundamentals",
         description:
           "Understand computers, software, algorithms and the foundations of coding.",
-        lessons: "3",
-        duration: "12 min",
+        lessons: "4",
+        duration: "49 min",
         visual: "python",
       },
       {
@@ -97,7 +97,7 @@ const translations = {
     premiumTitle: "Complete courses.",
     premiumAccent: "Confident progress.",
     premiumDescription:
-      "Previews help you explore. Premium gives you the complete courses, every lesson, and a structured path to keep growing.",
+      "Premium gives you complete courses, every lesson, practical challenges and structured learning paths.",
     premiumIncluded: [
       "Full access to complete courses",
       "Every lesson in each learning path",
@@ -186,8 +186,8 @@ const translations = {
         title: "පරිගණක හා කේතකරණ මූලික කරුණු",
         description:
           "පරිගණක, මෘදුකාංග, ඇල්ගොරිතම සහ කේතකරණයේ මූලික කරුණු හඳුනාගන්න.",
-        lessons: "3",
-        duration: "මිනිත්තු 12",
+        lessons: "4",
+        duration: "මිනිත්තු 49",
         visual: "python",
       },
       {
@@ -213,7 +213,7 @@ const translations = {
     premiumTitle: "සම්පූර්ණ පාඨමාලා.",
     premiumAccent: "විශ්වාසයෙන් ඉදිරියට.",
     premiumDescription:
-      "පෙරදසුන් ඔබට ගවේෂණයට උපකාරී වේ. ප්‍රිමියම් සමඟ සම්පූර්ණ පාඨමාලා සහ අඛණ්ඩව වර්ධනය වීමට පැහැදිලි මඟක් ලැබේ.",
+      "ප්‍රිමියම් සමඟ සම්පූර්ණ පාඨමාලා, සියලු පාඩම්, ප්‍රායෝගික අභියෝග සහ පැහැදිලි ඉගෙනුම් මඟක් ලැබේ.",
     premiumIncluded: [
       "සම්පූර්ණ පාඨමාලා සඳහා ප්‍රවේශය",
       "සෑම ඉගෙනුම් මඟකම සියලු පාඩම්",
