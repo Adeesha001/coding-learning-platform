@@ -1,0 +1,108 @@
+"use client";
+
+import Link from "next/link";
+import { useMemo, useState } from "react";
+import { useLanguage } from "@/app/components/language-provider";
+
+const challenges = [
+  {
+    id: "profile",
+    title: { en: "Build a profile snippet", si: "Profile කොටසක් සාදන්න" },
+    description: { en: "Create a main heading, a paragraph introducing yourself, and a link to a website.", si: "ප්‍රධාන ශීර්ෂයක්, ඔබව හඳුන්වාදෙන ඡේදයක් සහ වෙබ් අඩවියකට සබැඳියක් සාදන්න." },
+    starter: "<!-- Add your profile below -->\n",
+    hint: { en: "Use an h1 element, a p element, and an a element with an href attribute.", si: "h1 Element එකක්, p Element එකක් සහ href Attribute එකක් සහිත a Element එකක් භාවිත කරන්න." },
+    checks: ["<h1", "<p", "<a", "href="],
+    success: { en: "Great work! Your code contains the required HTML elements.", si: "නියමයි! අවශ්‍ය HTML Elements ඔබේ කේතයේ තිබෙනවා." },
+    retry: { en: "Some required elements are missing. Read the hint and try again.", si: "අවශ්‍ය Elements කිහිපයක් අඩුයි. Hint එක කියවා නැවත උත්සාහ කරන්න." },
+  },
+  {
+    id: "list",
+    title: { en: "Create a learning list", si: "ඉගෙනුම් ලැයිස්තුවක් සාදන්න" },
+    description: { en: "Create a heading and an unordered list with at least one list item.", si: "ශීර්ෂයක් සහ අවම වශයෙන් එක් අයිතමයක් සහිත unordered list එකක් සාදන්න." },
+    starter: "<!-- Create your list -->\n",
+    hint: { en: "Use h2, ul, and li elements.", si: "h2, ul සහ li Elements භාවිත කරන්න." },
+    checks: ["<h2", "<ul", "<li"],
+    success: { en: "Nice! Your heading and list elements are present.", si: "හොඳයි! ඔබේ Heading සහ List Elements තිබෙනවා." },
+    retry: { en: "Check that your code includes h2, ul, and li elements.", si: "ඔබේ කේතයේ h2, ul සහ li Elements තිබේදැයි බලන්න." },
+  },
+  {
+    id: "image",
+    title: { en: "Add an accessible image", si: "පින්තූරයක් එක් කරන්න" },
+    description: { en: "Add an image element with a source and alternative text.", si: "Source එකක් සහ විකල්ප පෙළක් සහිත image Element එකක් එක් කරන්න." },
+    starter: "<!-- Add an image -->\n",
+    hint: { en: "Use an img element with src and alt attributes.", si: "src සහ alt Attributes සහිත img Element එකක් භාවිත කරන්න." },
+    checks: ["<img", "src=", "alt="],
+    success: { en: "Well done! Your image includes source and alternative text attributes.", si: "හොඳයි! ඔබේ Image එකේ Source සහ Alternative Text Attributes තිබෙනවා." },
+    retry: { en: "The img element needs both src and alt attributes.", si: "img Element එකට src සහ alt Attributes දෙකම අවශ්‍යයි." },
+  },
+];
+
+export default function PracticePage() {
+  const { language } = useLanguage();
+  const si = language === "si";
+  const [selectedId, setSelectedId] = useState(challenges[0].id);
+  const [code, setCode] = useState(challenges[0].starter);
+  const [feedback, setFeedback] = useState<"success" | "error" | null>(null);
+  const [showHint, setShowHint] = useState(false);
+  const selected = useMemo(() => challenges.find((item) => item.id === selectedId) ?? challenges[0], [selectedId]);
+
+  function chooseChallenge(id: string) {
+    const next = challenges.find((item) => item.id === id) ?? challenges[0];
+    setSelectedId(id);
+    setCode(next.starter);
+    setFeedback(null);
+    setShowHint(false);
+  }
+
+  function checkCode() {
+    const normalized = code.toLowerCase();
+    const passed = selected.checks.every((item) => normalized.includes(item));
+    setFeedback(passed ? "success" : "error");
+  }
+
+  return (
+    <main className="practice-page">
+      <section className="practice-hero">
+        <div className="practice-container">
+          <Link href="/" className="academy-back">← {si ? "මුල් පිටුව" : "Home"}</Link>
+          <p className="academy-eyebrow">STAGE 5 · PRACTICE</p>
+          <h1>{si ? "කේතකරණ පුහුණුව" : "Coding Practice"}</h1>
+          <p>{si ? "කුඩා අභියෝග විසඳමින් ඔබේ දැනුම භාවිතයෙන් පරීක්ෂා කරන්න. මෙය Practice Workspace එකේ පළමු ආරක්ෂිත පදනමයි." : "Apply what you learn through small coding challenges. This is the first safe foundation of the Practice Workspace."}</p>
+        </div>
+      </section>
+      <section className="practice-container practice-workspace">
+        <aside className="practice-panel">
+          <p className="academy-eyebrow">{si ? "HTML අභියෝග" : "HTML CHALLENGES"}</p>
+          <h2>{si ? "අභියෝග තෝරන්න" : "Choose a challenge"}</h2>
+          <p className="practice-muted">{si ? "ඔබට කැමති අභියෝගයක් තෝරා කේතය ලියන්න." : "Select a task and write your code in the editor."}</p>
+          {challenges.map((item, index) => (
+            <button key={item.id} type="button" className={selectedId === item.id ? "practice-challenge active" : "practice-challenge"} onClick={() => chooseChallenge(item.id)}>
+              <strong>{String(index + 1).padStart(2, "0")} · {item.title[language]}</strong>
+              <small>{si ? "ආධුනික · HTML" : "Beginner · HTML"}</small>
+            </button>
+          ))}
+        </aside>
+        <div className="practice-panel">
+          <div className="practice-toolbar">
+            <div>
+              <p className="academy-eyebrow">{si ? "ඔබේ කාර්යය" : "YOUR TASK"}</p>
+              <h2>{selected.title[language]}</h2>
+            </div>
+            <span className="academy-access preview">HTML</span>
+          </div>
+          <p className="practice-muted">{selected.description[language]}</p>
+          <label className="practice-muted" htmlFor="practice-code">{si ? "ඔබේ HTML කේතය" : "Your HTML code"}</label>
+          <textarea id="practice-code" className="practice-editor" spellCheck={false} value={code} onChange={(event) => { setCode(event.target.value); setFeedback(null); }} />
+          <div className="practice-actions">
+            <button className="primary" type="button" onClick={checkCode}>{si ? "කේතය පරීක්ෂා කරන්න" : "Check code"}</button>
+            <button type="button" onClick={() => setShowHint((value) => !value)}>{showHint ? (si ? "Hint සඟවන්න" : "Hide hint") : (si ? "Hint එකක් බලන්න" : "Show hint")}</button>
+            <button type="button" onClick={() => { setCode(selected.starter); setFeedback(null); }}>{si ? "Reset" : "Reset"}</button>
+          </div>
+          {showHint && <div className="practice-feedback">{selected.hint[language]}</div>}
+          {feedback && <div className={feedback === "success" ? "practice-feedback success" : "practice-feedback error"} role="status">{feedback === "success" ? selected.success[language] : selected.retry[language]}</div>}
+          <p className="practice-code-note">{si ? "සටහන: දැනට මෙහි කේතය ආරක්ෂිතව මූලික නීති අනුව පරීක්ෂා කරනවා. සැබෑ Code Runner එකක් තවම සම්බන්ධ කර නැහැ." : "Note: Code is currently checked against simple safe rules. A real code runner is not connected yet."}</p>
+        </div>
+      </section>
+    </main>
+  );
+}
