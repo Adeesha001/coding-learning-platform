@@ -20,6 +20,15 @@ function LessonContent() {
   const lessons = getCourseLessons(params.courseSlug);
   const [completed, setCompleted] = useState(false);
   const [savedProgress, setSavedProgress] = useState(false);
+  const [practiceAnswer, setPracticeAnswer] = useState<number | null>(null);
+  const [practiceChecked, setPracticeChecked] = useState(false);
+
+  useEffect(() => {
+    // Reset the lesson knowledge check when navigating to another lesson.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setPracticeAnswer(null);
+    setPracticeChecked(false);
+  }, [params.courseSlug, params.lessonId]);
 
   useEffect(() => {
     try {
@@ -92,6 +101,40 @@ function LessonContent() {
               {block.note && <div className="lesson-note">{block.note[language]}</div>}
             </section>
           ))}
+          {lesson.practice && (
+            <section className="academy-detail-panel lesson-block lesson-practice-check">
+              <p className="academy-eyebrow">{si ? "දැනුම පරීක්ෂාව" : "KNOWLEDGE CHECK"}</p>
+              <h2>{si ? "ඔබට තේරුණාද?" : "Check your understanding"}</h2>
+              <p className="academy-detail-copy">{lesson.practice.question[language]}</p>
+              <div className="lesson-practice-options">
+                {lesson.practice.options[language].map((option, index) => (
+                  <button
+                    key={option}
+                    type="button"
+                    className={practiceAnswer === index ? "lesson-practice-option selected" : "lesson-practice-option"}
+                    aria-pressed={practiceAnswer === index}
+                    onClick={() => { setPracticeAnswer(index); setPracticeChecked(false); }}
+                  >
+                    <span>{String.fromCharCode(65 + index)}.</span> {option}
+                  </button>
+                ))}
+              </div>
+              <button
+                type="button"
+                className="academy-primary-button"
+                disabled={practiceAnswer === null}
+                onClick={() => setPracticeChecked(true)}
+              >
+                {si ? "පිළිතුර පරීක්ෂා කරන්න" : "Check answer"}
+              </button>
+              {practiceChecked && (
+                <div className={practiceAnswer === lesson.practice.answerIndex ? "lesson-note success" : "lesson-note"} role="status">
+                  <strong>{practiceAnswer === lesson.practice.answerIndex ? (si ? "නිවැරදියි!" : "Correct!") : (si ? "නැවත උත්සාහ කරන්න." : "Not quite. Try again.")}</strong>
+                  <p>{lesson.practice.explanation[language]}</p>
+                </div>
+              )}
+            </section>
+          )}
           <div className="lesson-completion">
             <div>
               <h2>{completed ? (si ? "පාඩම සම්පූර්ණයි" : "Lesson completed") : (si ? "පාඩම අවසන් කළාද?" : "Finished this lesson?")}</h2>
