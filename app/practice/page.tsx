@@ -62,6 +62,7 @@ export default function PracticePage() {
   const previewDocument = "<!doctype html><html><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><meta http-equiv='Content-Security-Policy' content=\"default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:\"><style>body{font-family:system-ui,sans-serif;padding:16px;color:#172033;line-height:1.6}img{max-width:100%}a{color:#245fce}</style><style>" + files.css + "</style></head><body>" + files.html + "</body></html>";
 
   function checkCode() {
+    setActiveFile("html");
     const normalized = files.html.toLowerCase();
     const passed = selected.checks.every((item) => normalized.includes(item));
     setFeedback(passed ? "success" : "error");
@@ -111,7 +112,7 @@ export default function PracticePage() {
             {showPreview && <iframe title={si ? "කේතයේ පෙරදසුන" : "Code preview"} className="practice-preview-frame" sandbox="" referrerPolicy="no-referrer" srcDoc={previewDocument} />}
           </section>
           <div className="practice-actions">
-            <button className="primary" type="button" onClick={checkCode}>{si ? "කේතය පරීක්ෂා කරන්න" : "Check code"}</button>
+            <button className="primary" type="button" onClick={checkCode}>{si ? "HTML කේතය පරීක්ෂා කරන්න" : "Check HTML"}</button>
             <button type="button" onClick={() => setShowHint((value) => !value)}>{showHint ? (si ? "Hint සඟවන්න" : "Hide hint") : (si ? "Hint එකක් බලන්න" : "Show hint")}</button>
             <button type="button" onClick={() => { setFiles({ html: selected.starter, css: "body { font-family: Arial, sans-serif; }", js: "// JavaScript practice area\\n" }); setActiveFile("html"); setFeedback(null); }}>{si ? "Reset" : "Reset"}</button>
           </div>
