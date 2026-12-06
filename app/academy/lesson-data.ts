@@ -197,6 +197,64 @@ const htmlLessons: Lesson[] = [
   },
 ];
 
+ 
+const cssLessons: Lesson[] = [
+  {
+    id: "lesson-1", title: { en: "How CSS styles a page", si: "CSS මඟින් පිටුවක් හැඩගස්වන ආකාරය" }, duration: "9 min",
+    blocks: [
+      { heading: { en: "CSS rules", si: "CSS නියම" }, paragraphs: { en: ["CSS controls the presentation of HTML. A rule contains a selector and a declaration block. Each declaration has a property and a value.", "A stylesheet can be written in a separate .css file and connected with a link element in the document head. This keeps structure and presentation separate."], si: ["CSS මඟින් HTML අන්තර්ගතයේ පෙනුම පාලනය කරයි. CSS Rule එකක Selector එකක් සහ Declarations අඩංගු කොටසක් ඇත. සෑම Declaration එකකම Property එකක් සහ Value එකක් ඇත.", "වෙනම .css ගොනුවක් සාදා HTML ලේඛනයේ head කොටස තුළ link Element එකකින් සම්බන්ධ කළ හැකියි."] }, code: "/* styles.css */\nh1 {\n  color: navy;\n  font-size: 2rem;\n}" },
+      { heading: { en: "Connect a stylesheet", si: "Stylesheet එක සම්බන්ධ කිරීම" }, paragraphs: { en: ["Use a relative path that matches your project folders. Check the browser developer tools if the stylesheet does not load."], si: ["ඔබේ Project Folder වලට ගැළපෙන Relative Path එකක් භාවිත කරන්න. Stylesheet එක Load නොවේ නම් Browser Developer Tools පරීක්ෂා කරන්න."] }, code: "<head>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>" }
+    ],
+    practice: { question: { en: "What are the two main parts of a CSS rule?", si: "CSS Rule එකක ප්‍රධාන කොටස් දෙක කුමක්ද?" }, options: { en: ["Selector and declarations", "HTML and JavaScript", "Image and link"], si: ["Selector සහ Declarations", "HTML සහ JavaScript", "Image සහ Link"] }, answerIndex: 0, explanation: { en: "A selector identifies elements; declarations set their styles.", si: "Selector එක Elements හඳුනාගන්නා අතර Declarations මඟින් Styles සකසයි." } },
+    nextStep: { en: "Next, learn how selectors target elements and how the cascade resolves competing rules.", si: "ඊළඟට Selectors මඟින් Elements තෝරාගන්නා ආකාරය සහ Cascade එක ක්‍රියා කරන ආකාරය ඉගෙන ගන්න." }
+  },
+  {
+    id: "lesson-2", title: { en: "Selectors and the cascade", si: "Selectors සහ Cascade" }, duration: "10 min",
+    blocks: [
+      { heading: { en: "Choose elements", si: "Elements තෝරාගැනීම" }, paragraphs: { en: ["A type selector targets every element of a given type. A class selector starts with a dot and can be reused. An ID selector starts with a hash and should identify one unique element on a page.", "Prefer reusable classes for styling groups of elements. Keep selectors understandable and avoid unnecessary specificity."], si: ["Type Selector එකක් මඟින් එකම වර්ගයේ සියලු Elements තෝරාගනී. Class Selector එකක් Dot එකකින් ආරම්භ වන අතර නැවත භාවිත කළ හැකියි. ID Selector එක Hash ලකුණෙන් ආරම්භ වේ.", "Elements කණ්ඩායම් හැඩගැස්වීමට නැවත භාවිත කළ හැකි Classes වඩාත් සුදුසුයි."] }, code: "p { line-height: 1.6; }\n.card { padding: 1rem; }\n#site-title { font-weight: 700; }" },
+      { heading: { en: "Understand the cascade", si: "Cascade එක තේරුම් ගැනීම" }, paragraphs: { en: ["When rules conflict, the cascade considers importance, origin, specificity and source order. More specific selectors can override less specific rules, but adding IDs everywhere makes styles harder to maintain."], si: ["Rules අතර ගැටුමක් ඇති විට Cascade එක Importance, Origin, Specificity සහ Source Order සලකා බලයි. වඩාත් Specific Selector එකක් අඩු Specificity ඇති Rule එකක් අභිබවා යා හැකියි."] } }
+    ],
+    practice: { question: { en: "Which selector targets every element with class notice?", si: "notice Class එක ඇති සියලු Elements තෝරන්නේ කුමන Selector එකද?" }, options: { en: ["#notice", ".notice", "notice"], si: ["#notice", ".notice", "notice"] }, answerIndex: 1, explanation: { en: "A dot starts a class selector.", si: "Class Selector එකක් Dot ලකුණෙන් ආරම්භ වේ." } },
+    nextStep: { en: "Next, work with colors, units, fonts and readable text.", si: "ඊළඟට වර්ණ, ඒකක, Fonts සහ කියවීමට පහසු පෙළ හැඩගස්වන්න." }
+  },
+  {
+    id: "lesson-3", title: { en: "Colors, units and typography", si: "වර්ණ, ඒකක සහ අකුරු සැකසුම" }, duration: "10 min",
+    blocks: [
+      { heading: { en: "Color and measurement", si: "වර්ණ සහ මිනුම්" }, paragraphs: { en: ["CSS colors can be written as named colors, hexadecimal values, RGB or HSL. Choose text and background combinations with enough contrast.", "Pixels are fixed CSS units. Relative units such as rem and percentages can adapt better to user settings and parent dimensions."], si: ["CSS වර්ණ Names, Hexadecimal, RGB හෝ HSL ලෙස ලිවිය හැකියි. Text සහ Background අතර ප්‍රමාණවත් Contrast එකක් තෝරන්න.", "Pixels ස්ථාවර CSS ඒකකයකි. rem සහ Percentages වැනි Relative Units පරිශීලක සැකසුම් සහ Parent Dimensions අනුව හැඩගැසීමට උපකාරී වේ."] }, code: "body {\n  color: #202638;\n  background: #ffffff;\n  font-size: 1rem;\n}\n.container { width: 90%; }" },
+      { heading: { en: "Readable typography", si: "කියවීමට පහසු අකුරු" }, paragraphs: { en: ["Use a clear font stack, comfortable line height and sensible line length. Headings should show the document hierarchy rather than being chosen only for size."], si: ["පැහැදිලි Font Stack එකක්, සුදුසු Line Height එකක් සහ කියවීමට පහසු Line Length එකක් යොදන්න. Headings මඟින් ලේඛනයේ ව්‍යුහය පැහැදිලි විය යුතුයි."] } }
+    ],
+    practice: { question: { en: "Which unit is relative to the root element's font size?", si: "Root Element එකේ Font Size එකට සාපේක්ෂ ඒකකය කුමක්ද?" }, options: { en: ["px", "rem", "cm"], si: ["px", "rem", "cm"] }, answerIndex: 1, explanation: { en: "rem is based on the root element's font size.", si: "rem ඒකකය Root Element එකේ Font Size එක මත පදනම් වේ." } },
+    nextStep: { en: "Next, understand the box model and spacing.", si: "ඊළඟට Box Model සහ Spacing ඉගෙන ගන්න." }
+  },
+  {
+    id: "lesson-4", title: { en: "The CSS box model", si: "CSS Box Model" }, duration: "10 min",
+    blocks: [
+      { heading: { en: "Content, padding, border and margin", si: "Content, Padding, Border සහ Margin" }, paragraphs: { en: ["Every element is laid out as a rectangular box. The content area is surrounded by padding, border and margin. Padding is inside the border; margin creates space outside it.", "The default content-box sizing adds padding and border to the declared width. border-box includes them inside the declared width and often makes layouts easier to reason about."], si: ["සෑම Element එකක්ම සෘජුකෝණාස්‍ර Box එකක් ලෙස Layout වේ. Content එක වටා Padding, Border සහ Margin ඇත. Padding Border එක ඇතුළත වන අතර Margin පිටත ඉඩ සපයයි.", "content-box යටතේ Padding සහ Border Width එකට එකතු වේ. border-box යටතේ ඒවා නියම කළ Width එක ඇතුළත ගණනය වේ."] }, code: "* { box-sizing: border-box; }\n.card {\n  width: 20rem;\n  padding: 1rem;\n  border: 1px solid #ccc;\n  margin: 1rem;\n}" },
+      { heading: { en: "Inspect layout", si: "Layout පරීක්ෂා කිරීම" }, paragraphs: { en: ["Use the browser inspector to view an element's box model. Change one spacing value at a time to understand its effect."], si: ["Element එකක Box Model එක බැලීමට Browser Inspector භාවිත කරන්න. බලපෑම තේරුම් ගැනීමට වරකට එක් Spacing Value එකක් වෙනස් කරන්න."] } }
+    ],
+    practice: { question: { en: "Which box model area creates space outside the border?", si: "Border එකට පිටතින් ඉඩ සපයන්නේ කුමන කොටසද?" }, options: { en: ["Padding", "Content", "Margin"], si: ["Padding", "Content", "Margin"] }, answerIndex: 2, explanation: { en: "Margin is the space outside an element's border.", si: "Margin යනු Element එකක Border එකට පිටතින් ඇති ඉඩයි." } },
+    nextStep: { en: "Next, arrange content with Flexbox and Grid.", si: "ඊළඟට Flexbox සහ Grid භාවිතයෙන් අන්තර්ගතය සකසන්න." }
+  },
+  {
+    id: "lesson-5", title: { en: "Flexbox and Grid layouts", si: "Flexbox සහ Grid Layouts" }, duration: "11 min",
+    blocks: [
+      { heading: { en: "One-dimensional layouts with Flexbox", si: "Flexbox මඟින් එක් දිශාවක Layout" }, paragraphs: { en: ["Flexbox is useful for arranging items in a row or column. Set display to flex, then use properties such as gap, justify-content and align-items to control spacing and alignment."], si: ["Flexbox මඟින් Items පේළියක හෝ තීරුවක සකස් කළ හැකියි. display: flex යොදා gap, justify-content සහ align-items මඟින් ඉඩකඩ හා පෙළගැස්ම පාලනය කරන්න."] }, code: ".toolbar {\n  display: flex;\n  gap: 1rem;\n  justify-content: space-between;\n  align-items: center;\n}" },
+      { heading: { en: "Two-dimensional layouts with Grid", si: "Grid මඟින් පේළි සහ තීරු Layout" }, paragraphs: { en: ["CSS Grid is useful when a layout needs rows and columns. Define columns with grid-template-columns and use gap to space tracks."], si: ["පේළි සහ තීරු දෙකම අවශ්‍ය Layout සඳහා CSS Grid සුදුසුයි. grid-template-columns මඟින් තීරු සකසා gap මඟින් ඒවා අතර ඉඩ තබන්න."] }, code: ".cards {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 1rem;\n}" }
+    ],
+    practice: { question: { en: "Which layout system is designed for rows and columns together?", si: "පේළි සහ තීරු දෙකම එකට සැකසීමට නිර්මාණය කර ඇත්තේ කුමක්ද?" }, options: { en: ["CSS Grid", "A font family", "The box model"], si: ["CSS Grid", "Font Family", "Box Model"] }, answerIndex: 0, explanation: { en: "Grid is a two-dimensional layout system.", si: "Grid යනු මාන දෙකක Layout System එකකි." } },
+    nextStep: { en: "Finally, make the layout responsive and build a small page.", si: "අවසානයේ Layout එක Responsive කර කුඩා පිටුවක් සාදන්න." }
+  },
+  {
+    id: "lesson-6", title: { en: "Responsive design and a page project", si: "Responsive Design සහ පිටු ව්‍යාපෘතිය" }, duration: "10 min",
+    blocks: [
+      { heading: { en: "Design for different screens", si: "විවිධ තිර සඳහා සැලසුම් කිරීම" }, paragraphs: { en: ["Responsive design lets a page adapt to different viewport sizes. Use flexible widths, sensible maximum widths and media queries when a layout needs to change.", "Start with a simple layout and add breakpoints when the content needs them, not for a particular device model. Test with keyboard navigation and zoom as well as different screen widths."], si: ["Responsive Design මඟින් විවිධ Viewport Sizes සඳහා පිටුව හැඩගස්වයි. Flexible Widths, Max Widths සහ අවශ්‍ය විට Media Queries භාවිත කරන්න.", "Content එකට අවශ්‍ය වන විට Breakpoints එක් කරන්න. විවිධ Screen Widths පමණක් නොව Keyboard Navigation සහ Zoom ද පරීක්ෂා කරන්න."] }, code: ".page {\n  width: min(92%, 70rem);\n  margin-inline: auto;\n}\n@media (max-width: 40rem) {\n  .cards { grid-template-columns: 1fr; }\n}" },
+      { heading: { en: "Project: responsive information page", si: "ව්‍යාපෘතිය: Responsive තොරතුරු පිටුව" }, paragraphs: { en: ["Build a page with a header, navigation, main section and three information cards. Use Flexbox for the navigation, Grid for the cards and a media query to stack the cards on narrow screens.", "Check text contrast, readable spacing, visible focus styles and that no content overflows horizontally."], si: ["Header, Navigation, Main Section සහ Information Cards තුනක් සහිත පිටුවක් සාදන්න. Navigation සඳහා Flexbox ද Cards සඳහා Grid ද භාවිත කර කුඩා තිරවල Cards එක යට එක පෙන්වීමට Media Query එකක් යොදන්න.", "Text Contrast, Spacing, Focus Styles සහ තිරය හරහා අනවශ්‍ය ලෙස Content පිටතට යනවාදැයි පරීක්ෂා කරන්න."] }, code: ".card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }\n@media (max-width: 40rem) { .card-grid { grid-template-columns: 1fr; } }" }
+    ],
+    practice: { question: { en: "What is a media query commonly used for?", si: "Media Query එකක් සාමාන්‍යයෙන් භාවිත කරන්නේ කුමකටද?" }, options: { en: ["Changing styles at matching conditions such as viewport width", "Storing database records", "Creating HTML tags"], si: ["Viewport Width වැනි කොන්දේසි අනුව Styles වෙනස් කිරීමට", "Database Records ගබඩා කිරීමට", "HTML Tags සෑදීමට"] }, answerIndex: 0, explanation: { en: "Media queries apply CSS when specified media conditions match.", si: "Media Conditions ගැළපෙන විට Media Queries මඟින් CSS Rules ක්‍රියාත්මක කරයි." } },
+    nextStep: { en: "You have completed the CSS Essentials learning path. Review the six lessons and practice adapting layouts.", si: "ඔබ CSS මූලික පාඨමාලාව සම්පූර්ණ කළා. පාඩම් හය නැවත බලා Layouts Responsive කිරීමට පුහුණු වන්න." }
+  }
+];
+
 const fundamentalsLessons: Lesson[] = [
   {
     id: "lesson-1",
@@ -305,12 +363,13 @@ const fundamentalsLessons: Lesson[] = [
 ];
 
 export function getLesson(courseSlug: string, lessonId: string): Lesson | undefined {
-  const lessons = courseSlug === "html" ? htmlLessons : courseSlug === "computer-coding-fundamentals" ? fundamentalsLessons : [];
+  const lessons = courseSlug === "html" ? htmlLessons : courseSlug === "css" ? cssLessons : courseSlug === "computer-coding-fundamentals" ? fundamentalsLessons : [];
   return lessons.find((lesson) => lesson.id === lessonId);
 }
 
 export function getCourseLessons(courseSlug: string): Lesson[] {
   if (courseSlug === "html") return htmlLessons;
+  if (courseSlug === "css") return cssLessons;
   if (courseSlug === "computer-coding-fundamentals") return fundamentalsLessons;
   return [];
 }
