@@ -31,7 +31,7 @@ export default function AcademyPage() {
   const copy = {
     eyebrow: si ? "ඔබේ ඉගෙනුම් ගමන" : "YOUR LEARNING JOURNEY",
     title: si ? "Academy" : "Explore the Academy",
-    intro: si ? "ඔබේ ඊළඟ දක්ෂතාව සඳහා පාඨමාලාවක් සොයාගන්න. නොමිලේ පාඨමාලා පෙරදසුන් බලන්න, නැතිනම් සම්පූර්ණ Premium ඉගෙනුම් මඟක් තෝරන්න." : "Find a course for your next skill. Explore honest free previews or choose a complete Premium learning path.",
+    intro: si ? "ඔබේ ඊළඟ දක්ෂතාව සඳහා පාඨමාලාවක් සොයාගන්න. සම්පූර්ණ නොමිලේ Fundamentals පාඨමාලාව හෝ Premium ඉගෙනුම් මඟක් තෝරන්න." : "Find a course for your next skill. Explore the complete free fundamentals course or choose a Premium learning path.",
     search: si ? "පාඨමාලාවක් සොයන්න..." : "Search courses...",
     all: si ? "සියල්ල" : "All courses",
     free: si ? "නොමිලේ පාඨමාලාව" : "Free course",
@@ -64,9 +64,9 @@ export default function AcademyPage() {
             {query && <button type="button" onClick={() => setQuery("")} aria-label={si ? "සෙවීම මකන්න" : "Clear search"}>×</button>}
           </div>
           <div className="academy-filter-row" role="group" aria-label={si ? "ප්‍රවේශ පෙරහන" : "Access filter"}>
-            {(["all", "preview", "premium"] as const).map((item) => (
+            {(["all", "free", "premium"] as const).map((item) => (
               <button key={item} type="button" className={filter === item ? "selected" : ""} onClick={() => setFilter(item)}>
-                {item === "all" ? copy.all : item === "preview" ? copy.free : copy.premium}
+                {item === "all" ? copy.all : item === "free" ? copy.free : copy.premium}
               </button>
             ))}
           </div>
