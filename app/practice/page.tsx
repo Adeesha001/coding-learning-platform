@@ -1,8 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useLanguage } from "@/app/components/language-provider";
+
+const practiceProgressKey = "clp-practice-completed-v1";
 
 const challenges = [
   {
@@ -94,6 +96,20 @@ export default function PracticePage() {
   const [feedback, setFeedback] = useState<"success" | "error" | null>(null);
   const [showHint, setShowHint] = useState(false);
   const [showPreview, setShowPreview] = useState(true);
+  const [completedIds, setCompletedIds] = useState<string[]>([]);
+
+  useEffect(() => {
+    try {
+      const stored = window.localStorage.getItem(practiceProgressKey);
+      const parsed: unknown = stored ? JSON.parse(stored) : [];
+      if (Array.isArray(parsed)) {
+        // eslint-disable-next-line react-hooks/set-state-in-effect
+        setCompletedIds(parsed.filter((item): item is string => typeof item === "string" && challenges.some((challenge) => challenge.id === item)));
+      }
+    } catch {
+      setCompletedIds([]);
+    }
+  }, []);
   const selected = useMemo(() => challenges.find((item) => item.id === selectedId) ?? challenges[0], [selectedId]);
 
   function chooseChallenge(id: string) {
@@ -113,6 +129,13 @@ export default function PracticePage() {
     const normalized = files[selected.file].toLowerCase();
     const passed = selected.checks.every((item) => normalized.includes(item));
     setFeedback(passed ? "success" : "error");
+    if (passed) {
+      setCompletedIds((previous) => {
+        const next = previous.includes(selected.id) ? previous : [...previous, selected.id];
+        try { window.localStorage.setItem(practiceProgressKey, JSON.stringify(next)); } catch { /* Keep the current session usable if storage is unavailable. */ }
+        return next;
+      });
+    }
   }
 
   return (
@@ -130,10 +153,11 @@ export default function PracticePage() {
           <p className="academy-eyebrow">{si ? "කේතකරණ අභියෝග" : "CODE CHALLENGES"}</p>
           <h2>{si ? "අභියෝග තෝරන්න" : "Choose a challenge"}</h2>
           <p className="practice-muted">{si ? "ඔබට කැමති අභියෝගයක් තෝරා කේතය ලියන්න." : "Select a task and write your code in the editor."}</p>
+          <p className="practice-progress-count">{si ? `සම්පූර්ණ කළ අභියෝග: ${completedIds.length} / ${challenges.length}` : `Completed challenges: ${completedIds.length} / ${challenges.length}`}</p>
           {challenges.map((item, index) => (
             <button key={item.id} type="button" className={selectedId === item.id ? "practice-challenge active" : "practice-challenge"} onClick={() => chooseChallenge(item.id)}>
               <strong>{String(index + 1).padStart(2, "0")} · {item.title[language]}</strong>
-              <small>{si ? `ආධුනික · ${item.file.toUpperCase()}` : `Beginner · ${item.file.toUpperCase()}`}</small>
+              <small>{completedIds.includes(item.id) ? (si ? "✓ සම්පූර්ණයි · " : "✓ Completed · ") : ""}{si ? `ආධුනික · ${item.file.toUpperCase()}` : `Beginner · ${item.file.toUpperCase()}`}</small>
             </button>
           ))}
         </aside>
