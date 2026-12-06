@@ -117,8 +117,6 @@ const htmlLessons: Lesson[] = [
     ],
     nextStep: { en: "You have completed the HTML preview. Explore the next course or continue when the full learning path is available.", si: "ඔබ HTML පෙරදසුන සම්පූර්ණ කළා. ඊළඟ පාඨමාලාව බලන්න, නැතිනම් සම්පූර්ණ ඉගෙනුම් මඟ ලබාදෙන විට ඉදිරියට යන්න." }
   }
-];
-
 
   {
     id: "lesson-4",
@@ -197,7 +195,8 @@ const htmlLessons: Lesson[] = [
       explanation: { en: "The main element identifies the primary content of the page.", si: "main Element එක මඟින් පිටුවේ ප්‍රධාන අන්තර්ගතය හඳුන්වයි." }
     },
     nextStep: { en: "You have completed the HTML Essentials course. Review all six lessons and complete the course assessment when it is available.", si: "ඔබ HTML මූලික පාඨමාලාව සම්පූර්ණ කළා. පාඩම් හයම නැවත බලා පාඨමාලා ඇගයීම ලබාගත හැකි විට එය සම්පූර්ණ කරන්න." }
-  }
+  },
+];
 
 const fundamentalsLessons: Lesson[] = [
   {
