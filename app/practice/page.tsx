@@ -60,6 +60,28 @@ const challenges = [
     success: { en: "Nice! The expected function structure is present. This is a text check, not code execution.", si: "හොඳයි! අවශ්‍ය Function ව්‍යුහය තිබෙනවා. මෙය පෙළ පරීක්ෂාවක් පමණයි; Code Execution එකක් නොවේ." },
     retry: { en: "Check that your function has a parameter and a return statement.", si: "Function එකේ Parameter එකක් සහ return Statement එකක් තිබේදැයි බලන්න." },
   },
+  {
+    id: "condition",
+    file: "js" as const,
+    title: { en: "Create a simple condition", si: "සරල කොන්දේසියක් ලියන්න" },
+    description: { en: "Write an if statement that checks whether a score is at least 50.", si: "ලකුණු 50 හෝ ඊට වැඩිදැයි පරීක්ෂා කරන if Statement එකක් ලියන්න." },
+    starter: "const score = 65;\n// Write your if statement\n",
+    hint: { en: "Use if (score >= 50) and include a block with braces.", si: "if (score >= 50) සහ Curly Braces සහිත Block එකක් භාවිත කරන්න." },
+    checks: ["if", "score", ">= 50", "{"],
+    success: { en: "Good! Your code contains the expected condition structure; it has not been executed.", si: "හොඳයි! අවශ්‍ය Condition ව්‍යුහය තිබෙනවා. කේතය ක්‍රියාත්මක කර නැහැ." },
+    retry: { en: "Check the condition, comparison operator and code block.", si: "Condition එක, Comparison Operator එක සහ Code Block එක පරීක්ෂා කරන්න." },
+  },
+  {
+    id: "responsive",
+    file: "css" as const,
+    title: { en: "Add a responsive layout rule", si: "Responsive Layout Rule එකක් එක් කරන්න" },
+    description: { en: "Use a media query to change a card layout on narrow screens.", si: "කුඩා Screen වල Card Layout එක වෙනස් කිරීමට Media Query එකක් භාවිත කරන්න." },
+    starter: ".cards { display: grid; }\n/* Add a media query */\n",
+    hint: { en: "Use @media and a max-width condition, then update the .cards rule.", si: "@media සහ max-width Condition එකක් භාවිත කර .cards Rule එක වෙනස් කරන්න." },
+    checks: ["@media", "max-width", ".cards"],
+    success: { en: "Great! Your stylesheet contains a responsive media query rule.", si: "නියමයි! ඔබේ Stylesheet එකේ Responsive Media Query එකක් තිබෙනවා." },
+    retry: { en: "Add a media query with max-width and a .cards rule inside it.", si: "max-width සහ එහි .cards Rule එකක් සහිත Media Query එකක් එක් කරන්න." },
+  },
 ];
 
 export default function PracticePage() {
