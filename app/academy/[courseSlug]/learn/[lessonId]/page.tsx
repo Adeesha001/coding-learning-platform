@@ -34,7 +34,7 @@ function LessonContent() {
     }
   }, [params.courseSlug, params.lessonId]);
 
-  if (!course || !lesson || course.access !== "preview") {
+  if (!course || !lesson || course.access !== "free") {
     return (
       <main className="academy-page">
         <div className="academy-container academy-not-found">
@@ -71,7 +71,7 @@ function LessonContent() {
       <section className="academy-detail-hero">
         <div className="academy-container">
           <Link href={`/academy/${course.slug}`} className="academy-back">← {si ? "පාඨමාලාවට ආපසු" : "Back to course"}</Link>
-          <p className="academy-eyebrow">{si ? "නොමිලේ පාඩම් පෙරදසුන" : "FREE LESSON PREVIEW"}</p>
+          <p className="academy-eyebrow">{si ? "නොමිලේ පාඩම්" : "FREE COURSE LESSON"}</p>
           <h1 className="lesson-page-title">{lesson.title[language]}</h1>
           <p className="academy-intro">{course.title[language]} · {lesson.duration}</p>
           <div className="lesson-progress-track" aria-label={si ? "පාඩම් ප්‍රගතිය" : "Lesson progress"}>
