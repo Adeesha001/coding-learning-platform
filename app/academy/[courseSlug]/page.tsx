@@ -54,6 +54,7 @@ function CourseDetailContent() {
               <h2>{si ? "ඔබේ පළමු පාඩමට යන්න" : "Ready for your first lesson?"}</h2>
               <p className="academy-detail-copy">{si ? "HTML පෙරදසුනේ පාඩම් තුනම කියවා ඔබේ ප්‍රගතිය සුරකින්න." : "Read all three HTML preview lessons and save your learning progress."}</p>
               <Link href={`/academy/${course.slug}/learn/lesson-1`} className="academy-primary-button">{si ? "පළමු පාඩම ආරම්භ කරන්න" : "Start first lesson"} →</Link>
+              <Link href={`/academy/${course.slug}/quiz`} className="academy-secondary-link">{si ? "පාඩම් අවසානයේ Quiz එක කරන්න" : "Take the preview quiz"} →</Link>
             </section>
           )}
           <section className="academy-detail-panel">
