@@ -43,10 +43,10 @@ export const courses: Course[] = [
     curriculum: { en: ["HTML document structure", "Text, links and lists", "Images and media", "Tables and forms", "Semantic HTML", "Accessibility and a complete page project"], si: ["HTML ලේඛන ව්‍යුහය", "පෙළ, සබැඳි හා ලැයිස්තු", "රූප හා මාධ්‍ය", "වගු හා පෝරම", "අර්ථවත් HTML", "ප්‍රවේශතාව සහ සම්පූර්ණ පිටු ව්‍යාපෘතිය"] },
   },
   {
-    slug: "css", category: "web", level: "Beginner", access: "premium", lessons: 3, duration: "25 min",
+    slug: "css", category: "web", level: "Beginner", access: "premium", lessons: 6, duration: "60 min",
     title: { en: "CSS Essentials", si: "CSS මූලික කරුණු" },
     description: { en: "See how styles transform plain HTML into readable, attractive layouts.", si: "සරල HTML පිටුවක් CSS මඟින් හැඩගස්වන ආකාරය ඉගෙන ගන්න." },
-    preview: { en: ["What CSS does", "Your first CSS rule", "Colors, spacing and text"], si: ["CSS මඟින් සිදු කරන්නේ කුමක්ද?", "ඔබේ පළමු CSS නියමය", "වර්ණ, ඉඩකඩ සහ පෙළ"] },
+    preview: { en: ["Selectors and the cascade", "Colors, units and typography", "Box model, Flexbox and Grid", "Responsive design project"], si: ["Selectors සහ Cascade", "වර්ණ, ඒකක සහ අකුරු සැකසුම", "Box Model, Flexbox සහ Grid", "Responsive Design ව්‍යාපෘතිය"] },
     curriculum: { en: ["Selectors and the cascade", "Colors, units and typography", "Box model", "Flexbox and Grid", "Responsive design", "Transitions and a responsive website project"], si: ["තේරීම් හා කැස්කේඩ්", "වර්ණ, ඒකක හා අකුරු සැකසුම", "Box Model", "Flexbox හා Grid", "ප්‍රතිචාරාත්මක සැලසුම", "සංක්‍රාන්ති සහ ප්‍රතිචාරාත්මක වෙබ් ව්‍යාපෘතිය"] },
   },
   {
