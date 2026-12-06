@@ -141,8 +141,8 @@ function LessonContent() {
               <h2>{completed ? (si ? "පාඩම සම්පූර්ණයි" : "Lesson completed") : (si ? "පාඩම අවසන් කළාද?" : "Finished this lesson?")}</h2>
               <p>{si ? "ඔබේ ඉගෙනුම් ප්‍රගතිය මෙම උපාංගයේ සුරැකේ." : "Your learning progress is saved on this device."}</p>
             </div>
-            <button type="button" className="academy-primary-button" onClick={markComplete} disabled={completed}>
-              {completed ? (si ? "සම්පූර්ණයි ✓" : "Completed ✓") : (si ? "සම්පූර්ණ කළ ලෙස සලකුණු කරන්න" : "Mark as complete")}
+            <button type="button" className="academy-primary-button" onClick={markComplete} disabled={completed || Boolean(lesson.practice && (!practiceChecked || practiceAnswer !== lesson.practice.answerIndex))}>
+              {completed ? (si ? "සම්පූර්ණයි ✓" : "Completed ✓") : lesson.practice && (!practiceChecked || practiceAnswer !== lesson.practice.answerIndex) ? (si ? "දැනුම පරීක්ෂාව නිවැරදිව සම්පූර්ණ කරන්න" : "Pass the knowledge check to continue") : (si ? "සම්පූර්ණ කළ ලෙස සලකුණු කරන්න" : "Mark as complete")}
             </button>
           </div>
           {!savedProgress && <p className="lesson-storage-warning">{si ? "මෙම Browser එකේ ප්‍රගතිය සුරැකීමට නොහැකි විය." : "Progress could not be saved in this browser."}</p>}
