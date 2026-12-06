@@ -25,6 +25,8 @@ export default function LessonPage() {
     try {
       const stored = window.localStorage.getItem(progressKey);
       const progress: Progress = stored ? JSON.parse(stored) as Progress : {};
+      // Restore the saved lesson state from browser storage after the page mounts.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setCompleted(Boolean(progress[params.courseSlug]?.includes(params.lessonId)));
       setSavedProgress(true);
     } catch {
