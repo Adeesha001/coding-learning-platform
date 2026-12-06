@@ -120,6 +120,85 @@ const htmlLessons: Lesson[] = [
 ];
 
 
+  {
+    id: "lesson-4",
+    title: { en: "Images and media", si: "රූප සහ මාධ්‍ය" },
+    duration: "10 min",
+    blocks: [
+      { heading: { en: "Adding images", si: "රූප එක් කිරීම" }, paragraphs: {
+        en: ["The img element places an image in a page. Its src attribute points to the image resource and its alt attribute provides a text alternative that communicates the image's purpose.", "Use meaningful alternative text for informative images. Use an empty alt attribute for purely decorative images so assistive technology can skip them."],
+        si: ["img Element එක මඟින් පිටුවකට රූපයක් එක් කරයි. src Attribute එක රූප ගොනුව දක්වන අතර alt Attribute එක රූපයේ අර්ථය පැහැදිලි කරන පෙළ විකල්පයක් සපයයි.", "තොරතුරු ලබාදෙන රූප සඳහා අර්ථවත් alt පෙළක් යොදන්න. අලංකාරයට පමණක් ඇති රූප සඳහා හිස් alt Attribute එකක් භාවිත කළ හැකියි."]
+      }, code: "<img src=\"images/sunrise.jpg\" alt=\"Sunrise over the sea\">" },
+      { heading: { en: "Audio and video", si: "Audio සහ Video" }, paragraphs: {
+        en: ["The audio and video elements can embed media in a web page. The controls attribute gives visitors built-in playback controls.", "Provide captions or transcripts when appropriate, and avoid starting sound automatically. Check that media files are optimized and that visitors can understand the content without relying on sound alone."],
+        si: ["audio සහ video Elements මඟින් වෙබ් පිටුවකට මාධ්‍ය එක් කළ හැකියි. controls Attribute එක මඟින් භාවිත කරන්නන්ට Play සහ Pause වැනි පාලන ලබාදෙයි.", "අවශ්‍ය විට Captions හෝ Transcripts සපයන්න. ශබ්දය ස්වයංක්‍රීයව ආරම්භ කිරීමෙන් වළකින්න."]
+      }, code: "<video controls width=\"480\">\n  <source src=\"lesson.mp4\" type=\"video/mp4\">\n  Your browser does not support video.\n</video>" },
+      { heading: { en: "Practice", si: "පුහුණුව" }, paragraphs: {
+        en: ["Add one informative image to your profile page and write alt text that explains what the image shows. If you add a video, include controls."],
+        si: ["ඔබේ Profile පිටුවට තොරතුරු ලබාදෙන රූපයක් එක් කර එහි පෙන්වන්නේ කුමක්දැයි පැහැදිලි කරන alt පෙළක් ලියන්න. Video එකක් එක් කරන්නේ නම් controls භාවිත කරන්න."]
+      } }
+    ],
+    practice: {
+      question: { en: "Which attribute provides a text alternative for an image?", si: "රූපයකට පෙළ විකල්පයක් ලබාදෙන්නේ කුමන Attribute එකද?" },
+      options: { en: ["src", "alt", "width"], si: ["src", "alt", "width"] },
+      answerIndex: 1,
+      explanation: { en: "The alt attribute communicates the image's meaning when it cannot be seen.", si: "රූපය දැකිය නොහැකි අවස්ථාවල එහි අර්ථය ලබාදීමට alt Attribute එක භාවිත වේ." }
+    },
+    nextStep: { en: "Next, organize structured information with tables and collect input with forms.", si: "ඊළඟට Tables මඟින් තොරතුරු සංවිධානය කර Forms මඟින් Input ලබාගන්නා ආකාරය ඉගෙන ගන්න." }
+  },
+  {
+    id: "lesson-5",
+    title: { en: "Tables and forms", si: "වගු සහ පෝරම" },
+    duration: "10 min",
+    blocks: [
+      { heading: { en: "Organizing data in tables", si: "වගු තුළ දත්ත සංවිධානය" }, paragraphs: {
+        en: ["Use a table for information that has a meaningful row-and-column relationship, such as a timetable. The table element contains rows, while th identifies header cells and td identifies data cells.", "Use a caption to describe the table. For larger tables, group header, body and footer rows where that improves clarity."],
+        si: ["කාලසටහනක් වැනි පේළි සහ තීරු අතර අර්ථවත් සම්බන්ධතාවක් ඇති දත්ත සඳහා Table භාවිත කරන්න. tr මඟින් පේළියක්ද, th මඟින් ශීර්ෂ කොටුවක්ද, td මඟින් දත්ත කොටුවක්ද දක්වයි.", "Table එකේ අරමුණ පැහැදිලි කිරීමට caption එකක් එක් කරන්න."]
+      }, code: "<table>\n  <caption>Weekly study plan</caption>\n  <tr><th>Day</th><th>Subject</th></tr>\n  <tr><td>Monday</td><td>Science</td></tr>\n</table>" },
+      { heading: { en: "Collecting information with forms", si: "Forms මඟින් තොරතුරු ලබාගැනීම" }, paragraphs: {
+        en: ["A form groups controls that collect information. Common controls include input, textarea, select and button. Give each control a clear label so visitors know what information is expected.", "Choose an appropriate input type, such as email for an email address. The required attribute can indicate that a value must be supplied, but server-side validation is still necessary when data is submitted."],
+        si: ["Form එකක් යනු තොරතුරු ලබාගැනීමට භාවිත කරන Controls එකතුවකි. input, textarea, select සහ button පොදු Controls වේ. ලබාදිය යුතු තොරතුරු පැහැදිලි කිරීමට සෑම Control එකකටම Label එකක් යොදන්න.", "Email ලිපිනයක් සඳහා email වැනි සුදුසු Input Type එකක් තෝරන්න. required Attribute එකක් තිබුණත් Server පැත්තේ Validation කිරීමද අවශ්‍ය වේ."]
+      }, code: "<form>\n  <label for=\"email\">Email</label>\n  <input id=\"email\" name=\"email\" type=\"email\" required>\n  <button type=\"submit\">Send</button>\n</form>" },
+      { heading: { en: "Practice", si: "පුහුණුව" }, paragraphs: {
+        en: ["Create a small timetable with a caption and header cells. Then create a form with a labelled name field and an email field. Do not collect information you do not need."],
+        si: ["Caption සහ Header Cells සහිත කුඩා කාලසටහනක් සාදන්න. ඉන්පසු Label කළ Name Field සහ Email Field සහිත Form එකක් සාදන්න. අවශ්‍ය නොවන තොරතුරු එකතු නොකරන්න."]
+      } }
+    ],
+    practice: {
+      question: { en: "Which element is used for a table header cell?", si: "Table එකක ශීර්ෂ කොටුවක් සඳහා භාවිත කරන Element එක කුමක්ද?" },
+      options: { en: ["td", "th", "tr"], si: ["td", "th", "tr"] },
+      answerIndex: 1,
+      explanation: { en: "The th element marks a header cell; td marks an ordinary data cell.", si: "th මඟින් ශීර්ෂ කොටුවක්ද td මඟින් සාමාන්‍ය දත්ත කොටුවක්ද දක්වයි." }
+    },
+    nextStep: { en: "Next, use semantic elements and accessibility practices to make pages clearer for everyone.", si: "ඊළඟට Semantic Elements සහ Accessibility ක්‍රම භාවිතයෙන් සැමට පැහැදිලි පිටු සාදන්න." }
+  },
+  {
+    id: "lesson-6",
+    title: { en: "Semantic HTML, accessibility and a page project", si: "Semantic HTML, ප්‍රවේශතාව සහ පිටු ව්‍යාපෘතිය" },
+    duration: "10 min",
+    blocks: [
+      { heading: { en: "Meaningful page regions", si: "අර්ථවත් පිටු කොටස්" }, paragraphs: {
+        en: ["Semantic HTML elements describe the role of a section. Use header for introductory content, nav for important navigation, main for the page's main content, section for a themed group and footer for closing information.", "Semantic elements make page structure easier to understand for browsers, developers and assistive technology. Choose elements for their meaning rather than their default appearance."],
+        si: ["Semantic HTML Elements මඟින් පිටුවක කොටසක කාර්යය විස්තර කරයි. ආරම්භක තොරතුරු සඳහා header, Navigation සඳහා nav, ප්‍රධාන අන්තර්ගතය සඳහා main, අදාළ කොටසක් සඳහා section සහ අවසාන තොරතුරු සඳහා footer භාවිත කරන්න.", "මෙම Elements මඟින් Browser, Developers සහ සහායක තාක්ෂණ සඳහා පිටු ව්‍යුහය තේරුම් ගැනීම පහසු කරයි."]
+      }, code: "<header><h1>My site</h1></header>\n<nav><a href=\"/\">Home</a></nav>\n<main>\n  <section><h2>About</h2><p>Welcome.</p></section>\n</main>\n<footer>Contact information</footer>" },
+      { heading: { en: "Accessible HTML habits", si: "ප්‍රවේශතාවයට උපකාරී HTML පුරුදු" }, paragraphs: {
+        en: ["Use headings in a logical order, provide labels for form controls, write useful link text and include text alternatives for meaningful images.", "Make sure interactive controls can be reached and used with a keyboard. Do not communicate important information through color alone."],
+        si: ["ශීර්ෂ තාර්කික අනුපිළිවෙළට යොදන්න, Form Controls සඳහා Labels ලබාදෙන්න, අර්ථවත් Link Text ලියන්න සහ තොරතුරු ලබාදෙන රූප සඳහා Text Alternatives එක් කරන්න.", "Keyboard එකෙන් Interactive Controls භාවිත කළ හැකි බව තහවුරු කරන්න. වැදගත් තොරතුරු වර්ණයෙන් පමණක් පෙන්වන්න එපා."]
+      } },
+      { heading: { en: "Build a complete page", si: "සම්පූර්ණ පිටුවක් සාදන්න" }, paragraphs: {
+        en: ["Create a small information page using a header, navigation, main content, one section, a meaningful image with alt text and a footer. Add a clear heading hierarchy and test every link and form control.", "Review the page for missing labels, unclear link text and keyboard access. This project brings together the HTML structure and elements from the course."],
+        si: ["Header, Navigation, Main Content, Section එකක්, alt Text සහිත අර්ථවත් Image එකක් සහ Footer එකක් භාවිතයෙන් කුඩා තොරතුරු පිටුවක් සාදන්න. පැහැදිලි Heading අනුපිළිවෙළක් යොදා සෑම Link සහ Form Control එකක්ම පරීක්ෂා කරන්න.", "Labels අඩුද, Link Text අපැහැදිලිද සහ Keyboard භාවිත කළ හැකිදැයි පරීක්ෂා කරන්න."]
+      }, code: "<!doctype html>\n<html lang=\"en\">\n<head><meta charset=\"UTF-8\"><title>My project</title></head>\n<body>\n  <header><h1>My information page</h1></header>\n  <nav><a href=\"#about\">About</a></nav>\n  <main><section id=\"about\"><h2>About</h2><p>Welcome.</p></section></main>\n  <footer>Made for learning</footer>\n</body>\n</html>" }
+    ],
+    practice: {
+      question: { en: "Which element should contain the page's primary content?", si: "පිටුවේ ප්‍රධාන අන්තර්ගතය අඩංගු කළ යුත්තේ කුමන Element එක තුළද?" },
+      options: { en: ["main", "footer", "aside"], si: ["main", "footer", "aside"] },
+      answerIndex: 0,
+      explanation: { en: "The main element identifies the primary content of the page.", si: "main Element එක මඟින් පිටුවේ ප්‍රධාන අන්තර්ගතය හඳුන්වයි." }
+    },
+    nextStep: { en: "You have completed the HTML Essentials course. Review all six lessons and complete the course assessment when it is available.", si: "ඔබ HTML මූලික පාඨමාලාව සම්පූර්ණ කළා. පාඩම් හයම නැවත බලා පාඨමාලා ඇගයීම ලබාගත හැකි විට එය සම්පූර්ණ කරන්න." }
+  }
+
 const fundamentalsLessons: Lesson[] = [
   {
     id: "lesson-1",
