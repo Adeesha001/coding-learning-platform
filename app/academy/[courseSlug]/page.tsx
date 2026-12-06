@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { Suspense } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import { courses, categoryLabels } from "../course-data";
+import { getCourseLessons } from "../lesson-data";
 import { useLanguage } from "@/app/components/language-provider";
 
 function CourseDetailContent() {
@@ -11,6 +12,11 @@ function CourseDetailContent() {
   const { language } = useLanguage();
   const si = language === "si";
   const course = courses.find((item) => item.slug === params.courseSlug);
+  const [completedLessons, setCompletedLessons] = useState<string[]>([]);
+  useEffect(() => {
+    try { const raw = window.localStorage.getItem("clp-learning-progress-v1"); const saved = raw ? JSON.parse(raw) as Record<string, string[]> : {}; setCompletedLessons(saved[params.courseSlug] ?? []); }
+    catch { setCompletedLessons([]); }
+  }, [params.courseSlug]);
 
   if (!course) {
     return (
@@ -28,6 +34,10 @@ function CourseDetailContent() {
   const premium = course.access === "premium";
   const free = course.access === "free";
   const level = course.level === "Beginner" ? (si ? "ආධුනික" : "Beginner") : course.level === "Intermediate" ? (si ? "මධ්‍යම" : "Intermediate") : (si ? "උසස්" : "Advanced");
+  const courseLessons = getCourseLessons(course.slug);
+  const validCompleted = courseLessons.filter((lesson) => completedLessons.includes(lesson.id)).length;
+  const progressPercent = courseLessons.length ? Math.round((validCompleted / courseLessons.length) * 100) : 0;
+  const nextLesson = courseLessons.find((lesson) => !completedLessons.includes(lesson.id)) ?? courseLessons[0];
 
   return (
     <main className="academy-page">
@@ -52,10 +62,11 @@ function CourseDetailContent() {
           {course.slug === "computer-coding-fundamentals" && free && (
             <section className="academy-detail-panel lesson-start-panel">
               <p className="academy-eyebrow">{si ? "ආරම්භ කරන්න" : "START LEARNING"}</p>
-              <h2>{si ? "ඔබේ පළමු පාඩමට යන්න" : "Ready for your first lesson?"}</h2>
-              <p className="academy-detail-copy">{si ? "Fundamentals පාඨමාලාවේ සියලු පාඩම් කියවා ඔබේ ප්‍රගතිය සුරකින්න." : "Complete all four Fundamentals lessons and save your learning progress."}</p>
-              <Link href={`/academy/${course.slug}/learn/lesson-1`} className="academy-primary-button">{si ? "පළමු පාඩම ආරම්භ කරන්න" : "Start first lesson"} →</Link>
-              <Link href={`/academy/${course.slug}/quiz`} className="academy-secondary-link">{si ? "පාඩම් අවසානයේ Quiz එක කරන්න" : "Take the course quiz"} →</Link>
+              <h2>{validCompleted === courseLessons.length ? (si ? "පාඩම් සියල්ල සම්පූර්ණයි" : "All lessons completed") : (si ? "ඔබේ ඉගෙනීම ඉදිරියට ගෙනයන්න" : "Continue your learning")}</h2>
+              <p className="academy-detail-copy">{si ? "සම්පූර්ණ කළ පාඩම් " + validCompleted + " / " + courseLessons.length + " · " + progressPercent + "%" : validCompleted + " of " + courseLessons.length + " lessons completed · " + progressPercent + "%"}</p>
+              <div className="dashboard-progress" role="progressbar" aria-valuenow={progressPercent} aria-valuemin={0} aria-valuemax={100}><span style={{ width: progressPercent + "%" }} /></div>
+              <Link href={"/academy/" + course.slug + "/learn/" + (nextLesson?.id ?? "lesson-1")} className="academy-primary-button">{validCompleted === courseLessons.length ? (si ? "නැවත පාඩම් බලන්න" : "Review lessons") : (si ? "ඊළඟ පාඩමට යන්න" : "Continue learning")} →</Link>
+              <Link href={"/academy/" + course.slug + "/quiz"} className="academy-secondary-link">{validCompleted === courseLessons.length ? (si ? "අවසන් පරීක්ෂණය ආරම්භ කරන්න" : "Start final assessment") : (si ? "පාඩම් සම්පූර්ණ කළ පසු අවසන් පරීක්ෂණය විවෘත වේ" : "Final assessment unlocks after all lessons")} →</Link>
               <Link href="/practice" className="academy-secondary-link">{si ? "Coding Practice වෙත යන්න" : "Open Coding Practice"} →</Link>
             </section>
           )}
