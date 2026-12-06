@@ -33,7 +33,7 @@ export const courses: Course[] = [
     title: { en: "Computer & Coding Fundamentals", si: "පරිගණක හා කේතකරණ මූලික කරුණු" },
     description: { en: "Understand how computers work and what programming is before writing your first lines of code.", si: "පළමු කේත පේළි ලිවීමට පෙර පරිගණක ක්‍රියා කරන ආකාරය සහ ක්‍රමලේඛනය යනු කුමක්දැයි හඳුනාගන්න." },
     preview: { en: ["How computers process information", "What is a programming language?", "Your first simple algorithm"], si: ["පරිගණක තොරතුරු සකසන ආකාරය", "ක්‍රමලේඛන භාෂාවක් යනු කුමක්ද?", "ඔබේ පළමු සරල ඇල්ගොරිතමය"] },
-    curriculum: { en: ["Computer systems and software", "Operating systems and files", "Binary and data representation", "Algorithms and flowcharts", "Programming concepts", "Problem-solving foundations"], si: ["පරිගණක පද්ධති හා මෘදුකාංග", "මෙහෙයුම් පද්ධති හා ගොනු", "ද්විමය හා දත්ත නිරූපණය", "ඇල්ගොරිතම හා ප්‍රවාහ සටහන්", "ක්‍රමලේඛන සංකල්ප", "ගැටලු විසඳීමේ මූලික කරුණු"] },
+    curriculum: { en: ["Computer systems, input and output, hardware and software", "Operating systems, files, folders and safe file habits", "Bits, bytes, binary data, internet and web safety", "Algorithms, sequence, selection, repetition and problem solving"], si: ["පරිගණක පද්ධති, ආදානය හා ප්‍රතිදානය, Hardware සහ Software", "මෙහෙයුම් පද්ධති, ගොනු, ෆෝල්ඩර් සහ ආරක්ෂිත ගොනු පුරුදු", "Bits, Bytes, ද්විමය දත්ත, Internet සහ Web ආරක්ෂාව", "Algorithms, අනුපිළිවෙළ, තේරීම, පුනරාවර්තනය සහ ගැටලු විසඳීම"] },
   },
   {
     slug: "html", category: "web", level: "Beginner", access: "premium", lessons: 3, duration: "25 min",
