@@ -116,8 +116,7 @@ const htmlLessons: Lesson[] = [
       }
     ],
     nextStep: { en: "You have completed the HTML preview. Explore the next course or continue when the full learning path is available.", si: "ඔබ HTML පෙරදසුන සම්පූර්ණ කළා. ඊළඟ පාඨමාලාව බලන්න, නැතිනම් සම්පූර්ණ ඉගෙනුම් මඟ ලබාදෙන විට ඉදිරියට යන්න." }
-  }
-
+  },
   {
     id: "lesson-4",
     title: { en: "Images and media", si: "රූප සහ මාධ්‍ය" },
