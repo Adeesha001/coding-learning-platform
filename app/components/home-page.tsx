@@ -267,7 +267,7 @@ export default function HomePage() {
           </div>
 
           <div className="course-grid">
-            {t.courses.map((course) => (
+            {t.courses.slice(0, 1).map((course) => (
               <article className="course-card" key={course.title}>
                 <div className={`course-art course-art-${course.visual}`}>
                   <div className="course-art-topline">
@@ -326,7 +326,7 @@ export default function HomePage() {
                       <span aria-hidden="true">◷</span>
                       {course.duration}
                     </span>
-                    <a href="#premium" aria-label={`${t.courseStart}: ${course.title}`}>
+                    <Link href="/academy/computer-coding-fundamentals" aria-label={`${t.courseStart}: ${course.title}`}>
                       {t.courseStart}
                       <Icon name="arrow" />
                     </a>
