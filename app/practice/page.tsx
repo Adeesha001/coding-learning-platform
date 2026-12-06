@@ -59,10 +59,10 @@ export default function PracticePage() {
     setShowPreview(true);
   }
 
-  const previewDocument = "<!doctype html><html><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><meta http-equiv='Content-Security-Policy' content=\"default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:\"><style>body{font-family:system-ui,sans-serif;padding:16px;color:#172033;line-height:1.6}img{max-width:100%}a{color:#245fce}</style></head><body>" + code + "</body></html>";
+  const previewDocument = "<!doctype html><html><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><meta http-equiv='Content-Security-Policy' content=\"default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:\"><style>body{font-family:system-ui,sans-serif;padding:16px;color:#172033;line-height:1.6}img{max-width:100%}a{color:#245fce}</style><style>" + files.css + "</style></head><body>" + files.html + "</body></html>";
 
   function checkCode() {
-    const normalized = code.toLowerCase();
+    const normalized = files.html.toLowerCase();
     const passed = selected.checks.every((item) => normalized.includes(item));
     setFeedback(passed ? "success" : "error");
   }
@@ -98,7 +98,10 @@ export default function PracticePage() {
             <span className="academy-access preview">HTML</span>
           </div>
           <p className="practice-muted">{selected.description[language]}</p>
-          <label className="practice-muted" htmlFor="practice-code">{si ? "ඔබේ HTML කේතය" : "Your HTML code"}</label>
+          <div className="practice-file-tabs" role="tablist" aria-label={si ? "කේත ගොනු" : "Code files"}>
+            {(["html", "css", "js"] as const).map((file) => <button key={file} type="button" role="tab" aria-selected={activeFile === file} className={activeFile === file ? "active" : ""} onClick={() => setActiveFile(file)}>{file.toUpperCase()}</button>)}
+          </div>
+          <label className="practice-muted" htmlFor="practice-code">{si ? `${activeFile.toUpperCase()} කේතය` : `Your ${activeFile.toUpperCase()} code`}</label>
           <textarea id="practice-code" className="practice-editor" spellCheck={false} value={code} onChange={(event) => { setFiles((previous) => ({ ...previous, [activeFile]: event.target.value })); setFeedback(null); }} />
           <section className="practice-preview">
             <div className="practice-toolbar">
@@ -110,11 +113,11 @@ export default function PracticePage() {
           <div className="practice-actions">
             <button className="primary" type="button" onClick={checkCode}>{si ? "කේතය පරීක්ෂා කරන්න" : "Check code"}</button>
             <button type="button" onClick={() => setShowHint((value) => !value)}>{showHint ? (si ? "Hint සඟවන්න" : "Hide hint") : (si ? "Hint එකක් බලන්න" : "Show hint")}</button>
-            <button type="button" onClick={() => { setFiles((previous) => ({ ...previous, [activeFile]: activeFile === "html" ? selected.starter : "" })); setFeedback(null); }}>{si ? "Reset" : "Reset"}</button>
+            <button type="button" onClick={() => { setFiles({ html: selected.starter, css: "body { font-family: Arial, sans-serif; }", js: "// JavaScript practice area\\n" }); setActiveFile("html"); setFeedback(null); }}>{si ? "Reset" : "Reset"}</button>
           </div>
           {showHint && <div className="practice-feedback">{selected.hint[language]}</div>}
           {feedback && <div className={feedback === "success" ? "practice-feedback success" : "practice-feedback error"} role="status">{feedback === "success" ? selected.success[language] : selected.retry[language]}</div>}
-          <p className="practice-code-note">{si ? "සටහන: දැනට මෙහි කේතය ආරක්ෂිතව මූලික නීති අනුව පරීක්ෂා කරනවා. සැබෑ Code Runner එකක් තවම සම්බන්ධ කර නැහැ." : "Note: Code is currently checked against simple safe rules. A real code runner is not connected yet."}</p>
+          <p className="practice-code-note">{si ? "සටහන: දැනට මෙහි කේතය ආරක්ෂිතව මූලික නීති අනුව පරීක්ෂා කරනවා. CSS පෙරදසුනට එක් වේ. ආරක්ෂිත වෙන්කළ Code Runner එකක් සම්බන්ධ කර නැති නිසා JavaScript ක්‍රියාත්මක නොවේ." : "Note: Code is currently checked against simple safe rules. CSS is included in the preview. JavaScript is kept separate and is not executed because a secure isolated runner is not connected yet."}</p>
         </div>
       </section>
     </main>
