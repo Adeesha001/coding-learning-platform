@@ -113,13 +113,99 @@ const htmlLessons: Lesson[] = [
   }
 ];
 
+
+const fundamentalsLessons: Lesson[] = [
+  {
+    id: "lesson-1",
+    title: { en: "What is a computer?", si: "පරිගණකයක් යනු කුමක්ද?" },
+    duration: "10 min",
+    blocks: [
+      { heading: { en: "A computer processes information", si: "පරිගණකයක් තොරතුරු සකසයි" }, paragraphs: {
+        en: ["A computer is an electronic device that accepts data, processes it according to instructions, stores information and produces output.", "A simple way to remember this is Input → Process → Output. For example, when you add two numbers using a calculator app, the numbers are input, the calculation is processing and the answer is output."],
+        si: ["පරිගණකයක් යනු දත්ත ලබාගෙන, උපදෙස් අනුව ඒවා සකසා, තොරතුරු ගබඩා කර ප්‍රතිදානයක් ලබාදෙන ඉලෙක්ට්‍රොනික උපකරණයකි.", "මෙය මතක තබාගැනීමට Input → Process → Output යන රටාව භාවිත කළ හැකියි. Calculator එකකින් සංඛ්‍යා දෙකක් එකතු කරන විට සංඛ්‍යා Input වේ, ගණනය කිරීම Process වේ, පිළිතුර Output වේ."]
+      }, code: "Input:  12 and 8\nProcess: 12 + 8\nOutput: 20" },
+      { heading: { en: "Hardware and software", si: "Hardware සහ Software" }, paragraphs: {
+        en: ["Hardware means the physical parts you can touch, such as the keyboard, screen, processor, memory and storage.", "Software means the programs and instructions that tell hardware what to do. An operating system and a web browser are examples of software."],
+        si: ["Hardware යනු Keyboard, Screen, Processor, Memory සහ Storage වැනි අතින් ස්පර්ශ කළ හැකි භෞතික කොටස් වේ.", "Software යනු Hardware එකට කළ යුතු දේ පවසන වැඩසටහන් සහ උපදෙස් වේ. Operating System එකක් සහ Web Browser එකක් Software සඳහා උදාහරණ වේ."]
+      } },
+      { heading: { en: "Check your understanding", si: "ඔබේ අවබෝධය පරීක්ෂා කරන්න" }, paragraphs: {
+        en: ["Think of three hardware devices you use and name one software application on each. Explain the difference between data and information in your own words."],
+        si: ["ඔබ භාවිත කරන Hardware උපකරණ තුනක් සහ ඒවායේ භාවිත කරන Software එකක් බැගින් නම් කරන්න. Data සහ Information අතර වෙනස ඔබේ වචනවලින් පැහැදිලි කරන්න."]
+      } }
+    ],
+    nextStep: { en: "Next, learn how operating systems, files and folders help organize your work.", si: "ඊළඟට Operating Systems, Files සහ Folders මඟින් ඔබේ වැඩ සංවිධානය කරන ආකාරය ඉගෙන ගන්න." }
+  },
+  {
+    id: "lesson-2",
+    title: { en: "Operating systems, files and folders", si: "මෙහෙයුම් පද්ධති, ගොනු සහ ෆෝල්ඩර්" },
+    duration: "12 min",
+    blocks: [
+      { heading: { en: "The operating system", si: "Operating System එක" }, paragraphs: {
+        en: ["An operating system manages computer hardware and provides services that applications use. Examples include Windows, macOS, Linux, Android and iOS.", "It helps manage memory, files, devices, running applications and user accounts."],
+        si: ["Operating System එක පරිගණකයේ Hardware පාලනය කරමින් Applications භාවිත කරන සේවා සපයයි. Windows, macOS, Linux, Android සහ iOS උදාහරණ වේ.", "එය Memory, Files, Devices, ක්‍රියාත්මක වන Applications සහ User Accounts කළමනාකරණයට උපකාරී වේ."]
+      } },
+      { heading: { en: "Files and folders", si: "Files සහ Folders" }, paragraphs: {
+        en: ["A file stores information, such as a document, image, video or program. A folder helps group related files and other folders.", "File names often include an extension such as .txt, .jpg or .pdf. The extension gives a clue about the file type, but the application and file contents matter too."],
+        si: ["File එකක Document, Image, Video හෝ Program වැනි තොරතුරු ගබඩා වේ. එකිනෙකට අදාළ Files සහ වෙනත් Folders එකට සංවිධානය කිරීමට Folder භාවිත කරයි.", "File නාමවල .txt, .jpg හෝ .pdf වැනි Extension තිබිය හැකියි. එය File වර්ගය ගැන ඉඟියක් ලබාදෙයි."]
+      }, code: "Documents/\n  notes.txt\n  project/\n    index.html\nPictures/\n  photo.jpg" },
+      { heading: { en: "Good file habits", si: "හොඳ File පුරුදු" }, paragraphs: {
+        en: ["Use clear names, keep related work together and maintain backups of important files. Do not open unexpected attachments or files from sources you do not trust."],
+        si: ["පැහැදිලි නම් භාවිත කරන්න, අදාළ වැඩ එකට තබන්න, වැදගත් Files වල Backup තබාගන්න. විශ්වාස නොකරන මූලාශ්‍රවලින් ලැබෙන අනපේක්ෂිත Attachments විවෘත නොකරන්න."]
+      } }
+    ],
+    nextStep: { en: "Next, discover how computers represent information using binary data.", si: "ඊළඟට පරිගණක Binary Data භාවිතයෙන් තොරතුරු නිරූපණය කරන ආකාරය දැනගන්න." }
+  },
+  {
+    id: "lesson-3",
+    title: { en: "Data, binary and the internet", si: "දත්ත, ද්විමය ක්‍රමය සහ අන්තර්ජාලය" },
+    duration: "12 min",
+    blocks: [
+      { heading: { en: "Bits and bytes", si: "Bits සහ Bytes" }, paragraphs: {
+        en: ["Computers represent information using two basic states, commonly written as 0 and 1. A binary digit is called a bit. Eight bits make one byte.", "Text, pictures, sound and video are stored as data using defined digital representations."],
+        si: ["පරිගණක තොරතුරු නිරූපණය කිරීමට සාමාන්‍යයෙන් 0 සහ 1 ලෙස ලියන මූලික තත්ත්ව දෙකක් භාවිත කරයි. Binary Digit එකක් Bit ලෙස හැඳින්වේ. Bits අටක් Byte එකක් වේ.", "Text, Pictures, Sound සහ Video ඩිජිටල් දත්ත ලෙස ගබඩා කරයි."]
+      }, code: "Binary:  0 1 0 1 1 0 0 1\nBits:    8\nStorage: 1 byte" },
+      { heading: { en: "The internet and the web", si: "Internet සහ Web" }, paragraphs: {
+        en: ["The internet is a global network of connected networks and devices. The World Wide Web is a service that uses the internet to access linked pages and resources.", "A browser requests web resources from servers. A URL identifies a resource address, and HTTPS helps protect data while it travels between the browser and server."],
+        si: ["Internet යනු එකිනෙකට සම්බන්ධ ජාල සහ උපකරණවල ගෝලීය ජාලයකි. World Wide Web යනු Internet භාවිතයෙන් සම්බන්ධිත Web Pages සහ Resources ලබාගන්නා සේවාවකි.", "Browser එකක් Server එකකින් Web Resources ඉල්ලයි. URL එකක් Resource ලිපිනය හඳුන්වයි. HTTPS මඟින් Browser සහ Server අතර ගමන් කරන දත්ත ආරක්ෂා කිරීමට උපකාරී වේ."]
+      } },
+      { heading: { en: "Use the internet thoughtfully", si: "Internet වගකීමෙන් භාවිත කරන්න" }, paragraphs: {
+        en: ["Check the source of information, use strong unique passwords and keep software updated. Never share passwords or private information in response to unexpected messages."],
+        si: ["තොරතුරුවල මූලාශ්‍ර පරීක්ෂා කරන්න, ශක්තිමත් වෙනස් Password භාවිත කරන්න සහ Software යාවත්කාලීනව තබන්න. අනපේක්ෂිත පණිවිඩවලට Password හෝ පෞද්ගලික තොරතුරු ලබා නොදෙන්න."]
+      } }
+    ],
+    nextStep: { en: "Next, learn how algorithms describe clear steps for solving problems.", si: "ඊළඟට ගැටලු විසඳීමට පැහැදිලි පියවර විස්තර කරන Algorithms ඉගෙන ගන්න." }
+  },
+  {
+    id: "lesson-4",
+    title: { en: "Algorithms and problem solving", si: "ඇල්ගොරිතම සහ ගැටලු විසඳීම" },
+    duration: "15 min",
+    blocks: [
+      { heading: { en: "What is an algorithm?", si: "Algorithm එකක් යනු කුමක්ද?" }, paragraphs: {
+        en: ["An algorithm is a finite, ordered set of clear steps for completing a task or solving a problem. Everyday instructions, such as a recipe, can be described as an algorithm.", "A useful algorithm has a clear start, well-defined steps and an outcome. Steps should be precise enough that another person can follow them."],
+        si: ["Algorithm එකක් යනු කාර්යයක් ඉටු කිරීමට හෝ ගැටලුවක් විසඳීමට භාවිත කරන සීමිත, අනුපිළිවෙළට සකස් කළ පැහැදිලි පියවර සමූහයකි. ආහාර වට්ටෝරුවක් වැනි දෛනික උපදෙස් Algorithm එකක් ලෙස විස්තර කළ හැකියි.", "හොඳ Algorithm එකකට ආරම්භයක්, පැහැදිලි පියවර සහ ප්‍රතිඵලයක් තිබිය යුතුයි."]
+      }, code: "1. Start\n2. Read number A\n3. Read number B\n4. Calculate A + B\n5. Display the answer\n6. Stop" },
+      { heading: { en: "Sequence, selection and repetition", si: "අනුපිළිවෙළ, තේරීම සහ පුනරාවර්තනය" }, paragraphs: {
+        en: ["Sequence means performing steps in order. Selection means choosing a path based on a condition. Repetition means repeating steps while a condition is true or for a defined number of times.", "These three ideas appear in many programs and help break a large problem into smaller steps."],
+        si: ["Sequence යනු පියවර අනුපිළිවෙළට සිදු කිරීමයි. Selection යනු කොන්දේසියක් අනුව මාර්ගයක් තෝරාගැනීමයි. Repetition යනු කොන්දේසියක් සත්‍ය වන තුරු හෝ නියමිත වාර ගණනක් පියවර නැවත කිරීමයි.", "මෙම අදහස් බොහෝ වැඩසටහන්වල භාවිත වේ."]
+      }, code: "IF score >= 50\n  DISPLAY \"Pass\"\nELSE\n  DISPLAY \"Try again\"" },
+      { heading: { en: "Practice breaking down a problem", si: "ගැටලුවක් කුඩා කොටස්වලට බෙදන්න" }, paragraphs: {
+        en: ["Describe an algorithm for finding the larger of two numbers. Identify the inputs, the comparison step and the output. Then write the steps in plain language before trying to code them."],
+        si: ["සංඛ්‍යා දෙකකින් විශාල සංඛ්‍යාව සොයාගැනීමට Algorithm එකක් ලියන්න. Inputs, සංසන්දනය කරන පියවර සහ Output හඳුනාගන්න. Code කිරීමට පෙර සරල භාෂාවෙන් පියවර ලියන්න."]
+      } }
+    ],
+    nextStep: { en: "You have completed the first fundamentals learning path. Review the ideas and try the course quiz.", si: "ඔබ මූලික ඉගෙනුම් මඟේ පළමු කොටස අවසන් කළා. සංකල්ප නැවත බලලා පාඨමාලා Quiz එක කරන්න." }
+  }
+];
+
 export function getLesson(courseSlug: string, lessonId: string): Lesson | undefined {
-  if (courseSlug !== "html") return undefined;
-  return htmlLessons.find((lesson) => lesson.id === lessonId);
+  const lessons = courseSlug === "html" ? htmlLessons : courseSlug === "computer-coding-fundamentals" ? fundamentalsLessons : [];
+  return lessons.find((lesson) => lesson.id === lessonId);
 }
 
 export function getCourseLessons(courseSlug: string): Lesson[] {
-  return courseSlug === "html" ? htmlLessons : [];
+  if (courseSlug === "html") return htmlLessons;
+  if (courseSlug === "computer-coding-fundamentals") return fundamentalsLessons;
+  return [];
 }
 
 export function lessonText<T extends { en: string; si: string }>(value: T, language: Language) {
