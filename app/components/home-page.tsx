@@ -93,9 +93,9 @@ export default function HomePage() {
             <a className="nav-link" href="#premium">
               {t.nav.premium}
             </a>
-            <a className="nav-link" href="#home">
+            <Link className="nav-link" href="/dashboard">
               {t.nav.dashboard}
-            </a>
+            </Link>
           </nav>
 
           <div className="language-switch" role="group" aria-label={t.language}>
@@ -132,9 +132,9 @@ export default function HomePage() {
           <a className="nav-link" href="#premium">
             {t.nav.premium}
           </a>
-          <a className="nav-link" href="#home">
+          <Link className="nav-link" href="/dashboard">
             {t.nav.dashboard}
-          </a>
+          </Link>
         </nav>
       </header>
 
