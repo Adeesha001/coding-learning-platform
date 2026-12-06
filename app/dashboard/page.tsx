@@ -18,7 +18,7 @@ export default function DashboardPage() {
   useEffect(() => {
     try {
       const raw = window.localStorage.getItem(progressKey);
-      if (raw) setProgress(JSON.parse(raw) as Progress);
+      if (raw) {\n        // eslint-disable-next-line react-hooks/set-state-in-effect\n        setProgress(JSON.parse(raw) as Progress);\n      }
       const savedGoal = window.localStorage.getItem("clp-daily-goal-v1");
       if (savedGoal) setGoal(Number(savedGoal));
     } catch {
