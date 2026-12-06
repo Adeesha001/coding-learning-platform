@@ -104,7 +104,7 @@ function LessonContent() {
           {!savedProgress && <p className="lesson-storage-warning">{si ? "මෙම Browser එකේ ප්‍රගතිය සුරැකීමට නොහැකි විය." : "Progress could not be saved in this browser."}</p>}
           <div className="lesson-navigation">
             <Link href={nextLesson ? `/academy/${course.slug}/learn/${nextLesson.id}` : `/academy/${course.slug}`} className="academy-primary-button">
-              {nextLesson ? (si ? "ඊළඟ පාඩම" : "Next lesson") : (si ? "පාඨමාලාව අවසන්" : "Finish preview")} →
+              {nextLesson ? (si ? "ඊළඟ පාඩම" : "Next lesson") : (si ? "පාඨමාලාව අවසන්" : "Finish course")} →
             </Link>
           </div>
         </article>
