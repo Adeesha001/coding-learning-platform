@@ -107,7 +107,7 @@ export default function PracticePage() {
         setCompletedIds(parsed.filter((item): item is string => typeof item === "string" && challenges.some((challenge) => challenge.id === item)));
       }
     } catch {
-      setCompletedIds([]);
+      // Keep the empty in-memory progress when browser storage is unavailable.
     }
   }, []);
   const selected = useMemo(() => challenges.find((item) => item.id === selectedId) ?? challenges[0], [selectedId]);
