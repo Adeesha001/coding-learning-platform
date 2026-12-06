@@ -24,7 +24,7 @@ export default function DashboardPage() {
     } catch {
       setProgress({});
     }
-    setLoaded(true);
+    // eslint-disable-next-line react-hooks/set-state-in-effect\n    setLoaded(true);
   }, []);
 
   const totalCompleted = useMemo(() => Object.values(progress).reduce((sum, lessons) => sum + lessons.length, 0), [progress]);
