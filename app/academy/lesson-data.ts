@@ -115,7 +115,7 @@ const htmlLessons: Lesson[] = [
         code: "<h1>My profile</h1>\n<h2>About me</h2>\n<p>I am learning web development.</p>\n<p>This is my first profile page.</p>\n<a href=\"https://example.com\">Learn more</a>"
       }
     ],
-    nextStep: { en: "You have completed the HTML preview. Explore the next course or continue when the full learning path is available.", si: "ඔබ HTML පෙරදසුන සම්පූර්ණ කළා. ඊළඟ පාඨමාලාව බලන්න, නැතිනම් සම්පූර්ණ ඉගෙනුම් මඟ ලබාදෙන විට ඉදිරියට යන්න." }
+    nextStep: { en: "You have completed the HTML Essentials learning path. Review all six lessons and practise building accessible pages.", si: "ඔබ HTML මූලික පාඨමාලාව සම්පූර්ණ කළා. පාඩම් හයම නැවත බලා ප්‍රවේශ විය හැකි වෙබ් පිටු සෑදීමට පුහුණු වන්න." }
   },
   {
     id: "lesson-4",
