@@ -145,24 +145,6 @@ const fundamentalsLessons: Lesson[] = [
       answerIndex: 1,
       explanation: { en: "A computer receives input, processes it using instructions and produces output.", si: "පරිගණකය මුලින් දත්ත ලබාගෙන, උපදෙස් අනුව සකසා, අවසානයේ ප්‍රතිදානය ලබාදෙයි." }
     },
-    practice: {
-      question: { en: "Which statement about folders is correct?", si: "Folders පිළිබඳ නිවැරදි ප්‍රකාශය කුමක්ද?" },
-      options: { en: ["A folder groups related files", "A folder is always an image", "A folder replaces the operating system"], si: ["Folder එකක් අදාළ Files එකට සංවිධානය කරයි", "Folder එකක් සැමවිටම Image එකකි", "Folder එකක් Operating System එක වෙනුවට භාවිත වේ"] },
-      answerIndex: 0,
-      explanation: { en: "Folders organize files and can contain other folders.", si: "Folders මඟින් Files සංවිධානය කරන අතර වෙනත් Folders ද අඩංගු කළ හැකියි." }
-    },
-    practice: {
-      question: { en: "How many bits are in one byte?", si: "එක් Byte එකක Bits කීයක් තිබේද?" },
-      options: { en: ["2", "8", "16"], si: ["2", "8", "16"] },
-      answerIndex: 1,
-      explanation: { en: "One byte contains eight bits. HTTPS also helps protect data in transit.", si: "එක් Byte එකක Bits අටක් ඇත. HTTPS මඟින් ගමන් කරන දත්ත ආරක්ෂා කිරීමටද උපකාරී වේ." }
-    },
-    practice: {
-      question: { en: "Which programming idea repeats steps?", si: "පියවර නැවත නැවත සිදු කිරීම හඳුන්වන්නේ කුමන සංකල්පයෙන්ද?" },
-      options: { en: ["Sequence", "Selection", "Repetition"], si: ["Sequence", "Selection", "Repetition"] },
-      answerIndex: 2,
-      explanation: { en: "Repetition runs steps again for a set number of times or while a condition holds.", si: "Repetition මඟින් නියමිත වාර ගණනක් හෝ කොන්දේසියක් සත්‍ය වන තුරු පියවර නැවත සිදු කරයි." }
-    },
     nextStep: { en: "Next, learn how operating systems, files and folders help organize your work.", si: "ඊළඟට Operating Systems, Files සහ Folders මඟින් ඔබේ වැඩ සංවිධානය කරන ආකාරය ඉගෙන ගන්න." }
   },
   {
@@ -183,6 +165,12 @@ const fundamentalsLessons: Lesson[] = [
         si: ["පැහැදිලි නම් භාවිත කරන්න, අදාළ වැඩ එකට තබන්න, වැදගත් Files වල Backup තබාගන්න. විශ්වාස නොකරන මූලාශ්‍රවලින් ලැබෙන අනපේක්ෂිත Attachments විවෘත නොකරන්න."]
       } }
     ],
+    practice: {
+      question: { en: "Which statement about folders is correct?", si: "Folders පිළිබඳ නිවැරදි ප්‍රකාශය කුමක්ද?" },
+      options: { en: ["A folder groups related files", "A folder is always an image", "A folder replaces the operating system"], si: ["Folder එකක් අදාළ Files එකට සංවිධානය කරයි", "Folder එකක් සැමවිටම Image එකකි", "Folder එකක් Operating System එක වෙනුවට භාවිත වේ"] },
+      answerIndex: 0,
+      explanation: { en: "Folders organize files and can contain other folders.", si: "Folders මඟින් Files සංවිධානය කරන අතර වෙනත් Folders ද අඩංගු කළ හැකියි." }
+    },
     nextStep: { en: "Next, discover how computers represent information using binary data.", si: "ඊළඟට පරිගණක Binary Data භාවිතයෙන් තොරතුරු නිරූපණය කරන ආකාරය දැනගන්න." }
   },
   {
@@ -203,6 +191,12 @@ const fundamentalsLessons: Lesson[] = [
         si: ["තොරතුරුවල මූලාශ්‍ර පරීක්ෂා කරන්න, ශක්තිමත් වෙනස් Password භාවිත කරන්න සහ Software යාවත්කාලීනව තබන්න. අනපේක්ෂිත පණිවිඩවලට Password හෝ පෞද්ගලික තොරතුරු ලබා නොදෙන්න."]
       } }
     ],
+    practice: {
+      question: { en: "How many bits are in one byte?", si: "එක් Byte එකක Bits කීයක් තිබේද?" },
+      options: { en: ["2", "8", "16"], si: ["2", "8", "16"] },
+      answerIndex: 1,
+      explanation: { en: "One byte contains eight bits. HTTPS also helps protect data in transit.", si: "එක් Byte එකක Bits අටක් ඇත. HTTPS මඟින් ගමන් කරන දත්ත ආරක්ෂා කිරීමටද උපකාරී වේ." }
+    },
     nextStep: { en: "Next, learn how algorithms describe clear steps for solving problems.", si: "ඊළඟට ගැටලු විසඳීමට පැහැදිලි පියවර විස්තර කරන Algorithms ඉගෙන ගන්න." }
   },
   {
@@ -223,6 +217,12 @@ const fundamentalsLessons: Lesson[] = [
         si: ["සංඛ්‍යා දෙකකින් විශාල සංඛ්‍යාව සොයාගැනීමට Algorithm එකක් ලියන්න. Inputs, සංසන්දනය කරන පියවර සහ Output හඳුනාගන්න. Code කිරීමට පෙර සරල භාෂාවෙන් පියවර ලියන්න."]
       } }
     ],
+    practice: {
+      question: { en: "Which programming idea repeats steps?", si: "පියවර නැවත නැවත සිදු කිරීම හඳුන්වන්නේ කුමන සංකල්පයෙන්ද?" },
+      options: { en: ["Sequence", "Selection", "Repetition"], si: ["Sequence", "Selection", "Repetition"] },
+      answerIndex: 2,
+      explanation: { en: "Repetition runs steps again for a set number of times or while a condition holds.", si: "Repetition මඟින් නියමිත වාර ගණනක් හෝ කොන්දේසියක් සත්‍ය වන තුරු පියවර නැවත සිදු කරයි." }
+    },
     nextStep: { en: "You have completed the first fundamentals learning path. Review the ideas and try the course quiz.", si: "ඔබ මූලික ඉගෙනුම් මඟේ පළමු කොටස අවසන් කළා. සංකල්ප නැවත බලලා පාඨමාලා Quiz එක කරන්න." }
   }
 ];
