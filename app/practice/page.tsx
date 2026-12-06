@@ -121,7 +121,7 @@ export default function PracticePage() {
               <p className="academy-eyebrow">{si ? "ඔබේ කාර්යය" : "YOUR TASK"}</p>
               <h2>{selected.title[language]}</h2>
             </div>
-            <span className="academy-access preview">HTML</span>
+            <span className="academy-access preview">{selected.file.toUpperCase()}</span>
           </div>
           <p className="practice-muted">{selected.description[language]}</p>
           <div className="practice-file-tabs" role="tablist" aria-label={si ? "කේත ගොනු" : "Code files"}>
@@ -137,7 +137,7 @@ export default function PracticePage() {
             {showPreview && <iframe title={si ? "කේතයේ පෙරදසුන" : "Code preview"} className="practice-preview-frame" sandbox="" referrerPolicy="no-referrer" srcDoc={previewDocument} />}
           </section>
           <div className="practice-actions">
-            <button className="primary" type="button" onClick={checkCode}>{si ? "HTML කේතය පරීක්ෂා කරන්න" : "Check HTML"}</button>
+            <button className="primary" type="button" onClick={checkCode}>{si ? `${selected.file.toUpperCase()} කේතය පරීක්ෂා කරන්න` : `Check ${selected.file.toUpperCase()}`}</button>
             <button type="button" onClick={() => setShowHint((value) => !value)}>{showHint ? (si ? "Hint සඟවන්න" : "Hide hint") : (si ? "Hint එකක් බලන්න" : "Show hint")}</button>
             <button type="button" onClick={() => { setFiles((previous) => ({ ...previous, [selected.file]: selected.starter })); setActiveFile(selected.file); setFeedback(null); }}>{si ? "Reset" : "Reset"}</button>
           </div>
