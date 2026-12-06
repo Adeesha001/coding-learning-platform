@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useLanguage } from "@/app/components/language-provider";
 import { courses } from "../../../course-data";
 import { getCourseLessons, getLesson } from "../../../lesson-data";
@@ -11,7 +11,7 @@ const progressKey = "clp-learning-progress-v1";
 
 type Progress = Record<string, string[]>;
 
-export default function LessonPage() {
+function LessonContent() {
   const params = useParams<{ courseSlug: string; lessonId: string }>();
   const { language } = useLanguage();
   const si = language === "si";
@@ -120,5 +120,14 @@ export default function LessonPage() {
         </aside>
       </section>
     </main>
+  );
+}
+
+
+export default function LessonPage() {
+  return (
+    <Suspense fallback={<main className="academy-page"><div className="academy-container academy-not-found"><p className="academy-eyebrow">LESSON</p><h1>Loading lesson…</h1></div></main>}>
+      <LessonContent />
+    </Suspense>
   );
 }
