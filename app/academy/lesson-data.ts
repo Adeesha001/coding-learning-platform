@@ -465,6 +465,15 @@ function buildCurriculumLessons(courseSlug: string): Lesson[] {
           }
         }
       ],
+      practice: {
+        question: { en: `What is the best way to consolidate your understanding of ${topic}?`, si: `${topicSi} පිළිබඳ අවබෝධය තහවුරු කරගැනීමට වඩාත් සුදුසු ක්‍රමය කුමක්ද?` },
+        options: {
+          en: ["Explain the idea, build a small example and test it", "Skip practice and assume it works", "Copy an example without checking it"],
+          si: ["සංකල්පය පැහැදිලි කර කුඩා උදාහරණයක් සාදා පරීක්ෂා කිරීම", "පුහුණුව මඟහැර එය ක්‍රියා කරන බව සිතීම", "උදාහරණයක් පරීක්ෂා නොකර පිටපත් කිරීම"]
+        },
+        answerIndex: 0,
+        explanation: { en: "Explaining, practising and testing helps reveal gaps in understanding and makes learning more reliable.", si: "පැහැදිලි කිරීම, පුහුණුව සහ පරීක්ෂා කිරීම මඟින් අවබෝධයේ අඩුපාඩු හඳුනාගෙන විශ්වාසදායකව ඉගෙනීමට උපකාරී වේ." }
+      },
       nextStep: index < course.curriculum.en.length - 1
         ? { en: `Continue to the next topic: ${course.curriculum.en[index + 1]}.`, si: `ඊළඟ මාතෘකාව වන ${course.curriculum.si[index + 1] ?? course.curriculum.en[index + 1]} වෙත යන්න.` }
         : { en: `You have reached the end of the ${course.title.en} curriculum. Review your notes and complete the course assessment when it is available.`, si: `${course.title.si} පාඨමාලාවේ අවසානයට පැමිණ ඇත. සටහන් නැවත බලා පාඨමාලා ඇගයීම ලබාගත හැකි විට එය සම්පූර්ණ කරන්න.` }
