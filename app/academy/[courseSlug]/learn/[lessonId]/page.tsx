@@ -1,0 +1,122 @@
+"use client";
+
+import Link from "next/link";
+import { useParams } from "next/navigation";
+import { useEffect, useState } from "react";
+import { useLanguage } from "@/app/components/language-provider";
+import { courses } from "../../../course-data";
+import { getCourseLessons, getLesson } from "../../../lesson-data";
+
+const progressKey = "clp-learning-progress-v1";
+
+type Progress = Record<string, string[]>;
+
+export default function LessonPage() {
+  const params = useParams<{ courseSlug: string; lessonId: string }>();
+  const { language } = useLanguage();
+  const si = language === "si";
+  const course = courses.find((item) => item.slug === params.courseSlug);
+  const lesson = getLesson(params.courseSlug, params.lessonId);
+  const lessons = getCourseLessons(params.courseSlug);
+  const [completed, setCompleted] = useState(false);
+  const [savedProgress, setSavedProgress] = useState(false);
+
+  useEffect(() => {
+    try {
+      const stored = window.localStorage.getItem(progressKey);
+      const progress: Progress = stored ? JSON.parse(stored) as Progress : {};
+      setCompleted(Boolean(progress[params.courseSlug]?.includes(params.lessonId)));
+      setSavedProgress(true);
+    } catch {
+      setSavedProgress(false);
+    }
+  }, [params.courseSlug, params.lessonId]);
+
+  if (!course || !lesson || course.access !== "preview") {
+    return (
+      <main className="academy-page">
+        <div className="academy-container academy-not-found">
+          <p className="academy-eyebrow">LESSON</p>
+          <h1>{si ? "මෙම පාඩම ලබාගත නොහැක" : "Lesson unavailable"}</h1>
+          <p className="academy-detail-copy">{si ? "මෙම පාඩම නොමැති විය හැකිය, නැතිනම් එය Premium අන්තර්ගතයක් විය හැකිය." : "This lesson may not exist or may be part of Premium content."}</p>
+          <Link className="academy-primary-button" href="/academy">{si ? "Academy වෙත යන්න" : "Back to Academy"}</Link>
+        </div>
+      </main>
+    );
+  }
+
+  const currentIndex = lessons.findIndex((item) => item.id === lesson.id);
+  const nextLesson = lessons[currentIndex + 1];
+
+  function markComplete() {
+    try {
+      const stored = window.localStorage.getItem(progressKey);
+      const progress: Progress = stored ? JSON.parse(stored) as Progress : {};
+      const current = progress[params.courseSlug] ?? [];
+      if (!current.includes(params.lessonId)) {
+        progress[params.courseSlug] = [...current, params.lessonId];
+        window.localStorage.setItem(progressKey, JSON.stringify(progress));
+      }
+      setCompleted(true);
+      setSavedProgress(true);
+    } catch {
+      setSavedProgress(false);
+    }
+  }
+
+  return (
+    <main className="academy-page">
+      <section className="academy-detail-hero">
+        <div className="academy-container">
+          <Link href={`/academy/${course.slug}`} className="academy-back">← {si ? "පාඨමාලාවට ආපසු" : "Back to course"}</Link>
+          <p className="academy-eyebrow">{si ? "නොමිලේ පාඩම් පෙරදසුන" : "FREE LESSON PREVIEW"}</p>
+          <h1 className="lesson-page-title">{lesson.title[language]}</h1>
+          <p className="academy-intro">{course.title[language]} · {lesson.duration}</p>
+          <div className="lesson-progress-track" aria-label={si ? "පාඩම් ප්‍රගතිය" : "Lesson progress"}>
+            <span style={{ width: `${((currentIndex + 1) / lessons.length) * 100}%` }} />
+          </div>
+          <p className="lesson-progress-label">{si ? `පාඩම ${currentIndex + 1} / ${lessons.length}` : `Lesson ${currentIndex + 1} of ${lessons.length}`}</p>
+        </div>
+      </section>
+
+      <section className="academy-container lesson-layout">
+        <article className="lesson-content">
+          {lesson.blocks.map((block, index) => (
+            <section className="academy-detail-panel lesson-block" key={block.heading.en}>
+              <p className="academy-eyebrow">{si ? `කොටස ${index + 1}` : `SECTION ${index + 1}`}</p>
+              <h2>{block.heading[language]}</h2>
+              {block.paragraphs[language].map((paragraph) => <p className="academy-detail-copy" key={paragraph}>{paragraph}</p>)}
+              {block.code && <pre className="lesson-code"><code>{block.code}</code></pre>}
+              {block.note && <div className="lesson-note">{block.note[language]}</div>}
+            </section>
+          ))}
+          <div className="lesson-completion">
+            <div>
+              <h2>{completed ? (si ? "පාඩම සම්පූර්ණයි" : "Lesson completed") : (si ? "පාඩම අවසන් කළාද?" : "Finished this lesson?")}</h2>
+              <p>{si ? "ඔබේ ඉගෙනුම් ප්‍රගතිය මෙම උපාංගයේ සුරැකේ." : "Your learning progress is saved on this device."}</p>
+            </div>
+            <button type="button" className="academy-primary-button" onClick={markComplete} disabled={completed}>
+              {completed ? (si ? "සම්පූර්ණයි ✓" : "Completed ✓") : (si ? "සම්පූර්ණ කළ ලෙස සලකුණු කරන්න" : "Mark as complete")}
+            </button>
+          </div>
+          {!savedProgress && <p className="lesson-storage-warning">{si ? "මෙම Browser එකේ ප්‍රගතිය සුරැකීමට නොහැකි විය." : "Progress could not be saved in this browser."}</p>}
+          <div className="lesson-navigation">
+            <Link href={nextLesson ? `/academy/${course.slug}/learn/${nextLesson.id}` : `/academy/${course.slug}`} className="academy-primary-button">
+              {nextLesson ? (si ? "ඊළඟ පාඩම" : "Next lesson") : (si ? "පාඨමාලාව අවසන්" : "Finish preview")} →
+            </Link>
+          </div>
+        </article>
+        <aside className="lesson-sidebar">
+          <p className="academy-eyebrow">{si ? "පාඩම් ලැයිස්තුව" : "LESSONS"}</p>
+          <h2>{course.title[language]}</h2>
+          {lessons.map((item, index) => (
+            <Link key={item.id} href={`/academy/${course.slug}/learn/${item.id}`} className={item.id === lesson.id ? "lesson-side-link active" : "lesson-side-link"}>
+              <span>{String(index + 1).padStart(2, "0")}</span>
+              <span>{item.title[language]}</span>
+            </Link>
+          ))}
+        </aside>
+      </section>
+    </main>
+  );
+}
