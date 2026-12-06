@@ -29,7 +29,7 @@ export const categoryLabels: Record<CourseCategory, { en: string; si: string }> 
 
 export const courses: Course[] = [
   {
-    slug: "computer-coding-fundamentals", category: "fundamentals", level: "Beginner", access: "free", lessons: 3, duration: "20 min",
+    slug: "computer-coding-fundamentals", category: "fundamentals", level: "Beginner", access: "free", lessons: 4, duration: "49 min",
     title: { en: "Computer & Coding Fundamentals", si: "පරිගණක හා කේතකරණ මූලික කරුණු" },
     description: { en: "Understand how computers work and what programming is before writing your first lines of code.", si: "පළමු කේත පේළි ලිවීමට පෙර පරිගණක ක්‍රියා කරන ආකාරය සහ ක්‍රමලේඛනය යනු කුමක්දැයි හඳුනාගන්න." },
     preview: { en: ["How computers process information", "What is a programming language?", "Your first simple algorithm"], si: ["පරිගණක තොරතුරු සකසන ආකාරය", "ක්‍රමලේඛන භාෂාවක් යනු කුමක්ද?", "ඔබේ පළමු සරල ඇල්ගොරිතමය"] },
