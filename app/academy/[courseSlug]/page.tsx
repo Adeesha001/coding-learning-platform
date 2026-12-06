@@ -49,7 +49,7 @@ function CourseDetailContent() {
 
       <section className="academy-container academy-detail-content">
         <div className="academy-detail-main">
-          {course.slug === "html" && (
+          {course.slug === "html" && !premium && (
             <section className="academy-detail-panel lesson-start-panel">
               <p className="academy-eyebrow">{si ? "ආරම්භ කරන්න" : "START LEARNING"}</p>
               <h2>{si ? "ඔබේ පළමු පාඩමට යන්න" : "Ready for your first lesson?"}</h2>
@@ -61,7 +61,7 @@ function CourseDetailContent() {
           <section className="academy-detail-panel">
             <p className="academy-eyebrow">{si ? (free ? "පාඨමාලා අන්තර්ගතය" : "පාඨමාලා පෙරදසුන") : (free ? "COURSE CONTENT" : "COURSE PREVIEW")}</p>
             <h2>{si ? "ඔබ ඉගෙනගන්නා දේ" : "What you’ll explore"}</h2>
-            <p className="academy-detail-copy">{si ? "මෙම පෙරදසුන් කොටස් මඟින් පාඨමාලාවේ ඉගැන්වීම් රටාව සහ අන්තර්ගතය හඳුනාගත හැකිය." : "Use these sample topics to understand the course structure and teaching approach."}</p>
+            <p className="academy-detail-copy">{free ? (si ? "මෙම නොමිලේ පාඨමාලාවේ සම්පූර්ණ විෂය අන්තර්ගතය මෙහි දැක්වේ." : "This is the complete curriculum for the free course.") : (si ? "මෙම පෙරදසුන් කොටස් මඟින් පාඨමාලාවේ ඉගැන්වීම් රටාව සහ අන්තර්ගතය හඳුනාගත හැකිය." : "Use these sample topics to understand the course structure and teaching approach.")}</p>
             <ul className="academy-topic-list">
               {course.preview[language].map((topic) => <li key={topic}><span>✓</span>{topic}</li>)}
             </ul>
@@ -69,7 +69,7 @@ function CourseDetailContent() {
           <section className="academy-detail-panel">
             <p className="academy-eyebrow">{si ? "විෂය නිර්දේශය" : "CURRICULUM"}</p>
             <h2>{si ? "සම්පූර්ණ පාඨමාලා මාර්ගය" : "Full learning path"}</h2>
-            <p className="academy-detail-copy">{si ? "පහත දැක්වෙන්නේ සම්පූර්ණ පාඨමාලාවේ ප්‍රධාන මාතෘකා ලැයිස්තුවයි." : "The complete course is planned around the following major topics."}</p>
+            <p className="academy-detail-copy">{free ? (si ? "මෙම පාඨමාලාවේ සියලුම මාතෘකා නොමිලේ ලබාදේ." : "All topics in this course are available for free.") : (si ? "පහත දැක්වෙන්නේ Premium පාඨමාලාවේ ප්‍රධාන මාතෘකා ලැයිස්තුවයි." : "The following is an overview of the Premium course topics.")}</p>
             <ol className="academy-curriculum-list">
               {course.curriculum[language].map((topic, index) => <li key={topic}><span>{String(index + 1).padStart(2, "0")}</span>{topic}<b>{premium && "🔒"}</b></li>)}
             </ol>
