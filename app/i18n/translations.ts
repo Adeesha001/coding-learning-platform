@@ -59,17 +59,17 @@ const translations = {
     freeTitle: "Start learning,",
     freeAccent: "free.",
     freeDescription:
-      "Explore a limited preview of each course and see how we teach before choosing your next step.",
-    freeBadge: "FREE PREVIEW",
+      "Start with our complete Computer & Coding Fundamentals course, available free.",
+    freeBadge: "FREE COURSE",
     courseLevelBeginner: "Beginner",
-    courseLessons: "preview lessons",
-    courseStart: "Explore preview",
+    courseLessons: "lessons",
+    courseStart: "Start learning",
     courses: [
       {
-        category: "PYTHON",
-        title: "Python Fundamentals",
+        category: "FUNDAMENTALS",
+        title: "Computer & Coding Fundamentals",
         description:
-          "Get comfortable with your first programming language, one concept at a time.",
+          "Understand computers, software, algorithms and the foundations of coding.",
         lessons: "3",
         duration: "12 min",
         visual: "python",
@@ -175,17 +175,17 @@ const translations = {
     freeTitle: "නොමිලේ",
     freeAccent: "ඉගෙනීම අරඹන්න.",
     freeDescription:
-      "ඊළඟ පියවර තෝරා ගැනීමට පෙර, සෑම පාඨමාලාවකම සීමිත පෙරදසුනක් බලන්න.",
-    freeBadge: "නොමිලේ පෙරදසුන",
+      "ඊළඟ පියවර තෝරා ගැනීමට පෙර, Computer & Coding Fundamentals සම්පූර්ණ පාඨමාලාව නොමිලේ ඉගෙනගන්න.",
+    freeBadge: "නොමිලේ පාඨමාලාව",
     courseLevelBeginner: "ආධුනික",
-    courseLessons: "පෙරදසුන් පාඩම්",
-    courseStart: "පෙරදසුන බලන්න",
+    courseLessons: "පාඩම්",
+    courseStart: "ඉගෙනීම අරඹන්න",
     courses: [
       {
-        category: "පයිතන්",
-        title: "පයිතන් මූලික කරුණු",
+        category: "මූලික කරුණු",
+        title: "පරිගණක හා කේතකරණ මූලික කරුණු",
         description:
-          "එක් සංකල්පයක් බැගින් ඉගෙනගෙන ඔබේ පළමු ක්‍රමලේඛන භාෂාව හුරු කරගන්න.",
+          "පරිගණක, මෘදුකාංග, ඇල්ගොරිතම සහ කේතකරණයේ මූලික කරුණු හඳුනාගන්න.",
         lessons: "3",
         duration: "මිනිත්තු 12",
         visual: "python",
