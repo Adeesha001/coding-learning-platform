@@ -235,7 +235,15 @@ const translations = {
   },
 } as const;
 
-export type HomeTranslations = (typeof translations)["en"];
+type Widen<T> = T extends string
+  ? string
+  : T extends readonly (infer Item)[]
+    ? Widen<Item>[]
+    : T extends object
+      ? { [Key in keyof T]: Widen<T[Key]> }
+      : T;
+
+export type HomeTranslations = Widen<(typeof translations)["en"]>;
 
 export function getTranslations(language: Language): HomeTranslations {
   return translations[language];
