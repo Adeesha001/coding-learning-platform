@@ -30,9 +30,21 @@ function QuizContent() {
   const [bestScore, setBestScore] = useState<number | null>(null);
   useEffect(() => {
     try {
-      const p = window.localStorage.getItem("clp-learning-progress-v1"); const progress = p ? JSON.parse(p) as Record<string, string[]> : {}; setCompletedLessons(progress[params.courseSlug] ?? []);
-      const r = window.localStorage.getItem("clp-course-assessments-v1"); const results = r ? JSON.parse(r) as Record<string, number> : {}; setBestScore(typeof results[params.courseSlug] === "number" ? results[params.courseSlug] : null);
-    } catch { setCompletedLessons([]); setBestScore(null); }
+      const p = window.localStorage.getItem("clp-learning-progress-v1");
+      const progress = p ? JSON.parse(p) as Record<string, string[]> : {};
+      const r = window.localStorage.getItem("clp-course-assessments-v1");
+      const results = r ? JSON.parse(r) as Record<string, number> : {};
+      // Restore the saved assessment state after mounting.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setCompletedLessons(progress[params.courseSlug] ?? []);
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setBestScore(typeof results[params.courseSlug] === "number" ? results[params.courseSlug] : null);
+    } catch {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setCompletedLessons([]);
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setBestScore(null);
+    }
   }, [params.courseSlug]);
   if (!course || course.slug !== "computer-coding-fundamentals" || course.access !== "free") return <main className="academy-page"><div className="academy-container academy-not-found"><h1>{si ? "Quiz එක ලබාගත නොහැක" : "Quiz unavailable"}</h1><Link className="academy-primary-button" href="/academy">Academy</Link></div></main>;
   const score = questions.reduce((sum,item,index)=>sum+(answers[index]===item.answer?1:0),0);
