@@ -1,0 +1,11 @@
+"use client";
+
+import Link from "next/link";
+import { useLanguage } from "@/app/components/language-provider";
+
+export default function HallOfAchievementPage() {
+  const { language } = useLanguage();
+  const si = language === "si";
+  const sections = si ? [{title:"මාසික ජයග්‍රාහකයින්",desc:"සෑම මාසයකම ඉගෙනුම් ප්‍රතිඵල අනුව තෝරාගන්නා ජයග්‍රාහකයින්."},{title:"සර්වකාලීන නායකයින්",desc:"දිගුකාලීන ඉගෙනුම් ප්‍රගතිය අනුව ඉදිරියෙන් සිටින අය."},{title:"පාඨමාලා ශූරයින්",desc:"අදාළ පාඨමාලාව සම්පූර්ණ කළ ඉහළ දක්ෂතා දක්වන ඉගෙනුම්කරුවන්."},{title:"විශේෂ සම්මාන",desc:"Top Graduate, Excellence Award සහ Perfect Score වැනි සම්මාන."}] : [{title:"Monthly Winners",desc:"Learners recognized each month for verified learning outcomes."},{title:"All-Time Leaders",desc:"Learners with sustained progress across completed learning paths."},{title:"Course Champions",desc:"High-performing learners who complete the relevant course."},{title:"Special Awards",desc:"Awards such as Top Graduate, Excellence Award and Perfect Score."}];
+  return <main className="academy-page"><section className="academy-detail-hero"><div className="academy-container"><Link href="/" className="academy-back">← {si?"මුල් පිටුව":"Home"}</Link><p className="academy-eyebrow">LEARNER RECOGNITION</p><h1>{si?"ජයග්‍රහණ ශාලාව":"Hall of Achievement"}</h1><p className="academy-intro">{si?"සැබෑ ඉගෙනුම් ප්‍රගතිය සහ පාඨමාලා සම්පූර්ණ කිරීම ඇගයීමට ලක් කරන ස්ථානය.":"A place to recognize genuine learning progress and course completion."}</p></div></section><section className="academy-container dashboard-content">{sections.map((item)=><article className="academy-detail-panel" key={item.title}><p className="academy-eyebrow">{si?"ඇගයීම් අංශය":"RECOGNITION CATEGORY"}</p><h2>{item.title}</h2><p className="academy-detail-copy">{item.desc}</p><p className="practice-code-note">{si?"තහවුරු කළ ප්‍රතිඵල සහිත ඉගෙනුම්කරුවන් තවම ප්‍රකාශයට පත් කර නැත.":"No verified learner results have been published yet."}</p></article>)}</section><section className="academy-container"><p className="practice-code-note">{si?"පොදු නාම සහ Profile පෙන්වන්නේ පරිශීලක අවසරය සහිතව පමණි. ව්‍යාජ ජයග්‍රාහක දත්ත පෙන්වන්නේ නැත.":"Public display names and profiles will require learner consent. No sample or fabricated winners are shown."}</p></section></main>;
+}
