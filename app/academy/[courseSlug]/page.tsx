@@ -26,6 +26,7 @@ function CourseDetailContent() {
 
   const title = course.title[language];
   const premium = course.access === "premium";
+  const free = course.access === "free";
   const level = course.level === "Beginner" ? (si ? "ආධුනික" : "Beginner") : course.level === "Intermediate" ? (si ? "මධ්‍යම" : "Intermediate") : (si ? "උසස්" : "Advanced");
 
   return (
@@ -36,7 +37,7 @@ function CourseDetailContent() {
           <p className="academy-eyebrow">{categoryLabels[course.category][language]}</p>
           <div className="academy-detail-heading">
             <div>
-              <span className={premium ? "academy-access premium" : "academy-access preview"}>{premium ? "PREMIUM" : (si ? "නොමිලේ පෙරදසුන" : "FREE PREVIEW")}</span>
+              <span className={premium ? "academy-access premium" : "academy-access preview"}>{premium ? "PREMIUM" : (si ? "සම්පූර්ණයෙන් නොමිලේ" : "FULLY FREE")}</span>
               <h1>{title}</h1>
               <p className="academy-intro">{course.description[language]}</p>
               <div className="academy-detail-meta"><span>{level}</span><span>{course.lessons} {si ? "පාඩම්" : "lessons"}</span><span>{course.duration}</span></div>
@@ -58,7 +59,7 @@ function CourseDetailContent() {
             </section>
           )}
           <section className="academy-detail-panel">
-            <p className="academy-eyebrow">{si ? "පාඨමාලා පෙරදසුන" : "COURSE PREVIEW"}</p>
+            <p className="academy-eyebrow">{si ? (free ? "පාඨමාලා අන්තර්ගතය" : "පාඨමාලා පෙරදසුන") : (free ? "COURSE CONTENT" : "COURSE PREVIEW")}</p>
             <h2>{si ? "ඔබ ඉගෙනගන්නා දේ" : "What you’ll explore"}</h2>
             <p className="academy-detail-copy">{si ? "මෙම පෙරදසුන් කොටස් මඟින් පාඨමාලාවේ ඉගැන්වීම් රටාව සහ අන්තර්ගතය හඳුනාගත හැකිය." : "Use these sample topics to understand the course structure and teaching approach."}</p>
             <ul className="academy-topic-list">
@@ -66,16 +67,16 @@ function CourseDetailContent() {
             </ul>
           </section>
           <section className="academy-detail-panel">
-            <p className="academy-eyebrow">{si ? "සම්පූර්ණ විෂය නිර්දේශය" : "COMPLETE CURRICULUM"}</p>
+            <p className="academy-eyebrow">{si ? "විෂය නිර්දේශය" : "CURRICULUM"}</p>
             <h2>{si ? "සම්පූර්ණ පාඨමාලා මාර්ගය" : "Full learning path"}</h2>
             <p className="academy-detail-copy">{si ? "පහත දැක්වෙන්නේ සම්පූර්ණ පාඨමාලාවේ ප්‍රධාන මාතෘකා ලැයිස්තුවයි." : "The complete course is planned around the following major topics."}</p>
             <ol className="academy-curriculum-list">
-              {course.curriculum[language].map((topic, index) => <li key={topic}><span>{String(index + 1).padStart(2, "0")}</span>{topic}<b>{premium ? "🔒" : "PREMIUM"}</b></li>)}
+              {course.curriculum[language].map((topic, index) => <li key={topic}><span>{String(index + 1).padStart(2, "0")}</span>{topic}<b>{premium && "🔒"}</b></li>)}
             </ol>
           </section>
         </div>
 
-        <aside className="academy-enrol-card">
+        {premium ? <aside className="academy-enrol-card">
           <span className="academy-access premium">{si ? "සම්පූර්ණ ඉගෙනුම" : "COMPLETE LEARNING"}</span>
           <h2>{si ? "සම්පූර්ණ පාඨමාලාවට පිවිසෙන්න" : "Unlock the complete course"}</h2>
           <p>{si ? "සියලු පාඩම්, ප්‍රායෝගික පුහුණුව, අභියෝග, ව්‍යාපෘති සහ අවසාන පරීක්ෂණය Premium තුළ ඇතුළත් වේ." : "Premium includes every lesson, practical exercises, challenges, projects and a final assessment."}</p>
@@ -86,7 +87,7 @@ function CourseDetailContent() {
           </ul>
           <Link href="/#premium" className="academy-primary-button">{si ? "Premium ගැන දැනගන්න" : "Explore Premium"} →</Link>
           <Link href="/academy" className="academy-secondary-link">{si ? "වෙනත් පාඨමාලා බලන්න" : "Browse other courses"}</Link>
-        </aside>
+        </aside> : <aside className="academy-enrol-card"><span className="academy-access preview">{si ? "නොමිලේ" : "FREE"}</span><h2>{si ? "සම්පූර්ණ පාඨමාලාව නොමිලේ" : "The complete course is free"}</h2><p>{si ? "Computer & Coding Fundamentals හි සම්පූර්ණ අන්තර්ගතය නොමිලේ ලබාදීමට නියමිතයි." : "The complete Computer & Coding Fundamentals course is intended to be free."}</p><Link href="/academy" className="academy-primary-button">{si ? "පාඨමාලා බලන්න" : "Browse courses"} →</Link></aside>}
       </section>
     </main>
   );
