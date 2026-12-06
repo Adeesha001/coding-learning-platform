@@ -30,6 +30,8 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     try {
       const savedLanguage = window.localStorage.getItem(LANGUAGE_STORAGE_KEY);
       if (isLanguage(savedLanguage)) {
+        // This effect hydrates the preference from browser storage after SSR.
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         updateLanguage(savedLanguage);
       }
     } catch (error) {
