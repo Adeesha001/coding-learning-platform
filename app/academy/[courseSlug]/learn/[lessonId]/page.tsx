@@ -27,6 +27,7 @@ function LessonContent() {
     // Reset the lesson knowledge check when navigating to another lesson.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setPracticeAnswer(null);
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setPracticeChecked(false);
   }, [params.courseSlug, params.lessonId]);
 
