@@ -5,7 +5,7 @@ import { useMemo, useState } from "react";
 import { courses, categoryLabels, type CourseCategory } from "./course-data";
 import { useLanguage } from "@/app/components/language-provider";
 
-type Filter = "all" | "preview" | "premium";
+type Filter = "all" | "free" | "premium";
 
 export default function AcademyPage() {
   const { language } = useLanguage();
@@ -34,11 +34,11 @@ export default function AcademyPage() {
     intro: si ? "ඔබේ ඊළඟ දක්ෂතාව සඳහා පාඨමාලාවක් සොයාගන්න. නොමිලේ පාඨමාලා පෙරදසුන් බලන්න, නැතිනම් සම්පූර්ණ Premium ඉගෙනුම් මඟක් තෝරන්න." : "Find a course for your next skill. Explore honest free previews or choose a complete Premium learning path.",
     search: si ? "පාඨමාලාවක් සොයන්න..." : "Search courses...",
     all: si ? "සියල්ල" : "All courses",
-    free: si ? "නොමිලේ පෙරදසුන්" : "Free previews",
+    free: si ? "නොමිලේ පාඨමාලාව" : "Free course",
     premium: si ? "Premium පාඨමාලා" : "Premium courses",
     category: si ? "කාණ්ඩය" : "Category",
     results: si ? "පාඨමාලා" : "courses",
-    preview: si ? "නොමිලේ පෙරදසුන" : "FREE PREVIEW",
+    preview: si ? "නොමිලේ" : "FREE",
     paid: si ? "PREMIUM" : "PREMIUM",
     beginner: si ? "ආධුනික" : "Beginner",
     intermediate: si ? "මධ්‍යම" : "Intermediate",
@@ -47,7 +47,7 @@ export default function AcademyPage() {
     view: si ? "පාඨමාලාව බලන්න" : "View course",
     empty: si ? "ගැළපෙන පාඨමාලා හමු වුණේ නැහැ." : "No courses match your search.",
     reset: si ? "පෙරහන් ඉවත් කරන්න" : "Clear filters",
-    previewNote: si ? "නොමිලේ අන්තර්ගතය පාඨමාලාව හඳුනාගැනීමට පමණක් සීමා වේ. සම්පූර්ණ පාඩම්, පුහුණුව සහ ව්‍යාපෘති Premium තුළ ඇත." : "Free content is a limited preview. Complete lessons, practice and projects are part of Premium.",
+    previewNote: si ? "Computer & Coding Fundamentals පාඨමාලාව පමණක් සම්පූර්ණයෙන් නොමිලේ. අනෙකුත් සියලු පාඨමාලා Premium වේ." : "Only Computer & Coding Fundamentals is fully free. All other courses require Premium access.",
   };
 
   return (
@@ -99,7 +99,7 @@ export default function AcademyPage() {
                 <article className="academy-card" key={course.slug}>
                   <div className={`academy-card-art art-${course.category}`}>
                     <span className="academy-card-symbol">{course.category === "web" ? "</>" : course.category === "ai" ? "AI" : course.category === "games" ? "GAME" : course.category === "security" ? "SEC" : course.category === "data" ? "SQL" : course.category === "fundamentals" ? "01" : course.category === "tools" ? "GIT" : course.category === "apps" ? "APP" : course.category === "frontend" ? "UI" : course.category === "backend" ? "API" : course.category === "fullstack" ? "FS" : "{" + " }"}</span>
-                    <span className={course.access === "preview" ? "academy-access preview" : "academy-access premium"}>{course.access === "preview" ? copy.preview : copy.paid}</span>
+                    <span className={course.access === "free" ? "academy-access preview" : "academy-access premium"}>{course.access === "free" ? copy.preview : copy.paid}</span>
                   </div>
                   <div className="academy-card-body">
                     <p className="academy-card-category">{categoryLabels[course.category][language]}</p>
