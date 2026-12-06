@@ -56,6 +56,7 @@ function CourseDetailContent() {
               <p className="academy-detail-copy">{si ? "Fundamentals පාඨමාලාවේ සියලු පාඩම් කියවා ඔබේ ප්‍රගතිය සුරකින්න." : "Complete all four Fundamentals lessons and save your learning progress."}</p>
               <Link href={`/academy/${course.slug}/learn/lesson-1`} className="academy-primary-button">{si ? "පළමු පාඩම ආරම්භ කරන්න" : "Start first lesson"} →</Link>
               <Link href={`/academy/${course.slug}/quiz`} className="academy-secondary-link">{si ? "පාඩම් අවසානයේ Quiz එක කරන්න" : "Take the course quiz"} →</Link>
+              <Link href="/practice" className="academy-secondary-link">{si ? "Coding Practice වෙත යන්න" : "Open Coding Practice"} →</Link>
             </section>
           )}
           <section className="academy-detail-panel">
