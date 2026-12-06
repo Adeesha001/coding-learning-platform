@@ -239,7 +239,7 @@ export default function HomePage() {
             {t.features.map((feature, index) => (
               <article className="feature-card" key={feature.title}>
                 <div className={`feature-icon feature-icon-${index + 1}`}>
-                  <Icon name={feature.icon} />
+                  <Icon name={feature.icon as IconName} />
                 </div>
                 <h3>{feature.title}</h3>
                 <p>{feature.description}</p>
