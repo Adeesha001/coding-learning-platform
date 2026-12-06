@@ -43,7 +43,10 @@ export default function DashboardPage() {
   const totalCompleted = Object.values(validCompletedByCourse).reduce((sum, count) => sum + count, 0);
   const freeCourse = courses.find((course) => course.slug === "computer-coding-fundamentals");
   const completedFree = validCompletedByCourse["computer-coding-fundamentals"] ?? 0;
-  const totalFree = getCourseLessons("computer-coding-fundamentals").length;
+  const fundamentalsLessons = getCourseLessons("computer-coding-fundamentals");
+  const totalFree = fundamentalsLessons.length;
+  const nextLesson = fundamentalsLessons.find((lesson) => !(progress["computer-coding-fundamentals"] ?? []).includes(lesson.id));
+  const resumeHref = nextLesson ? `/academy/computer-coding-fundamentals/learn/${nextLesson.id}` : "/academy/computer-coding-fundamentals";
   const percent = totalFree ? Math.min(100, Math.round((completedFree / totalFree) * 100)) : 0;
 
   function updateGoal(value: number) {
