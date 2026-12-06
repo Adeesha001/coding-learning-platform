@@ -1,0 +1,209 @@
+-- PostgreSQL foundation schema for the Coding Learning Platform.
+-- Apply only after selecting and configuring a managed PostgreSQL provider.
+-- Payment card numbers, CVV values and raw payment credentials are never stored here.
+
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
+
+CREATE TABLE IF NOT EXISTS users (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  email TEXT NOT NULL UNIQUE,
+  display_name TEXT NOT NULL,
+  country_code CHAR(2),
+  preferred_language TEXT NOT NULL DEFAULT 'en' CHECK (preferred_language IN ('en','si')),
+  coding_level TEXT CHECK (coding_level IN ('complete_beginner','beginner','intermediate','advanced')),
+  learning_goals TEXT[] NOT NULL DEFAULT '{}',
+  daily_goal_minutes INTEGER NOT NULL DEFAULT 30 CHECK (daily_goal_minutes BETWEEN 5 AND 240),
+  email_verified_at TIMESTAMPTZ,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS courses (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  slug TEXT NOT NULL UNIQUE,
+  title_en TEXT NOT NULL,
+  title_si TEXT NOT NULL,
+  description_en TEXT NOT NULL DEFAULT '',
+  description_si TEXT NOT NULL DEFAULT '',
+  category TEXT NOT NULL,
+  level TEXT NOT NULL CHECK (level IN ('Beginner','Intermediate','Advanced')),
+  access_tier TEXT NOT NULL CHECK (access_tier IN ('free','premium')),
+  published BOOLEAN NOT NULL DEFAULT false,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS lessons (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  course_id UUID NOT NULL REFERENCES courses(id) ON DELETE CASCADE,
+  slug TEXT NOT NULL,
+  position INTEGER NOT NULL CHECK (position > 0),
+  title_en TEXT NOT NULL,
+  title_si TEXT NOT NULL,
+  content_en JSONB NOT NULL DEFAULT '[]'::jsonb,
+  content_si JSONB NOT NULL DEFAULT '[]'::jsonb,
+  published BOOLEAN NOT NULL DEFAULT false,
+  UNIQUE(course_id, slug),
+  UNIQUE(course_id, position)
+);
+
+CREATE TABLE IF NOT EXISTS quizzes (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  course_id UUID NOT NULL REFERENCES courses(id) ON DELETE CASCADE,
+  lesson_id UUID REFERENCES lessons(id) ON DELETE CASCADE,
+  title_en TEXT NOT NULL,
+  title_si TEXT NOT NULL,
+  is_final BOOLEAN NOT NULL DEFAULT false
+);
+
+CREATE TABLE IF NOT EXISTS quiz_questions (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  quiz_id UUID NOT NULL REFERENCES quizzes(id) ON DELETE CASCADE,
+  position INTEGER NOT NULL,
+  prompt_en TEXT NOT NULL,
+  prompt_si TEXT NOT NULL,
+  options JSONB NOT NULL,
+  answer_key TEXT NOT NULL,
+  explanation_en TEXT NOT NULL DEFAULT '',
+  explanation_si TEXT NOT NULL DEFAULT '',
+  UNIQUE(quiz_id, position)
+);
+
+CREATE TABLE IF NOT EXISTS user_lesson_progress (
+  user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  lesson_id UUID NOT NULL REFERENCES lessons(id) ON DELETE CASCADE,
+  status TEXT NOT NULL DEFAULT 'not_started' CHECK (status IN ('not_started','in_progress','completed')),
+  completed_at TIMESTAMPTZ,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  PRIMARY KEY(user_id, lesson_id)
+);
+
+CREATE TABLE IF NOT EXISTS quiz_attempts (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  quiz_id UUID NOT NULL REFERENCES quizzes(id) ON DELETE CASCADE,
+  score NUMERIC(5,2) NOT NULL CHECK (score BETWEEN 0 AND 100),
+  answers JSONB NOT NULL DEFAULT '{}'::jsonb,
+  submitted_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS challenges (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  course_id UUID REFERENCES courses(id) ON DELETE SET NULL,
+  slug TEXT NOT NULL UNIQUE,
+  title_en TEXT NOT NULL,
+  title_si TEXT NOT NULL,
+  difficulty TEXT NOT NULL CHECK (difficulty IN ('beginner','intermediate','advanced')),
+  statement_en TEXT NOT NULL,
+  statement_si TEXT NOT NULL,
+  starter_files JSONB NOT NULL DEFAULT '{}'::jsonb,
+  test_config JSONB NOT NULL DEFAULT '{}'::jsonb,
+  published BOOLEAN NOT NULL DEFAULT false
+);
+
+CREATE TABLE IF NOT EXISTS challenge_submissions (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  challenge_id UUID NOT NULL REFERENCES challenges(id) ON DELETE CASCADE,
+  source_files JSONB NOT NULL,
+  status TEXT NOT NULL CHECK (status IN ('queued','running','passed','failed','timeout','rejected')),
+  score NUMERIC(5,2) CHECK (score BETWEEN 0 AND 100),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS subscriptions (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  plan_code TEXT NOT NULL,
+  status TEXT NOT NULL CHECK (status IN ('pending','active','failed','expired','cancelled','refunded')),
+  provider_customer_ref TEXT,
+  provider_subscription_ref TEXT,
+  starts_at TIMESTAMPTZ,
+  ends_at TIMESTAMPTZ,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS payments (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  subscription_id UUID REFERENCES subscriptions(id) ON DELETE SET NULL,
+  provider TEXT NOT NULL,
+  provider_transaction_ref TEXT UNIQUE,
+  amount_minor BIGINT NOT NULL CHECK (amount_minor >= 0),
+  currency CHAR(3) NOT NULL,
+  status TEXT NOT NULL CHECK (status IN ('pending','verified','failed','refunded')),
+  verified_at TIMESTAMPTZ,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS notification_preferences (
+  user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  category TEXT NOT NULL,
+  enabled BOOLEAN NOT NULL DEFAULT true,
+  PRIMARY KEY(user_id, category)
+);
+
+CREATE TABLE IF NOT EXISTS notifications (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  category TEXT NOT NULL,
+  title TEXT NOT NULL,
+  body TEXT NOT NULL,
+  read_at TIMESTAMPTZ,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS bookmarks (
+  user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  lesson_id UUID NOT NULL REFERENCES lessons(id) ON DELETE CASCADE,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  PRIMARY KEY(user_id, lesson_id)
+);
+
+CREATE TABLE IF NOT EXISTS learning_notes (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  lesson_id UUID REFERENCES lessons(id) ON DELETE SET NULL,
+  title TEXT NOT NULL DEFAULT '',
+  body TEXT NOT NULL DEFAULT '',
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS saved_projects (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  title TEXT NOT NULL,
+  files JSONB NOT NULL DEFAULT '{}'::jsonb,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS achievements (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  code TEXT NOT NULL UNIQUE,
+  title_en TEXT NOT NULL,
+  title_si TEXT NOT NULL,
+  description_en TEXT NOT NULL DEFAULT '',
+  description_si TEXT NOT NULL DEFAULT ''
+);
+
+CREATE TABLE IF NOT EXISTS user_achievements (
+  user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  achievement_id UUID NOT NULL REFERENCES achievements(id) ON DELETE CASCADE,
+  awarded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  PRIMARY KEY(user_id, achievement_id)
+);
+
+CREATE TABLE IF NOT EXISTS audit_logs (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  actor_user_id UUID REFERENCES users(id) ON DELETE SET NULL,
+  action TEXT NOT NULL,
+  target_type TEXT,
+  target_id TEXT,
+  metadata JSONB NOT NULL DEFAULT '{}'::jsonb,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE INDEX IF NOT EXISTS idx_lessons_course_position ON lessons(course_id, position);
+CREATE INDEX IF NOT EXISTS idx_notifications_user_created ON notifications(user_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_subscriptions_user_status ON subscriptions(user_id, status);
+CREATE INDEX IF NOT EXISTS idx_attempts_user_submitted ON quiz_attempts(user_id, submitted_at DESC);
+CREATE INDEX IF NOT EXISTS idx_submissions_user_created ON challenge_submissions(user_id, created_at DESC);
