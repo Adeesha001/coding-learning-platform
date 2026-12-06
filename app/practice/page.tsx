@@ -7,6 +7,7 @@ import { useLanguage } from "@/app/components/language-provider";
 const challenges = [
   {
     id: "profile",
+    file: "html" as const,
     title: { en: "Build a profile snippet", si: "Profile කොටසක් සාදන්න" },
     description: { en: "Create a main heading, a paragraph introducing yourself, and a link to a website.", si: "ප්‍රධාන ශීර්ෂයක්, ඔබව හඳුන්වාදෙන ඡේදයක් සහ වෙබ් අඩවියකට සබැඳියක් සාදන්න." },
     starter: "<!-- Add your profile below -->\n",
@@ -17,6 +18,7 @@ const challenges = [
   },
   {
     id: "list",
+    file: "html" as const,
     title: { en: "Create a learning list", si: "ඉගෙනුම් ලැයිස්තුවක් සාදන්න" },
     description: { en: "Create a heading and an unordered list with at least one list item.", si: "ශීර්ෂයක් සහ අවම වශයෙන් එක් අයිතමයක් සහිත unordered list එකක් සාදන්න." },
     starter: "<!-- Create your list -->\n",
@@ -27,6 +29,7 @@ const challenges = [
   },
   {
     id: "image",
+    file: "html" as const,
     title: { en: "Add an accessible image", si: "පින්තූරයක් එක් කරන්න" },
     description: { en: "Add an image element with a source and alternative text.", si: "Source එකක් සහ විකල්ප පෙළක් සහිත image Element එකක් එක් කරන්න." },
     starter: "<!-- Add an image -->\n",
@@ -34,6 +37,28 @@ const challenges = [
     checks: ["<img", "src=", "alt="],
     success: { en: "Well done! Your image includes source and alternative text attributes.", si: "හොඳයි! ඔබේ Image එකේ Source සහ Alternative Text Attributes තිබෙනවා." },
     retry: { en: "The img element needs both src and alt attributes.", si: "img Element එකට src සහ alt Attributes දෙකම අවශ්‍යයි." },
+  },
+  {
+    id: "style",
+    file: "css" as const,
+    title: { en: "Style a content card", si: "Content Card එකක් හැඩගන්වන්න" },
+    description: { en: "Add a background, spacing and rounded corners to a content card.", si: "Content Card එකකට Background, ඉඩකඩ සහ වටකුරු කොන් එක් කරන්න." },
+    starter: ".card {\n  /* Add your styles */\n}\n",
+    hint: { en: "Try background-color, padding and border-radius declarations.", si: "background-color, padding සහ border-radius නියමයන් භාවිත කරන්න." },
+    checks: ["background", "padding:", "border-radius:"],
+    success: { en: "Great! Your CSS includes the requested visual properties.", si: "නියමයි! අවශ්‍ය CSS සැකසුම් ඔබ එක් කර තිබෙනවා." },
+    retry: { en: "Add a background, padding and border-radius to the card rule.", si: "Card Rule එකට Background, Padding සහ Border Radius එක් කරන්න." },
+  },
+  {
+    id: "script",
+    file: "js" as const,
+    title: { en: "Write a small function", si: "කුඩා Function එකක් ලියන්න" },
+    description: { en: "Write a function that receives a name and returns a greeting message.", si: "නමක් ලබාගෙන සුබපැතුම් පණිවිඩයක් ආපසු ලබාදෙන Function එකක් ලියන්න." },
+    starter: "// Write your function below\n",
+    hint: { en: "Use the function keyword, a parameter and return.", si: "function Keyword එකක්, Parameter එකක් සහ return භාවිත කරන්න." },
+    checks: ["function ", "return ", "("],
+    success: { en: "Nice! The expected function structure is present. This is a text check, not code execution.", si: "හොඳයි! අවශ්‍ය Function ව්‍යුහය තිබෙනවා. මෙය පෙළ පරීක්ෂාවක් පමණයි; Code Execution එකක් නොවේ." },
+    retry: { en: "Check that your function has a parameter and a return statement.", si: "Function එකේ Parameter එකක් සහ return Statement එකක් තිබේදැයි බලන්න." },
   },
 ];
 
@@ -52,8 +77,8 @@ export default function PracticePage() {
   function chooseChallenge(id: string) {
     const next = challenges.find((item) => item.id === id) ?? challenges[0];
     setSelectedId(id);
-    setFiles({ html: next.starter, css: "body { font-family: Arial, sans-serif; }", js: "// JavaScript practice area\\n" });
-    setActiveFile("html");
+    setFiles((previous) => ({ ...previous, [next.file]: next.starter }));
+    setActiveFile(next.file);
     setFeedback(null);
     setShowHint(false);
     setShowPreview(true);
@@ -62,8 +87,8 @@ export default function PracticePage() {
   const previewDocument = "<!doctype html><html><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><meta http-equiv='Content-Security-Policy' content=\"default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:\"><style>body{font-family:system-ui,sans-serif;padding:16px;color:#172033;line-height:1.6}img{max-width:100%}a{color:#245fce}</style><style>" + files.css + "</style></head><body>" + files.html + "</body></html>";
 
   function checkCode() {
-    setActiveFile("html");
-    const normalized = files.html.toLowerCase();
+    setActiveFile(selected.file);
+    const normalized = files[selected.file].toLowerCase();
     const passed = selected.checks.every((item) => normalized.includes(item));
     setFeedback(passed ? "success" : "error");
   }
@@ -80,13 +105,13 @@ export default function PracticePage() {
       </section>
       <section className="practice-container practice-workspace">
         <aside className="practice-panel">
-          <p className="academy-eyebrow">{si ? "HTML අභියෝග" : "HTML CHALLENGES"}</p>
+          <p className="academy-eyebrow">{si ? "කේතකරණ අභියෝග" : "CODE CHALLENGES"}</p>
           <h2>{si ? "අභියෝග තෝරන්න" : "Choose a challenge"}</h2>
           <p className="practice-muted">{si ? "ඔබට කැමති අභියෝගයක් තෝරා කේතය ලියන්න." : "Select a task and write your code in the editor."}</p>
           {challenges.map((item, index) => (
             <button key={item.id} type="button" className={selectedId === item.id ? "practice-challenge active" : "practice-challenge"} onClick={() => chooseChallenge(item.id)}>
               <strong>{String(index + 1).padStart(2, "0")} · {item.title[language]}</strong>
-              <small>{si ? "ආධුනික · HTML" : "Beginner · HTML"}</small>
+              <small>{si ? `ආධුනික · ${item.file.toUpperCase()}` : `Beginner · ${item.file.toUpperCase()}`}</small>
             </button>
           ))}
         </aside>
@@ -114,7 +139,7 @@ export default function PracticePage() {
           <div className="practice-actions">
             <button className="primary" type="button" onClick={checkCode}>{si ? "HTML කේතය පරීක්ෂා කරන්න" : "Check HTML"}</button>
             <button type="button" onClick={() => setShowHint((value) => !value)}>{showHint ? (si ? "Hint සඟවන්න" : "Hide hint") : (si ? "Hint එකක් බලන්න" : "Show hint")}</button>
-            <button type="button" onClick={() => { setFiles({ html: selected.starter, css: "body { font-family: Arial, sans-serif; }", js: "// JavaScript practice area\\n" }); setActiveFile("html"); setFeedback(null); }}>{si ? "Reset" : "Reset"}</button>
+            <button type="button" onClick={() => { setFiles((previous) => ({ ...previous, [selected.file]: selected.starter })); setActiveFile(selected.file); setFeedback(null); }}>{si ? "Reset" : "Reset"}</button>
           </div>
           {showHint && <div className="practice-feedback">{selected.hint[language]}</div>}
           {feedback && <div className={feedback === "success" ? "practice-feedback success" : "practice-feedback error"} role="status">{feedback === "success" ? selected.success[language] : selected.retry[language]}</div>}
