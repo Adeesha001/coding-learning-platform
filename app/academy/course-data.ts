@@ -36,10 +36,10 @@ export const courses: Course[] = [
     curriculum: { en: ["Computer systems, input and output, hardware and software", "Operating systems, files, folders and safe file habits", "Bits, bytes, binary data, internet and web safety", "Algorithms, sequence, selection, repetition and problem solving"], si: ["පරිගණක පද්ධති, ආදානය හා ප්‍රතිදානය, Hardware සහ Software", "මෙහෙයුම් පද්ධති, ගොනු, ෆෝල්ඩර් සහ ආරක්ෂිත ගොනු පුරුදු", "Bits, Bytes, ද්විමය දත්ත, Internet සහ Web ආරක්ෂාව", "Algorithms, අනුපිළිවෙළ, තේරීම, පුනරාවර්තනය සහ ගැටලු විසඳීම"] },
   },
   {
-    slug: "html", category: "web", level: "Beginner", access: "premium", lessons: 3, duration: "25 min",
+    slug: "html", category: "web", level: "Beginner", access: "premium", lessons: 6, duration: "55 min",
     title: { en: "HTML Essentials", si: "HTML මූලික කරුණු" },
     description: { en: "Explore the structure behind web pages and create a small sample page.", si: "වෙබ් පිටුවක ව්‍යුහය හඳුනාගෙන කුඩා ආදර්ශ පිටුවක් සාදන්න." },
-    preview: { en: ["How the web page structure works", "Your first HTML document", "Headings, paragraphs and links"], si: ["වෙබ් පිටුවක ව්‍යුහය ක්‍රියා කරන ආකාරය", "ඔබේ පළමු HTML ලේඛනය", "ශීර්ෂ, ඡේද සහ සබැඳි"] },
+    preview: { en: ["HTML document structure", "Text, links, images and media", "Tables, forms and semantic HTML", "Accessible page project"], si: ["HTML ලේඛන ව්‍යුහය", "පෙළ, සබැඳි, රූප සහ මාධ්‍ය", "වගු, පෝරම සහ Semantic HTML", "ප්‍රවේශ විය හැකි පිටු ව්‍යාපෘතිය"] },
     curriculum: { en: ["HTML document structure", "Text, links and lists", "Images and media", "Tables and forms", "Semantic HTML", "Accessibility and a complete page project"], si: ["HTML ලේඛන ව්‍යුහය", "පෙළ, සබැඳි හා ලැයිස්තු", "රූප හා මාධ්‍ය", "වගු හා පෝරම", "අර්ථවත් HTML", "ප්‍රවේශතාව සහ සම්පූර්ණ පිටු ව්‍යාපෘතිය"] },
   },
   {
