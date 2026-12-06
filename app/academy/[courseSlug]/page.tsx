@@ -1,11 +1,12 @@
 "use client";
 
 import Link from "next/link";
+import { Suspense } from "react";
 import { useParams } from "next/navigation";
 import { courses, categoryLabels } from "../course-data";
 import { useLanguage } from "@/app/components/language-provider";
 
-export default function CourseDetailPage() {
+function CourseDetailContent() {
   const params = useParams<{ courseSlug: string }>();
   const { language } = useLanguage();
   const si = language === "si";
@@ -87,5 +88,23 @@ export default function CourseDetailPage() {
         </aside>
       </section>
     </main>
+  );
+}
+
+
+export default function CourseDetailPage() {
+  return (
+    <Suspense
+      fallback={
+        <main className="academy-page">
+          <div className="academy-container academy-not-found">
+            <p className="academy-eyebrow">ACADEMY</p>
+            <h1>Loading course…</h1>
+          </div>
+        </main>
+      }
+    >
+      <CourseDetailContent />
+    </Suspense>
   );
 }
