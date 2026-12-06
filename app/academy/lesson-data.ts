@@ -13,6 +13,12 @@ export type Lesson = {
   duration: string;
   blocks: LessonBlock[];
   nextStep: { en: string; si: string };
+  practice?: {
+    question: { en: string; si: string };
+    options: { en: string[]; si: string[] };
+    answerIndex: number;
+    explanation: { en: string; si: string };
+  };
 };
 
 const htmlLessons: Lesson[] = [
@@ -133,6 +139,30 @@ const fundamentalsLessons: Lesson[] = [
         si: ["ඔබ භාවිත කරන Hardware උපකරණ තුනක් සහ ඒවායේ භාවිත කරන Software එකක් බැගින් නම් කරන්න. Data සහ Information අතර වෙනස ඔබේ වචනවලින් පැහැදිලි කරන්න."]
       } }
     ],
+    practice: {
+      question: { en: "Which sequence best describes what a computer does?", si: "පරිගණකයක් කරන කාර්යය නිවැරදිව දැක්වෙන්නේ කුමන අනුපිළිවෙළෙන්ද?" },
+      options: { en: ["Output → Input → Process", "Input → Process → Output", "Process → Output → Input"], si: ["ප්‍රතිදානය → ආදානය → සැකසීම", "ආදානය → සැකසීම → ප්‍රතිදානය", "සැකසීම → ප්‍රතිදානය → ආදානය"] },
+      answerIndex: 1,
+      explanation: { en: "A computer receives input, processes it using instructions and produces output.", si: "පරිගණකය මුලින් දත්ත ලබාගෙන, උපදෙස් අනුව සකසා, අවසානයේ ප්‍රතිදානය ලබාදෙයි." }
+    },
+    practice: {
+      question: { en: "Which statement about folders is correct?", si: "Folders පිළිබඳ නිවැරදි ප්‍රකාශය කුමක්ද?" },
+      options: { en: ["A folder groups related files", "A folder is always an image", "A folder replaces the operating system"], si: ["Folder එකක් අදාළ Files එකට සංවිධානය කරයි", "Folder එකක් සැමවිටම Image එකකි", "Folder එකක් Operating System එක වෙනුවට භාවිත වේ"] },
+      answerIndex: 0,
+      explanation: { en: "Folders organize files and can contain other folders.", si: "Folders මඟින් Files සංවිධානය කරන අතර වෙනත් Folders ද අඩංගු කළ හැකියි." }
+    },
+    practice: {
+      question: { en: "How many bits are in one byte?", si: "එක් Byte එකක Bits කීයක් තිබේද?" },
+      options: { en: ["2", "8", "16"], si: ["2", "8", "16"] },
+      answerIndex: 1,
+      explanation: { en: "One byte contains eight bits. HTTPS also helps protect data in transit.", si: "එක් Byte එකක Bits අටක් ඇත. HTTPS මඟින් ගමන් කරන දත්ත ආරක්ෂා කිරීමටද උපකාරී වේ." }
+    },
+    practice: {
+      question: { en: "Which programming idea repeats steps?", si: "පියවර නැවත නැවත සිදු කිරීම හඳුන්වන්නේ කුමන සංකල්පයෙන්ද?" },
+      options: { en: ["Sequence", "Selection", "Repetition"], si: ["Sequence", "Selection", "Repetition"] },
+      answerIndex: 2,
+      explanation: { en: "Repetition runs steps again for a set number of times or while a condition holds.", si: "Repetition මඟින් නියමිත වාර ගණනක් හෝ කොන්දේසියක් සත්‍ය වන තුරු පියවර නැවත සිදු කරයි." }
+    },
     nextStep: { en: "Next, learn how operating systems, files and folders help organize your work.", si: "ඊළඟට Operating Systems, Files සහ Folders මඟින් ඔබේ වැඩ සංවිධානය කරන ආකාරය ඉගෙන ගන්න." }
   },
   {
