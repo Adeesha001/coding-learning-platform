@@ -47,6 +47,14 @@ export default function CourseDetailPage() {
 
       <section className="academy-container academy-detail-content">
         <div className="academy-detail-main">
+          {course.slug === "html" && (
+            <section className="academy-detail-panel lesson-start-panel">
+              <p className="academy-eyebrow">{si ? "ආරම්භ කරන්න" : "START LEARNING"}</p>
+              <h2>{si ? "ඔබේ පළමු පාඩමට යන්න" : "Ready for your first lesson?"}</h2>
+              <p className="academy-detail-copy">{si ? "HTML පෙරදසුනේ පාඩම් තුනම කියවා ඔබේ ප්‍රගතිය සුරකින්න." : "Read all three HTML preview lessons and save your learning progress."}</p>
+              <Link href={`/academy/${course.slug}/learn/lesson-1`} className="academy-primary-button">{si ? "පළමු පාඩම ආරම්භ කරන්න" : "Start first lesson"} →</Link>
+            </section>
+          )}
           <section className="academy-detail-panel">
             <p className="academy-eyebrow">{si ? "පාඨමාලා පෙරදසුන" : "COURSE PREVIEW"}</p>
             <h2>{si ? "ඔබ ඉගෙනගන්නා දේ" : "What you’ll explore"}</h2>
