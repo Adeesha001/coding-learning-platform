@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { useLanguage } from "@/app/components/language-provider";
 import { courses } from "@/app/academy/course-data";
+import { getCourseLessons } from "@/app/academy/lesson-data";
 
 const progressKey = "clp-learning-progress-v1";
 type Progress = Record<string, string[]>;
@@ -34,11 +35,16 @@ export default function DashboardPage() {
     setLoaded(true);
   }, []);
 
-  const totalCompleted = useMemo(() => Object.values(progress).reduce((sum, lessons) => sum + lessons.length, 0), [progress]);
+  const validCompletedByCourse = useMemo(() => Object.fromEntries(courses.map((course) => {
+    const validIds = new Set(getCourseLessons(course.slug).map((lesson) => lesson.id));
+    const savedIds = progress[course.slug] ?? [];
+    return [course.slug, new Set(savedIds.filter((lessonId) => validIds.has(lessonId))).size];
+  })), [progress]);
+  const totalCompleted = Object.values(validCompletedByCourse).reduce((sum, count) => sum + count, 0);
   const freeCourse = courses.find((course) => course.slug === "computer-coding-fundamentals");
-  const completedFree = progress["computer-coding-fundamentals"]?.length ?? 0;
-  const totalFree = freeCourse?.lessons ?? 0;
-  const percent = Math.min(100, Math.round((completedFree / totalFree) * 100));
+  const completedFree = validCompletedByCourse["computer-coding-fundamentals"] ?? 0;
+  const totalFree = getCourseLessons("computer-coding-fundamentals").length;
+  const percent = totalFree ? Math.min(100, Math.round((completedFree / totalFree) * 100)) : 0;
 
   function updateGoal(value: number) {
     setGoal(value);
