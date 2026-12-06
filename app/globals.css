@@ -1843,3 +1843,31 @@ button {
 .lesson-start-panel .academy-secondary-link { display: inline-block; margin: 15px 0 0 15px; text-align: left; }
 @media (max-width: 800px) { .quiz-layout { grid-template-columns: 1fr; } .quiz-score-card { position: static; order: -1; } }
 @media (max-width: 560px) { .quiz-question { padding: 18px; } .quiz-option { font-size: 12px; } .lesson-start-panel .academy-secondary-link { display: block; margin: 14px 0 0; } }
+
+
+/* Stage 5 — safe coding practice workspace foundation */
+.practice-page { min-height:100vh; background:#080f1b; color:#eaf1fb; padding-bottom:80px; }
+.practice-hero { padding:56px 0 30px; border-bottom:1px solid rgba(145,172,214,.12); background:radial-gradient(ellipse at 18% 0%,rgba(55,105,190,.18),transparent 55%); }
+.practice-container { width:min(1160px,calc(100% - 48px)); margin:0 auto; }
+.practice-hero h1 { margin:18px 0 10px; font-size:clamp(34px,5vw,52px); letter-spacing:-.045em; }
+.practice-hero p { max-width:680px; color:#9aaac0; font-size:13px; line-height:1.8; }
+.practice-workspace { display:grid; grid-template-columns:300px minmax(0,1fr); gap:22px; padding-top:28px; }
+.practice-panel { min-width:0; border:1px solid rgba(145,172,214,.15); border-radius:14px; background:#0d1725; padding:20px; }
+.practice-panel h2 { margin:0 0 12px; font-size:18px; }
+.practice-muted { color:#91a0b5; font-size:12px; line-height:1.75; }
+.practice-challenge { display:block; width:100%; margin-top:9px; padding:13px; text-align:left; border:1px solid rgba(145,172,214,.13); border-radius:10px; background:#0a1320; color:#dce7f7; cursor:pointer; }
+.practice-challenge.active { border-color:rgba(92,145,255,.65); background:rgba(57,101,177,.16); }
+.practice-challenge small { display:block; margin-top:5px; color:#8fa1ba; }
+.practice-toolbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px; }
+.practice-toolbar select { border:1px solid rgba(145,172,214,.2); border-radius:8px; padding:9px 12px; background:#101e30; color:#dce7f7; }
+.practice-editor { display:block; width:100%; min-height:310px; resize:vertical; padding:17px; border:1px solid rgba(105,148,220,.2); border-radius:10px; outline:none; background:#070c15; color:#b8dcff; font:13px/1.75 ui-monospace,SFMono-Regular,Menlo,monospace; tab-size:2; }
+.practice-editor:focus { border-color:#648fff; }
+.practice-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+.practice-actions button { min-height:40px; padding:0 15px; border:1px solid rgba(145,172,214,.2); border-radius:8px; background:#14243a; color:#eaf1fb; font-size:12px; font-weight:650; cursor:pointer; }
+.practice-actions button.primary { border:0; background:linear-gradient(110deg,#4a78ee,#438de9); }
+.practice-actions button:disabled { opacity:.5; cursor:not-allowed; }
+.practice-feedback { margin-top:15px; padding:14px; border:1px solid rgba(145,172,214,.16); border-radius:10px; color:#c7d5e8; font-size:12px; line-height:1.7; }
+.practice-feedback.success { border-color:rgba(65,205,153,.4); color:#8fe0bd; }
+.practice-feedback.error { border-color:rgba(245,178,95,.4); color:#f2c58b; }
+.practice-code-note { margin-top:12px; color:#8495ad; font-size:11px; line-height:1.7; }
+@media(max-width:820px){.practice-workspace{grid-template-columns:1fr}.practice-container{width:calc(100% - 36px)}}
