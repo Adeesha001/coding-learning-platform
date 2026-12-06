@@ -1,4 +1,5 @@
 import type { Language } from "@/app/i18n/translations";
+import { courses } from "./course-data";
 
 export type LessonBlock = {
   heading: { en: string; si: string };
@@ -367,11 +368,97 @@ export function getLesson(courseSlug: string, lessonId: string): Lesson | undefi
   return lessons.find((lesson) => lesson.id === lessonId);
 }
 
+function buildCurriculumLessons(courseSlug: string): Lesson[] {
+  const course = courses.find((item) => item.slug === courseSlug);
+  if (!course || course.access !== "premium") return [];
+
+  return course.curriculum.en.map((topic, index) => {
+    const topicSi = course.curriculum.si[index] ?? topic;
+    const isSecurity = course.category === "security";
+    const isData = course.category === "data";
+    const isWeb = course.category === "web";
+    const isProgramming = course.category === "programming" || course.category === "frontend" || course.category === "backend" || course.category === "fullstack";
+    const isAi = course.category === "ai";
+    const example = isData
+      ? "SELECT name, created_at\\nFROM learners\\nWHERE active = TRUE\\nORDER BY name;"
+      : isWeb
+        ? "/* Keep structure, presentation and behavior understandable */\\n.card {\\n  padding: 1rem;\\n  border-radius: 0.75rem;\\n}"
+        : isProgramming
+          ? "function describeTopic(value) {\\n  if (value == null) return \"No value supplied\";\\n  return String(value);\\n}\\n\\nconsole.log(describeTopic(\"learning\"));"
+          : isAi
+            ? "const request = {\\n  task: \"summarize_public_text\",\\n  input: \"A short sample paragraph\"\\n};\\n\\n// Send requests from a protected server route.\\n// Keep API credentials on the server."
+            : isSecurity
+              ? "const securityReview = {\\n  assets: [\"accounts\", \"learning data\"],\\n  controls: [\"least privilege\", \"updates\", \"backups\"],\\n  reviewed: true\\n};"
+              : "1. Define the goal\\n2. Break it into smaller steps\\n3. Test one step at a time\\n4. Review the result";
+    const exampleTitle = isSecurity
+      ? { en: "Defensive example", si: "ආරක්ෂක උදාහරණය" }
+      : isData
+        ? { en: "Query example", si: "Query උදාහරණය" }
+        : { en: "Worked example", si: "උදාහරණයක්" };
+    return {
+      id: `lesson-${index + 1}`,
+      title: { en: topic, si: topicSi },
+      duration: "12 min",
+      blocks: [
+        {
+          heading: { en: `Understand ${topic}`, si: `${topicSi} තේරුම් ගනිමු` },
+          paragraphs: {
+            en: [
+              `${topic} is one part of the ${course.title.en} learning path. Start by identifying the problem this topic helps solve, the key terms involved and how it connects to the lessons before and after it.`,
+              `A reliable workflow is to define the goal, follow the relevant standard or documentation, make one small change at a time and check the result. Keep notes about assumptions, errors and decisions so the work can be reviewed and improved.`
+            ],
+            si: [
+              `${topicSi} යනු ${course.title.si} ඉගෙනුම් මාර්ගයේ එක් කොටසකි. මෙම මාතෘකාව විසඳීමට උපකාරී වන ගැටලුව, අදාළ මූලික වචන සහ පෙර හා පසු පාඩම් සමඟ ඇති සම්බන්ධය හඳුනාගන්න.`,
+              `විශ්වාසදායක ක්‍රමයක් වන්නේ ඉලක්කය පැහැදිලි කරගැනීම, අදාළ ප්‍රමිතීන් හෝ නිල ලේඛන අනුගමනය කිරීම, වරකට කුඩා වෙනසක් කිරීම සහ ප්‍රතිඵලය පරීක්ෂා කිරීමයි. ඔබ ගත් තීරණ සහ දෝෂ සටහන් කර තබන්න.`
+            ]
+          }
+        },
+        {
+          heading: exampleTitle,
+          paragraphs: {
+            en: [
+              isSecurity
+                ? "This example is limited to defensive planning and responsible protection of systems you are authorized to manage."
+                : isAi
+                  ? "This example uses placeholder public text. Never place private user data or secret API credentials in browser code."
+                  : "Read the example from top to bottom. Identify the input, the operation being performed and the result you expect before adapting it to a small practice task.",
+            ],
+            si: [
+              isSecurity
+                ? "මෙම උදාහරණය ඔබට අවසර ඇති පද්ධති ආරක්ෂා කිරීම සහ ආරක්ෂක සැලසුම් කිරීම සඳහා පමණක් සීමා වේ."
+                : isAi
+                  ? "මෙම උදාහරණය Placeholder Public Text භාවිත කරයි. පෞද්ගලික දත්ත හෝ රහස් API Credentials Browser Code තුළ තබන්න එපා."
+                  : "උදාහරණය ඉහළ සිට පහළට කියවන්න. කුඩා පුහුණු කාර්යයකට වෙනස් කිරීමට පෙර Input, සිදුකරන ක්‍රියාව සහ අපේක්ෂිත ප්‍රතිඵලය හඳුනාගන්න."
+            ]
+          },
+          code: example
+        },
+        {
+          heading: { en: "Practice and review", si: "පුහුණුව සහ නැවත සලකා බැලීම" },
+          paragraphs: {
+            en: [
+              `Write a short explanation of ${topic} in your own words. Create a small example related to the course, test it using a safe local or practice environment and record what you learned.`,
+              "Before moving on, check that you can explain the purpose of the topic, recognize its main parts and describe one common mistake to avoid."
+            ],
+            si: [
+              `${topicSi} ගැන ඔබේම වචනවලින් කෙටි පැහැදිලි කිරීමක් ලියන්න. පාඨමාලාවට අදාළ කුඩා උදාහරණයක් සාදා ආරක්ෂිත පුහුණු පරිසරයක පරීක්ෂා කර ඉගෙනගත් දේ සටහන් කරන්න.`,
+              "ඊළඟ පාඩමට යාමට පෙර මෙම මාතෘකාවේ අරමුණ, ප්‍රධාන කොටස් සහ වළක්වාගත යුතු පොදු වැරැද්දක් පැහැදිලි කළ හැකිදැයි බලන්න."
+            ]
+          }
+        }
+      ],
+      nextStep: index < course.curriculum.en.length - 1
+        ? { en: `Continue to the next topic: ${course.curriculum.en[index + 1]}.`, si: `ඊළඟ මාතෘකාව වන ${course.curriculum.si[index + 1] ?? course.curriculum.en[index + 1]} වෙත යන්න.` }
+        : { en: `You have reached the end of the ${course.title.en} curriculum. Review your notes and complete the course assessment when it is available.`, si: `${course.title.si} පාඨමාලාවේ අවසානයට පැමිණ ඇත. සටහන් නැවත බලා පාඨමාලා ඇගයීම ලබාගත හැකි විට එය සම්පූර්ණ කරන්න.` }
+    };
+  });
+}
+
 export function getCourseLessons(courseSlug: string): Lesson[] {
   if (courseSlug === "html") return htmlLessons;
   if (courseSlug === "css") return cssLessons;
   if (courseSlug === "computer-coding-fundamentals") return fundamentalsLessons;
-  return [];
+  return buildCurriculumLessons(courseSlug);
 }
 
 export function lessonText<T extends { en: string; si: string }>(value: T, language: Language) {
