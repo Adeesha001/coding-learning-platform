@@ -87,12 +87,12 @@ export default function HomePage() {
             <Link className="nav-link" href="/practice">
               {t.nav.practice}
             </Link>
-            <a className="nav-link" href="#features">
+            <Link className="nav-link" href="/ai-tutor">
               {t.nav.aiTutor}
-            </a>
-            <a className="nav-link" href="#premium">
+            </Link>
+            <Link className="nav-link" href="/premium">
               {t.nav.premium}
-            </a>
+            </Link>
             <Link className="nav-link" href="/dashboard">
               {t.nav.dashboard}
             </Link>
@@ -126,12 +126,12 @@ export default function HomePage() {
           <Link className="nav-link" href="/practice">
             {t.nav.practice}
           </Link>
-          <a className="nav-link" href="#features">
+          <Link className="nav-link" href="/ai-tutor">
             {t.nav.aiTutor}
-          </a>
-          <a className="nav-link" href="#premium">
+          </Link>
+          <Link className="nav-link" href="/premium">
             {t.nav.premium}
-          </a>
+          </Link>
           <Link className="nav-link" href="/dashboard">
             {t.nav.dashboard}
           </Link>
@@ -357,7 +357,7 @@ export default function HomePage() {
                   </li>
                 ))}
               </ul>
-              <a className="button button-primary" href="#premium-cta">
+              <a className="button button-primary" href="/premium">
                 {t.premiumCta}
                 <Icon name="arrow" />
               </a>
