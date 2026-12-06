@@ -49,13 +49,13 @@ function CourseDetailContent() {
 
       <section className="academy-container academy-detail-content">
         <div className="academy-detail-main">
-          {course.slug === "html" && !premium && (
+          {course.slug === "computer-coding-fundamentals" && free && (
             <section className="academy-detail-panel lesson-start-panel">
               <p className="academy-eyebrow">{si ? "ආරම්භ කරන්න" : "START LEARNING"}</p>
               <h2>{si ? "ඔබේ පළමු පාඩමට යන්න" : "Ready for your first lesson?"}</h2>
-              <p className="academy-detail-copy">{si ? "HTML පෙරදසුනේ පාඩම් තුනම කියවා ඔබේ ප්‍රගතිය සුරකින්න." : "Read all three HTML preview lessons and save your learning progress."}</p>
+              <p className="academy-detail-copy">{si ? "Fundamentals පාඨමාලාවේ සියලු පාඩම් කියවා ඔබේ ප්‍රගතිය සුරකින්න." : "Complete all four Fundamentals lessons and save your learning progress."}</p>
               <Link href={`/academy/${course.slug}/learn/lesson-1`} className="academy-primary-button">{si ? "පළමු පාඩම ආරම්භ කරන්න" : "Start first lesson"} →</Link>
-              <Link href={`/academy/${course.slug}/quiz`} className="academy-secondary-link">{si ? "පාඩම් අවසානයේ Quiz එක කරන්න" : "Take the preview quiz"} →</Link>
+              <Link href={`/academy/${course.slug}/quiz`} className="academy-secondary-link">{si ? "පාඩම් අවසානයේ Quiz එක කරන්න" : "Take the course quiz"} →</Link>
             </section>
           )}
           <section className="academy-detail-panel">
@@ -63,7 +63,7 @@ function CourseDetailContent() {
             <h2>{si ? "ඔබ ඉගෙනගන්නා දේ" : "What you’ll explore"}</h2>
             <p className="academy-detail-copy">{free ? (si ? "මෙම නොමිලේ පාඨමාලාවේ සම්පූර්ණ විෂය අන්තර්ගතය මෙහි දැක්වේ." : "This is the complete curriculum for the free course.") : (si ? "මෙම පෙරදසුන් කොටස් මඟින් පාඨමාලාවේ ඉගැන්වීම් රටාව සහ අන්තර්ගතය හඳුනාගත හැකිය." : "Use these sample topics to understand the course structure and teaching approach.")}</p>
             <ul className="academy-topic-list">
-              {course.preview[language].map((topic) => <li key={topic}><span>✓</span>{topic}</li>)}
+              {(free ? course.curriculum[language] : course.preview[language]).map((topic) => <li key={topic}><span>✓</span>{topic}</li>)}
             </ul>
           </section>
           <section className="academy-detail-panel">
@@ -87,7 +87,7 @@ function CourseDetailContent() {
           </ul>
           <Link href="/#premium" className="academy-primary-button">{si ? "Premium ගැන දැනගන්න" : "Explore Premium"} →</Link>
           <Link href="/academy" className="academy-secondary-link">{si ? "වෙනත් පාඨමාලා බලන්න" : "Browse other courses"}</Link>
-        </aside> : <aside className="academy-enrol-card"><span className="academy-access preview">{si ? "නොමිලේ" : "FREE"}</span><h2>{si ? "සම්පූර්ණ පාඨමාලාව නොමිලේ" : "The complete course is free"}</h2><p>{si ? "Computer & Coding Fundamentals හි සම්පූර්ණ අන්තර්ගතය නොමිලේ ලබාදීමට නියමිතයි." : "The complete Computer & Coding Fundamentals course is intended to be free."}</p><Link href="/academy" className="academy-primary-button">{si ? "පාඨමාලා බලන්න" : "Browse courses"} →</Link></aside>}
+        </aside> : <aside className="academy-enrol-card"><span className="academy-access preview">{si ? "නොමිලේ" : "FREE"}</span><h2>{si ? "සම්පූර්ණ පාඨමාලාව නොමිලේ" : "The complete course is free"}</h2><p>{si ? "Computer & Coding Fundamentals හි සම්පූර්ණ අන්තර්ගතය නොමිලේ ලබාගත හැකියි." : "The complete Computer & Coding Fundamentals course is free."}</p><Link href="/academy" className="academy-primary-button">{si ? "පාඨමාලා බලන්න" : "Browse courses"} →</Link></aside>}
       </section>
     </main>
   );
