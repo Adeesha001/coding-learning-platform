@@ -460,6 +460,36 @@ const authoredCourseDetails: Record<string, Array<{ en: string[]; si: string[] }
   ]
 };
 
+const authoredCourseExamples: Record<string, string[]> = {
+  "python-basics": [
+    "learner_name = \"Nimal\"\ncompleted_lessons = 2\ncompleted_lessons += 1\nprint(type(learner_name).__name__, completed_lessons)",
+    "price = 1200.0\nquantity = 2\ntotal = price * quantity\nprint(f\"Total: {total:.2f}\")\nprint(7 // 2, 7 % 2, 2 ** 3)",
+    "marks = 72\nif marks >= 75:\n    print(\"Distinction\")\nelif marks >= 50:\n    print(\"Pass\")\nelse:\n    print(\"Try again\")\n\nfor number in range(1, 4):\n    print(number)",
+    "def calculate_total(price, quantity):\n    return price * quantity\n\nif __name__ == \"__main__\":\n    print(calculate_total(1200, 3))",
+    "scores = [72, 85, 64]\npassed = [score for score in scores if score >= 50]\nlearner = {\"name\": \"Nimal\", \"scores\": scores}\nprint(passed, learner[\"name\"])",
+    "from pathlib import Path\npath = Path(\"notes.txt\")\npath.write_text(\"Python practice\\n\", encoding=\"utf-8\")\ntext = path.read_text(encoding=\"utf-8\")\nprint(text)",
+    "class Learner:\n    def __init__(self, name):\n        self.name = name\n\n    def introduce(self):\n        return f\"I am {self.name}\"\n\nprint(Learner(\"Nimal\").introduce())",
+    "def average(values):\n    if not values:\n        raise ValueError(\"At least one score is required\")\n    return sum(values) / len(values)\n\nprint(average([70, 80, 90]))"
+  ],
+  "sql-basics": [
+    "CREATE TABLE learners (\n  learner_id INTEGER PRIMARY KEY,\n  name TEXT NOT NULL,\n  active BOOLEAN NOT NULL DEFAULT TRUE\n);",
+    "SELECT name, active\nFROM learners\nWHERE active = TRUE AND name LIKE 'A%'\nORDER BY name;",
+    "SELECT active, COUNT(*) AS learner_count\nFROM learners\nGROUP BY active\nHAVING COUNT(*) >= 2\nORDER BY learner_count DESC;",
+    "SELECT learners.name, courses.title\nFROM learners\nINNER JOIN enrolments ON enrolments.learner_id = learners.learner_id\nINNER JOIN courses ON courses.course_id = enrolments.course_id;",
+    "INSERT INTO learners (learner_id, name) VALUES (1, 'Nimal');\nUPDATE learners SET active = FALSE WHERE learner_id = 1;\n-- Review the WHERE clause before DELETE or UPDATE.",
+    "CREATE TABLE enrolments (\n  learner_id INTEGER NOT NULL,\n  course_id INTEGER NOT NULL,\n  enrolled_at DATE NOT NULL,\n  PRIMARY KEY (learner_id, course_id),\n  FOREIGN KEY (learner_id) REFERENCES learners(learner_id)\n);\nCREATE INDEX idx_enrolments_date ON enrolments(enrolled_at);",
+    "SELECT courses.title, COUNT(enrolments.learner_id) AS learners\nFROM courses\nLEFT JOIN enrolments ON enrolments.course_id = courses.course_id\nGROUP BY courses.course_id, courses.title\nORDER BY learners DESC;"
+  ],
+  "git-github": [
+    "git init\ngit status\ngit add README.md\ngit diff --staged\ngit commit -m \"Add project overview\"",
+    "git switch -c feature/course-outline\n# make a focused change\ngit add .\ngit commit -m \"Add course outline\"\ngit switch main\ngit merge feature/course-outline",
+    "git remote -v\ngit remote add origin https://github.com/OWNER/REPOSITORY.git\ngit fetch origin\ngit push -u origin feature/course-outline",
+    "git switch -c feature/update-readme\n# edit README.md, then commit\ngit push -u origin feature/update-readme\n# Open a pull request on GitHub for review",
+    "git status\n# Open the conflicted file and choose the intended combined content\ngit add README.md\ngit diff --staged\ngit commit",
+    "git switch -c feature/new-page\ngit add .\ngit commit -m \"Build new page\"\ngit push -u origin feature/new-page\n# Review checks and feedback before merging"
+  ]
+};
+
 function buildCurriculumLessons(courseSlug: string): Lesson[] {
   const course = courses.find((item) => item.slug === courseSlug);
   if (!course || course.access !== "premium") return [];
@@ -486,7 +516,7 @@ function buildCurriculumLessons(courseSlug: string): Lesson[] {
       : authoredCourseDetails[courseSlug]?.[index] ?? null;
     const example = courseSlug === "javascript-basics"
       ? javascriptExamples[index]
-      : isData
+      : authoredCourseExamples[courseSlug]?.[index] ?? (isData
         ? "SELECT name, created_at\\nFROM learners\\nWHERE active = TRUE\\nORDER BY name;"
         : isWeb
           ? "/* Keep structure, presentation and behavior understandable */\\n.card {\\n  padding: 1rem;\\n  border-radius: 0.75rem;\\n}"
@@ -496,7 +526,7 @@ function buildCurriculumLessons(courseSlug: string): Lesson[] {
               ? "const request = {\\n  task: \"summarize_public_text\",\\n  input: \"A short sample paragraph\"\\n};\\n\\n// Send requests from a protected server route.\\n// Keep API credentials on the server."
               : isSecurity
                 ? "const securityReview = {\\n  assets: [\"accounts\", \"learning data\"],\\n  controls: [\"least privilege\", \"updates\", \"backups\"],\\n  reviewed: true\\n};"
-                : "1. Define the goal\\n2. Break it into smaller steps\\n3. Test one step at a time\\n4. Review the result";
+                : "1. Define the goal\\n2. Break it into smaller steps\\n3. Test one step at a time\\n4. Review the result");
     const exampleTitle = isSecurity
       ? { en: "Defensive example", si: "ආරක්ෂක උදාහරණය" }
       : isData
