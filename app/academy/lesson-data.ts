@@ -490,6 +490,190 @@ const authoredCourseExamples: Record<string, string[]> = {
   ]
 };
 
+
+const expandedCourseNotes: Record<string, { en: string[]; si: string[] }> = {
+  "advanced-javascript": {
+    en: [
+      "JavaScript execution context creates the environment in which code runs. Scope controls where identifiers can be accessed; lexical scope follows where functions and blocks are written. Distinguish global, function and block scope, and prefer const or let over var in modern code.",
+      "A closure is a function together with the lexical environment it retains. Closures are useful for private state, callbacks and function factories. Prototypes provide shared behavior through the prototype chain; class syntax is built on this model.",
+      "The value of this depends on how a function is called, not simply where it is defined. Arrow functions capture this from their surrounding scope, while methods and constructors have call-specific rules. Use bind, call and apply only when their behavior is clear.",
+      "ES modules expose explicit imports and exports, making dependencies easier to trace. Package managers, scripts, bundlers and linters support repeatable development. Keep dependencies purposeful and review package scripts before running unfamiliar packages.",
+      "Promises represent future completion or failure. async functions return promises, and await pauses within that function until a promise settles. Handle rejected operations, use Promise.all for independent work and avoid sequential waits when tasks do not depend on one another.",
+      "The event loop coordinates the call stack with task and microtask queues. Promise callbacks run as microtasks, while timers are scheduled tasks. Understanding this order helps explain asynchronous output and responsive interfaces.",
+      "Memory management reclaims objects that are no longer reachable, but retained references can keep data alive. Remove unnecessary event listeners, clear long-lived references and measure performance before optimizing.",
+      "Unit tests check small units in isolation; integration tests check how parts work together. Design modules with clear boundaries, inject dependencies where useful and test normal, boundary and failure cases.",
+      "A production project combines maintainable modules, asynchronous workflows, validation, tests and performance checks. Document setup, configuration and known limitations, and never commit secrets or generated build artifacts."
+    ],
+    si: [
+      "JavaScript Execution Context මඟින් Code ධාවනය වන පරිසරය සකසයි. Scope මඟින් Identifier එකකට ප්‍රවේශ විය හැකි ස්ථානය තීරණය කරයි. Global, Function සහ Block Scope වෙනස්කම් හඳුනාගෙන නවීන Code තුළ var වෙනුවට const හෝ let භාවිත කරන්න.",
+      "Closure එකක් යනු තම Lexical Environment එක රඳවාගන්නා Function එකකි. Private State, Callbacks සහ Function Factories සඳහා එය ප්‍රයෝජනවත් වේ. Prototype Chain මඟින් පොදු හැසිරීම් බෙදාගන්නා අතර class Syntax එක මෙම ආකෘතිය මත ගොඩනැගී ඇත.",
+      "this හි අගය තීරණය වන්නේ Function එක කැඳවන ආකාරය අනුවයි. Arrow Functions අවට Scope එකෙන් this ලබාගනී. Methods සහ Constructors සඳහා වෙනස් නීති ඇත. bind, call සහ apply භාවිත කරන්නේ ඒවායේ හැසිරීම පැහැදිලි විට පමණි.",
+      "ES Modules මඟින් පැහැදිලි Imports සහ Exports ලබාදී Dependencies හඳුනාගැනීම පහසු කරයි. Package Managers, Scripts, Bundlers සහ Linters නැවත නැවත භාවිත කළ හැකි Development ක්‍රමයකට උපකාරී වේ. නොදන්නා Packages ධාවනය කිරීමට පෙර Scripts පරීක්ෂා කරන්න.",
+      "Promise එකක් අනාගතයේ සම්පූර්ණ වන හෝ අසාර්ථක වන ක්‍රියාවක් නිරූපණය කරයි. async Function එකක් Promise එකක් ලබාදෙන අතර await මඟින් එය සම්පූර්ණ වන තුරු එම Function එකේ ක්‍රියාකාරිත්වය නවතී. Rejections හසුරුවන්න; ස්වාධීන වැඩ සඳහා Promise.all සලකා බලන්න.",
+      "Event Loop එක Call Stack එක Task සහ Microtask Queues සමඟ සම්බන්ධ කරයි. Promise Callbacks Microtasks වන අතර Timers Tasks ලෙස සැලසුම් වේ. මෙම අනුපිළිවෙළ තේරුම් ගැනීමෙන් Async Output පැහැදිලි කළ හැකියි.",
+      "Memory Management මඟින් තවදුරටත් ප්‍රවේශ විය නොහැකි Objects ඉවත් කරයි. නමුත් ඉතිරි References නිසා දත්ත රැඳී සිටිය හැකියි. අනවශ්‍ය Event Listeners ඉවත් කර Performance මැනීමෙන් පසු පමණක් Optimization කරන්න.",
+      "Unit Tests කුඩා කොටස් තනිව පරීක්ෂා කරන අතර Integration Tests කොටස් එකට ක්‍රියා කරන ආකාරය පරීක්ෂා කරයි. පැහැදිලි Module සීමා සකසා සාමාන්‍ය, සීමා සහ දෝෂ අවස්ථා පරීක්ෂා කරන්න.",
+      "Production Project එකකට නඩත්තු කළ හැකි Modules, Async Workflows, Validation, Tests සහ Performance Checks අවශ්‍ය වේ. Setup, Configuration සහ සීමාවන් ලේඛනගත කර Secrets Commit කිරීමෙන් වළකින්න."
+    ]
+  },
+  "react": {
+    en: [
+      "JSX lets a component describe UI with JavaScript expressions and markup-like syntax. Components should be small, named clearly and return a consistent UI tree. Use fragments when a wrapper element is unnecessary.",
+      "Props pass read-only information from a parent to a child. State stores information that changes over time and causes a re-render when updated. Do not mutate state directly; create a new array or object when updating collections.",
+      "Event handlers respond to user actions. Controlled form fields take their value from React state, while labels and validation messages should be connected clearly to their inputs. Keep form submission predictable and accessible.",
+      "Hooks let function components use React features. useState manages local state; useEffect synchronizes with external systems and needs correct dependencies and cleanup. Do not call Hooks conditionally or inside loops.",
+      "Client-side routing maps URLs to views without a full page reload. Define routes clearly, handle unknown paths and use route parameters for resource identifiers. Protect private views with real server-verified authorization, not only hidden UI.",
+      "Fetch data in a way that represents loading, success and error states. Cancel or ignore stale requests when a view changes, validate response data and never assume a network request always succeeds.",
+      "Avoid unnecessary re-renders by keeping state close to where it is used and using memoization only after identifying a real bottleneck. Stable keys help React track list items correctly.",
+      "Component tests should verify visible behavior and user interactions rather than implementation details. Test loading, empty, success and error states, and include keyboard-accessible interaction checks.",
+      "A complete React project needs reusable components, routing, forms, API integration, error handling and tests. Keep configuration separate from source, document how to run the app and review accessibility on small screens."
+    ],
+    si: [
+      "JSX මඟින් JavaScript Expressions සහ Markup ආකාරයේ Syntax භාවිතයෙන් UI එකක් විස්තර කළ හැකියි. Components කුඩා, පැහැදිලි නම් සහිතව තබා අවශ්‍ය UI Tree එක ලබාදිය යුතුයි. Wrapper Element අවශ්‍ය නැති විට Fragment භාවිත කරන්න.",
+      "Props මඟින් Parent Component එකකින් Child එකකට වෙනස් නොකළ යුතු තොරතුරු ලබාදෙයි. State මඟින් කාලයත් සමඟ වෙනස් වන දත්ත තබාගනී. State සෘජුව වෙනස් නොකර Array හෝ Object එකක නව පිටපතක් සාදන්න.",
+      "Event Handlers පරිශීලක ක්‍රියාවලට ප්‍රතිචාර දක්වයි. Controlled Form Fields වල Value එක React State එකෙන් ලැබේ. Labels සහ Validation Messages Inputs සමඟ නිවැරදිව සම්බන්ධ කරන්න.",
+      "Hooks මඟින් Function Components වලට React Features භාවිත කළ හැකියි. useState Local State පාලනය කරයි. useEffect බාහිර පද්ධති සමඟ සම්බන්ධ වන අතර නිවැරදි Dependencies සහ Cleanup අවශ්‍ය වේ. Hooks කොන්දේසි හෝ Loops තුළ කැඳවන්න එපා.",
+      "Client-side Routing මඟින් සම්පූර්ණ Page Reload එකක් නැතිව URL අනුව Views පෙන්වයි. Routes පැහැදිලිව සකසා නොදන්නා Paths හසුරුවන්න. Private Views සඳහා UI සැඟවීම පමණක් නොව Server එකෙන් තහවුරු කරන Authorization අවශ්‍යයි.",
+      "දත්ත ලබාගැනීමේදී Loading, Success සහ Error States පෙන්වන්න. View එක වෙනස් වූ විට පැරණි Requests වල ප්‍රතිඵල නොසලකා හරින්න. Response Data පරීක්ෂා කර Network Request එකක් සැමවිටම සාර්ථක නොවන බව මතක තබාගන්න.",
+      "අනවශ්‍ය Re-renders අඩු කිරීමට State භාවිත වන ස්ථානයට ආසන්නව තබන්න. සැබෑ Performance ගැටලුවක් හඳුනාගත් පසු පමණක් Memoization භාවිත කරන්න. Lists සඳහා Stable Keys යොදන්න.",
+      "Component Tests මඟින් අභ්‍යන්තර Implementation වෙනුවට පරිශීලකයාට පෙනෙන හැසිරීම් පරීක්ෂා කළ යුතුයි. Loading, Empty, Success සහ Error අවස්ථා මෙන්ම Keyboard භාවිතයත් පරීක්ෂා කරන්න.",
+      "සම්පූර්ණ React Project එකකට නැවත භාවිත කළ හැකි Components, Routing, Forms, API Integration, Error Handling සහ Tests අවශ්‍ය වේ. App එක ධාවනය කරන ආකාරය ලේඛනගත කර කුඩා තිරවල Accessibility පරීක්ෂා කරන්න."
+    ]
+  },
+  "node-backend": {
+    en: [
+      "Node.js runs JavaScript outside the browser using an event-driven runtime. It is suited to I/O-heavy services, but CPU-heavy work can block the event loop. Keep runtime and package versions consistent across environments.",
+      "HTTP requests contain a method, path, headers and sometimes a body. REST APIs model resources with predictable URLs and methods such as GET, POST, PATCH and DELETE. Return suitable status codes and avoid exposing internal error details.",
+      "Routes connect request paths to handlers; middleware can validate, log or transform requests before they reach a handler. Order middleware deliberately and pass errors to a centralized error handler.",
+      "A database layer should separate queries from route handlers. Use parameterized queries or a safe data-access library, validate inputs and define clear transaction boundaries for related changes.",
+      "Authentication establishes who a user is; authorization decides what that user may do. Store passwords using a suitable password-hashing function, use secure session handling and verify permissions on the server for every protected operation.",
+      "Validate request bodies, query parameters and identifiers at the server boundary. Apply rate limits where appropriate, restrict cross-origin access intentionally and keep secrets in environment configuration rather than source control.",
+      "Automated tests should cover route success, invalid input, missing resources and permission failures. Deployment needs environment configuration, health checks, logs and a rollback approach.",
+      "A backend project combines routes, validation, data access, authentication boundaries, tests and documentation. Start with a small API contract and verify it with sample requests before connecting a user interface."
+    ],
+    si: [
+      "Node.js මඟින් Browser එකෙන් පිටත Event-driven Runtime එකක් භාවිතයෙන් JavaScript ධාවනය කරයි. I/O වැඩ වැඩි Services සඳහා එය සුදුසු නමුත් CPU වැඩ වැඩි කාර්යයන් Event Loop එක අවහිර කළ හැකියි. Environments අතර Runtime සහ Package Versions එකම ලෙස තබන්න.",
+      "HTTP Request එකකට Method, Path, Headers සහ සමහර විට Body එකක් ඇත. REST APIs මඟින් Resources සඳහා පැහැදිලි URLs සහ GET, POST, PATCH, DELETE වැනි Methods භාවිත කරයි. සුදුසු Status Codes ලබාදී අභ්‍යන්තර Error විස්තර හෙළි නොකරන්න.",
+      "Routes මඟින් Request Paths Handlers සමඟ සම්බන්ධ කරයි. Middleware මඟින් Handler එකට පෙර Validation, Logging හෝ වෙනස්කම් කළ හැකියි. Middleware අනුපිළිවෙළ සැලසුම් කර Errors මධ්‍යගතව හසුරුවන්න.",
+      "Database Layer එක Route Handlers වලින් Queries වෙන් කළ යුතුයි. Parameterized Queries හෝ ආරක්ෂිත Data-access Library භාවිත කර Inputs පරීක්ෂා කරන්න. එකිනෙකට සම්බන්ධ වෙනස්කම් සඳහා Transactions යොදන්න.",
+      "Authentication මඟින් පරිශීලකයා කවුදැයි තහවුරු කරන අතර Authorization මඟින් ඔහුට කළ හැක්කේ කුමක්දැයි තීරණය කරයි. Passwords සුදුසු Hashing ක්‍රමයකින් ගබඩා කර Protected Operations සඳහා Server-side Permissions පරීක්ෂා කරන්න.",
+      "Request Bodies, Query Parameters සහ Identifiers Server සීමාවේදී Validate කරන්න. අවශ්‍ය තැන්වල Rate Limits යොදා Cross-origin Access සීමා පැහැදිලිව සකසන්න. Secrets Source Code වෙනුවට Environment Configuration තුළ තබන්න.",
+      "Automated Tests මඟින් සාර්ථක Requests, වැරදි Inputs, නොමැති Resources සහ Permission Failures පරීක්ෂා කරන්න. Deployment සඳහා Environment Configuration, Health Checks, Logs සහ Rollback ක්‍රමයක් අවශ්‍ය වේ.",
+      "Backend Project එකකට Routes, Validation, Data Access, Authentication සීමා, Tests සහ Documentation අවශ්‍ය වේ. කුඩා API Contract එකකින් ආරම්භ කර UI එක සම්බන්ධ කිරීමට පෙර Sample Requests පරීක්ෂා කරන්න."
+    ]
+  },
+  "full-stack": {
+    en: [
+      "A full-stack application has a browser-facing frontend, a server-side backend and persistent data storage. Define the responsibility of each layer and the contract used for communication before implementation.",
+      "Organize a React application around features and reusable components. Keep view state separate from server data, handle navigation deliberately and make forms accessible and resilient to invalid input.",
+      "Design API endpoints around resources and document request and response shapes. The server must validate all incoming data and return consistent status codes; frontend validation improves usability but is not a security boundary.",
+      "Relational database design uses tables, keys and constraints to protect data consistency. Model relationships explicitly, add indexes for measured query needs and use migrations to track schema changes.",
+      "Authentication identifies a signed-in user; authorization checks access to each resource and action. Enforce ownership and roles on the server, protect sessions and avoid storing sensitive tokens in unsafe browser storage.",
+      "Test components, API routes and database behavior at appropriate levels. Include integration tests for important user journeys and verify both expected success and failure responses.",
+      "Deployment includes building the frontend, configuring the backend, applying database migrations and setting environment secrets. Monitor errors and availability, back up data and prepare a tested rollback procedure.",
+      "A capstone app should solve one clearly defined problem from user interface to database. Deliver a working vertical slice, document architecture and setup, test key journeys and list remaining limitations honestly."
+    ],
+    si: [
+      "Full-stack යෙදුමක Browser එකේ ක්‍රියා කරන Frontend, Server-side Backend සහ දත්ත ගබඩා කරන Database ඇත. Code ලිවීමට පෙර එක් එක් Layer එකේ වගකීම සහ ඒවා සන්නිවේදනය කරන Contract එක තීරණය කරන්න.",
+      "React Application එක Features සහ නැවත භාවිත කළ හැකි Components අනුව සංවිධානය කරන්න. View State සහ Server Data වෙන් කර Navigation සැලසුම් කර වැරදි Inputs හසුරුවන Accessible Forms සාදන්න.",
+      "API Endpoints Resources අනුව සැලසුම් කර Request සහ Response ආකෘති ලේඛනගත කරන්න. ලැබෙන සියලු දත්ත Server එකෙන් Validate කළ යුතුයි. Frontend Validation භාවිතයට පහසුකමක් මිස ආරක්ෂක සීමාවක් නොවේ.",
+      "Relational Database Design මඟින් Tables, Keys සහ Constraints භාවිතයෙන් දත්ත නිවැරදිභාවය රැකගනී. Relationships පැහැදිලිව සකසා අවශ්‍ය Indexes යොදා Schema වෙනස්කම් Migrations මඟින් පාලනය කරන්න.",
+      "Authentication මඟින් පරිශීලකයා හඳුනාගන්නා අතර Authorization මඟින් එක් එක් Resource සහ ක්‍රියාවට ප්‍රවේශය තීරණය කරයි. Ownership සහ Roles Server එකෙන් පරීක්ෂා කර Sessions ආරක්ෂා කරන්න.",
+      "Components, API Routes සහ Database හැසිරීම් සුදුසු මට්ටම්වල පරීක්ෂා කරන්න. වැදගත් User Journeys සඳහා Integration Tests එක් කර සාර්ථක සහ අසාර්ථක ප්‍රතිචාර දෙකම තහවුරු කරන්න.",
+      "Deployment සඳහා Frontend Build කිරීම, Backend Configuration, Database Migrations සහ Environment Secrets අවශ්‍ය වේ. Errors සහ Availability නිරීක්ෂණය කර Data Backups සහ පරීක්ෂා කළ Rollback ක්‍රමයක් සකසන්න.",
+      "Capstone App එකක් User Interface සිට Database දක්වා පැහැදිලි ගැටලුවක් විසඳිය යුතුයි. ක්‍රියාකරන සම්පූර්ණ කුඩා කොටසක් ලබාදී Architecture සහ Setup ලේඛනගත කර ප්‍රධාන User Journeys පරීක්ෂා කරන්න."
+    ]
+  },
+  "ai-app-development": {
+    en: [
+      "AI models learn statistical patterns from data and produce outputs from inputs. Understand the model's intended task, limitations and evaluation context; a fluent answer is not proof that it is correct.",
+      "A prompt defines the task, context, constraints and desired output. Give only the information needed, specify a useful format and test prompts against varied examples rather than relying on one successful result.",
+      "Model APIs are external services called through authenticated requests. Handle latency, quotas, timeouts and provider errors, and validate returned data before using it in application logic.",
+      "API credentials must stay on a protected server. Store keys in environment secrets, restrict their permissions, rotate exposed keys and never embed them in frontend bundles, public repositories or client-side examples.",
+      "Structured outputs can make model responses easier to process, but they still require schema validation. Treat generated text as untrusted input and use allow-listed actions rather than executing arbitrary model output.",
+      "Evaluate AI features with representative test cases and clear success criteria. Track accuracy, consistency, latency and cost, and include human review for decisions with meaningful consequences.",
+      "Minimize personal data sent to a model, explain data use and retention, and provide safe fallbacks. Consider bias, hallucinations, prompt injection and misuse; do not let model output bypass application permissions.",
+      "An AI application project should solve a bounded task with clear user consent, server-side API handling, validation, evaluation and an ordinary non-AI fallback. Document limitations and avoid presenting generated output as guaranteed fact."
+    ],
+    si: [
+      "AI Models දත්තවල සංඛ්‍යානමය රටා ඉගෙනගෙන Inputs අනුව Outputs ලබාදෙයි. Model එකේ අරමුණ, සීමාවන් සහ ඇගයීමේ පසුබිම තේරුම් ගන්න. හොඳින් ලියූ පිළිතුරක් නිවැරදි බවට සාක්ෂියක් නොවේ.",
+      "Prompt එකක Task, Context, සීමා සහ අවශ්‍ය Output එක පැහැදිලි කළ යුතුයි. අවශ්‍ය තොරතුරු පමණක් ලබාදී ප්‍රයෝජනවත් Format එකක් සඳහන් කරන්න. එක් සාර්ථක උදාහරණයකට පමණක් විශ්වාස නොකර විවිධ Inputs පරීක්ෂා කරන්න.",
+      "Model APIs යනු Authenticated Requests මඟින් කැඳවන බාහිර Services වේ. ප්‍රමාදය, Quotas, Timeouts සහ Provider Errors හසුරුවා ලැබෙන දත්ත Application Logic එකට භාවිත කිරීමට පෙර Validate කරන්න.",
+      "API Credentials ආරක්ෂිත Server එකක පමණක් තබන්න. Keys Environment Secrets තුළ ගබඩා කර Permissions සීමා කරන්න. Frontend Bundles, Public Repositories හෝ Client-side Examples තුළ ඒවා ඇතුළත් නොකරන්න.",
+      "Structured Outputs මඟින් Model Responses සැකසීම පහසු වුවත් Schema Validation තවමත් අවශ්‍ය වේ. Generated Text Untrusted Input ලෙස සලකා අත්තනෝමතික Output ධාවනය කිරීම වෙනුවට Allow-listed Actions භාවිත කරන්න.",
+      "AI Features නියෝජනය කරන Test Cases සහ පැහැදිලි Success Criteria මඟින් ඇගයීමට ලක් කරන්න. Accuracy, Consistency, Latency සහ Cost නිරීක්ෂණය කර වැදගත් තීරණ සඳහා Human Review එක් කරන්න.",
+      "Model එකකට යවන පෞද්ගලික දත්ත අවම කර Data භාවිතය පැහැදිලි කරන්න. Bias, Hallucinations, Prompt Injection සහ වැරදි භාවිතය සලකා බලන්න. Model Output මඟින් Application Permissions මඟහැරීමට ඉඩ නොදෙන්න.",
+      "AI App Project එකක් පැහැදිලි සීමාවක් ඇති කාර්යයක් විසඳිය යුතු අතර User Consent, Server-side API Handling, Validation, Evaluation සහ සාමාන්‍ය Fallback එකක් තිබිය යුතුයි. සීමාවන් ලේඛනගත කර Generated Output සහතික කළ සත්‍යයක් ලෙස නොපෙන්වන්න."
+    ]
+  },
+  "app-development": {
+    en: [
+      "Choose a mobile development path based on target platforms, team skills and product needs. Native and cross-platform approaches have different tooling and trade-offs; select one deliberately and keep the development environment reproducible.",
+      "A mobile UI should make the main task easy to discover and operate on small screens. Use a consistent navigation model, clear feedback and platform conventions while supporting different screen sizes and orientations.",
+      "State represents the current condition of the app, while persistent data survives restarts. Keep transient UI state separate from stored records and define how loading, empty and error states appear.",
+      "Use HTTPS APIs for remote data and validate responses before displaying them. Store only necessary information locally, protect sensitive values with platform-supported secure storage and handle offline or interrupted connections gracefully.",
+      "Request device permissions only when a feature needs them and explain why. Handle denial and unavailable hardware without breaking the rest of the app; collect the minimum data required for the feature.",
+      "Test on different screen sizes and supported operating-system versions. Check touch targets, text scaling, screen-reader labels, network failures and battery or performance impact.",
+      "Release preparation includes app identity, versioning, signing, privacy disclosures, store assets and review requirements. Keep signing credentials private and use a staged test release before a public launch.",
+      "A mobile project should deliver a focused workflow end to end: navigation, state, storage or API use, validation and tests. Document supported devices, setup steps and known limitations."
+    ],
+    si: [
+      "Target Platforms, කණ්ඩායමේ දක්ෂතා සහ Product අවශ්‍යතා අනුව Mobile Development මාර්ගය තෝරන්න. Native සහ Cross-platform ක්‍රමවල මෙවලම් හා වාසි අවාසි වෙනස් වේ. එකක් හේතු සහිතව තෝරා Development Environment එක නැවත සකස් කළ හැකි ලෙස තබන්න.",
+      "Mobile UI එකක ප්‍රධාන කාර්යය කුඩා තිරයකින් පහසුවෙන් සොයා භාවිත කළ හැකි විය යුතුයි. පැහැදිලි Navigation, Feedback සහ Platform Conventions භාවිත කර විවිධ Screen Sizes සහ Orientations සඳහා සහාය දෙන්න.",
+      "State මඟින් App එකේ වත්මන් තත්ත්වය නිරූපණය කරන අතර Persistent Data Restart පසුත් පවතී. තාවකාලික UI State සහ ගබඩා කරන Records වෙන් කර Loading, Empty සහ Error States සැලසුම් කරන්න.",
+      "Remote Data සඳහා HTTPS APIs භාවිත කර පෙන්වීමට පෙර Responses Validate කරන්න. අවශ්‍ය දත්ත පමණක් Local ලෙස තබා Sensitive Values Platform Secure Storage තුළ ගබඩා කරන්න. Offline සහ Interrupted Connections හසුරුවන්න.",
+      "Feature එකකට අවශ්‍ය වූ විට පමණක් Device Permissions ඉල්ලන්න. එය අවශ්‍ය වන්නේ ඇයිදැයි පැහැදිලි කරන්න. Permission ප්‍රතික්ෂේප කළ විට හෝ Hardware නොමැති විට App එකේ අනෙක් කොටස් ක්‍රියා කළ යුතුයි.",
+      "විවිධ Screen Sizes සහ OS Versions මත පරීක්ෂා කරන්න. Touch Targets, Text Scaling, Screen-reader Labels, Network Failures සහ Battery/Performance බලපෑම සලකා බලන්න.",
+      "Release සූදානමට App Identity, Versioning, Signing, Privacy Disclosures, Store Assets සහ Review Requirements ඇතුළත් වේ. Signing Credentials රහසිගතව තබා Public Launch එකකට පෙර Staged Test Release එකක් කරන්න.",
+      "Mobile Project එකක Navigation, State, Storage හෝ API භාවිතය, Validation සහ Tests ඇතුළත් පැහැදිලි Workflow එකක් සම්පූර්ණ කළ යුතුයි. සහාය දක්වන Devices, Setup සහ සීමාවන් ලේඛනගත කරන්න."
+    ]
+  },
+  "game-development": {
+    en: [
+      "Game design begins with a player goal, rules, feedback and a repeatable challenge. Define the core loop and prototype the smallest playable version before adding content or visual polish.",
+      "Scenes organize levels and interface screens; assets include sprites, audio, fonts and animations. Use consistent naming and keep reusable assets organized so changes do not break unrelated scenes.",
+      "Read player input through the engine's input system and separate input decisions from movement logic. Use frame-rate-independent movement where appropriate and make controls responsive and accessible.",
+      "Physics systems simulate motion and detect collisions. Choose collision shapes that match gameplay needs, use layers or masks to control interactions and test edge cases such as corners and fast movement.",
+      "UI communicates score, status and choices; audio provides feedback and atmosphere. Keep sound levels comfortable, offer mute controls and ensure important information is not communicated through sound or color alone.",
+      "Game state includes progress, settings and player data. Save only the information needed, version save formats where they may change and handle missing or corrupted save data gracefully.",
+      "Profile performance on target devices before optimizing. Reduce unnecessary work, manage asset sizes and test scene transitions, input latency and memory use on lower-powered hardware.",
+      "A playable project should have a clear objective, start and end states, understandable controls, feedback and a tested build. Document the engine version, controls, assets and known issues."
+    ],
+    si: [
+      "Game Design එක Player Goal, Rules, Feedback සහ නැවත ක්‍රීඩා කළ හැකි Challenge එකකින් ආරම්භ වේ. ප්‍රධාන Game Loop එක නිර්වචනය කර Graphics හෝ වැඩි Content එක් කිරීමට පෙර කුඩා Playable Prototype එකක් සාදන්න.",
+      "Scenes මඟින් Levels සහ Interface Screens සංවිධානය කරයි. Assets අතර Sprites, Audio, Fonts සහ Animations ඇත. එකම Naming රටාවක් භාවිත කර නැවත භාවිත කළ හැකි Assets පිළිවෙළට තබන්න.",
+      "Engine Input System එකෙන් Player Input ලබාගෙන Input තීරණ Movement Logic එකෙන් වෙන් කරන්න. අවශ්‍ය විට Frame-rate-independent Movement භාවිත කර Controls ප්‍රතිචාරශීලී හා ප්‍රවේශ විය හැකි ලෙස සකසන්න.",
+      "Physics Systems මඟින් චලනය අනුකරණය කර Collisions හඳුනාගනී. Gameplay අවශ්‍යතාවට ගැළපෙන Collision Shapes තෝරා Layers හෝ Masks මඟින් Interactions පාලනය කරන්න. Corners සහ වේගවත් චලනය වැනි අවස්ථා පරීක්ෂා කරන්න.",
+      "UI මඟින් Score, Status සහ Choices පෙන්වන අතර Audio Feedback සහ Atmosphere ලබාදෙයි. Sound Levels පහසු ලෙස තබා Mute Controls ලබාදී වැදගත් තොරතුරු Sound හෝ Color එකකින් පමණක් නොපෙන්වන්න.",
+      "Game State එකට Progress, Settings සහ Player Data ඇතුළත් වේ. අවශ්‍ය දත්ත පමණක් Save කර Format වෙනස් විය හැකි විට Versioning භාවිත කරන්න. නොමැති හෝ හානි වූ Save Data හසුරුවන්න.",
+      "Optimization කිරීමට පෙර Target Devices මත Performance මැන බලන්න. අනවශ්‍ය වැඩ අඩු කර Asset Sizes පාලනය කරන්න. අඩු බලයක් ඇති Hardware මත Scene Transitions, Input Latency සහ Memory Use පරීක්ෂා කරන්න.",
+      "Playable Project එකකට පැහැදිලි අරමුණක්, Start සහ End States, තේරුම්ගත හැකි Controls, Feedback සහ පරීක්ෂා කළ Build එකක් තිබිය යුතුයි. Engine Version, Controls, Assets සහ දන්නා ගැටලු ලේඛනගත කරන්න."
+    ]
+  },
+  "cybersecurity": {
+    en: [
+      "Cybersecurity protects systems, networks and information. Confidentiality, integrity and availability form the CIA triad. Begin with assets, owners and business needs, and work only within systems and accounts you are authorized to protect.",
+      "A threat is a potential cause of harm; a vulnerability is a weakness; risk combines likelihood and impact. Maintain an asset inventory, prioritize realistic risks and select controls that reduce them proportionately.",
+      "Identity management establishes accounts and authentication; access control determines what each identity may do. Use unique accounts, multi-factor authentication where available, least privilege and timely removal of unused access.",
+      "Network and web security use layered controls such as encryption in transit, secure configuration, segmentation and careful input handling. Learn concepts in a lab or authorized environment and avoid testing systems without permission.",
+      "Secure development includes threat modelling, input validation, output encoding, dependency updates and secret management. Use parameterized database access and review changes before release.",
+      "Incident response follows preparation, detection, containment, recovery and lessons learned. Preserve relevant records, notify the responsible people and follow the organization's approved process rather than improvising.",
+      "Privacy requires collecting only necessary information, explaining its use, limiting access and following retention rules. Ethical security work requires consent, clear scope and responsible reporting of weaknesses.",
+      "A defensive project can assess a sample application using an asset list, risk register, access review, update plan, backup check and incident contact procedure. Record findings and prioritize practical improvements."
+    ],
+    si: [
+      "Cybersecurity මඟින් Systems, Networks සහ Information ආරක්ෂා කරයි. Confidentiality, Integrity සහ Availability යන CIA Triad මූලික වේ. ආරක්ෂා කළ යුතු Assets, Owners සහ අවශ්‍යතා හඳුනාගෙන ඔබට අවසර ඇති Systems තුළ පමණක් වැඩ කරන්න.",
+      "Threat එකක් යනු හානියක් ඇති කළ හැකි හේතුවකි. Vulnerability එකක් යනු දුර්වලතාවකි. Risk එක Likelihood සහ Impact එකට සලකා බලයි. Asset Inventory එකක් පවත්වාගෙන සැබෑ අවදානම් ප්‍රමුඛ කර සුදුසු Controls තෝරන්න.",
+      "Identity Management මඟින් Accounts සහ Authentication පාලනය කරයි. Access Control මඟින් එක් Identity එකකට කළ හැකි දේ තීරණය කරයි. වෙන වෙනම Accounts, හැකි විට Multi-factor Authentication සහ Least Privilege භාවිත කරන්න.",
+      "Network සහ Web Security සඳහා Encryption in Transit, Secure Configuration, Segmentation සහ Input Handling වැනි ස්ථර කිහිපයක් යොදාගනී. සංකල්ප Lab හෝ අවසර ඇති පරිසරයක ඉගෙනගෙන අවසර නොමැති Systems පරීක්ෂා නොකරන්න.",
+      "Secure Development සඳහා Threat Modelling, Input Validation, Output Encoding, Dependency Updates සහ Secret Management අවශ්‍ය වේ. Parameterized Database Access භාවිත කර Release කිරීමට පෙර වෙනස්කම් පරීක්ෂා කරන්න.",
+      "Incident Response සඳහා Preparation, Detection, Containment, Recovery සහ Lessons Learned අදියර ඇත. අදාළ Records සුරකින්න, වගකිවයුතු අයට දන්වා අනුමත ක්‍රියාවලිය අනුගමනය කරන්න.",
+      "Privacy සඳහා අවශ්‍ය දත්ත පමණක් එකතු කිරීම, භාවිතය පැහැදිලි කිරීම, ප්‍රවේශය සීමා කිරීම සහ Retention Rules අනුගමනය කිරීම අවශ්‍ය වේ. Ethical Security වැඩ සඳහා Consent, පැහැදිලි Scope සහ වගකීම් සහගත Reporting අවශ්‍යයි.",
+      "Defensive Project එකකදී Sample Application එකක් Asset List, Risk Register, Access Review, Update Plan, Backup Check සහ Incident Contact Procedure මඟින් ඇගයිය හැකියි. සොයාගත් කරුණු සටහන් කර ප්‍රායෝගික වැඩිදියුණු කිරීම් ප්‍රමුඛ කරන්න."
+    ]
+  }
+};
+
 function buildCurriculumLessons(courseSlug: string): Lesson[] {
   const course = courses.find((item) => item.slug === courseSlug);
   if (!course || course.access !== "premium") return [];
