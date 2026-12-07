@@ -491,6 +491,91 @@ const authoredCourseExamples: Record<string, string[]> = {
 };
 
 
+const authoredCourseExamples: Record<string, string[]> = {
+  "advanced-javascript": [
+    "function createUser(name) {\n  return { name, createdAt: Date.now() };\n}\nconsole.log(createUser(\"Asha\"));",
+    "function makeCounter() {\n  let count = 0;\n  return () => ++count;\n}\nconst next = makeCounter();\nconsole.log(next(), next());",
+    "const learner = { name: \"Asha\", greet() { return `Hello, ${this.name}`; } };\nconsole.log(learner.greet());",
+    "// Export from one module:\nexport function formatName(value) {\n  return value.trim().toUpperCase();\n}\n// Import in another module:\n// import { formatName } from \"./format.js\";",
+    "async function getProfile() {\n  const response = await fetch(\"/api/profile\");\n  if (!response.ok) throw new Error(\"Could not load profile\");\n  return response.json();\n}",
+    "console.log(\"A: synchronous\");\nsetTimeout(() => console.log(\"C: scheduled\"), 0);\nPromise.resolve().then(() => console.log(\"B: promise\"));\nconsole.log(\"D: synchronous\");",
+    "const records = Array.from({ length: 100 }, (_, id) => ({ id, active: id % 2 === 0 }));\nconst activeCount = records.filter((item) => item.active).length;\nconsole.log(activeCount);",
+    "export function average(values) {\n  if (values.length === 0) return 0;\n  return values.reduce((sum, value) => sum + value, 0) / values.length;\n}\n// Test boundary cases: [], [5], [2, 4, 6].",
+    "// Project structure idea:\n// src/domain/  - business rules\n// src/services/ - external integrations\n// src/ui/ - presentation\n// tests/ - automated checks"
+  ],
+  "react": [
+    "function Welcome() {\n  return <h1>Welcome to the Academy</h1>;\n}",
+    "function LearnerCard({ name, level }) {\n  return <article><h2>{name}</h2><p>{level}</p></article>;\n}",
+    "import { useState } from \"react\";\nfunction Counter() {\n  const [count, setCount] = useState(0);\n  return <button onClick={() => setCount((value) => value + 1)}>Count: {count}</button>;\n}",
+    "function EmailForm() {\n  const [email, setEmail] = useState(\"\");\n  return <form onSubmit={(event) => { event.preventDefault(); alert(email); }}><label>Email <input value={email} onChange={(event) => setEmail(event.target.value)} /></label><button>Save</button></form>;\n}",
+    "import { useEffect, useState } from \"react\";\nfunction ClockLabel() {\n  const [label, setLabel] = useState(\"Ready\");\n  useEffect(() => { document.title = label; }, [label]);\n  return <button onClick={() => setLabel(\"Updated\")}>{label}</button>;\n}",
+    "// Route map example:\n// /             -> HomePage\n// /courses      -> CourseListPage\n// /courses/:id  -> CourseDetailPage\n// Keep route parameters validated before loading records.",
+    "async function loadCourses() {\n  const response = await fetch(\"/api/courses\");\n  if (!response.ok) throw new Error(\"Course request failed\");\n  return response.json();\n}",
+    "const visibleCourses = courses.filter((course) => course.published);\nconst courseCards = visibleCourses.map((course) => <CourseCard key={course.id} course={course} />);",
+    "// Component test cases:\n// 1. Shows the course title\n// 2. Shows an empty state when there are no courses\n// 3. Calls the selection handler when clicked"
+  ],
+  "node-backend": [
+    "import { createServer } from \"node:http\";\nconst server = createServer((_request, response) => {\n  response.writeHead(200, { \"content-type\": \"application/json\" });\n  response.end(JSON.stringify({ status: \"ok\" }));\n});\nserver.listen(3000);",
+    "// GET /api/courses should return a list.\n// POST /api/courses should validate and create one item.\n// Use correct status codes and JSON response bodies.",
+    "function requireCourseId(request, response, next) {\n  if (!request.params.courseId) return response.status(400).json({ error: \"Course ID required\" });\n  next();\n}",
+    "const courseRepository = {\n  async findById(database, id) {\n    return database.query(\"SELECT id, title FROM courses WHERE id = ?\", [id]);\n  }\n};",
+    "// Authentication identifies the signed-in user.\n// Authorization checks whether that user may perform this action.\n// Never treat a client-supplied role as proof of permission.",
+    "function validateCourse(input) {\n  if (typeof input.title !== \"string\" || input.title.trim() === \"\") {\n    return { valid: false, message: \"Title is required\" };\n  }\n  return { valid: true };\n}",
+    "// Test a route with:\n// - a valid request\n// - a missing required field\n// - an unknown record\n// - an unexpected service error",
+    "// Before deployment:\n// configure environment variables\n// run migrations and tests\n// enable HTTPS and safe logging\n// document rollback and health checks"
+  ],
+  "full-stack": [
+    "// Browser UI -> API request -> server route -> database\n// The server returns JSON; the UI renders the response.\n// Keep responsibilities separated at each layer.",
+    "function CourseList({ courses }) {\n  return <ul>{courses.map((course) => <li key={course.id}>{course.title}</li>)}</ul>;\n}",
+    "async function createCourse(title) {\n  const response = await fetch(\"/api/courses\", {\n    method: \"POST\", headers: { \"content-type\": \"application/json\" },\n    body: JSON.stringify({ title })\n  });\n  if (!response.ok) throw new Error(\"Course could not be saved\");\n  return response.json();\n}",
+    "CREATE TABLE courses (\n  id INTEGER PRIMARY KEY,\n  title VARCHAR(120) NOT NULL,\n  published BOOLEAN NOT NULL DEFAULT FALSE\n);",
+    "// Authentication: who is the user?\n// Authorization: may this user edit this course?\n// Enforce both checks on the server for protected actions.",
+    "// Unit tests: check one function.\n// Integration tests: check API + database behavior.\n// End-to-end tests: check a learner's complete browser journey.",
+    "// Release checklist:\n// validate environment configuration\n// apply reviewed database migrations\n// run health checks\n// monitor errors and response times",
+    "// Capstone acceptance criteria:\n// learners can browse courses\n// authorized editors can update content\n// invalid input is rejected\n// progress persists after refresh"
+  ],
+  "ai-app-development": [
+    "const task = { input: \"A public sample paragraph\", outputType: \"short_summary\" };\n// A model produces a response based on the task and input.",
+    "const prompt = `Summarize the following public text in three bullet points.\\nText: ${publicText}`;\n// State the task, constraints and expected output clearly.",
+    "const response = await fetch(\"/api/ai-summary\", { method: \"POST\", headers: { \"content-type\": \"application/json\" }, body: JSON.stringify({ text: publicText }) });\nconst result = await response.json();",
+    "// Server-only configuration:\n// const apiKey = process.env.AI_PROVIDER_API_KEY;\n// Never expose private keys in NEXT_PUBLIC_ variables or browser bundles.",
+    "const schema = { type: \"object\", required: [\"summary\", \"tags\"], properties: { summary: { type: \"string\" }, tags: { type: \"array\", items: { type: \"string\" } } } };\n// Validate model output against the expected shape.",
+    "const evaluation = { relevance: 0, factuality: 0, formatValid: false };\n// Review a representative test set, not just one successful example.",
+    "// Privacy and safety checks:\n// minimize submitted data\n// explain how inputs are used\n// handle harmful or uncertain outputs carefully\n// provide a human review path where needed",
+    "// AI project flow:\n// collect consented input -> validate -> call model on server\n// -> validate response -> display with clear limitations"
+  ],
+  "app-development": [
+    "// Choose a platform based on target devices,\n// accessibility needs, team skills and maintenance.\n// Keep SDK and build-tool versions documented.",
+    "function SettingsScreen() {\n  return <main><h1>Settings</h1><button>Notifications</button></main>;\n}",
+    "const [selectedTab, setSelectedTab] = useState(\"home\");\n// Keep navigation state predictable and support a back action.",
+    "async function loadSavedItems() {\n  const response = await fetch(\"/api/saved-items\");\n  if (!response.ok) throw new Error(\"Unable to load saved items\");\n  return response.json();\n}",
+    "// Ask for device permissions only when the feature is used.\n// Explain why access is needed and handle denial gracefully.",
+    "// Test small screens, large text, keyboard navigation,\n// loading states, empty states and offline behavior.",
+    "// Release preparation:\n// review permissions and privacy notice\n// test the release build\n// prepare store listing and support contact",
+    "// App project acceptance:\n// navigation works\n// data survives app restart\n// errors are understandable\n// important actions are accessible"
+  ],
+  "game-development": [
+    "const gameConfig = { title: \"Star Collector\", target: \"Collect five stars\", controls: \"Arrow keys\" };\n// Define the player goal and rules before building scenes.",
+    "// Scene tree example:\n// MainScene\n//  - Player\n//  - Collectibles\n//  - HUD\n//  - LevelBoundary",
+    "const player = { x: 0, speed: 4 };\nfunction movePlayer(direction) { player.x += direction * player.speed; }\nmovePlayer(1);",
+    "function overlaps(a, b) {\n  return a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;\n}",
+    "// UI should show score, remaining goals and pause state.\n// Audio should have volume controls and respect mute settings.",
+    "const gameState = { score: 0, level: 1, paused: false };\nconst savedState = JSON.stringify(gameState);\n// Validate saved data before restoring it.",
+    "// Test collision edges, pause/resume, restart,\n// missing assets, different screen sizes and performance.",
+    "// Playable project checklist:\n// clear objective, responsive controls, feedback,\n// restart option and a tested final level"
+  ],
+  "cybersecurity": [
+    "const assets = [\"learner accounts\", \"course records\", \"backups\"];\n// Assign an owner and protection requirement to each asset.",
+    "const risk = { threat: \"account takeover\", likelihood: \"medium\", impact: \"high\", control: \"multi-factor authentication\" };\n// Review risks and prioritize proportionate safeguards.",
+    "// Use unique accounts, strong authentication,\n// least privilege and timely access removal.",
+    "// HTTPS protects data in transit.\n// Secure configuration and segmentation reduce exposure.\n// Test only systems where you have explicit permission.",
+    "// Validate input, encode output, update dependencies,\n// protect secrets and review changes before release.",
+    "// Incident response: prepare, detect, contain,\n// recover, then document lessons learned.",
+    "// Collect only necessary data, explain its use,\n// limit access and follow retention rules.",
+    "// Defensive review: inventory assets, check updates,\n// review access, verify backups and document improvements."
+  ]
+};
+
 const expandedCourseNotes: Record<string, { en: string[]; si: string[] }> = {
   "advanced-javascript": {
     en: [
