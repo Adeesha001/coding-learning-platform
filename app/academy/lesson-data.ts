@@ -382,8 +382,9 @@ const fundamentalsLessons: Lesson[] = [
 ];
 
 export function getLesson(courseSlug: string, lessonId: string): Lesson | undefined {
-  const lessons = courseSlug === "html" ? htmlLessons : courseSlug === "css" ? cssLessons : courseSlug === "computer-coding-fundamentals" ? fundamentalsLessons : [];
-  return lessons.find((lesson) => lesson.id === lessonId);
+  // Resolve lessons through the same source used by course pages and progress tracking.
+  // This keeps authored free lessons and generated premium curriculum lessons consistent.
+  return getCourseLessons(courseSlug).find((lesson) => lesson.id === lessonId);
 }
 
 
