@@ -128,8 +128,8 @@ export default function PracticePage() {
     setActiveFile(selected.file);
     const source = files[selected.file];
     const withoutComments = selected.file === "html"
-      ? source.replace(/<!--[\\s\\S]*?-->/g, "")
-      : source.replace(/\\/\\*[\\s\\S]*?\\*\\//g, "").replace(/(^|\\s)\\/\\/.*$/gm, "$1");
+      ? source.replace(/<!--[\s\S]*?-->/g, "")
+      : source.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|\s)\/\/.*$/gm, "$1");
     const passed = selected.checks.every((pattern) => pattern.test(withoutComments));
     setFeedback(passed ? "success" : "error");
     if (passed) {
