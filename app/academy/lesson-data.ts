@@ -957,6 +957,8 @@ function buildCurriculumLessons(courseSlug: string): Lesson[] {
 }
 
 function balancePracticeAnswerPositions(lessons: Lesson[]): Lesson[] {
+  let practiceIndex = 0;
+
   return lessons.map((lesson) => {
     const practice = lesson.practice;
     if (!practice) return lesson;
@@ -972,18 +974,38 @@ function balancePracticeAnswerPositions(lessons: Lesson[]): Lesson[] {
       return lesson;
     }
 
-    // Use the question as a stable seed so the answer order stays consistent
-    // between visits while correct answers are spread across different positions.
+    // Rotate the correct answer through the available positions in lesson order.
+    // Shuffle only the incorrect options with a stable question-based seed.
+    const targetAnswerIndex = practiceIndex % optionCount;
+    practiceIndex += 1;
+
     let seed = 0;
     for (let index = 0; index < practice.question.en.length; index += 1) {
       seed = (seed * 31 + practice.question.en.charCodeAt(index)) >>> 0;
     }
 
-    const order = Array.from({ length: optionCount }, (_, index) => index);
-    for (let index = optionCount - 1; index > 0; index -= 1) {
+    const incorrectOrder = Array.from(
+      { length: optionCount },
+      (_, index) => index
+    ).filter((index) => index !== practice.answerIndex);
+
+    for (let index = incorrectOrder.length - 1; index > 0; index -= 1) {
       seed = (seed * 1664525 + 1013904223) >>> 0;
       const swapIndex = seed % (index + 1);
-      [order[index], order[swapIndex]] = [order[swapIndex], order[index]];
+      [incorrectOrder[index], incorrectOrder[swapIndex]] = [
+        incorrectOrder[swapIndex],
+        incorrectOrder[index]
+      ];
+    }
+
+    const order: number[] = [];
+    let incorrectIndex = 0;
+    for (let index = 0; index < optionCount; index += 1) {
+      order.push(
+        index === targetAnswerIndex
+          ? practice.answerIndex
+          : incorrectOrder[incorrectIndex++]
+      );
     }
 
     return {
@@ -994,12 +1016,11 @@ function balancePracticeAnswerPositions(lessons: Lesson[]): Lesson[] {
           en: order.map((optionIndex) => practice.options.en[optionIndex]),
           si: order.map((optionIndex) => practice.options.si[optionIndex])
         },
-        answerIndex: order.indexOf(practice.answerIndex)
+        answerIndex: targetAnswerIndex
       }
     };
   });
 }
-
 export function getCourseLessons(courseSlug: string): Lesson[] {
   if (courseSlug === "html") return balancePracticeAnswerPositions(htmlLessons);
   if (courseSlug === "css") return balancePracticeAnswerPositions(cssLessons);
