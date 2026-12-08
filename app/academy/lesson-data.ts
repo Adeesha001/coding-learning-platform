@@ -956,11 +956,55 @@ function buildCurriculumLessons(courseSlug: string): Lesson[] {
   });
 }
 
+function balancePracticeAnswerPositions(lessons: Lesson[]): Lesson[] {
+  return lessons.map((lesson) => {
+    const practice = lesson.practice;
+    if (!practice) return lesson;
+
+    const optionCount = practice.options.en.length;
+    if (
+      optionCount < 2 ||
+      practice.options.si.length !== optionCount ||
+      !Number.isInteger(practice.answerIndex) ||
+      practice.answerIndex < 0 ||
+      practice.answerIndex >= optionCount
+    ) {
+      return lesson;
+    }
+
+    // Use the question as a stable seed so the answer order stays consistent
+    // between visits while correct answers are spread across different positions.
+    let seed = 0;
+    for (let index = 0; index < practice.question.en.length; index += 1) {
+      seed = (seed * 31 + practice.question.en.charCodeAt(index)) >>> 0;
+    }
+
+    const order = Array.from({ length: optionCount }, (_, index) => index);
+    for (let index = optionCount - 1; index > 0; index -= 1) {
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      const swapIndex = seed % (index + 1);
+      [order[index], order[swapIndex]] = [order[swapIndex], order[index]];
+    }
+
+    return {
+      ...lesson,
+      practice: {
+        ...practice,
+        options: {
+          en: order.map((optionIndex) => practice.options.en[optionIndex]),
+          si: order.map((optionIndex) => practice.options.si[optionIndex])
+        },
+        answerIndex: order.indexOf(practice.answerIndex)
+      }
+    };
+  });
+}
+
 export function getCourseLessons(courseSlug: string): Lesson[] {
-  if (courseSlug === "html") return htmlLessons;
-  if (courseSlug === "css") return cssLessons;
-  if (courseSlug === "computer-coding-fundamentals") return fundamentalsLessons;
-  return buildCurriculumLessons(courseSlug);
+  if (courseSlug === "html") return balancePracticeAnswerPositions(htmlLessons);
+  if (courseSlug === "css") return balancePracticeAnswerPositions(cssLessons);
+  if (courseSlug === "computer-coding-fundamentals") return balancePracticeAnswerPositions(fundamentalsLessons);
+  return balancePracticeAnswerPositions(buildCurriculumLessons(courseSlug));
 }
 
 export function lessonText<T extends { en: string; si: string }>(value: T, language: Language) {
