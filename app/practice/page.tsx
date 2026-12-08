@@ -14,7 +14,7 @@ const challenges = [
     description: { en: "Create a main heading, a paragraph introducing yourself, and a link to a website.", si: "ප්‍රධාන ශීර්ෂයක්, ඔබව හඳුන්වාදෙන ඡේදයක් සහ වෙබ් අඩවියකට සබැඳියක් සාදන්න." },
     starter: "<!-- Add your profile below -->\n",
     hint: { en: "Use an h1 element, a p element, and an a element with an href attribute.", si: "h1 Element එකක්, p Element එකක් සහ href Attribute එකක් සහිත a Element එකක් භාවිත කරන්න." },
-    checks: ["<h1", "<p", "<a", "href="],
+    checks: [/<h1\b[^>]*>/i, /<p\b[^>]*>/i, /<a\b(?=[^>]*\bhref\s*=\s*["'][^"']+["'])[^>]*>/i],
     success: { en: "Great work! Your code contains the required HTML elements.", si: "නියමයි! අවශ්‍ය HTML Elements ඔබේ කේතයේ තිබෙනවා." },
     retry: { en: "Some required elements are missing. Read the hint and try again.", si: "අවශ්‍ය Elements කිහිපයක් අඩුයි. Hint එක කියවා නැවත උත්සාහ කරන්න." },
   },
@@ -25,7 +25,7 @@ const challenges = [
     description: { en: "Create a heading and an unordered list with at least one list item.", si: "ශීර්ෂයක් සහ අවම වශයෙන් එක් අයිතමයක් සහිත unordered list එකක් සාදන්න." },
     starter: "<!-- Create your list -->\n",
     hint: { en: "Use h2, ul, and li elements.", si: "h2, ul සහ li Elements භාවිත කරන්න." },
-    checks: ["<h2", "<ul", "<li"],
+    checks: [/<h2\b[^>]*>/i, /<ul\b[^>]*>/i, /<li\b[^>]*>/i],
     success: { en: "Nice! Your heading and list elements are present.", si: "හොඳයි! ඔබේ Heading සහ List Elements තිබෙනවා." },
     retry: { en: "Check that your code includes h2, ul, and li elements.", si: "ඔබේ කේතයේ h2, ul සහ li Elements තිබේදැයි බලන්න." },
   },
@@ -36,7 +36,7 @@ const challenges = [
     description: { en: "Add an image element with a source and alternative text.", si: "Source එකක් සහ විකල්ප පෙළක් සහිත image Element එකක් එක් කරන්න." },
     starter: "<!-- Add an image -->\n",
     hint: { en: "Use an img element with src and alt attributes.", si: "src සහ alt Attributes සහිත img Element එකක් භාවිත කරන්න." },
-    checks: ["<img", "src=", "alt="],
+    checks: [/<img\b(?=[^>]*\bsrc\s*=\s*["'][^"']+["'])(?=[^>]*\balt\s*=\s*["'][^"']*["'])[^>]*>/i],
     success: { en: "Well done! Your image includes source and alternative text attributes.", si: "හොඳයි! ඔබේ Image එකේ Source සහ Alternative Text Attributes තිබෙනවා." },
     retry: { en: "The img element needs both src and alt attributes.", si: "img Element එකට src සහ alt Attributes දෙකම අවශ්‍යයි." },
   },
@@ -47,7 +47,7 @@ const challenges = [
     description: { en: "Add a background, spacing and rounded corners to a content card.", si: "Content Card එකකට Background, ඉඩකඩ සහ වටකුරු කොන් එක් කරන්න." },
     starter: ".card {\n  /* Add your styles */\n}\n",
     hint: { en: "Try background-color, padding and border-radius declarations.", si: "background-color, padding සහ border-radius නියමයන් භාවිත කරන්න." },
-    checks: ["background", "padding:", "border-radius:"],
+    checks: [/(?:background(?:-color)?|background-image)\s*:/i, /\bpadding\s*:/i, /\bborder-radius\s*:/i],
     success: { en: "Great! Your CSS includes the requested visual properties.", si: "නියමයි! අවශ්‍ය CSS සැකසුම් ඔබ එක් කර තිබෙනවා." },
     retry: { en: "Add a background, padding and border-radius to the card rule.", si: "Card Rule එකට Background, Padding සහ Border Radius එක් කරන්න." },
   },
@@ -58,7 +58,7 @@ const challenges = [
     description: { en: "Write a function that receives a name and returns a greeting message.", si: "නමක් ලබාගෙන සුබපැතුම් පණිවිඩයක් ආපසු ලබාදෙන Function එකක් ලියන්න." },
     starter: "// Write your function below\n",
     hint: { en: "Use the function keyword, a parameter and return.", si: "function Keyword එකක්, Parameter එකක් සහ return භාවිත කරන්න." },
-    checks: ["function ", "return ", "("],
+    checks: [/\bfunction\s+[A-Za-z_$][\w$]*\s*\(\s*[A-Za-z_$][\w$]*\s*\)/, /\breturn\s+[^;\n]+/i],
     success: { en: "Nice! The expected function structure is present. This is a text check, not code execution.", si: "හොඳයි! අවශ්‍ය Function ව්‍යුහය තිබෙනවා. මෙය පෙළ පරීක්ෂාවක් පමණයි; Code Execution එකක් නොවේ." },
     retry: { en: "Check that your function has a parameter and a return statement.", si: "Function එකේ Parameter එකක් සහ return Statement එකක් තිබේදැයි බලන්න." },
   },
@@ -69,7 +69,7 @@ const challenges = [
     description: { en: "Write an if statement that checks whether a score is at least 50.", si: "ලකුණු 50 හෝ ඊට වැඩිදැයි පරීක්ෂා කරන if Statement එකක් ලියන්න." },
     starter: "const score = 65;\n// Write your if statement\n",
     hint: { en: "Use if (score >= 50) and include a block with braces.", si: "if (score >= 50) සහ Curly Braces සහිත Block එකක් භාවිත කරන්න." },
-    checks: ["if", "score", ">= 50", "{"],
+    checks: [/\bif\s*\(\s*score\s*>=\s*50\s*\)\s*\{/i],
     success: { en: "Good! Your code contains the expected condition structure; it has not been executed.", si: "හොඳයි! අවශ්‍ය Condition ව්‍යුහය තිබෙනවා. කේතය ක්‍රියාත්මක කර නැහැ." },
     retry: { en: "Check the condition, comparison operator and code block.", si: "Condition එක, Comparison Operator එක සහ Code Block එක පරීක්ෂා කරන්න." },
   },
@@ -80,7 +80,7 @@ const challenges = [
     description: { en: "Use a media query to change a card layout on narrow screens.", si: "කුඩා Screen වල Card Layout එක වෙනස් කිරීමට Media Query එකක් භාවිත කරන්න." },
     starter: ".cards { display: grid; }\n/* Add a media query */\n",
     hint: { en: "Use @media and a max-width condition, then update the .cards rule.", si: "@media සහ max-width Condition එකක් භාවිත කර .cards Rule එක වෙනස් කරන්න." },
-    checks: ["@media", "max-width", ".cards"],
+    checks: [/@media\s*\([^)]*max-width\s*:[^)]*\)\s*\{[\s\S]*?\.cards\s*\{/i],
     success: { en: "Great! Your stylesheet contains a responsive media query rule.", si: "නියමයි! ඔබේ Stylesheet එකේ Responsive Media Query එකක් තිබෙනවා." },
     retry: { en: "Add a media query with max-width and a .cards rule inside it.", si: "max-width සහ එහි .cards Rule එකක් සහිත Media Query එකක් එක් කරන්න." },
   },
@@ -126,8 +126,11 @@ export default function PracticePage() {
 
   function checkCode() {
     setActiveFile(selected.file);
-    const normalized = files[selected.file].toLowerCase();
-    const passed = selected.checks.every((item) => normalized.includes(item));
+    const source = files[selected.file];
+    const withoutComments = selected.file === "html"
+      ? source.replace(/<!--[\\s\\S]*?-->/g, "")
+      : source.replace(/\\/\\*[\\s\\S]*?\\*\\//g, "").replace(/(^|\\s)\\/\\/.*$/gm, "$1");
+    const passed = selected.checks.every((pattern) => pattern.test(withoutComments));
     setFeedback(passed ? "success" : "error");
     if (passed) {
       setCompletedIds((previous) => {
