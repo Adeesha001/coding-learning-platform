@@ -11,6 +11,26 @@ type Progress = Record<string, string[]>;
 type AssessmentSummary = { courseSlug: string; score: number; total: number; percent: number; completedAt: string };
 type AssessmentHistory = Record<string, AssessmentSummary>;
 
+const dailyGoalOptions = [15, 30, 60, 120];
+
+function readProgress(raw: string | null): Progress {
+  if (!raw) return {};
+  const parsed: unknown = JSON.parse(raw);
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return {};
+  const source = parsed as Record<string, unknown>;
+  return Object.fromEntries(courses.map((course) => {
+    const value = source[course.slug];
+    const validIds = new Set(getCourseLessons(course.slug).map((lesson) => lesson.id));
+    const savedIds = Array.isArray(value) ? value.filter((id): id is string => typeof id === "string" && validIds.has(id)) : [];
+    return [course.slug, [...new Set(savedIds)]];
+  }));
+}
+
+function readDailyGoal(raw: string | null): number {
+  const value = Number(raw);
+  return dailyGoalOptions.includes(value) ? value : 30;
+}
+
 export default function DashboardPage() {
   const { language } = useLanguage();
   const si = language === "si";
@@ -22,10 +42,8 @@ export default function DashboardPage() {
   useEffect(() => {
     try {
       const raw = window.localStorage.getItem(progressKey);
-      if (raw) {
-        // eslint-disable-next-line react-hooks/set-state-in-effect
-        setProgress(JSON.parse(raw) as Progress);
-      }
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setProgress(readProgress(raw));
       const historyRaw = window.localStorage.getItem("clp-assessment-history-v1");
       if (historyRaw) {
         // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -34,7 +52,7 @@ export default function DashboardPage() {
       const savedGoal = window.localStorage.getItem("clp-daily-goal-v1");
       if (savedGoal) {
         // eslint-disable-next-line react-hooks/set-state-in-effect
-        setGoal(Number(savedGoal));
+        setGoal(readDailyGoal(savedGoal));
       }
     } catch {
       // Ignore invalid local browser data and keep safe defaults.
@@ -65,8 +83,13 @@ export default function DashboardPage() {
   ];
 
   function updateGoal(value: number) {
+    if (!dailyGoalOptions.includes(value)) return;
     setGoal(value);
-    window.localStorage.setItem("clp-daily-goal-v1", String(value));
+    try {
+      window.localStorage.setItem("clp-daily-goal-v1", String(value));
+    } catch {
+      // Keep the in-page goal usable when browser storage is unavailable.
+    }
   }
 
   return (
@@ -83,7 +106,7 @@ export default function DashboardPage() {
       </section>
       <section className="academy-container dashboard-content">
         <article className="academy-detail-panel"><p className="academy-eyebrow">{si ? "ඉගෙනීම ඉදිරියට ගෙනයන්න" : "CONTINUE LEARNING"}</p><h2>{freeCourse?.title[language]}</h2><p className="academy-detail-copy">{nextLesson ? (si ? "ඔබ නතර කළ තැනින් ඉදිරියට යන්න. ඊළඟ පාඩම: " + nextLesson.title.si : "Pick up where you left off. Next lesson: " + nextLesson.title.en) : (si ? "නොමිලේ පාඨමාලාවේ සියලු පාඩම් සම්පූර්ණයි. දැන් නැවත සමාලෝචනය කරන්න හෝ අවසන් ඇගයීමට යන්න." : "You have completed every free lesson. Review the course or continue to the final assessment.")}</p><Link className="academy-primary-button" href={resumeHref}>{nextLesson ? (si ? "ඊළඟ පාඩමට යන්න" : "Resume learning") : (si ? "පාඨමාලාව බලන්න" : "Review course")} →</Link></article>
-        <article className="academy-detail-panel"><p className="academy-eyebrow">{si ? "දෛනික ඉගෙනුම් ඉලක්කය" : "DAILY LEARNING GOAL"}</p><h2>{si ? "ඔබට ගැළපෙන කාලය තෝරන්න" : "Choose a realistic goal"}</h2><div className="dashboard-goals">{[15,30,60,120].map(value => <button type="button" key={value} className={goal === value ? "active" : ""} onClick={() => updateGoal(value)}>{value} {si ? "මිනි" : "min"}</button>)}</div><p className="academy-detail-copy">{si ? "පසුව වෙනස් කළ හැකි පහසු ඉලක්කයක් තෝරන්න." : "Choose a manageable goal. You can change it any time."}</p></article>
+        <article className="academy-detail-panel"><p className="academy-eyebrow">{si ? "දෛනික ඉගෙනුම් ඉලක්කය" : "DAILY LEARNING GOAL"}</p><h2>{si ? "ඔබට ගැළපෙන කාලය තෝරන්න" : "Choose a realistic goal"}</h2><div className="dashboard-goals">{dailyGoalOptions.map(value => <button type="button" key={value} className={goal === value ? "active" : ""} aria-pressed={goal === value} onClick={() => updateGoal(value)}>{value} {si ? "මිනි" : "min"}</button>)}</div><p className="academy-detail-copy">{si ? "පසුව වෙනස් කළ හැකි පහසු ඉලක්කයක් තෝරන්න." : "Choose a manageable goal. You can change it any time."}</p></article>
       </section>
       <section className="academy-container dashboard-content">
         <article className="academy-detail-panel">
