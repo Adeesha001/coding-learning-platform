@@ -7,9 +7,9 @@ A bilingual (Sinhala / English), responsive coding-learning platform built with 
 - Responsive mobile and desktop experience.
 - Sinhala and English interface.
 - 15 planned learning courses.
-- Computer & Coding Fundamentals is fully free.
-- The free access model for the fundamentals path keeps the first lesson preview rule where applicable to other free-preview areas; the second free course is Coding Fundamentals as defined by the project catalogue.
-- All remaining courses are Premium.
+- Computer & Coding Fundamentals is the only fully free course.
+- All other courses are Premium, with Lesson 1 available as a preview.
+
 - No certificates.
 - Converter Toolkit remains a separate project.
 - Course and lesson content currently lives in local TypeScript data, with a migration path to PostgreSQL and server APIs.
