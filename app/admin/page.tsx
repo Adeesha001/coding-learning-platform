@@ -1,17 +1,40 @@
 "use client";
 
+import { useMemo, useState } from "react";
 import Link from "next/link";
-import { courses } from "@/app/academy/course-data";
+import { categoryLabels, courses } from "@/app/academy/course-data";
 import { useLanguage } from "@/app/components/language-provider";
+
+type AccessFilter = "all" | "free" | "premium";
 
 export default function AdminDashboardPage() {
   const { language } = useLanguage();
   const si = language === "si";
+  const [search, setSearch] = useState("");
+  const [accessFilter, setAccessFilter] = useState<AccessFilter>("all");
+
   const freeCourses = courses.filter((course) => course.access === "free").length;
   const premiumCourses = courses.filter((course) => course.access === "premium").length;
+  const curriculumMismatches = courses.filter(
+    (course) => course.curriculum.en.length !== course.lessons || course.curriculum.si.length !== course.lessons,
+  ).length;
+
+  const filteredCourses = useMemo(() => {
+    const query = search.trim().toLocaleLowerCase();
+    return courses.filter((course) => {
+      const matchesAccess = accessFilter === "all" || course.access === accessFilter;
+      const searchable = [
+        course.title.en,
+        course.title.si,
+        course.slug,
+        categoryLabels[course.category].en,
+        categoryLabels[course.category].si,
+      ].join(" ").toLocaleLowerCase();
+      return matchesAccess && (!query || searchable.includes(query));
+    });
+  }, [accessFilter, search]);
 
   const sections = [
-    { title: si ? "පාඨමාලා පුස්තකාලය" : "Course library", description: si ? "පාඨමාලා සහ ඒවායේ අන්තර්ගතය පරීක්ෂා කරන්න." : "Review the published course catalogue and learning paths.", href: "/academy", action: si ? "පාඨමාලා බලන්න" : "View courses", tag: si ? "අන්තර්ගතය" : "CONTENT" },
     { title: si ? "ඇගයීම්" : "Assessments", description: si ? "පාඨමාලා අවසාන ඇගයීම් පරීක්ෂා කරන්න." : "Review course assessment entry points and results flow.", href: "/academy", action: si ? "Academy වෙත" : "Open academy", tag: si ? "ඉගෙනීම" : "LEARNING" },
     { title: si ? "දැනුම්දීම්" : "Notifications", description: si ? "දැනුම්දීම් අත්දැකීම පරීක්ෂා කරන්න." : "Preview the learner notification experience.", href: "/notifications", action: si ? "දැනුම්දීම් බලන්න" : "View notifications", tag: si ? "සන්නිවේදනය" : "COMMUNICATION" },
     { title: si ? "ශිෂ්‍ය අත්දැකීම" : "Student experience", description: si ? "Dashboard සහ ශිෂ්‍ය ප්‍රගති තිරය බලන්න." : "Review the learner dashboard and achievement experience.", href: "/dashboard", action: si ? "Dashboard බලන්න" : "View dashboard", tag: si ? "ශිෂ්‍යයන්" : "STUDENTS" },
@@ -32,15 +55,52 @@ export default function AdminDashboardPage() {
         <article className="academy-detail-panel admin-preview-notice">
           <span className="admin-notice-label">{si ? "සංවර්ධන පෙරදසුන" : "DEVELOPMENT PREVIEW"}</span>
           <h2>{si ? "මෙය තවම ක්‍රියාකාරී Admin පද්ධතියක් නොවේ" : "This is not an operational admin system yet"}</h2>
-          <p className="academy-detail-copy">{si ? "පරිශීලක පිවිසුම්, භූමිකා මත පදනම් වූ අවසර සහ ආරක්ෂිත Backend එක සකස් කරන තුරු මෙම පිටුව කියවීමට පමණක් සීමා වේ. සැබෑ ශිෂ්‍ය දත්ත හෝ පරිපාලන වෙනස්කම් මෙහි නොමැත." : "This page is read-only until secure authentication, role-based authorization and backend services are implemented. It does not expose real student records or privileged controls."}</p>
+          <p className="academy-detail-copy">{si ? "මෙම පිටුවේ දත්ත දැනට ඇති පාඨමාලා ගොනුවෙන් පමණක් පෙන්වයි. පරිශීලක පිවිසුම්, භූමිකා මත පදනම් වූ අවසර සහ ආරක්ෂිත Backend එක සකස් කරන තුරු සියලු අංශ කියවීමට පමණක් සීමා වේ." : "This page displays the current local course catalogue only. All areas remain read-only until secure authentication, role-based authorization and backend services are implemented."}</p>
         </article>
 
         <div className="admin-stat-grid">
           <article className="academy-detail-panel admin-stat"><span>{si ? "මුළු පාඨමාලා" : "TOTAL COURSES"}</span><strong>{courses.length}</strong><small>{si ? "පාඨමාලා දත්ත ගොනුවෙන්" : "From the course catalogue"}</small></article>
           <article className="academy-detail-panel admin-stat"><span>{si ? "නොමිලේ" : "FREE COURSES"}</span><strong>{freeCourses}</strong><small>{si ? "නොමිලේ ප්‍රවේශය" : "Free access"}</small></article>
           <article className="academy-detail-panel admin-stat"><span>{si ? "Premium" : "PREMIUM COURSES"}</span><strong>{premiumCourses}</strong><small>{si ? "Premium ප්‍රවේශය" : "Premium access"}</small></article>
-          <article className="academy-detail-panel admin-stat"><span>{si ? "ශිෂ්‍ය වාර්තා" : "STUDENT RECORDS"}</span><strong>—</strong><small>{si ? "Backend සම්බන්ධ වූ පසු" : "Available after backend setup"}</small></article>
+          <article className="academy-detail-panel admin-stat"><span>{si ? "දත්ත පරීක්ෂාව" : "CURRICULUM CHECK"}</span><strong>{curriculumMismatches === 0 ? (si ? "හරි" : "OK") : curriculumMismatches}</strong><small>{si ? "පාඩම් ගණන හා විෂයමාලාව" : "Lesson count vs curriculum"}</small></article>
         </div>
+
+        <section className="academy-detail-panel admin-course-library">
+          <div className="admin-section-heading"><div><p className="academy-eyebrow">{si ? "පාඨමාලා කළමනාකරණ පෙරදසුන" : "COURSE MANAGEMENT PREVIEW"}</p><h2>{si ? "පාඨමාලා පුස්තකාලය" : "Course library"}</h2></div><span>{si ? "කියවීමට පමණයි" : "READ ONLY"}</span></div>
+          <div className="admin-course-tools">
+            <label className="admin-search-label">
+              <span>{si ? "පාඨමාලා සොයන්න" : "Search courses"}</span>
+              <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder={si ? "නම හෝ කාණ්ඩය..." : "Name, slug or category..."} />
+            </label>
+            <label className="admin-filter-label">
+              <span>{si ? "ප්‍රවේශ වර්ගය" : "Access type"}</span>
+              <select value={accessFilter} onChange={(event) => setAccessFilter(event.target.value as AccessFilter)}>
+                <option value="all">{si ? "සියල්ල" : "All courses"}</option>
+                <option value="free">{si ? "නොමිලේ" : "Free"}</option>
+                <option value="premium">Premium</option>
+              </select>
+            </label>
+          </div>
+          <p className="admin-result-count">{si ? "පෙන්වන පාඨමාලා" : "Courses shown"}: {filteredCourses.length} / {courses.length}</p>
+          <div className="admin-course-list">
+            {filteredCourses.map((course) => (
+              <article className="admin-course-row" key={course.slug}>
+                <div className="admin-course-main">
+                  <h3>{si ? course.title.si : course.title.en}</h3>
+                  <p>{categoryLabels[course.category][si ? "si" : "en"]} · {course.level} · {course.duration}</p>
+                  <code>{course.slug}</code>
+                </div>
+                <div className="admin-course-meta">
+                  <span className={course.access === "free" ? "admin-access-free" : "admin-access-premium"}>{course.access === "free" ? (si ? "නොමිලේ" : "FREE") : "PREMIUM"}</span>
+                  <strong>{course.lessons} {si ? "පාඩම්" : "lessons"}</strong>
+                  <small>{course.access === "premium" ? (si ? "1 වන පාඩම පෙරදසුන" : "Lesson 1 preview") : (si ? "සම්පූර්ණ ප්‍රවේශය" : "Full course access")}</small>
+                </div>
+                <Link href={`/academy/${course.slug}`} className="admin-course-link">{si ? "බලන්න" : "View"} →</Link>
+              </article>
+            ))}
+            {filteredCourses.length === 0 && <p className="admin-no-results">{si ? "ගැළපෙන පාඨමාලා හමු නොවීය." : "No matching courses found."}</p>}
+          </div>
+        </section>
 
         <div className="admin-section-heading"><div><p className="academy-eyebrow">{si ? "පද්ධති අංශ" : "PLATFORM AREAS"}</p><h2>{si ? "කළමනාකරණ අවකාශ" : "Management workspace"}</h2></div><span>{si ? "කියවීමට පමණයි" : "READ ONLY"}</span></div>
         <div className="admin-module-grid">{sections.map((section) => <article className="academy-detail-panel admin-module" key={section.title}>
