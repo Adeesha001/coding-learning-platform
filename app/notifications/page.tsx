@@ -30,6 +30,7 @@ export default function NotificationsPage() {
   const [readIds, setReadIds] = useState<string[]>([]);
   const [loaded, setLoaded] = useState(false);
 
+  /* eslint-disable react-hooks/set-state-in-effect */
   useEffect(() => {
     try {
       const progressRaw = window.localStorage.getItem("clp-learning-progress-v1");
@@ -85,9 +86,9 @@ export default function NotificationsPage() {
       setNotices([]);
       setReadIds([]);
     }
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     setLoaded(true);
   }, [si, language]);
+  /* eslint-enable react-hooks/set-state-in-effect */
 
   const unreadCount = useMemo(() => notices.filter((notice) => !readIds.includes(notice.id)).length, [notices, readIds]);
 
