@@ -20,6 +20,25 @@ This folder contains the provider-neutral PostgreSQL schema for Coding Academy.
 - Subscriptions, payment records, idempotent payment webhook event references.
 - Time-bounded plan/course entitlements and audit logs.
 
+
+## Provider evaluation (December 2026)
+
+The current project needs managed PostgreSQL plus authentication.
+
+| Candidate | Relevant free-tier details | Project decision |
+| --- | --- | --- |
+| Supabase | PostgreSQL, integrated Auth and Storage; Free tier currently lists 500 MB database per project and 50,000 monthly active users. Free projects may pause after one week of inactivity. | Preferred technical candidate, pending guardian/legal account review and explicit project-owner approval. |
+| Neon | PostgreSQL; its October 2026 announcement lists 1 GB storage per Free project. | Do not use for this project: its published platform terms state that people aged 16 or younger may not use Neon. |
+
+References:
+- Supabase pricing: https://supabase.com/pricing
+- Supabase Terms: https://supabase.com/terms
+- Supabase Privacy Policy: https://supabase.com/privacy
+- Neon Free plan update: https://neon.com/blog/neon-free-plan-1-gb-per-project
+- Neon Terms: https://d7umqicpi7263.cloudfront.net/eula/ETeCDF9JpM27sHwVLg5xdCTWvMfSD6N0ibw9OxKWt80
+
+Supabase is a technical recommendation only, not an account-creation decision. A parent/guardian or other legally authorized adult must review the current terms and manage any required provider account and billing. Do not create an account, connect credentials, enable billing, or store real learner data until that review and explicit approval are complete.
+
 ## Authentication integration contract
 
 Choose an established authentication provider before implementing sign-in. The provider must support secure sessions, email verification, account recovery and server-side identity verification.
