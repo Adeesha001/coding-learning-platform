@@ -1,7 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
-import { fileURLToPath } from "node:url";
 import ts from "typescript";
 
 const root = process.cwd();
@@ -24,14 +23,14 @@ function loadTypeScript(relativePath, dependencies = {}) {
       esModuleInterop: true
     }
   }).outputText;
-  const module = { exports: {} };
+  const loadedModule = { exports: {} };
   const localRequire = (request) => {
     if (Object.hasOwn(dependencies, request)) return dependencies[request];
     throw new Error(`Unsupported import "${request}" in ${relativePath}`);
   };
   const execute = vm.runInThisContext(`(function(exports, require, module, __filename, __dirname) { ${output}\n})`, { filename });
-  execute(module.exports, localRequire, module, filename, path.dirname(filename));
-  return module.exports;
+  execute(loadedModule.exports, localRequire, loadedModule, filename, path.dirname(filename));
+  return loadedModule.exports;
 }
 
 const courseModule = loadTypeScript("app/academy/course-data.ts");
