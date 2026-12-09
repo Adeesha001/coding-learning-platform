@@ -92,11 +92,9 @@ export default function NotificationsPage() {
   const unreadCount = useMemo(() => notices.filter((notice) => !readIds.includes(notice.id)).length, [notices, readIds]);
 
   function markRead(id: string) {
-    setReadIds((current) => {
-      const next = current.includes(id) ? current : [...current, id];
-      try { window.localStorage.setItem(READ_KEY, JSON.stringify(next)); } catch { /* Keep the current view usable. */ }
-      return next;
-    });
+    const next = readIds.includes(id) ? readIds : [...readIds, id];
+    setReadIds(next);
+    try { window.localStorage.setItem(READ_KEY, JSON.stringify(next)); } catch { /* Keep the current view usable. */ }
   }
 
   function markAllRead() {
@@ -116,7 +114,7 @@ export default function NotificationsPage() {
       <section className="academy-container notification-section">
         <div className="notification-heading">
           <div><p className="academy-eyebrow">{si ? "දැනුම්දීම් මධ්‍යස්ථානය" : "NOTIFICATION CENTRE"}</p><h2>{loaded ? (si ? "නොකියවූ " + unreadCount : unreadCount + " unread") : "—"}</h2></div>
-          <button type="button" className="academy-secondary-button" onClick={markAllRead} disabled={!loaded || unreadCount === 0}>{si ? "සියල්ල කියවූ ලෙස සලකුණු කරන්න" : "Mark all as read"}</button>
+          <button type="button" className="academy-primary-button notification-mark-all" onClick={markAllRead} disabled={!loaded || unreadCount === 0}>{si ? "සියල්ල කියවූ ලෙස සලකුණු කරන්න" : "Mark all as read"}</button>
         </div>
         {!loaded ? <article className="academy-detail-panel"><p>{si ? "දැනුම්දීම් ලබාගනිමින්..." : "Loading notifications..."}</p></article> :
           notices.length === 0 ? <article className="academy-detail-panel notification-empty"><h2>{si ? "දැනුම්දීම් තවම නැහැ" : "You’re all caught up"}</h2><p className="academy-detail-copy">{si ? "පාඩමක් සම්පූර්ණ කළාම හෝ ඇගයීමක් කළාම මෙතැන යාවත්කාලීන පෙන්වයි." : "Updates will appear here as you complete lessons and assessments."}</p><Link className="academy-primary-button" href="/academy">{si ? "පාඨමාලා බලන්න" : "Explore courses"} →</Link></article> :
