@@ -1,0 +1,124 @@
+import fs from "node:fs";
+import path from "node:path";
+import vm from "node:vm";
+import { fileURLToPath } from "node:url";
+import ts from "typescript";
+
+const root = process.cwd();
+const failures = [];
+const checks = [];
+function assert(condition, message) {
+  if (!condition) failures.push(message);
+}
+function check(condition, message) {
+  assert(condition, message);
+  checks.push(message);
+}
+function loadTypeScript(relativePath, dependencies = {}) {
+  const filename = path.join(root, relativePath);
+  const source = fs.readFileSync(filename, "utf8");
+  const output = ts.transpileModule(source, {
+    compilerOptions: {
+      module: ts.ModuleKind.CommonJS,
+      target: ts.ScriptTarget.ES2022,
+      esModuleInterop: true
+    }
+  }).outputText;
+  const module = { exports: {} };
+  const localRequire = (request) => {
+    if (Object.hasOwn(dependencies, request)) return dependencies[request];
+    throw new Error(`Unsupported import "${request}" in ${relativePath}`);
+  };
+  const execute = vm.runInThisContext(`(function(exports, require, module, __filename, __dirname) { ${output}\n})`, { filename });
+  execute(module.exports, localRequire, module, filename, path.dirname(filename));
+  return module.exports;
+}
+
+const courseModule = loadTypeScript("app/academy/course-data.ts");
+const lessonModule = loadTypeScript("app/academy/lesson-data.ts", { "./course-data": courseModule });
+const assessmentModule = loadTypeScript("app/academy/final-assessment-data.ts");
+const courses = courseModule.courses;
+const categoryLabels = courseModule.categoryLabels;
+const assessments = assessmentModule.finalAssessmentTasks;
+
+check(Array.isArray(courses) && courses.length === 15, "Exactly 15 courses are registered");
+const slugs = new Set();
+for (const course of courses) {
+  assert(course.slug && !slugs.has(course.slug), `Course slug is missing or duplicated: ${course.slug}`);
+  slugs.add(course.slug);
+  assert(Object.hasOwn(categoryLabels, course.category), `Unknown category for ${course.slug}`);
+  assert(["Beginner", "Intermediate", "Advanced"].includes(course.level), `Invalid level for ${course.slug}`);
+  assert(["free", "premium"].includes(course.access), `Invalid access level for ${course.slug}`);
+  assert(Number.isInteger(course.lessons) && course.lessons > 0, `Invalid lesson count for ${course.slug}`);
+  for (const field of ["title", "description"]) {
+    for (const language of ["en", "si"]) assert(typeof course[field]?.[language] === "string" && course[field][language].trim(), `Missing ${language} ${field} for ${course.slug}`);
+  }
+  for (const field of ["preview", "curriculum"]) {
+    for (const language of ["en", "si"]) {
+      const items = course[field]?.[language];
+      assert(Array.isArray(items) && items.length > 0 && items.every((item) => typeof item === "string" && item.trim()), `Invalid ${language} ${field} for ${course.slug}`);
+    }
+  }
+  assert(course.preview.en.length === course.preview.si.length, `Preview language lengths differ for ${course.slug}`);
+  assert(course.curriculum.en.length === course.curriculum.si.length, `Curriculum language lengths differ for ${course.slug}`);
+}
+check(slugs.size === 15, "Course slugs are unique");
+check(courses.filter((course) => course.access === "free").length === 1, "Exactly one course is fully free");
+check(courses.filter((course) => course.access === "premium").length === 14, "Exactly 14 courses are Premium");
+assert(courses.find((course) => course.slug === "computer-coding-fundamentals")?.access === "free", "Fundamentals course must remain free");
+assert(courses.every((course) => course.slug === "computer-coding-fundamentals" || course.access === "premium"), "All non-fundamentals courses must remain Premium");
+
+for (const course of courses) {
+  const lessons = lessonModule.getCourseLessons(course.slug);
+  assert(Array.isArray(lessons), `Lessons are not an array for ${course.slug}`);
+  assert(lessons.length === course.lessons, `Lesson count mismatch for ${course.slug}: expected ${course.lessons}, received ${lessons.length}`);
+  const lessonIds = new Set();
+  for (const lesson of lessons) {
+    assert(lesson.id && !lessonIds.has(lesson.id), `Missing or duplicate lesson id in ${course.slug}: ${lesson.id}`);
+    lessonIds.add(lesson.id);
+    for (const language of ["en", "si"]) {
+      assert(typeof lesson.title?.[language] === "string" && lesson.title[language].trim(), `Missing ${language} lesson title in ${course.slug}/${lesson.id}`);
+      assert(typeof lesson.nextStep?.[language] === "string" && lesson.nextStep[language].trim(), `Missing ${language} next step in ${course.slug}/${lesson.id}`);
+    }
+    assert(Array.isArray(lesson.blocks) && lesson.blocks.length > 0, `No content blocks in ${course.slug}/${lesson.id}`);
+    for (const block of lesson.blocks) {
+      for (const language of ["en", "si"]) {
+        assert(typeof block.heading?.[language] === "string" && block.heading[language].trim(), `Missing ${language} block heading in ${course.slug}/${lesson.id}`);
+        assert(Array.isArray(block.paragraphs?.[language]) && block.paragraphs[language].length > 0 && block.paragraphs[language].every((p) => typeof p === "string" && p.trim()), `Invalid ${language} paragraphs in ${course.slug}/${lesson.id}`);
+      }
+    }
+    if (lesson.practice) {
+      const practice = lesson.practice;
+      assert(typeof practice.question?.en === "string" && practice.question.en.trim(), `Missing English practice question in ${course.slug}/${lesson.id}`);
+      assert(typeof practice.question?.si === "string" && practice.question.si.trim(), `Missing Sinhala practice question in ${course.slug}/${lesson.id}`);
+      assert(Array.isArray(practice.options?.en) && practice.options.en.length >= 2, `Insufficient English options in ${course.slug}/${lesson.id}`);
+      assert(Array.isArray(practice.options?.si) && practice.options.si.length === practice.options.en.length, `Practice option translations differ in ${course.slug}/${lesson.id}`);
+      assert(Number.isInteger(practice.answerIndex) && practice.answerIndex >= 0 && practice.answerIndex < practice.options.en.length, `Invalid answer index in ${course.slug}/${lesson.id}`);
+      assert(typeof practice.explanation?.en === "string" && practice.explanation.en.trim(), `Missing English explanation in ${course.slug}/${lesson.id}`);
+      assert(typeof practice.explanation?.si === "string" && practice.explanation.si.trim(), `Missing Sinhala explanation in ${course.slug}/${lesson.id}`);
+    }
+  }
+}
+check(true, "Lesson content, bilingual fields and practice structures inspected");
+
+const assessmentSlugs = Object.keys(assessments).sort();
+const courseSlugs = courses.map((course) => course.slug).sort();
+assert(JSON.stringify(assessmentSlugs) === JSON.stringify(courseSlugs), "Final assessments must cover every course exactly once");
+for (const course of courses) {
+  const task = assessments[course.slug];
+  assert(task, `Missing final assessment for ${course.slug}`);
+  for (const field of ["title", "brief", "deliverable"]) {
+    for (const language of ["en", "si"]) assert(typeof task?.[field]?.[language] === "string" && task[field][language].trim(), `Missing ${language} assessment ${field} for ${course.slug}`);
+  }
+  assert(Array.isArray(task?.criteria?.en) && task.criteria.en.length > 0, `Missing English assessment criteria for ${course.slug}`);
+  assert(Array.isArray(task?.criteria?.si) && task.criteria.si.length === task.criteria.en.length, `Assessment criteria translations differ for ${course.slug}`);
+}
+check(true, "Bilingual final assessments cover all 15 courses");
+
+if (failures.length) {
+  console.error(`Academy data validation failed with ${failures.length} issue(s):`);
+  for (const failure of failures) console.error(`- ${failure}`);
+  process.exitCode = 1;
+} else {
+  console.log(`Academy data validation passed: ${checks.length} groups of checks, ${courses.length} courses, ${courses.reduce((sum, course) => sum + course.lessons, 0)} declared lessons, and ${assessmentSlugs.length} final assessments.`);
+}
