@@ -1967,3 +1967,13 @@ button {
 .admin-roadmap ul { margin:14px 0 0; padding-left:20px; color:#aebdd0; font-size:13px; line-height:2; }
 @media(max-width:800px){.admin-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.admin-module-grid{grid-template-columns:1fr}.admin-stat{padding:16px}.admin-section-heading{align-items:flex-start;flex-direction:column}}
+
+
+/* Batch 10 — local student profile and learning activity */
+.dashboard-activity-list{display:grid;gap:12px;margin-top:16px}
+.dashboard-activity-item{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid rgba(145,172,214,.12)}
+.dashboard-activity-item strong{display:block;color:#e8eef8;font-size:13px;line-height:1.5}
+.dashboard-activity-item .academy-detail-copy{margin:3px 0 0;font-size:11px}
+.dashboard-activity-item>a{color:#9ec0ff;font-size:11px;white-space:nowrap}
+.dashboard-activity-check,.dashboard-activity-score{display:grid;place-items:center;min-width:34px;height:34px;padding:0 7px;border:1px solid rgba(100,143,255,.28);border-radius:9px;background:rgba(75,120,238,.12);color:#a9c5ff;font-size:12px;font-weight:800}
+@media(max-width:560px){.dashboard-activity-item{grid-template-columns:auto minmax(0,1fr);gap:9px}.dashboard-activity-item>a{grid-column:2}}
