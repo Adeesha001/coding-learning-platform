@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "validate:academy-data": "node scripts/validate-academy-data.mjs"
   },
   "dependencies": {
     "next": "16.4.6",
