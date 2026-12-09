@@ -8,6 +8,12 @@ CREATE TABLE IF NOT EXISTS users (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   email TEXT NOT NULL UNIQUE,
   display_name TEXT NOT NULL,
+  -- Identity is issued by the selected external auth provider; passwords are never stored here.
+  auth_provider TEXT,
+  auth_subject TEXT,
+  account_role TEXT NOT NULL DEFAULT 'student' CHECK (account_role IN ('student','admin')),
+  account_status TEXT NOT NULL DEFAULT 'active' CHECK (account_status IN ('active','suspended','pending')),
+
   country_code CHAR(2),
   preferred_language TEXT NOT NULL DEFAULT 'en' CHECK (preferred_language IN ('en','si')),
   coding_level TEXT CHECK (coding_level IN ('complete_beginner','beginner','intermediate','advanced')),
@@ -15,7 +21,12 @@ CREATE TABLE IF NOT EXISTS users (
   daily_goal_minutes INTEGER NOT NULL DEFAULT 30 CHECK (daily_goal_minutes BETWEEN 5 AND 240),
   email_verified_at TIMESTAMPTZ,
   created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
-  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  CONSTRAINT users_auth_identity_pair CHECK (
+    (auth_provider IS NULL AND auth_subject IS NULL) OR
+    (auth_provider IS NOT NULL AND auth_subject IS NOT NULL)
+  ),
+  CONSTRAINT users_auth_identity_unique UNIQUE (auth_provider, auth_subject)
 );
 
 CREATE TABLE IF NOT EXISTS courses (
@@ -135,6 +146,34 @@ CREATE TABLE IF NOT EXISTS payments (
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
+-- Access is granted only by trusted server-side verification, never by a browser flag.
+CREATE TABLE IF NOT EXISTS user_entitlements (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  scope_type TEXT NOT NULL CHECK (scope_type IN ('plan','course')),
+  scope_key TEXT NOT NULL,
+  source TEXT NOT NULL CHECK (source IN ('subscription','verified_payment','admin_grant','promotion')),
+  status TEXT NOT NULL DEFAULT 'active' CHECK (status IN ('pending','active','expired','revoked')),
+  starts_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  ends_at TIMESTAMPTZ,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  CHECK (ends_at IS NULL OR ends_at > starts_at)
+);
+
+-- Store webhook identifiers for idempotency; do not persist card data or raw secrets.
+CREATE TABLE IF NOT EXISTS payment_webhook_events (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  provider TEXT NOT NULL,
+  provider_event_ref TEXT NOT NULL,
+  event_type TEXT NOT NULL,
+  processing_status TEXT NOT NULL DEFAULT 'received'
+    CHECK (processing_status IN ('received','processed','ignored','failed')),
+  payment_id UUID REFERENCES payments(id) ON DELETE SET NULL,
+  received_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  processed_at TIMESTAMPTZ,
+  UNIQUE(provider, provider_event_ref)
+);
+
 CREATE TABLE IF NOT EXISTS notification_preferences (
   user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
   category TEXT NOT NULL,
@@ -207,3 +246,8 @@ CREATE INDEX IF NOT EXISTS idx_notifications_user_created ON notifications(user_
 CREATE INDEX IF NOT EXISTS idx_subscriptions_user_status ON subscriptions(user_id, status);
 CREATE INDEX IF NOT EXISTS idx_attempts_user_submitted ON quiz_attempts(user_id, submitted_at DESC);
 CREATE INDEX IF NOT EXISTS idx_submissions_user_created ON challenge_submissions(user_id, created_at DESC);
+
+CREATE INDEX IF NOT EXISTS idx_users_role_status ON users(account_role, account_status);
+CREATE INDEX IF NOT EXISTS idx_entitlements_user_status ON user_entitlements(user_id, status, starts_at, ends_at);
+CREATE INDEX IF NOT EXISTS idx_payments_user_created ON payments(user_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_webhook_events_status ON payment_webhook_events(processing_status, received_at);
