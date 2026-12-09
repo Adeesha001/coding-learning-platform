@@ -18,6 +18,8 @@ function LessonContent() {
   const course = courses.find((item) => item.slug === params.courseSlug);
   const lesson = getLesson(params.courseSlug, params.lessonId);
   const lessons = getCourseLessons(params.courseSlug);
+  const lessonIndex = lessons.findIndex((item) => item.id === params.lessonId);
+  const isPremiumPreview = course?.access === "premium" && lessonIndex === 0;
   const [completed, setCompleted] = useState(false);
   const [savedProgress, setSavedProgress] = useState(false);
   const [practiceAnswer, setPracticeAnswer] = useState<number | null>(null);
@@ -44,7 +46,7 @@ function LessonContent() {
     }
   }, [params.courseSlug, params.lessonId]);
 
-  if (!course || !lesson || course.access !== "free") {
+  if (!course || !lesson || (course.access !== "free" && !isPremiumPreview)) {
     return (
       <main className="academy-page">
         <div className="academy-container academy-not-found">
@@ -57,8 +59,8 @@ function LessonContent() {
     );
   }
 
-  const currentIndex = lessons.findIndex((item) => item.id === lesson.id);
-  const nextLesson = lessons[currentIndex + 1];
+  const currentIndex = lessonIndex;
+  const nextLesson = course.access === "free" ? lessons[currentIndex + 1] : undefined;
 
   function markComplete() {
     try {
@@ -81,7 +83,7 @@ function LessonContent() {
       <section className="academy-detail-hero">
         <div className="academy-container">
           <Link href={`/academy/${course.slug}`} className="academy-back">← {si ? "පාඨමාලාවට ආපසු" : "Back to course"}</Link>
-          <p className="academy-eyebrow">{si ? "නොමිලේ පාඩම්" : "FREE COURSE LESSON"}</p>
+          <p className="academy-eyebrow">{isPremiumPreview ? (si ? "නොමිලේ පෙරදසුන් පාඩම" : "FREE PREVIEW LESSON") : (si ? "නොමිලේ පාඩම්" : "FREE COURSE LESSON")}</p>
           <h1 className="lesson-page-title">{lesson.title[language]}</h1>
           <p className="academy-intro">{course.title[language]} · {lesson.duration}</p>
           <div className="lesson-progress-track" aria-label={si ? "පාඩම් ප්‍රගතිය" : "Lesson progress"}>
@@ -136,7 +138,7 @@ function LessonContent() {
               )}
             </section>
           )}
-          <div className="lesson-completion">
+          {!isPremiumPreview && <div className="lesson-completion">
             <div>
               <h2>{completed ? (si ? "පාඩම සම්පූර්ණයි" : "Lesson completed") : (si ? "පාඩම අවසන් කළාද?" : "Finished this lesson?")}</h2>
               <p>{si ? "ඔබේ ඉගෙනුම් ප්‍රගතිය මෙම උපාංගයේ සුරැකේ." : "Your learning progress is saved on this device."}</p>
@@ -144,13 +146,14 @@ function LessonContent() {
             <button type="button" className="academy-primary-button" onClick={markComplete} disabled={completed || Boolean(lesson.practice && (!practiceChecked || practiceAnswer !== lesson.practice.answerIndex))}>
               {completed ? (si ? "සම්පූර්ණයි ✓" : "Completed ✓") : lesson.practice && (!practiceChecked || practiceAnswer !== lesson.practice.answerIndex) ? (si ? "දැනුම පරීක්ෂාව නිවැරදිව සම්පූර්ණ කරන්න" : "Pass the knowledge check to continue") : (si ? "සම්පූර්ණ කළ ලෙස සලකුණු කරන්න" : "Mark as complete")}
             </button>
-          </div>
-          {!savedProgress && <p className="lesson-storage-warning">{si ? "මෙම Browser එකේ ප්‍රගතිය සුරැකීමට නොහැකි විය." : "Progress could not be saved in this browser."}</p>}
-          <div className="lesson-navigation">
+          </div>}
+          {isPremiumPreview && <section className="academy-detail-panel"><p className="academy-eyebrow">{si ? "PREMIUM" : "PREMIUM"}</p><h2>{si ? "මෙය නොමිලේ පෙරදසුන් පාඩමකි" : "You are viewing the free preview"}</h2><p className="academy-detail-copy">{si ? "ඉතිරි පාඩම් සහ සම්පූර්ණ පුහුණුව සඳහා Premium ප්‍රවේශය අවශ්‍යයි." : "Premium access is required for the remaining lessons and full learning activities."}</p><Link className="academy-primary-button" href={`/academy/${course.slug}`}>{si ? "පාඨමාලාවට ආපසු" : "Back to course"} →</Link></section>}
+          {!savedProgress && !isPremiumPreview && <p className="lesson-storage-warning">{si ? "මෙම Browser එකේ ප්‍රගතිය සුරැකීමට නොහැකි විය." : "Progress could not be saved in this browser."}</p>}
+          {!isPremiumPreview && <div className="lesson-navigation">
             <Link href={nextLesson ? `/academy/${course.slug}/learn/${nextLesson.id}` : `/academy/${course.slug}`} className="academy-primary-button">
               {nextLesson ? (si ? "ඊළඟ පාඩම" : "Next lesson") : (si ? "පාඨමාලාව අවසන්" : "Finish course")} →
             </Link>
-          </div>
+          </div>}
         </article>
         <aside className="lesson-sidebar">
           <p className="academy-eyebrow">{si ? "පාඩම් ලැයිස්තුව" : "LESSONS"}</p>
