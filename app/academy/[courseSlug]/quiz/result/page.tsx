@@ -1,0 +1,74 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { useParams } from "next/navigation";
+import { useLanguage } from "@/app/components/language-provider";
+import { courses } from "@/app/academy/course-data";
+
+type SavedQuestion = {
+  question: { en: string; si: string };
+  options: { en: string; si: string }[];
+  correctIndex: number;
+  selectedIndex: number;
+  explanation: { en: string; si: string };
+};
+type SavedResult = {
+  courseSlug: string;
+  score: number;
+  total: number;
+  percent: number;
+  completedAt: string;
+  questions: SavedQuestion[];
+};
+
+export default function AssessmentResultPage() {
+  const params = useParams<{ courseSlug: string }>();
+  const { language } = useLanguage();
+  const si = language === "si";
+  const [result, setResult] = useState<SavedResult | null>(null);
+  const [loaded, setLoaded] = useState(false);
+  const course = courses.find((item) => item.slug === params.courseSlug);
+
+  useEffect(() => {
+    try {
+      const raw = window.localStorage.getItem("clp-assessment-history-v1");
+      const history = raw ? JSON.parse(raw) as Record<string, SavedResult> : {};
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setResult(history[params.courseSlug] ?? null);
+    } catch {
+      // Keep the empty state if browser storage is unavailable or invalid.
+    }
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setLoaded(true);
+  }, [params.courseSlug]);
+
+  if (!course) return <main className="academy-page"><div className="academy-container academy-not-found"><h1>{si ? "පාඨමාලාව හමු වුණේ නැහැ" : "Course not found"}</h1><Link className="academy-primary-button" href="/academy">Academy</Link></div></main>;
+  if (!loaded) return <main className="academy-page"><div className="academy-container academy-not-found"><h1>{si ? "ප්‍රතිඵල ලබාගනිමින්..." : "Loading result..."}</h1></div></main>;
+  if (!result) return <main className="academy-page"><div className="academy-container academy-not-found"><h1>{si ? "මෙම ඇගයීමේ ප්‍රතිඵලයක් හමු වුණේ නැහැ" : "No saved result found"}</h1><Link className="academy-primary-button" href={"/academy/" + course.slug + "/quiz"}>{si ? "ඇගයීමට යන්න" : "Open assessment"}</Link></div></main>;
+
+  return <main className="academy-page">
+    <section className="academy-detail-hero"><div className="academy-container">
+      <Link href="/dashboard" className="academy-back">← {si ? "Dashboard වෙත" : "Back to dashboard"}</Link>
+      <p className="academy-eyebrow">{si ? "අවසන් ඇගයීමේ ප්‍රතිඵලය" : "FINAL ASSESSMENT RESULT"}</p>
+      <h1 className="lesson-page-title">{course.title[language]}</h1>
+      <p className="academy-intro">{si ? "ඔබේ අවසන් ඇගයීමේ ප්‍රතිඵලය මෙන්න." : "Here is your saved assessment result."}</p>
+    </div></section>
+    <section className="academy-container dashboard-grid">
+      <article className="academy-detail-panel dashboard-stat"><p className="academy-eyebrow">{si ? "ලකුණු" : "SCORE"}</p><strong>{result.score}/{result.total}</strong></article>
+      <article className="academy-detail-panel dashboard-stat"><p className="academy-eyebrow">{si ? "ප්‍රතිශතය" : "PERCENTAGE"}</p><strong>{result.percent}%</strong></article>
+      <article className="academy-detail-panel dashboard-stat"><p className="academy-eyebrow">{si ? "සම්පූර්ණ කළ දිනය" : "COMPLETED"}</p><strong>{new Date(result.completedAt).toLocaleDateString(language === "si" ? "si-LK" : "en-US")}</strong></article>
+    </section>
+    <section className="academy-container dashboard-content"><div className="quiz-list">
+      <h2>{si ? "පිළිතුරු සමාලෝචනය" : "Answer review"}</h2>
+      {result.questions.map((item, index) => <article className="academy-detail-panel quiz-question" key={index}>
+        <p className="academy-eyebrow">{si ? "ප්‍රශ්නය" : "QUESTION"} {index + 1}</p>
+        <h2>{item.question[language]}</h2>
+        <p>{si ? "ඔබේ පිළිතුර" : "Your answer"}: {item.options[item.selectedIndex]?.[language] ?? "—"}</p>
+        <p>{si ? "නිවැරදි පිළිතුර" : "Correct answer"}: {item.options[item.correctIndex]?.[language]}</p>
+        <p className="quiz-explanation">{item.explanation[language]}</p>
+      </article>)}
+      <div className="dashboard-links"><Link className="academy-primary-button" href={"/academy/" + course.slug + "/quiz"}>{si ? "නැවත ඇගයීමට උත්සාහ කරන්න" : "Retake assessment"}</Link><Link href="/dashboard">Dashboard →</Link></div>
+    </div></section>
+  </main>;
+}
