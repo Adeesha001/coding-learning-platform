@@ -1,0 +1,136 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useMemo, useState } from "react";
+import { useLanguage } from "@/app/components/language-provider";
+import { courses } from "@/app/academy/course-data";
+import { getCourseLessons } from "@/app/academy/lesson-data";
+
+type Assessment = {
+  courseSlug: string;
+  score: number;
+  total: number;
+  percent: number;
+  completedAt: string;
+};
+type Notice = {
+  id: string;
+  title: string;
+  detail: string;
+  date?: string;
+  href: string;
+};
+
+const READ_KEY = "clp-notification-read-v1";
+
+export default function NotificationsPage() {
+  const { language } = useLanguage();
+  const si = language === "si";
+  const [notices, setNotices] = useState<Notice[]>([]);
+  const [readIds, setReadIds] = useState<string[]>([]);
+  const [loaded, setLoaded] = useState(false);
+
+  useEffect(() => {
+    try {
+      const progressRaw = window.localStorage.getItem("clp-learning-progress-v1");
+      const progress = progressRaw ? JSON.parse(progressRaw) as Record<string, string[]> : {};
+      const historyRaw = window.localStorage.getItem("clp-assessment-history-v1");
+      const history = historyRaw ? JSON.parse(historyRaw) as Record<string, Assessment> : {};
+      const savedRead = window.localStorage.getItem(READ_KEY);
+      const read = savedRead ? JSON.parse(savedRead) as string[] : [];
+      const completed = courses.reduce((sum, course) => {
+        const validIds = new Set(getCourseLessons(course.slug).map((lesson) => lesson.id));
+        return sum + new Set((progress[course.slug] ?? []).filter((id) => validIds.has(id))).size;
+      }, 0);
+
+      const next: Notice[] = [];
+      if (completed > 0) {
+        next.push({
+          id: "learning-progress",
+          title: si ? "ඔබේ ඉගෙනීම ඉදිරියට යනවා" : "Your learning is moving forward",
+          detail: si ? "ඔබ පාඩම් " + completed + "ක් සම්පූර්ණ කර තිබෙනවා." : "You have completed " + completed + " lesson" + (completed === 1 ? "" : "s") + ".",
+          href: "/dashboard",
+        });
+      }
+
+      Object.values(history)
+        .filter((item) => courses.some((course) => course.slug === item.courseSlug))
+        .sort((a, b) => new Date(b.completedAt).getTime() - new Date(a.completedAt).getTime())
+        .forEach((item) => {
+          const course = courses.find((entry) => entry.slug === item.courseSlug);
+          next.push({
+            id: "assessment-" + item.courseSlug,
+            title: si ? "අවසන් ඇගයීම සම්පූර්ණයි" : "Final assessment completed",
+            detail: (course?.title[language] ?? item.courseSlug) + " · " + item.score + "/" + item.total + " (" + item.percent + "%)",
+            date: item.completedAt,
+            href: "/academy/" + item.courseSlug + "/quiz/result",
+          });
+        });
+
+      const earned = [
+        { id: "badge-first-lesson", title: si ? "පළමු පියවර Badge එක ලබාගත්තා" : "You earned the First Steps badge", detail: si ? "ඔබේ පළමු පාඩම සම්පූර්ණ කිරීම වෙනුවෙන්." : "For completing your first lesson.", earned: completed >= 1 },
+        { id: "badge-five-lessons", title: si ? "ඉගෙනුම් ප්‍රගති Badge එක ලබාගත්තා" : "You earned the Learning Progress badge", detail: si ? "පාඩම් පහක් සම්පූර්ණ කිරීම වෙනුවෙන්." : "For completing five lessons.", earned: completed >= 5 },
+        { id: "badge-first-assessment", title: si ? "පළමු ඇගයීම Badge එක ලබාගත්තා" : "You earned the First Assessment badge", detail: si ? "අවසන් ඇගයීමක් සම්පූර්ණ කිරීම වෙනුවෙන්." : "For completing a final assessment.", earned: Object.keys(history).length > 0 },
+      ];
+      earned.filter((item) => item.earned).forEach((item) => next.push({
+        id: item.id,
+        title: item.title,
+        detail: item.detail,
+        href: "/dashboard",
+      }));
+
+      setNotices(next);
+      setReadIds(read);
+    } catch {
+      setNotices([]);
+      setReadIds([]);
+    }
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setLoaded(true);
+  }, [si, language]);
+
+  const unreadCount = useMemo(() => notices.filter((notice) => !readIds.includes(notice.id)).length, [notices, readIds]);
+
+  function markRead(id: string) {
+    setReadIds((current) => {
+      const next = current.includes(id) ? current : [...current, id];
+      try { window.localStorage.setItem(READ_KEY, JSON.stringify(next)); } catch { /* Keep the current view usable. */ }
+      return next;
+    });
+  }
+
+  function markAllRead() {
+    const allIds = notices.map((notice) => notice.id);
+    setReadIds(allIds);
+    try { window.localStorage.setItem(READ_KEY, JSON.stringify(allIds)); } catch { /* Keep the current view usable. */ }
+  }
+
+  return (
+    <main className="academy-page">
+      <section className="academy-detail-hero"><div className="academy-container">
+        <Link href="/dashboard" className="academy-back">← {si ? "Dashboard වෙත" : "Back to dashboard"}</Link>
+        <p className="academy-eyebrow">{si ? "ඔබේ යාවත්කාලීන" : "YOUR UPDATES"}</p>
+        <h1>{si ? "දැනුම්දීම්" : "Notifications"}</h1>
+        <p className="academy-intro">{si ? "ඔබේ පාඩම් ප්‍රගතිය, ඇගයීම් සහ ජයග්‍රහණ පිළිබඳ යාවත්කාලීන මෙතැනින් බලන්න." : "Keep track of your lesson progress, assessment results and achievements."}</p>
+      </div></section>
+      <section className="academy-container notification-section">
+        <div className="notification-heading">
+          <div><p className="academy-eyebrow">{si ? "දැනුම්දීම් මධ්‍යස්ථානය" : "NOTIFICATION CENTRE"}</p><h2>{loaded ? (si ? "නොකියවූ " + unreadCount : unreadCount + " unread") : "—"}</h2></div>
+          <button type="button" className="academy-secondary-button" onClick={markAllRead} disabled={!loaded || unreadCount === 0}>{si ? "සියල්ල කියවූ ලෙස සලකුණු කරන්න" : "Mark all as read"}</button>
+        </div>
+        {!loaded ? <article className="academy-detail-panel"><p>{si ? "දැනුම්දීම් ලබාගනිමින්..." : "Loading notifications..."}</p></article> :
+          notices.length === 0 ? <article className="academy-detail-panel notification-empty"><h2>{si ? "දැනුම්දීම් තවම නැහැ" : "You’re all caught up"}</h2><p className="academy-detail-copy">{si ? "පාඩමක් සම්පූර්ණ කළාම හෝ ඇගයීමක් කළාම මෙතැන යාවත්කාලීන පෙන්වයි." : "Updates will appear here as you complete lessons and assessments."}</p><Link className="academy-primary-button" href="/academy">{si ? "පාඨමාලා බලන්න" : "Explore courses"} →</Link></article> :
+          <div className="notification-list">{notices.map((notice) => {
+            const isRead = readIds.includes(notice.id);
+            return <article className={"academy-detail-panel notification-item" + (isRead ? " is-read" : " is-unread")} key={notice.id}>
+              <div className="notification-item-top"><span className="notification-dot" aria-label={isRead ? "Read" : "Unread"} />{!isRead && <span className="notification-new">{si ? "අලුත්" : "NEW"}</span>}</div>
+              <h2>{notice.title}</h2><p className="academy-detail-copy">{notice.detail}</p>
+              {notice.date && <p className="notification-date">{new Date(notice.date).toLocaleString(si ? "si-LK" : "en-US")}</p>}
+              <div className="notification-actions"><Link href={notice.href} onClick={() => markRead(notice.id)}>{si ? "විස්තර බලන්න" : "View details"} →</Link>{!isRead && <button type="button" onClick={() => markRead(notice.id)}>{si ? "කියවූ ලෙස සලකුණු කරන්න" : "Mark as read"}</button>}</div>
+            </article>;
+          })}</div>}
+        <p className="practice-code-note">{si ? "මෙම දැනුම්දීම් දැනට මෙම Browser එකේ සුරැකි ඉගෙනුම් දත්ත මත පදනම් වේ. Server හෝ Push Notifications තවම සම්බන්ධ කර නැහැ." : "These updates are generated from learning data saved in this browser. Server and push notifications are not connected yet."}</p>
+      </section>
+    </main>
+  );
+}
