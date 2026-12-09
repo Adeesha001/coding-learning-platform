@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import { useLanguage } from "@/app/components/language-provider";
 import { courses } from "@/app/academy/course-data";
@@ -22,7 +22,7 @@ type SavedResult = {
   questions: SavedQuestion[];
 };
 
-export default function AssessmentResultPage() {
+function AssessmentResultContent() {
   const params = useParams<{ courseSlug: string }>();
   const { language } = useLanguage();
   const si = language === "si";
@@ -71,4 +71,9 @@ export default function AssessmentResultPage() {
       <div className="dashboard-links"><Link className="academy-primary-button" href={"/academy/" + course.slug + "/quiz"}>{si ? "නැවත ඇගයීමට උත්සාහ කරන්න" : "Retake assessment"}</Link><Link href="/dashboard">Dashboard →</Link></div>
     </div></section>
   </main>;
+}
+
+
+export default function AssessmentResultPage() {
+  return <Suspense fallback={<main className="academy-page"><div className="academy-container academy-not-found"><h1>Loading result…</h1></div></main>}><AssessmentResultContent /></Suspense>;
 }
