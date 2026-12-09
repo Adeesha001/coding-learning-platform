@@ -31,6 +31,20 @@ function readDailyGoal(raw: string | null): number {
   return dailyGoalOptions.includes(value) ? value : 30;
 }
 
+function readAssessmentHistory(raw: string | null): AssessmentHistory {
+  if (!raw) return {};
+  const parsed: unknown = JSON.parse(raw);
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return {};
+  const source = parsed as Record<string, unknown>;
+  const validSlugs = new Set(courses.map((course) => course.slug));
+  return Object.fromEntries(Object.entries(source).flatMap(([slug, value]) => {
+    if (!validSlugs.has(slug) || !value || typeof value !== "object" || Array.isArray(value)) return [];
+    const item = value as Record<string, unknown>;
+    const score = item.score, total = item.total, percent = item.percent, completedAt = item.completedAt;
+    if (item.courseSlug !== slug || typeof score !== "number" || !Number.isInteger(score) || typeof total !== "number" || !Number.isInteger(total) || total <= 0 || score < 0 || score > total || typeof percent !== "number" || percent !== Math.round((score / total) * 100) || typeof completedAt !== "string" || Number.isNaN(Date.parse(completedAt))) return [];
+    return [[slug, { courseSlug: slug, score, total, percent, completedAt }]];
+  }));
+}
 export default function DashboardPage() {
   const { language } = useLanguage();
   const si = language === "si";
@@ -45,10 +59,8 @@ export default function DashboardPage() {
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setProgress(readProgress(raw));
       const historyRaw = window.localStorage.getItem("clp-assessment-history-v1");
-      if (historyRaw) {
-        // eslint-disable-next-line react-hooks/set-state-in-effect
-        setAssessmentHistory(JSON.parse(historyRaw) as AssessmentHistory);
-      }
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setAssessmentHistory(readAssessmentHistory(historyRaw));
       const savedGoal = window.localStorage.getItem("clp-daily-goal-v1");
       if (savedGoal) {
         // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -74,7 +86,8 @@ export default function DashboardPage() {
   const nextLesson = fundamentalsLessons.find((lesson) => !(progress["computer-coding-fundamentals"] ?? []).includes(lesson.id));
   const resumeHref = nextLesson ? `/academy/computer-coding-fundamentals/learn/${nextLesson.id}` : "/academy/computer-coding-fundamentals";
   const percent = totalFree ? Math.min(100, Math.round((completedFree / totalFree) * 100)) : 0;
-  const assessmentEntries = Object.values(assessmentHistory).filter((item) => courses.some((course) => course.slug === item.courseSlug));
+  const assessmentEntries = Object.values(assessmentHistory).filter((item) => courses.some((course) => course.slug === item.courseSlug)).sort((a, b) => Date.parse(b.completedAt) - Date.parse(a.completedAt));
+  const averageAssessmentPercent = assessmentEntries.length ? Math.round(assessmentEntries.reduce((sum, item) => sum + item.percent, 0) / assessmentEntries.length) : 0;
   const earnedBadges = [
     { title: si ? "පළමු පියවර" : "First steps", detail: si ? "පළමු පාඩම සම්පූර්ණ කළා" : "Completed your first lesson", earned: totalCompleted >= 1 },
     { title: si ? "ඉගෙනුම් අඛණ්ඩතාව" : "Learning progress", detail: si ? "පාඩම් 5ක් සම්පූර්ණ කළා" : "Completed 5 lessons", earned: totalCompleted >= 5 },
@@ -115,11 +128,17 @@ export default function DashboardPage() {
           <div className="dashboard-links">{earnedBadges.map((badge) => <div key={badge.title} className="dashboard-badge"><strong>{badge.earned ? "★" : "☆"} {badge.title}</strong><p className="academy-detail-copy">{badge.detail}</p><span>{badge.earned ? (si ? "ලබාගෙන ඇත" : "Earned") : (si ? "තවම ලබාගෙන නැහැ" : "Not earned yet")}</span></div>)}</div>
         </article>
       </section>
+      <section className="academy-container dashboard-grid">
+        <article className="academy-detail-panel dashboard-stat"><p className="academy-eyebrow">{si ? "සම්පූර්ණ කළ ඇගයීම්" : "ASSESSMENTS COMPLETED"}</p><strong>{loaded ? assessmentEntries.length : "—"}</strong><p className="academy-detail-copy">{si ? "සුරැකි පාඨමාලා ප්‍රතිඵල" : "Saved course results"}</p></article>
+        <article className="academy-detail-panel dashboard-stat"><p className="academy-eyebrow">{si ? "සාමාන්‍ය ප්‍රතිශතය" : "AVERAGE SCORE"}</p><strong>{loaded && assessmentEntries.length ? averageAssessmentPercent + "%" : "—"}</strong><p className="academy-detail-copy">{si ? "සුරැකි අවසන් ඇගයීම්වල සාමාන්‍යය" : "Average across saved final assessments"}</p></article>
+        <article className="academy-detail-panel dashboard-stat"><p className="academy-eyebrow">{si ? "අවසන් ඇගයීම" : "LATEST ASSESSMENT"}</p><strong>{loaded && assessmentEntries.length ? assessmentEntries[0].percent + "%" : "—"}</strong><p className="academy-detail-copy">{si ? "අවසන් වරට සුරැකි ප්‍රතිඵලය" : "Most recently saved result"}</p></article>
+      </section>
       <section className="academy-container dashboard-content">
         <article className="academy-detail-panel">
           <p className="academy-eyebrow">{si ? "අවසන් ඇගයීම්" : "FINAL ASSESSMENTS"}</p>
           <h2>{si ? "ඔබේ ප්‍රතිඵල" : "Your results"}</h2>
-          {assessmentEntries.length === 0 ? <p className="academy-detail-copy">{si ? "තවම අවසන් ඇගයීමක් සම්පූර්ණ කර නැහැ." : "You have not completed a final assessment yet."}</p> : <div className="dashboard-links">{assessmentEntries.map((item) => { const course = courses.find((entry) => entry.slug === item.courseSlug); return <Link key={item.courseSlug} href={"/academy/" + item.courseSlug + "/quiz/result"}>{course?.title[language] ?? item.courseSlug} · {item.score}/{item.total} ({item.percent}%) →</Link>; })}</div>}
+          {assessmentEntries.length === 0 ? <p className="academy-detail-copy">{si ? "තවම අවසන් ඇගයීමක් සම්පූර්ණ කර නැහැ." : "You have not completed a final assessment yet."}</p> : <div className="dashboard-links">{assessmentEntries.map((item) => { const course = courses.find((entry) => entry.slug === item.courseSlug); return <Link key={item.courseSlug} href={"/academy/" + item.courseSlug + "/quiz/result"}>{course?.title[language] ?? item.courseSlug} · {item.score}/{item.total} ({item.percent}%) · {new Date(item.completedAt).toLocaleDateString(si ? "si-LK" : "en-US")} →</Link>; })}</div>}
+          <p className="practice-code-note">{si ? "මෙම සාරාංශය මෙම Browser එකේ සුරැකි අවසන් ප්‍රතිඵල මත පදනම් වේ. Cloud Sync තවම සම්බන්ධ කර නැහැ." : "This summary uses final results saved in this browser. Cloud sync is not connected yet."}</p>
         </article>
       </section>
       <section className="academy-container dashboard-content"><article className="academy-detail-panel"><p className="academy-eyebrow">{si ? "ඉක්මන් සබැඳි" : "QUICK LINKS"}</p><div className="dashboard-links"><Link href="/academy">{si ? "සියලු පාඨමාලා" : "All courses"} →</Link><Link href="/notifications">{si ? "දැනුම්දීම්" : "Notifications"} →</Link><Link href="/practice">{si ? "කේතකරණ පුහුණුව" : "Coding practice"} →</Link><Link href="/premium">{si ? "Premium සැලසුම්" : "Premium plans"} →</Link><Link href="/hall-of-achievement">{si ? "ජයග්‍රහණ ශාලාව" : "Hall of Achievement"} →</Link><Link href="/settings">{si ? "සැකසුම්" : "Settings"} →</Link></div><p className="practice-code-note">{si ? "ප්‍රගතිය දැනට මෙම Browser එකේ පමණක් සුරැකේ. Cloud Sync එකක් තවම සම්බන්ධ කර නැහැ." : "Progress is currently stored only in this browser. Cloud sync is not connected yet."}</p></article></section>
