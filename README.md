@@ -1,36 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Coding Academy
 
-## Getting Started
+A bilingual (Sinhala / English), responsive coding-learning platform built with Next.js, React and TypeScript.
 
-First, run the development server:
+## Product rules
+
+- Responsive mobile and desktop experience.
+- Sinhala and English interface.
+- 15 planned learning courses.
+- Computer & Coding Fundamentals is fully free.
+- The free access model for the fundamentals path keeps the first lesson preview rule where applicable to other free-preview areas; the second free course is Coding Fundamentals as defined by the project catalogue.
+- All remaining courses are Premium.
+- No certificates.
+- Converter Toolkit remains a separate project.
+- Course and lesson content currently lives in local TypeScript data, with a migration path to PostgreSQL and server APIs.
+
+## Development status
+
+- Course catalogue, lesson flows, assessments and browser-local progress.
+- Assessment results, student dashboard and achievement preview.
+- Local notifications centre and notification preferences.
+- Read-only Admin Dashboard preview; privileged admin operations are intentionally unavailable until authentication and authorization exist.
+- PostgreSQL foundation schema and integration plan in `database/`.
+- No live authentication provider, database connection, payment checkout or payment verification is configured.
+- Premium checkout must remain unavailable until a suitable provider and secure server-side verification are implemented.
+
+## Database foundation
+
+See [database/README.md](database/README.md) for the schema coverage, authentication integration contract, premium entitlement rules and safe implementation sequence.
+
+The SQL in `database/schema.sql` is a development foundation only. Select and configure a provider, review the migration, and test it in a private development database before applying it anywhere.
+
+## Run locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Quality checks
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run lint
+npx tsc --noEmit
+npm run build
+```
 
-## Learn More
+## Branch and release policy
 
-To learn more about Next.js, take a look at the following resources:
+Current development branch: `development/academy-foundation`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Continue development on this branch. Do not merge to `main` or publicly launch unless the project owner explicitly approves that step.
