@@ -71,6 +71,8 @@ for (const course of courses) {
   const lessons = lessonModule.getCourseLessons(course.slug);
   assert(Array.isArray(lessons), `Lessons are not an array for ${course.slug}`);
   assert(lessons.length === course.lessons, `Lesson count mismatch for ${course.slug}: expected ${course.lessons}, received ${lessons.length}`);
+  assert(course.curriculum.en.length === lessons.length, `English curriculum count mismatch for ${course.slug}`);
+  assert(course.curriculum.si.length === lessons.length, `Sinhala curriculum count mismatch for ${course.slug}`);
   const lessonIds = new Set();
   for (const lesson of lessons) {
     assert(lesson.id && !lessonIds.has(lesson.id), `Missing or duplicate lesson id in ${course.slug}: ${lesson.id}`);
@@ -95,6 +97,8 @@ for (const course of courses) {
       assert(Number.isInteger(practice.answerIndex) && practice.answerIndex >= 0 && practice.answerIndex < practice.options.en.length, `Invalid answer index in ${course.slug}/${lesson.id}`);
       assert(typeof practice.explanation?.en === "string" && practice.explanation.en.trim(), `Missing English explanation in ${course.slug}/${lesson.id}`);
       assert(typeof practice.explanation?.si === "string" && practice.explanation.si.trim(), `Missing Sinhala explanation in ${course.slug}/${lesson.id}`);
+      assert(practice.options.en.every((option) => typeof option === "string" && option.trim()), `Invalid English practice option in ${course.slug}/${lesson.id}`);
+      assert(practice.options.si.every((option) => typeof option === "string" && option.trim()), `Invalid Sinhala practice option in ${course.slug}/${lesson.id}`);
     }
   }
 }
@@ -109,8 +113,10 @@ for (const course of courses) {
   for (const field of ["title", "brief", "deliverable"]) {
     for (const language of ["en", "si"]) assert(typeof task?.[field]?.[language] === "string" && task[field][language].trim(), `Missing ${language} assessment ${field} for ${course.slug}`);
   }
-  assert(Array.isArray(task?.criteria?.en) && task.criteria.en.length > 0, `Missing English assessment criteria for ${course.slug}`);
+  assert(Array.isArray(task?.criteria?.en) && task.criteria.en.length >= 4, `At least four English assessment criteria are required for ${course.slug}`);
   assert(Array.isArray(task?.criteria?.si) && task.criteria.si.length === task.criteria.en.length, `Assessment criteria translations differ for ${course.slug}`);
+  assert(task.criteria.en.every((item) => typeof item === "string" && item.trim()), `Invalid English assessment criterion for ${course.slug}`);
+  assert(task.criteria.si.every((item) => typeof item === "string" && item.trim()), `Invalid Sinhala assessment criterion for ${course.slug}`);
 }
 check(true, "Bilingual final assessments cover all 15 courses");
 
