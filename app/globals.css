@@ -1944,3 +1944,26 @@ button {
 .notification-empty { padding:28px; }
 .notification-empty .academy-primary-button { margin-top:12px; }
 @media(max-width:560px){.notification-heading{align-items:flex-start;flex-direction:column}.notification-mark-all{width:100%}.notification-item{padding:18px}}
+
+
+/* Read-only administration preview */
+.admin-content { display:grid; gap:22px; margin-top:28px; margin-bottom:64px; }
+.admin-preview-notice { border-color:rgba(239,184,76,.35); background:linear-gradient(115deg,rgba(156,111,30,.12),rgba(16,30,48,.96)); }
+.admin-notice-label,.admin-module-tag { display:inline-flex; color:#f0c66e; font-size:10px; font-weight:800; letter-spacing:.1em; }
+.admin-preview-notice h2,.admin-roadmap h2 { margin:9px 0; color:#edf3ff; font-size:20px; }
+.admin-stat-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+.admin-stat { display:flex; flex-direction:column; gap:8px; padding:20px; }
+.admin-stat span { color:#9aacc4; font-size:10px; font-weight:750; letter-spacing:.08em; }
+.admin-stat strong { color:#edf3ff; font-size:32px; line-height:1.1; }
+.admin-stat small { color:#8293ab; font-size:11px; }
+.admin-section-heading { display:flex; justify-content:space-between; align-items:end; gap:14px; margin-top:8px; }
+.admin-section-heading h2 { color:#edf3ff; font-size:23px; margin:5px 0 0; }
+.admin-section-heading>span { color:#9aacc4; font-size:10px; font-weight:800; letter-spacing:.1em; }
+.admin-module-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+.admin-module { display:flex; flex-direction:column; align-items:flex-start; min-height:190px; padding:20px; }
+.admin-module h3 { margin:13px 0 6px; color:#edf3ff; font-size:17px; }
+.admin-module p { flex:1; }
+.admin-module a { margin-top:14px; color:#9ec0ff; font-size:12px; font-weight:700; text-decoration:none; }
+.admin-roadmap ul { margin:14px 0 0; padding-left:20px; color:#aebdd0; font-size:13px; line-height:2; }
+@media(max-width:800px){.admin-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.admin-module-grid{grid-template-columns:1fr}.admin-stat{padding:16px}.admin-section-heading{align-items:flex-start;flex-direction:column}}
