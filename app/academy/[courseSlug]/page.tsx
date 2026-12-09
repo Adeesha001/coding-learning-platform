@@ -105,6 +105,7 @@ function CourseDetailContent() {
             <li>✓ {si ? "ප්‍රායෝගික පුහුණුව" : "Hands-on practice"}</li>
             <li>✓ {si ? "ව්‍යාපෘති හා පරීක්ෂණ" : "Projects and assessments"}</li>
           </ul>
+          {courseLessons[0] && <Link href={`/academy/${course.slug}/learn/${courseLessons[0].id}`} className="academy-secondary-link">{si ? "පළමු පාඩම නොමිලේ බලන්න" : "Preview the first lesson for free"} →</Link>}
           <Link href="/#premium" className="academy-primary-button">{si ? "Premium ගැන දැනගන්න" : "Explore Premium"} →</Link>
           <Link href="/academy" className="academy-secondary-link">{si ? "වෙනත් පාඨමාලා බලන්න" : "Browse other courses"}</Link>
         </aside> : <aside className="academy-enrol-card"><span className="academy-access preview">{si ? "නොමිලේ" : "FREE"}</span><h2>{si ? "සම්පූර්ණ පාඨමාලාව නොමිලේ" : "The complete course is free"}</h2><p>{si ? "Computer & Coding Fundamentals හි සම්පූර්ණ අන්තර්ගතය නොමිලේ ලබාගත හැකියි." : "The complete Computer & Coding Fundamentals course is free."}</p><Link href="/academy" className="academy-primary-button">{si ? "පාඨමාලා බලන්න" : "Browse courses"} →</Link></aside>}
