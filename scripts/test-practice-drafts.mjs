@@ -5,18 +5,28 @@ import vm from "node:vm";
 import ts from "typescript";
 
 const root = process.cwd();
-const filename = path.join(root, "app/practice/draft-storage.ts");
-const source = fs.readFileSync(filename, "utf8");
-const output = ts.transpileModule(source, {
-  compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 }
-}).outputText;
-const loadedModule = { exports: {} };
-const execute = vm.runInThisContext(
-  `(function(exports, require, module) { ${output}\\n})`,
-  { filename }
-);
-execute(loadedModule.exports, () => { throw new Error("Unexpected import"); }, loadedModule);
-const { parsePracticeDrafts, serializePracticeDrafts, parsePracticeProgress, serializePracticeProgress, PRACTICE_DRAFT_MAX_LENGTH } = loadedModule.exports;
+function loadTypeScript(relativePath) {
+  const filename = path.join(root, relativePath);
+  const source = fs.readFileSync(filename, "utf8");
+  const output = ts.transpileModule(source, {
+    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 }
+  }).outputText;
+  const loadedModule = { exports: {} };
+  const execute = vm.runInThisContext(
+    `(function(exports, require, module) { ${output}\\n})`,
+    { filename }
+  );
+  execute(loadedModule.exports, () => { throw new Error("Unexpected import"); }, loadedModule);
+  return loadedModule.exports;
+}
+
+const storage = loadTypeScript("app/practice/draft-storage.ts");
+const validation = loadTypeScript("app/practice/challenge-validation.ts");
+const {
+  parsePracticeDrafts, serializePracticeDrafts, parsePracticeProgress,
+  serializePracticeProgress, PRACTICE_DRAFT_MAX_LENGTH
+} = storage;
+const { validatePracticeCode } = validation;
 const allowed = ["profile", "list", "image"];
 
 assert.deepEqual(parsePracticeDrafts(null, allowed), {}, "missing storage returns no drafts");
@@ -55,7 +65,6 @@ assert.equal(
   "custom size limits are applied during save"
 );
 
-
 const progress = parsePracticeProgress(JSON.stringify([
   "profile", "profile", "unknown", 7, "list", "__proto__"
 ]), allowed);
@@ -68,4 +77,27 @@ assert.deepEqual(
   "progress survives a normalized save-and-restore round trip"
 );
 
-console.log("Practice storage tests passed: draft validation, size limits, save/restore, and progress allowlisting/deduplication.");
+const htmlChecks = [/<h1\\b[^>]*>/i, /<p\\b[^>]*>/i];
+assert.equal(validatePracticeCode("<!-- <h1>fake</h1> --><p>Real</p>", "html", htmlChecks), false,
+  "HTML comments cannot satisfy challenge checks");
+assert.equal(validatePracticeCode("<h1>Title</h1><p>Text</p>", "html", htmlChecks), true,
+  "valid HTML elements satisfy the expected checks");
+assert.equal(validatePracticeCode("<!-- <h1>fake</h1> -->", "html", [/<h1\\b[^>]*>/i]), false,
+  "comment-only HTML fails");
+assert.equal(validatePracticeCode("/* padding: 10px; */", "css", [/\\bpadding\\s*:/i]), false,
+  "CSS comments cannot satisfy checks");
+assert.equal(validatePracticeCode(".card { padding: 10px; }", "css", [/\\bpadding\\s*:/i]), true,
+  "valid CSS declarations satisfy checks");
+assert.equal(validatePracticeCode("// function greet(name) { return name; }", "js", [/\\bfunction\\s+greet\\s*\\(\\s*name\\s*\\)/]), false,
+  "JavaScript line comments cannot satisfy checks");
+assert.equal(validatePracticeCode("function greet(name) { return name; }", "js", [/\\bfunction\\s+greet\\s*\\(\\s*name\\s*\\)/]), true,
+  "valid JavaScript function structure satisfies checks");
+assert.equal(validatePracticeCode("anything", "js", []), false,
+  "an empty check list cannot mark a challenge complete");
+const reusablePattern = /<h1\\b[^>]*>/gi;
+assert.equal(validatePracticeCode("<h1>First</h1>", "html", [reusablePattern]), true,
+  "global regex checks work on the first validation");
+assert.equal(validatePracticeCode("<h1>Second</h1>", "html", [reusablePattern]), true,
+  "global regex lastIndex is reset between validations");
+
+console.log("Practice workspace tests passed: draft/progress storage, comment-aware checks, valid snippets and repeatable validation.");
