@@ -37,16 +37,41 @@ export default function NotificationsPage() {
   useEffect(() => {
     try {
       const progressRaw = window.localStorage.getItem("clp-learning-progress-v1");
-      const progress = progressRaw ? JSON.parse(progressRaw) as Record<string, string[]> : {};
+      let progress: Record<string, string[]> = {};
+      try {
+        const parsedProgress: unknown = progressRaw ? JSON.parse(progressRaw) : {};
+        if (parsedProgress && typeof parsedProgress === "object" && !Array.isArray(parsedProgress)) {
+          progress = parsedProgress as Record<string, string[]>;
+        }
+      } catch {
+        // A damaged progress record must not hide other notifications.
+      }
       const historyRaw = window.localStorage.getItem("clp-assessment-history-v1");
       const attemptsRaw = window.localStorage.getItem("clp-assessment-attempts-v1");
-      const attempts = readAssessmentAttempts(attemptsRaw, historyRaw) as Assessment[];
+      let attempts: Assessment[] = [];
+      try {
+        attempts = readAssessmentAttempts(attemptsRaw, historyRaw) as Assessment[];
+      } catch {
+        // Keep progress and achievement notices available if assessment data is invalid.
+      }
       const savedRead = window.localStorage.getItem(READ_KEY);
-      const parsedRead: unknown = savedRead ? JSON.parse(savedRead) : [];
-      const read = Array.isArray(parsedRead) ? parsedRead.filter((id): id is string => typeof id === "string") : [];
+      let read: string[] = [];
+      try {
+        const parsedRead: unknown = savedRead ? JSON.parse(savedRead) : [];
+        read = Array.isArray(parsedRead) ? parsedRead.filter((id): id is string => typeof id === "string") : [];
+      } catch {
+        // Invalid read markers simply reset the read state.
+      }
       const preferencesRaw = window.localStorage.getItem("clp-notification-preferences-v1");
-      const parsedPreferences: unknown = preferencesRaw ? JSON.parse(preferencesRaw) : {};
-      const preferences = parsedPreferences && typeof parsedPreferences === "object" && !Array.isArray(parsedPreferences) ? parsedPreferences as Record<string, boolean> : {};
+      let preferences: Record<string, boolean> = {};
+      try {
+        const parsedPreferences: unknown = preferencesRaw ? JSON.parse(preferencesRaw) : {};
+        if (parsedPreferences && typeof parsedPreferences === "object" && !Array.isArray(parsedPreferences)) {
+          preferences = parsedPreferences as Record<string, boolean>;
+        }
+      } catch {
+        // Invalid preferences fall back to showing all notification categories.
+      }
       const completed = courses.reduce((sum, course) => {
         const validIds = new Set(getCourseLessons(course.slug).map((lesson) => lesson.id));
         return sum + new Set((progress[course.slug] ?? []).filter((id) => validIds.has(id))).size;
