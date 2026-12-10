@@ -52,3 +52,7 @@ npm run build
 Current development branch: `development/academy-foundation`.
 
 Continue development on this branch. Do not merge to `main` or publicly launch unless the project owner explicitly approves that step.
+
+### Assessment storage regression tests
+
+Run `npm run test:assessment-storage` to verify assessment-attempt parsing, legacy result compatibility, invalid-record filtering, duplicate attempt handling, and newest-first ordering. The same command runs in the Academy quality-check workflow.
