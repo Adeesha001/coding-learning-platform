@@ -20,9 +20,9 @@ export default function SettingsPage() {
   useEffect(() => {
     try {
       const saved = window.localStorage.getItem("clp-notification-preferences-v1");
-      // eslint-disable-next-line react-hooks/set-state-in-effect
       const parsed: unknown = saved ? JSON.parse(saved) : null;
       const source = parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed as Record<string, unknown> : {};
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setEnabled(Object.fromEntries(categories.map(key => [key, typeof source[key] === "boolean" ? source[key] : true])));
     } catch {
       // Keep defaults when saved preferences are invalid or unavailable.
