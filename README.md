@@ -20,6 +20,7 @@ A bilingual (Sinhala / English), responsive coding-learning platform built with 
 - Assessment results, student dashboard and achievement preview.
 - Local notifications centre and notification preferences.
 - Read-only Admin Dashboard preview; privileged admin operations are intentionally unavailable until authentication and authorization exist.
+- Hall of Achievement currently shows recognition categories only; there is no public learner leaderboard or published student profile data. Any future public recognition must use verified results and learner consent.
 - PostgreSQL foundation schema and integration plan in `database/`.
 - Assessment results and attempt history are stored in the learner's browser only; they are not synced across devices or accounts.
 - The free Fundamentals assessment uses its authored multiple-choice question set. Premium course assessment questions are derived from their lesson knowledge checks and remain behind the Premium access screen.
