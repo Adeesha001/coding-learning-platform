@@ -38,7 +38,7 @@ export default function DashboardPage() {
   const [progress, setProgress] = useState<Progress>({});
   const [goal, setGoal] = useState(30);
   const [loaded, setLoaded] = useState(false);
-  const [assessmentHistory, setAssessmentHistory] = useState<AssessmentHistory>({});
+  const [assessmentHistory, setAssessmentHistory] = useState<AssessmentHistory>([]);
 
   useEffect(() => {
     try {
