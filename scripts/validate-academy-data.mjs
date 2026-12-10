@@ -93,6 +93,7 @@ for (const course of courses) {
         assert(typeof block.heading?.[language] === "string" && block.heading[language].trim(), `Missing ${language} block heading in ${course.slug}/${lesson.id}`);
         assert(Array.isArray(block.paragraphs?.[language]) && block.paragraphs[language].length > 0 && block.paragraphs[language].every((p) => typeof p === "string" && p.trim()), `Invalid ${language} paragraphs in ${course.slug}/${lesson.id}`);
       }
+      assert(block.paragraphs.en.length === block.paragraphs.si.length, `Paragraph translation counts differ in ${course.slug}/${lesson.id}`);
     }
     if (lesson.practice) {
       const practice = lesson.practice;
