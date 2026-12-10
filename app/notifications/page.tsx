@@ -41,7 +41,10 @@ export default function NotificationsPage() {
       try {
         const parsedProgress: unknown = progressRaw ? JSON.parse(progressRaw) : {};
         if (parsedProgress && typeof parsedProgress === "object" && !Array.isArray(parsedProgress)) {
-          progress = parsedProgress as Record<string, string[]>;
+          progress = Object.fromEntries(Object.entries(parsedProgress as Record<string, unknown>).map(([slug, value]) => [
+            slug,
+            Array.isArray(value) ? value.filter((id): id is string => typeof id === "string") : [],
+          ]));
         }
       } catch {
         // A damaged progress record must not hide other notifications.
