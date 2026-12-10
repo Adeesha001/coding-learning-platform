@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { Suspense, useEffect, useState } from "react";
-import { useParams } from "next/navigation";
+import { useParams, useSearchParams } from "next/navigation";
 import { useLanguage } from "@/app/components/language-provider";
 import { courses } from "@/app/academy/course-data";
 
@@ -14,6 +14,7 @@ type SavedQuestion = {
   explanation: { en: string; si: string };
 };
 type SavedResult = {
+  attemptId?: string;
   courseSlug: string;
   score: number;
   total: number;
@@ -24,6 +25,8 @@ type SavedResult = {
 
 function AssessmentResultContent() {
   const params = useParams<{ courseSlug: string }>();
+  const searchParams = useSearchParams();
+  const attemptId = searchParams.get("attempt");
   const { language } = useLanguage();
   const si = language === "si";
   const [result, setResult] = useState<SavedResult | null>(null);
@@ -32,16 +35,23 @@ function AssessmentResultContent() {
 
   useEffect(() => {
     try {
+      const attemptsRaw = window.localStorage.getItem("clp-assessment-attempts-v1");
+      const parsedAttempts: unknown = attemptsRaw ? JSON.parse(attemptsRaw) : [];
+      const attempts = Array.isArray(parsedAttempts) ? parsedAttempts as SavedResult[] : [];
+      const matchingAttempts = attempts.filter((item) => item && item.courseSlug === params.courseSlug && typeof item.completedAt === "string" && !Number.isNaN(Date.parse(item.completedAt)));
+      const selectedAttempt = attemptId
+        ? matchingAttempts.find((item) => item.attemptId === attemptId)
+        : matchingAttempts.sort((a, b) => Date.parse(b.completedAt) - Date.parse(a.completedAt))[0];
       const raw = window.localStorage.getItem("clp-assessment-history-v1");
       const history = raw ? JSON.parse(raw) as Record<string, SavedResult> : {};
       // eslint-disable-next-line react-hooks/set-state-in-effect
-      setResult(history[params.courseSlug] ?? null);
+      setResult(selectedAttempt ?? history[params.courseSlug] ?? null);
     } catch {
       // Keep the empty state if browser storage is unavailable or invalid.
     }
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setLoaded(true);
-  }, [params.courseSlug]);
+  }, [params.courseSlug, attemptId]);
 
   if (!course) return <main className="academy-page"><div className="academy-container academy-not-found"><h1>{si ? "පාඨමාලාව හමු වුණේ නැහැ" : "Course not found"}</h1><Link className="academy-primary-button" href="/academy">Academy</Link></div></main>;
   if (!loaded) return <main className="academy-page"><div className="academy-container academy-not-found"><h1>{si ? "ප්‍රතිඵල ලබාගනිමින්..." : "Loading result..."}</h1></div></main>;
