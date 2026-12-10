@@ -97,6 +97,18 @@ for (const course of courses) {
       assert(typeof lesson.nextStep?.[language] === "string" && lesson.nextStep[language].trim(), `Missing ${language} next step in ${course.slug}/${lesson.id}`);
     }
     assert(Array.isArray(lesson.blocks) && lesson.blocks.length > 0, `No content blocks in ${course.slug}/${lesson.id}`);
+    const openingText = lesson.blocks[0]?.paragraphs?.en?.[0] ?? "";
+    assert(
+      !openingText.startsWith(" is one part of the ") &&
+      !openingText.includes("learning path. Start by identifying the problem this topic helps solve"),
+      `Generic fallback lesson introduction found in ${course.slug}/${lesson.id}; add topic-specific authored content`
+    );
+    assert(
+      !lesson.blocks.some((block) => block.paragraphs?.en?.some((paragraph) =>
+        paragraph.includes("Read the example from top to bottom. Identify the input")
+      )),
+      `Generic worked-example instructions found in ${course.slug}/${lesson.id}`
+    );
     assert(lesson.blocks.some((block) => typeof block.code === "string" && block.code.trim()), `No worked code/example block in ${course.slug}/${lesson.id}`);
     assert(lesson.practice, `Missing knowledge-check practice in ${course.slug}/${lesson.id}`);
     for (const block of lesson.blocks) {
