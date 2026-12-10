@@ -92,7 +92,7 @@ export default function PracticePage() {
   const [selectedId, setSelectedId] = useState(challenges[0].id);
   const [files, setFiles] = useState({ html: challenges[0].starter, css: "body { font-family: Arial, sans-serif; }", js: "// JavaScript practice area\\n" });
   const [activeFile, setActiveFile] = useState<"html" | "css" | "js">("html");
-  const code = files[activeFile];
+  const [challengeDrafts, setChallengeDrafts] = useState<Record<string, string>>({});
   const [feedback, setFeedback] = useState<"success" | "error" | null>(null);
   const [showHint, setShowHint] = useState(false);
   const [showPreview, setShowPreview] = useState(true);
@@ -122,7 +122,9 @@ export default function PracticePage() {
     setShowPreview(true);
   }
 
-  const previewDocument = "<!doctype html><html><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><meta http-equiv='Content-Security-Policy' content=\"default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:\"><style>body{font-family:system-ui,sans-serif;padding:16px;color:#172033;line-height:1.6}img{max-width:100%}a{color:#245fce}</style><style>" + files.css + "</style></head><body>" + files.html + "</body></html>";
+  const previewHtml = selected.file === "html" ? code : files.html;
+  const previewCss = selected.file === "css" ? code : files.css;
+  const previewDocument = "<!doctype html><html><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><meta http-equiv='Content-Security-Policy' content=\"default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:\"><style>body{font-family:system-ui,sans-serif;padding:16px;color:#172033;line-height:1.6}img{max-width:100%}a{color:#245fce}</style><style>" + previewCss + "</style></head><body>" + previewHtml + "</body></html>";
 
   function checkCode() {
     setActiveFile(selected.file);
