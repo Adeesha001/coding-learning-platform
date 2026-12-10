@@ -23,6 +23,35 @@ type SavedResult = {
   questions: SavedQuestion[];
 };
 
+function isLocalizedText(value: unknown): value is { en: string; si: string } {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return false;
+  const item = value as Record<string, unknown>;
+  return typeof item.en === "string" && typeof item.si === "string";
+}
+
+function isSavedQuestion(value: unknown): value is SavedQuestion {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return false;
+  const item = value as Record<string, unknown>;
+  if (!isLocalizedText(item.question) || !isLocalizedText(item.explanation) || !Array.isArray(item.options)) return false;
+  if (item.options.length < 2 || !item.options.every(isLocalizedText)) return false;
+  return Number.isInteger(item.correctIndex) && Number.isInteger(item.selectedIndex) &&
+    (item.correctIndex as number) >= 0 && (item.correctIndex as number) < item.options.length &&
+    (item.selectedIndex as number) >= -1 && (item.selectedIndex as number) < item.options.length;
+}
+
+function isSavedResult(value: unknown, courseSlug: string): value is SavedResult {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return false;
+  const item = value as Record<string, unknown>;
+  if (item.courseSlug !== courseSlug || !Array.isArray(item.questions) || item.questions.length === 0 ||
+      !item.questions.every(isSavedQuestion) || typeof item.completedAt !== "string" ||
+      Number.isNaN(Date.parse(item.completedAt))) return false;
+  if (!Number.isInteger(item.score) || !Number.isInteger(item.total) ||
+      item.total !== item.questions.length || (item.score as number) < 0 ||
+      (item.score as number) > (item.total as number)) return false;
+  const calculatedScore = item.questions.filter((question) => question.selectedIndex === question.correctIndex).length;
+  return item.score === calculatedScore && item.percent === Math.round(calculatedScore / (item.total as number) * 100);
+}
+
 function AssessmentResultContent() {
   const params = useParams<{ courseSlug: string }>();
   const searchParams = useSearchParams();
@@ -37,15 +66,17 @@ function AssessmentResultContent() {
     try {
       const attemptsRaw = window.localStorage.getItem("clp-assessment-attempts-v1");
       const parsedAttempts: unknown = attemptsRaw ? JSON.parse(attemptsRaw) : [];
-      const attempts = Array.isArray(parsedAttempts) ? parsedAttempts as SavedResult[] : [];
-      const matchingAttempts = attempts.filter((item) => item && item.courseSlug === params.courseSlug && typeof item.completedAt === "string" && !Number.isNaN(Date.parse(item.completedAt)));
+      const attempts = Array.isArray(parsedAttempts) ? parsedAttempts.filter((item) => isSavedResult(item, params.courseSlug)) : [];
+      const matchingAttempts = attempts;
       const selectedAttempt = attemptId
         ? matchingAttempts.find((item) => item.attemptId === attemptId)
         : matchingAttempts.sort((a, b) => Date.parse(b.completedAt) - Date.parse(a.completedAt))[0];
       const raw = window.localStorage.getItem("clp-assessment-history-v1");
-      const history = raw ? JSON.parse(raw) as Record<string, SavedResult> : {};
+      const parsedHistory: unknown = raw ? JSON.parse(raw) : {};
+      const history = parsedHistory && typeof parsedHistory === "object" && !Array.isArray(parsedHistory) ? parsedHistory as Record<string, unknown> : {};
+      const legacyResult = isSavedResult(history[params.courseSlug], params.courseSlug) ? history[params.courseSlug] : null;
       // eslint-disable-next-line react-hooks/set-state-in-effect
-      setResult(attemptId ? selectedAttempt ?? null : selectedAttempt ?? history[params.courseSlug] ?? null);
+      setResult(attemptId ? selectedAttempt ?? null : selectedAttempt ?? legacyResult);
     } catch {
       // Keep the empty state if browser storage is unavailable or invalid.
     }
