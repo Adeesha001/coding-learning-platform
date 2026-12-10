@@ -2003,3 +2003,42 @@ button {
 .admin-course-link{color:#9ec0ff;font-size:11px;font-weight:750;text-decoration:none;white-space:nowrap}
 .admin-no-results{padding:22px;text-align:center;color:#9aacc4;font-size:13px}
 @media(max-width:620px){.admin-course-library{padding:17px}.admin-course-tools{grid-template-columns:1fr}.admin-course-row{grid-template-columns:minmax(0,1fr) auto;gap:10px}.admin-course-meta{grid-column:2;grid-row:1;align-self:start}.admin-course-link{grid-column:1 / -1;justify-self:start;padding-top:5px}}
+
+
+/* Batch 22 — dashboard and settings mobile usability */
+.dashboard-links a,
+.dashboard-activity-item > a {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.dashboard-goals button {
+  min-height: 42px;
+}
+.settings-row {
+  min-height: 54px;
+}
+.settings-row input {
+  flex: 0 0 20px;
+  min-width: 20px;
+  min-height: 20px;
+  cursor: pointer;
+}
+.dashboard-goals button:focus-visible,
+.settings-row input:focus-visible,
+.notification-actions a:focus-visible,
+.notification-actions button:focus-visible {
+  outline: 2px solid #8db0ff;
+  outline-offset: 3px;
+}
+@media (max-width: 560px) {
+  .dashboard-stat strong {
+    font-size: 30px;
+  }
+  .dashboard-links {
+    gap: 14px;
+  }
+  .settings-row {
+    gap: 12px;
+    font-size: 12px;
+  }
+}
