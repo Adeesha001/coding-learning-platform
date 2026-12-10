@@ -1864,6 +1864,10 @@ button {
 .practice-toolbar select { border:1px solid rgba(145,172,214,.2); border-radius:8px; padding:9px 12px; background:#101e30; color:#dce7f7; }
 .practice-editor { display:block; width:100%; min-height:310px; resize:vertical; padding:17px; border:1px solid rgba(105,148,220,.2); border-radius:10px; outline:none; background:#070c15; color:#b8dcff; font:13px/1.75 ui-monospace,SFMono-Regular,Menlo,monospace; tab-size:2; }
 .practice-editor:focus { border-color:#648fff; }
+.practice-editor:focus-visible,.practice-actions button:focus-visible,.practice-preview-toggle:focus-visible,.practice-challenge:focus-visible { outline:2px solid #8db0ff; outline-offset:3px; }
+.practice-actions button,.practice-preview-toggle,.practice-file-tabs button { min-height:44px; }
+.practice-editor { max-width:100%; overflow-x:auto; }
+@media(max-width:480px){.practice-panel{padding:15px}.practice-editor{min-height:260px;padding:12px;font-size:12px}.practice-preview{padding:12px}.practice-actions button{flex:1 1 auto}}
 .practice-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
 .practice-actions button { min-height:40px; padding:0 15px; border:1px solid rgba(145,172,214,.2); border-radius:8px; background:#14243a; color:#eaf1fb; font-size:12px; font-weight:650; cursor:pointer; }
 .practice-actions button.primary { border:0; background:linear-gradient(110deg,#4a78ee,#438de9); }
