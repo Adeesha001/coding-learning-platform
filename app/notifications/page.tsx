@@ -70,7 +70,10 @@ export default function NotificationsPage() {
       try {
         const parsedPreferences: unknown = preferencesRaw ? JSON.parse(preferencesRaw) : {};
         if (parsedPreferences && typeof parsedPreferences === "object" && !Array.isArray(parsedPreferences)) {
-          preferences = parsedPreferences as Record<string, boolean>;
+          preferences = Object.fromEntries(
+            Object.entries(parsedPreferences as Record<string, unknown>)
+              .filter(([key, value]) => (key === "courseUpdates" || key === "achievements") && typeof value === "boolean")
+          ) as Record<string, boolean>;
         }
       } catch {
         // Invalid preferences fall back to showing all notification categories.
@@ -116,8 +119,10 @@ export default function NotificationsPage() {
         category: "achievements",
       }));
 
-      setNotices(next.filter((notice) => preferences[notice.category] !== false));
-      setReadIds(read);
+      const visibleNotices = next.filter((notice) => preferences[notice.category] !== false);
+      const validNoticeIds = new Set(visibleNotices.map((notice) => notice.id));
+      setNotices(visibleNotices);
+      setReadIds([...new Set(read.filter((id) => validNoticeIds.has(id)))]);
     } catch {
       setNotices([]);
       setReadIds([]);
