@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { useLanguage } from "@/app/components/language-provider";
 import { parsePracticeDrafts, parsePracticeProgress, serializePracticeDrafts, serializePracticeProgress } from "./draft-storage";
+import { validatePracticeCode } from "./challenge-validation";
 
 const practiceProgressKey = "clp-practice-completed-v1";
 const practiceDraftsKey = "clp-practice-drafts-v1";
@@ -138,10 +139,7 @@ export default function PracticePage() {
   function checkCode() {
     setActiveFile(selected.file);
     const source = challengeDrafts[selected.id] ?? selected.starter;
-    const withoutComments = selected.file === "html"
-      ? source.replace(/<!--[\s\S]*?-->/g, "")
-      : source.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|\s)\/\/.*$/gm, "$1");
-    const passed = selected.checks.every((pattern) => pattern.test(withoutComments));
+    const passed = validatePracticeCode(source, selected.file, selected.checks);
     setFeedback(passed ? "success" : "error");
     if (passed) {
       setCompletedIds((previous) => {
