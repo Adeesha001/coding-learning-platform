@@ -41,11 +41,23 @@ Open http://localhost:3000.
 
 ## Quality checks
 
+Run the complete local quality gate with one command:
+
+```bash
+npm run check
+```
+
+This runs ESLint, TypeScript checking, bilingual course/lesson/final-assessment data validation, assessment-storage regression tests, and a production build. Individual checks are also available:
+
 ```bash
 npm run lint
 npx tsc --noEmit
+npm run validate:academy-data
+npm run test:assessment-storage
 npm run build
 ```
+
+The Academy data validator checks the 15-course access model, bilingual catalogue fields, lesson counts, worked examples, knowledge checks, Sinhala/English paragraph parity, duration totals, and bilingual final assessments.
 
 ## Branch and release policy
 
