@@ -85,6 +85,7 @@ for (const course of courses) {
   assert(course.curriculum.en.length === lessons.length, `English curriculum count mismatch for ${course.slug}`);
   assert(course.curriculum.si.length === lessons.length, `Sinhala curriculum count mismatch for ${course.slug}`);
   const lessonIds = new Set();
+  const lessonExamples = [];
   let lessonMinutes = 0;
   for (const lesson of lessons) {
     assert(lesson.id && !lessonIds.has(lesson.id), `Missing or duplicate lesson id in ${course.slug}: ${lesson.id}`);
@@ -104,7 +105,19 @@ for (const course of courses) {
       `Generic fallback lesson introduction found in ${course.slug}/${lesson.id}; add topic-specific authored content`
     );
     // Shared practice guidance is intentional; topic-specific introductions are checked above.
-    assert(lesson.blocks.some((block) => typeof block.code === "string" && block.code.trim()), `No worked code/example block in ${course.slug}/${lesson.id}`);
+    const codeExample = lesson.blocks.find((block) => typeof block.code === "string" && block.code.trim())?.code ?? "";
+    assert(codeExample.length >= 25, `Worked example is too short in ${course.slug}/${lesson.id}`);
+    assert(
+      ![
+        "function describeTopic(value)",
+        "SELECT name, created_at",
+        "Keep structure, presentation and behavior understandable",
+        "1. Define the goal",
+        "const request = {"
+      ].some((placeholder) => codeExample.includes(placeholder)),
+      `Generic placeholder code example found in ${course.slug}/${lesson.id}`
+    );
+    lessonExamples.push(codeExample.trim());
     assert(lesson.practice, `Missing knowledge-check practice in ${course.slug}/${lesson.id}`);
     for (const block of lesson.blocks) {
       for (const language of ["en", "si"]) {
@@ -126,6 +139,7 @@ for (const course of courses) {
       assert(practice.options.si.every((option) => typeof option === "string" && option.trim()), `Invalid Sinhala practice option in ${course.slug}/${lesson.id}`);
     }
   }
+  assert(new Set(lessonExamples).size === lessons.length, `Worked code examples must be unique across lessons in ${course.slug}`);
   const courseMinutes = typeof course.duration === "string" ? course.duration.match(/^([0-9]+) min$/) : null;
   assert(courseMinutes, `Invalid course duration for ${course.slug}`);
   if (courseMinutes) assert(lessonMinutes === Number(courseMinutes[1]), `Course duration mismatch for ${course.slug}: lessons total ${lessonMinutes} min, course declares ${courseMinutes[1]} min`);
