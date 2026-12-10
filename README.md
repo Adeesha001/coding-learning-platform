@@ -21,6 +21,9 @@ A bilingual (Sinhala / English), responsive coding-learning platform built with 
 - Local notifications centre and notification preferences.
 - Read-only Admin Dashboard preview; privileged admin operations are intentionally unavailable until authentication and authorization exist.
 - PostgreSQL foundation schema and integration plan in `database/`.
+- Assessment results and attempt history are stored in the learner's browser only; they are not synced across devices or accounts.
+- The free Fundamentals assessment uses its authored multiple-choice question set. Premium course assessment questions are derived from their lesson knowledge checks and remain behind the Premium access screen.
+- Capstone briefs and criteria are learning guidance only: project-file submission, rubric-based grading and instructor review workflows are not connected.
 - No live authentication provider, database connection, payment checkout or payment verification is configured.
 - Premium checkout must remain unavailable until a suitable provider and secure server-side verification are implemented.
 - Premium Lesson 1 preview restrictions are currently a client-side learning-flow rule only. Because lesson content is bundled in the app, this is not secure content protection; before launch, move protected lesson content behind authenticated server-side entitlement checks.
