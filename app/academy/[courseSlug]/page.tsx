@@ -16,10 +16,17 @@ function CourseDetailContent() {
   useEffect(() => {
     try {
       const raw = window.localStorage.getItem("clp-learning-progress-v1");
-      const saved = raw ? JSON.parse(raw) as Record<string, string[]> : {};
-      // Restore the saved course progress after the page mounts.
+      const parsed: unknown = raw ? JSON.parse(raw) : {};
+      const saved = parsed && typeof parsed === "object" && !Array.isArray(parsed)
+        ? (parsed as Record<string, unknown>)[params.courseSlug]
+        : null;
+      const validIds = new Set(getCourseLessons(params.courseSlug).map((lesson) => lesson.id));
+      const completed = Array.isArray(saved)
+        ? [...new Set(saved.filter((id): id is string => typeof id === "string" && validIds.has(id)))]
+        : [];
+      // Restore only known lesson IDs for this course.
       // eslint-disable-next-line react-hooks/set-state-in-effect
-      setCompletedLessons(saved[params.courseSlug] ?? []);
+      setCompletedLessons(completed);
     } catch {
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setCompletedLessons([]);
