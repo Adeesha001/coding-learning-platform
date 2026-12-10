@@ -9,7 +9,8 @@
     "lint": "eslint",
     "validate:academy-data": "node scripts/validate-academy-data.mjs",
     "test:assessment-storage": "node scripts/test-assessment-storage.mjs",
-    "check": "npm run lint && npx tsc --noEmit && npm run validate:academy-data && npm run test:assessment-storage && npm run build"
+    "check": "npm run lint && npx tsc --noEmit && npm run validate:academy-data && npm run test:assessment-storage && npm run test:practice-drafts && npm run build",
+    "test:practice-drafts": "node scripts/test-practice-drafts.mjs"
   },
   "dependencies": {
     "next": "16.4.6",
