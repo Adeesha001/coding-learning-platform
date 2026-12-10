@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { useLanguage } from "@/app/components/language-provider";
-import { parsePracticeDrafts, serializePracticeDrafts } from "./draft-storage";
+import { parsePracticeDrafts, parsePracticeProgress, serializePracticeDrafts, serializePracticeProgress } from "./draft-storage";
 
 const practiceProgressKey = "clp-practice-completed-v1";
 const practiceDraftsKey = "clp-practice-drafts-v1";
@@ -113,11 +113,8 @@ export default function PracticePage() {
   useEffect(() => {
     try {
       const stored = window.localStorage.getItem(practiceProgressKey);
-      const parsed: unknown = stored ? JSON.parse(stored) : [];
-      if (Array.isArray(parsed)) {
-        // eslint-disable-next-line react-hooks/set-state-in-effect
-        setCompletedIds(parsed.filter((item): item is string => typeof item === "string" && challenges.some((challenge) => challenge.id === item)));
-      }
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setCompletedIds(parsePracticeProgress(stored, challenges.map((challenge) => challenge.id)));
     } catch {
       // Keep the empty in-memory progress when browser storage is unavailable.
     }
@@ -149,7 +146,7 @@ export default function PracticePage() {
     if (passed) {
       setCompletedIds((previous) => {
         const next = previous.includes(selected.id) ? previous : [...previous, selected.id];
-        try { window.localStorage.setItem(practiceProgressKey, JSON.stringify(next)); } catch { /* Keep the current session usable if storage is unavailable. */ }
+        try { window.localStorage.setItem(practiceProgressKey, serializePracticeProgress(next, challenges.map((challenge) => challenge.id))); } catch { /* Keep the current session usable if storage is unavailable. */ }
         return next;
       });
     }
