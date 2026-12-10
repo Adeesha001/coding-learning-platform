@@ -23,6 +23,7 @@ A bilingual (Sinhala / English), responsive coding-learning platform built with 
 - PostgreSQL foundation schema and integration plan in `database/`.
 - No live authentication provider, database connection, payment checkout or payment verification is configured.
 - Premium checkout must remain unavailable until a suitable provider and secure server-side verification are implemented.
+- Premium Lesson 1 preview restrictions are currently a client-side learning-flow rule only. Because lesson content is bundled in the app, this is not secure content protection; before launch, move protected lesson content behind authenticated server-side entitlement checks.
 
 ## Database foundation
 
@@ -57,7 +58,7 @@ npm run test:assessment-storage
 npm run build
 ```
 
-The Academy data validator checks the 15-course access model, bilingual catalogue fields, lesson counts, worked examples, knowledge checks, Sinhala/English paragraph parity, duration totals, and bilingual final assessments.
+The Academy data validator checks the 15-course access model, shared free/Premium lesson-access policy, bilingual catalogue fields, lesson counts, worked examples, knowledge checks, Sinhala/English paragraph parity, duration totals, and bilingual final assessments.
 
 ## Branch and release policy
 
