@@ -12,7 +12,7 @@ export type AssessmentAttemptSummary = {
 function isValidSummary(value: unknown): value is AssessmentAttemptSummary {
   if (!value || typeof value !== "object" || Array.isArray(value)) return false;
   const item = value as Record<string, unknown>;
-  return typeof item.attemptId === "string" && item.attemptId.length > 0 &&
+  return typeof item.attemptId === "string" && item.attemptId.trim().length > 0 &&
     typeof item.courseSlug === "string" && courses.some((course) => course.slug === item.courseSlug) &&
     typeof item.score === "number" && Number.isInteger(item.score) &&
     typeof item.total === "number" && Number.isInteger(item.total) && item.total > 0 &&
@@ -21,32 +21,48 @@ function isValidSummary(value: unknown): value is AssessmentAttemptSummary {
     typeof item.completedAt === "string" && !Number.isNaN(Date.parse(item.completedAt));
 }
 
+function parseArray(raw: string | null): unknown[] {
+  if (!raw) return [];
+  try {
+    const parsed: unknown = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
 function readLegacyAttempts(legacyRaw: string | null): AssessmentAttemptSummary[] {
   if (!legacyRaw) return [];
-  const legacy: unknown = JSON.parse(legacyRaw);
-  if (!legacy || typeof legacy !== "object" || Array.isArray(legacy)) return [];
-  return Object.entries(legacy as Record<string, unknown>).flatMap(([slug, value]) => {
-    if (!value || typeof value !== "object" || Array.isArray(value)) return [];
-    const item = value as Record<string, unknown>;
-    const summary = {
-      attemptId: "legacy-" + slug,
-      courseSlug: slug,
-      score: item.score,
-      total: item.total,
-      percent: item.percent,
-      completedAt: item.completedAt,
-    };
-    return isValidSummary(summary) ? [summary] : [];
-  });
+  try {
+    const legacy: unknown = JSON.parse(legacyRaw);
+    if (!legacy || typeof legacy !== "object" || Array.isArray(legacy)) return [];
+    return Object.entries(legacy as Record<string, unknown>).flatMap(([slug, value]) => {
+      if (!value || typeof value !== "object" || Array.isArray(value)) return [];
+      const item = value as Record<string, unknown>;
+      const summary = {
+        attemptId: "legacy-" + slug,
+        courseSlug: slug,
+        score: item.score,
+        total: item.total,
+        percent: item.percent,
+        completedAt: item.completedAt,
+      };
+      return isValidSummary(summary) ? [summary] : [];
+    });
+  } catch {
+    return [];
+  }
 }
 
 export function readAssessmentAttempts(raw: string | null, legacyRaw: string | null): AssessmentAttemptSummary[] {
-  let currentAttempts: AssessmentAttemptSummary[] = [];
-  if (raw) {
-    const parsed: unknown = JSON.parse(raw);
-    if (Array.isArray(parsed)) currentAttempts = parsed.filter(isValidSummary);
-  }
-  const currentCourses = new Set(currentAttempts.map((item) => item.courseSlug));
+  const currentAttempts = parseArray(raw).filter(isValidSummary);
+  const seenIds = new Set<string>();
+  const uniqueCurrent = currentAttempts.filter((item) => {
+    if (seenIds.has(item.attemptId)) return false;
+    seenIds.add(item.attemptId);
+    return true;
+  });
+  const currentCourses = new Set(uniqueCurrent.map((item) => item.courseSlug));
   const legacyAttempts = readLegacyAttempts(legacyRaw).filter((item) => !currentCourses.has(item.courseSlug));
-  return [...currentAttempts, ...legacyAttempts].sort((a, b) => Date.parse(b.completedAt) - Date.parse(a.completedAt));
+  return [...uniqueCurrent, ...legacyAttempts].sort((a, b) => Date.parse(b.completedAt) - Date.parse(a.completedAt));
 }
