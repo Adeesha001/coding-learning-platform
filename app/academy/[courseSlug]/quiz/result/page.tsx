@@ -45,7 +45,7 @@ function AssessmentResultContent() {
       const raw = window.localStorage.getItem("clp-assessment-history-v1");
       const history = raw ? JSON.parse(raw) as Record<string, SavedResult> : {};
       // eslint-disable-next-line react-hooks/set-state-in-effect
-      setResult(selectedAttempt ?? history[params.courseSlug] ?? null);
+      setResult(attemptId ? selectedAttempt ?? null : selectedAttempt ?? history[params.courseSlug] ?? null);
     } catch {
       // Keep the empty state if browser storage is unavailable or invalid.
     }
