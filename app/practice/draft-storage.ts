@@ -36,3 +36,31 @@ export function serializePracticeDrafts(
   }
   return JSON.stringify(validDrafts);
 }
+
+export function parsePracticeProgress(
+  raw: string | null,
+  allowedChallengeIds: readonly string[]
+): string[] {
+  if (!raw) return [];
+  try {
+    const parsed: unknown = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    const allowed = new Set(allowedChallengeIds);
+    const seen = new Set<string>();
+    return parsed.filter((id): id is string => {
+      if (typeof id !== "string" || !allowed.has(id) || seen.has(id)) return false;
+      seen.add(id);
+      return true;
+    });
+  } catch {
+    return [];
+  }
+}
+
+export function serializePracticeProgress(
+  completedIds: readonly string[],
+  allowedChallengeIds: readonly string[]
+): string {
+  const allowed = new Set(allowedChallengeIds);
+  return JSON.stringify([...new Set(completedIds.filter((id) => allowed.has(id)))]);
+}
