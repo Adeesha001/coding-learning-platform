@@ -125,6 +125,22 @@ for (const course of courses) {
 }
 check(true, "Lesson content, bilingual fields, worked examples, knowledge checks and duration totals inspected");
 
+// Every lesson contributes one course-specific assessment question. This guards
+// against a course silently losing assessment coverage when lesson data changes.
+for (const course of courses) {
+  const lessons = lessonModule.getCourseLessons(course.slug);
+  const questionCount = lessons.filter((lesson) => lesson.practice).length;
+  assert(questionCount === course.lessons, `Assessment question coverage mismatch for ${course.slug}: expected ${course.lessons}, received ${questionCount}`);
+  for (const lesson of lessons) {
+    const practice = lesson.practice;
+    if (!practice) continue;
+    assert(practice.options.en.length === practice.options.si.length, `Assessment option language mismatch for ${course.slug}/${lesson.id}`);
+    assert(practice.options.en.length >= 2 && practice.options.en.every((option) => option.trim()), `Assessment options are incomplete for ${course.slug}/${lesson.id}`);
+    assert(practice.options.si.every((option) => option.trim()), `Sinhala assessment options are incomplete for ${course.slug}/${lesson.id}`);
+  }
+}
+check(true, "Every course has one valid bilingual assessment question per lesson");
+
 const assessmentSlugs = Object.keys(assessments).sort();
 const courseSlugs = courses.map((course) => course.slug).sort();
 assert(JSON.stringify(assessmentSlugs) === JSON.stringify(courseSlugs), "Final assessments must cover every course exactly once");
