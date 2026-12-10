@@ -16,7 +16,7 @@ const execute = vm.runInThisContext(
   { filename }
 );
 execute(loadedModule.exports, () => { throw new Error("Unexpected import"); }, loadedModule);
-const { parsePracticeDrafts, serializePracticeDrafts, PRACTICE_DRAFT_MAX_LENGTH } = loadedModule.exports;
+const { parsePracticeDrafts, serializePracticeDrafts, parsePracticeProgress, serializePracticeProgress, PRACTICE_DRAFT_MAX_LENGTH } = loadedModule.exports;
 const allowed = ["profile", "list", "image"];
 
 assert.deepEqual(parsePracticeDrafts(null, allowed), {}, "missing storage returns no drafts");
@@ -55,4 +55,17 @@ assert.equal(
   "custom size limits are applied during save"
 );
 
-console.log("Practice draft tests passed: malformed storage, shape validation, challenge allowlist, size limits and save/restore round trips.");
+
+const progress = parsePracticeProgress(JSON.stringify([
+  "profile", "profile", "unknown", 7, "list", "__proto__"
+]), allowed);
+assert.deepEqual(progress, ["profile", "list"], "progress restore keeps only known unique challenge IDs");
+assert.deepEqual(parsePracticeProgress("{broken", allowed), [], "malformed progress storage returns an empty list");
+assert.deepEqual(parsePracticeProgress(JSON.stringify({ profile: true }), allowed), [], "non-array progress is rejected");
+assert.deepEqual(
+  parsePracticeProgress(serializePracticeProgress(["profile", "profile", "unknown", "image"], allowed), allowed),
+  ["profile", "image"],
+  "progress survives a normalized save-and-restore round trip"
+);
+
+console.log("Practice storage tests passed: draft validation, size limits, save/restore, and progress allowlisting/deduplication.");
