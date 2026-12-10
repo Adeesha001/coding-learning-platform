@@ -44,4 +44,4 @@ function readLegacyAttempts(legacyRaw: string | null): AssessmentAttemptSummary[
       const summary = { attemptId: "legacy-" + slug, courseSlug: slug, score: item.score, total: item.total, percent: item.percent, completedAt: item.completedAt };
       return isValidSummary(summary) ? [summary] : [];
     }).sort((a, b) => Date.parse(b.completedAt) - Date.parse(a.completedAt));
-
+}
