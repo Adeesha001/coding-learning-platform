@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "validate:academy-data": "node scripts/validate-academy-data.mjs"
+    "validate:academy-data": "node scripts/validate-academy-data.mjs",
+    "test:assessment-storage": "node scripts/test-assessment-storage.mjs"
   },
   "dependencies": {
     "next": "16.4.6",
