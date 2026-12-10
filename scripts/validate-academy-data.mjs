@@ -74,14 +74,20 @@ for (const course of courses) {
   assert(course.curriculum.en.length === lessons.length, `English curriculum count mismatch for ${course.slug}`);
   assert(course.curriculum.si.length === lessons.length, `Sinhala curriculum count mismatch for ${course.slug}`);
   const lessonIds = new Set();
+  let lessonMinutes = 0;
   for (const lesson of lessons) {
     assert(lesson.id && !lessonIds.has(lesson.id), `Missing or duplicate lesson id in ${course.slug}: ${lesson.id}`);
     lessonIds.add(lesson.id);
+    const durationMatch = typeof lesson.duration === "string" ? lesson.duration.match(/^([0-9]+) min$/) : null;
+    assert(durationMatch, `Invalid lesson duration in ${course.slug}/${lesson.id}`);
+    if (durationMatch) lessonMinutes += Number(durationMatch[1]);
     for (const language of ["en", "si"]) {
       assert(typeof lesson.title?.[language] === "string" && lesson.title[language].trim(), `Missing ${language} lesson title in ${course.slug}/${lesson.id}`);
       assert(typeof lesson.nextStep?.[language] === "string" && lesson.nextStep[language].trim(), `Missing ${language} next step in ${course.slug}/${lesson.id}`);
     }
     assert(Array.isArray(lesson.blocks) && lesson.blocks.length > 0, `No content blocks in ${course.slug}/${lesson.id}`);
+    assert(lesson.blocks.some((block) => typeof block.code === "string" && block.code.trim()), `No worked code/example block in ${course.slug}/${lesson.id}`);
+    assert(lesson.practice, `Missing knowledge-check practice in ${course.slug}/${lesson.id}`);
     for (const block of lesson.blocks) {
       for (const language of ["en", "si"]) {
         assert(typeof block.heading?.[language] === "string" && block.heading[language].trim(), `Missing ${language} block heading in ${course.slug}/${lesson.id}`);
@@ -101,8 +107,11 @@ for (const course of courses) {
       assert(practice.options.si.every((option) => typeof option === "string" && option.trim()), `Invalid Sinhala practice option in ${course.slug}/${lesson.id}`);
     }
   }
+  const courseMinutes = typeof course.duration === "string" ? course.duration.match(/^([0-9]+) min$/) : null;
+  assert(courseMinutes, `Invalid course duration for ${course.slug}`);
+  if (courseMinutes) assert(lessonMinutes === Number(courseMinutes[1]), `Course duration mismatch for ${course.slug}: lessons total ${lessonMinutes} min, course declares ${courseMinutes[1]} min`);
 }
-check(true, "Lesson content, bilingual fields and practice structures inspected");
+check(true, "Lesson content, bilingual fields, worked examples, knowledge checks and duration totals inspected");
 
 const assessmentSlugs = Object.keys(assessments).sort();
 const courseSlugs = courses.map((course) => course.slug).sort();
