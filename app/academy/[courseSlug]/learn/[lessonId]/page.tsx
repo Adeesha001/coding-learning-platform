@@ -86,10 +86,16 @@ function LessonContent() {
           <p className="academy-eyebrow">{isPremiumPreview ? (si ? "නොමිලේ පෙරදසුන් පාඩම" : "FREE PREVIEW LESSON") : (si ? "නොමිලේ පාඩම්" : "FREE COURSE LESSON")}</p>
           <h1 className="lesson-page-title">{lesson.title[language]}</h1>
           <p className="academy-intro">{course.title[language]} · {lesson.duration}</p>
-          <div className="lesson-progress-track" aria-label={si ? "පාඩම් ප්‍රගතිය" : "Lesson progress"}>
-            <span style={{ width: `${((currentIndex + 1) / lessons.length) * 100}%` }} />
-          </div>
-          <p className="lesson-progress-label">{si ? `පාඩම ${currentIndex + 1} / ${lessons.length}` : `Lesson ${currentIndex + 1} of ${lessons.length}`}</p>
+          {isPremiumPreview ? (
+            <p className="lesson-progress-label">{si ? "Premium පාඨමාලාවේ පළමු පාඩමේ පෙරදසුන" : "Preview of lesson 1 in this Premium course"}</p>
+          ) : (
+            <>
+              <div className="lesson-progress-track" aria-label={si ? "පාඩම් ප්‍රගතිය" : "Lesson progress"}>
+                <span style={{ width: `${((currentIndex + 1) / lessons.length) * 100}%` }} />
+              </div>
+              <p className="lesson-progress-label">{si ? `පාඩම ${currentIndex + 1} / ${lessons.length}` : `Lesson ${currentIndex + 1} of ${lessons.length}`}</p>
+            </>
+          )}
         </div>
       </section>
 
@@ -158,12 +164,24 @@ function LessonContent() {
         <aside className="lesson-sidebar">
           <p className="academy-eyebrow">{si ? "පාඩම් ලැයිස්තුව" : "LESSONS"}</p>
           <h2>{course.title[language]}</h2>
-          {lessons.map((item, index) => (
-            <Link key={item.id} href={`/academy/${course.slug}/learn/${item.id}`} className={item.id === lesson.id ? "lesson-side-link active" : "lesson-side-link"}>
-              <span>{String(index + 1).padStart(2, "0")}</span>
-              <span>{item.title[language]}</span>
-            </Link>
-          ))}
+          {lessons.map((item, index) => {
+            const lockedPreviewItem = course.access === "premium" && index > 0;
+            if (lockedPreviewItem) {
+              return (
+                <div key={item.id} className="lesson-side-link locked" aria-disabled="true">
+                  <span>{String(index + 1).padStart(2, "0")}</span>
+                  <span>{item.title[language]}</span>
+                  <span aria-label={si ? "Premium පාඩම" : "Premium lesson"}>🔒</span>
+                </div>
+              );
+            }
+            return (
+              <Link key={item.id} href={`/academy/${course.slug}/learn/${item.id}`} className={item.id === lesson.id ? "lesson-side-link active" : "lesson-side-link"}>
+                <span>{String(index + 1).padStart(2, "0")}</span>
+                <span>{item.title[language]}</span>
+              </Link>
+            );
+          })}
         </aside>
       </section>
     </main>
