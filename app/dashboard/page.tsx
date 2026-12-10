@@ -5,11 +5,11 @@ import { useEffect, useMemo, useState } from "react";
 import { useLanguage } from "@/app/components/language-provider";
 import { courses } from "@/app/academy/course-data";
 import { getCourseLessons } from "@/app/academy/lesson-data";
+import { readAssessmentAttempts, type AssessmentAttemptSummary } from "@/app/academy/assessment-storage";
 
 const progressKey = "clp-learning-progress-v1";
 type Progress = Record<string, string[]>;
-type AssessmentSummary = { courseSlug: string; score: number; total: number; percent: number; completedAt: string };
-type AssessmentHistory = Record<string, AssessmentSummary>;
+type AssessmentHistory = AssessmentAttemptSummary[];
 
 const dailyGoalOptions = [15, 30, 60, 120];
 
@@ -31,20 +31,7 @@ function readDailyGoal(raw: string | null): number {
   return dailyGoalOptions.includes(value) ? value : 30;
 }
 
-function readAssessmentHistory(raw: string | null): AssessmentHistory {
-  if (!raw) return {};
-  const parsed: unknown = JSON.parse(raw);
-  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return {};
-  const source = parsed as Record<string, unknown>;
-  const validSlugs = new Set(courses.map((course) => course.slug));
-  return Object.fromEntries(Object.entries(source).flatMap(([slug, value]) => {
-    if (!validSlugs.has(slug) || !value || typeof value !== "object" || Array.isArray(value)) return [];
-    const item = value as Record<string, unknown>;
-    const score = item.score, total = item.total, percent = item.percent, completedAt = item.completedAt;
-    if (item.courseSlug !== slug || typeof score !== "number" || !Number.isInteger(score) || typeof total !== "number" || !Number.isInteger(total) || total <= 0 || score < 0 || score > total || typeof percent !== "number" || percent !== Math.round((score / total) * 100) || typeof completedAt !== "string" || Number.isNaN(Date.parse(completedAt))) return [];
-    return [[slug, { courseSlug: slug, score, total, percent, completedAt }]];
-  }));
-}
+
 export default function DashboardPage() {
   const { language } = useLanguage();
   const si = language === "si";
@@ -60,7 +47,8 @@ export default function DashboardPage() {
       setProgress(readProgress(raw));
       const historyRaw = window.localStorage.getItem("clp-assessment-history-v1");
       // eslint-disable-next-line react-hooks/set-state-in-effect
-      setAssessmentHistory(readAssessmentHistory(historyRaw));
+      const attemptsRaw = window.localStorage.getItem("clp-assessment-attempts-v1");
+      setAssessmentHistory(readAssessmentAttempts(attemptsRaw, historyRaw));
       const savedGoal = window.localStorage.getItem("clp-daily-goal-v1");
       if (savedGoal) {
         // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -86,7 +74,7 @@ export default function DashboardPage() {
   const nextLesson = fundamentalsLessons.find((lesson) => !(progress["computer-coding-fundamentals"] ?? []).includes(lesson.id));
   const resumeHref = nextLesson ? `/academy/computer-coding-fundamentals/learn/${nextLesson.id}` : "/academy/computer-coding-fundamentals";
   const percent = totalFree ? Math.min(100, Math.round((completedFree / totalFree) * 100)) : 0;
-  const assessmentEntries = Object.values(assessmentHistory).filter((item) => courses.some((course) => course.slug === item.courseSlug)).sort((a, b) => Date.parse(b.completedAt) - Date.parse(a.completedAt));
+  const assessmentEntries = assessmentHistory;
   const averageAssessmentPercent = assessmentEntries.length ? Math.round(assessmentEntries.reduce((sum, item) => sum + item.percent, 0) / assessmentEntries.length) : 0;
   const earnedBadges = [
     { title: si ? "පළමු පියවර" : "First steps", detail: si ? "පළමු පාඩම සම්පූර්ණ කළා" : "Completed your first lesson", earned: totalCompleted >= 1 },
@@ -137,7 +125,7 @@ export default function DashboardPage() {
         <article className="academy-detail-panel">
           <p className="academy-eyebrow">{si ? "අවසන් ඇගයීම්" : "FINAL ASSESSMENTS"}</p>
           <h2>{si ? "ඔබේ ප්‍රතිඵල" : "Your results"}</h2>
-          {assessmentEntries.length === 0 ? <p className="academy-detail-copy">{si ? "තවම අවසන් ඇගයීමක් සම්පූර්ණ කර නැහැ." : "You have not completed a final assessment yet."}</p> : <div className="dashboard-links">{assessmentEntries.map((item) => { const course = courses.find((entry) => entry.slug === item.courseSlug); return <Link key={item.courseSlug} href={"/academy/" + item.courseSlug + "/quiz/result"}>{course?.title[language] ?? item.courseSlug} · {item.score}/{item.total} ({item.percent}%) · {new Date(item.completedAt).toLocaleDateString(si ? "si-LK" : "en-US")} →</Link>; })}</div>}
+          {assessmentEntries.length === 0 ? <p className="academy-detail-copy">{si ? "තවම අවසන් ඇගයීමක් සම්පූර්ණ කර නැහැ." : "You have not completed a final assessment yet."}</p> : <div className="dashboard-links">{assessmentEntries.map((item) => { const course = courses.find((entry) => entry.slug === item.courseSlug); return <Link key={item.attemptId} href={"/academy/" + item.courseSlug + "/quiz/result?attempt=" + encodeURIComponent(item.attemptId)}>{course?.title[language] ?? item.courseSlug} · {item.score}/{item.total} ({item.percent}%) · {new Date(item.completedAt).toLocaleDateString(si ? "si-LK" : "en-US")} →</Link>; })}</div>}
           <p className="practice-code-note">{si ? "මෙම සාරාංශය මෙම Browser එකේ සුරැකි අවසන් ප්‍රතිඵල මත පදනම් වේ. Cloud Sync තවම සම්බන්ධ කර නැහැ." : "This summary uses final results saved in this browser. Cloud sync is not connected yet."}</p>
         </article>
       </section>
