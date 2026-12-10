@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useLanguage } from "@/app/components/language-provider";
 
 const practiceProgressKey = "clp-practice-completed-v1";
+const practiceDraftsKey = "clp-practice-drafts-v1";
 
 const challenges = [
   {
@@ -100,6 +101,24 @@ export default function PracticePage() {
 
   useEffect(() => {
     try {
+      const stored = window.localStorage.getItem(practiceDraftsKey);
+      const parsed: unknown = stored ? JSON.parse(stored) : {};
+      if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+        const validDrafts: Record<string, string> = {};
+        for (const challenge of challenges) {
+          const value = (parsed as Record<string, unknown>)[challenge.id];
+          if (typeof value === "string" && value.length <= 50000) validDrafts[challenge.id] = value;
+        }
+        // eslint-disable-next-line react-hooks/set-state-in-effect
+        setChallengeDrafts(validDrafts);
+      }
+    } catch {
+      // Ignore malformed or unavailable draft storage.
+    }
+  }, []);
+
+  useEffect(() => {
+    try {
       const stored = window.localStorage.getItem(practiceProgressKey);
       const parsed: unknown = stored ? JSON.parse(stored) : [];
       if (Array.isArray(parsed)) {
@@ -179,7 +198,7 @@ export default function PracticePage() {
             {(["html", "css", "js"] as const).map((file) => <button key={file} type="button" role="tab" aria-selected={activeFile === file} className={activeFile === file ? "active" : ""} onClick={() => setActiveFile(file)}>{file.toUpperCase()}</button>)}
           </div>
           <label className="practice-muted" htmlFor="practice-code">{si ? `${activeFile.toUpperCase()} කේතය` : `Your ${activeFile.toUpperCase()} code`}</label>
-          <textarea id="practice-code" className="practice-editor" spellCheck={false} value={code} onChange={(event) => { if (activeFile === selected.file) { setChallengeDrafts((previous) => ({ ...previous, [selected.id]: event.target.value })); } else { setFiles((previous) => ({ ...previous, [activeFile]: event.target.value })); } setFeedback(null); }} />
+          <textarea id="practice-code" className="practice-editor" spellCheck={false} value={code} onChange={(event) => { if (activeFile === selected.file) { setChallengeDrafts((previous) => { const next = { ...previous, [selected.id]: event.target.value }; try { window.localStorage.setItem(practiceDraftsKey, JSON.stringify(next)); } catch { /* Keep editing available when storage is unavailable. */ } return next; }); } else { setFiles((previous) => ({ ...previous, [activeFile]: event.target.value })); } setFeedback(null); }} />
           <section className="practice-preview">
             <div className="practice-toolbar">
               <div><p className="academy-eyebrow">{si ? "සජීවී ප්‍රතිඵලය" : "LIVE PREVIEW"}</p><h2>{si ? "ඔබේ වෙබ් පිටුව" : "Your web page"}</h2></div>
@@ -190,7 +209,7 @@ export default function PracticePage() {
           <div className="practice-actions">
             <button className="primary" type="button" onClick={checkCode}>{si ? `${selected.file.toUpperCase()} කේතය පරීක්ෂා කරන්න` : `Check ${selected.file.toUpperCase()}`}</button>
             <button type="button" onClick={() => setShowHint((value) => !value)}>{showHint ? (si ? "Hint සඟවන්න" : "Hide hint") : (si ? "Hint එකක් බලන්න" : "Show hint")}</button>
-            <button type="button" onClick={() => { setChallengeDrafts((previous) => ({ ...previous, [selected.id]: selected.starter })); setActiveFile(selected.file); setFeedback(null); }}>{si ? "Reset" : "Reset"}</button>
+            <button type="button" onClick={() => { setChallengeDrafts((previous) => { const next = { ...previous, [selected.id]: selected.starter }; try { window.localStorage.setItem(practiceDraftsKey, JSON.stringify(next)); } catch { /* Keep reset available when storage is unavailable. */ } return next; }); setActiveFile(selected.file); setFeedback(null); }}>{si ? "Reset" : "Reset"}</button>
           </div>
           {showHint && <div className="practice-feedback">{selected.hint[language]}</div>}
           {feedback && <div className={feedback === "success" ? "practice-feedback success" : "practice-feedback error"} role="status">{feedback === "success" ? selected.success[language] : selected.retry[language]}</div>}
