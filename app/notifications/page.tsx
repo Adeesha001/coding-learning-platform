@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useLanguage } from "@/app/components/language-provider";
 import { courses } from "@/app/academy/course-data";
 import { getCourseLessons } from "@/app/academy/lesson-data";
+import { readAssessmentAttempts } from "@/app/academy/assessment-storage";
 
 type Assessment = {
   courseSlug: string;
@@ -12,6 +13,7 @@ type Assessment = {
   total: number;
   percent: number;
   completedAt: string;
+  attemptId: string;
 };
 type Notice = {
   id: string;
@@ -19,6 +21,7 @@ type Notice = {
   detail: string;
   date?: string;
   href: string;
+  category: "courseUpdates" | "achievements";
 };
 
 const READ_KEY = "clp-notification-read-v1";
@@ -36,9 +39,14 @@ export default function NotificationsPage() {
       const progressRaw = window.localStorage.getItem("clp-learning-progress-v1");
       const progress = progressRaw ? JSON.parse(progressRaw) as Record<string, string[]> : {};
       const historyRaw = window.localStorage.getItem("clp-assessment-history-v1");
-      const history = historyRaw ? JSON.parse(historyRaw) as Record<string, Assessment> : {};
+      const attemptsRaw = window.localStorage.getItem("clp-assessment-attempts-v1");
+      const attempts = readAssessmentAttempts(attemptsRaw, historyRaw) as Assessment[];
       const savedRead = window.localStorage.getItem(READ_KEY);
-      const read = savedRead ? JSON.parse(savedRead) as string[] : [];
+      const parsedRead: unknown = savedRead ? JSON.parse(savedRead) : [];
+      const read = Array.isArray(parsedRead) ? parsedRead.filter((id): id is string => typeof id === "string") : [];
+      const preferencesRaw = window.localStorage.getItem("clp-notification-preferences-v1");
+      const parsedPreferences: unknown = preferencesRaw ? JSON.parse(preferencesRaw) : {};
+      const preferences = parsedPreferences && typeof parsedPreferences === "object" && !Array.isArray(parsedPreferences) ? parsedPreferences as Record<string, boolean> : {};
       const completed = courses.reduce((sum, course) => {
         const validIds = new Set(getCourseLessons(course.slug).map((lesson) => lesson.id));
         return sum + new Set((progress[course.slug] ?? []).filter((id) => validIds.has(id))).size;
@@ -51,36 +59,36 @@ export default function NotificationsPage() {
           title: si ? "ඔබේ ඉගෙනීම ඉදිරියට යනවා" : "Your learning is moving forward",
           detail: si ? "ඔබ පාඩම් " + completed + "ක් සම්පූර්ණ කර තිබෙනවා." : "You have completed " + completed + " lesson" + (completed === 1 ? "" : "s") + ".",
           href: "/dashboard",
+          category: "courseUpdates",
         });
       }
 
-      Object.values(history)
-        .filter((item) => courses.some((course) => course.slug === item.courseSlug))
-        .sort((a, b) => new Date(b.completedAt).getTime() - new Date(a.completedAt).getTime())
-        .forEach((item) => {
-          const course = courses.find((entry) => entry.slug === item.courseSlug);
-          next.push({
-            id: "assessment-" + item.courseSlug,
-            title: si ? "අවසන් ඇගයීම සම්පූර්ණයි" : "Final assessment completed",
-            detail: (course?.title[language] ?? item.courseSlug) + " · " + item.score + "/" + item.total + " (" + item.percent + "%)",
-            date: item.completedAt,
-            href: "/academy/" + item.courseSlug + "/quiz/result",
-          });
+      attempts.forEach((item) => {
+        const course = courses.find((entry) => entry.slug === item.courseSlug);
+        next.push({
+          id: "assessment-" + item.attemptId,
+          title: si ? "අවසන් ඇගයීම සම්පූර්ණයි" : "Final assessment completed",
+          detail: (course?.title[language] ?? item.courseSlug) + " · " + item.score + "/" + item.total + " (" + item.percent + "%)",
+          date: item.completedAt,
+          href: "/academy/" + item.courseSlug + "/quiz/result?attempt=" + encodeURIComponent(item.attemptId),
+          category: "courseUpdates",
         });
+      });
 
       const earned = [
         { id: "badge-first-lesson", title: si ? "පළමු පියවර Badge එක ලබාගත්තා" : "You earned the First Steps badge", detail: si ? "ඔබේ පළමු පාඩම සම්පූර්ණ කිරීම වෙනුවෙන්." : "For completing your first lesson.", earned: completed >= 1 },
         { id: "badge-five-lessons", title: si ? "ඉගෙනුම් ප්‍රගති Badge එක ලබාගත්තා" : "You earned the Learning Progress badge", detail: si ? "පාඩම් පහක් සම්පූර්ණ කිරීම වෙනුවෙන්." : "For completing five lessons.", earned: completed >= 5 },
-        { id: "badge-first-assessment", title: si ? "පළමු ඇගයීම Badge එක ලබාගත්තා" : "You earned the First Assessment badge", detail: si ? "අවසන් ඇගයීමක් සම්පූර්ණ කිරීම වෙනුවෙන්." : "For completing a final assessment.", earned: Object.keys(history).length > 0 },
+        { id: "badge-first-assessment", title: si ? "පළමු ඇගයීම Badge එක ලබාගත්තා" : "You earned the First Assessment badge", detail: si ? "අවසන් ඇගයීමක් සම්පූර්ණ කිරීම වෙනුවෙන්." : "For completing a final assessment.", earned: attempts.length > 0 },
       ];
       earned.filter((item) => item.earned).forEach((item) => next.push({
         id: item.id,
         title: item.title,
         detail: item.detail,
         href: "/dashboard",
+        category: "achievements",
       }));
 
-      setNotices(next);
+      setNotices(next.filter((notice) => preferences[notice.category] !== false));
       setReadIds(read);
     } catch {
       setNotices([]);
