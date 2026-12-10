@@ -15,7 +15,12 @@ const dailyGoalOptions = [15, 30, 60, 120];
 
 function readProgress(raw: string | null): Progress {
   if (!raw) return {};
-  const parsed: unknown = JSON.parse(raw);
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(raw);
+  } catch {
+    return {};
+  }
   if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return {};
   const source = parsed as Record<string, unknown>;
   return Object.fromEntries(courses.map((course) => {
