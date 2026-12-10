@@ -36,6 +36,7 @@ function loadTypeScript(relativePath, dependencies = {}) {
 const courseModule = loadTypeScript("app/academy/course-data.ts");
 const lessonModule = loadTypeScript("app/academy/lesson-data.ts", { "./course-data": courseModule });
 const assessmentModule = loadTypeScript("app/academy/final-assessment-data.ts");
+const accessPolicy = loadTypeScript("app/academy/access-policy.ts");
 const courses = courseModule.courses;
 const categoryLabels = courseModule.categoryLabels;
 const assessments = assessmentModule.finalAssessmentTasks;
@@ -66,6 +67,16 @@ check(courses.filter((course) => course.access === "free").length === 1, "Exactl
 check(courses.filter((course) => course.access === "premium").length === 14, "Exactly 14 courses are Premium");
 assert(courses.find((course) => course.slug === "computer-coding-fundamentals")?.access === "free", "Fundamentals course must remain free");
 assert(courses.every((course) => course.slug === "computer-coding-fundamentals" || course.access === "premium"), "All non-fundamentals courses must remain Premium");
+check(
+  accessPolicy.canAccessLesson("free", 0) && accessPolicy.canAccessLesson("free", 3) &&
+  accessPolicy.canAccessLesson("premium", 0) && !accessPolicy.canAccessLesson("premium", 1),
+  "Free courses allow all lessons while Premium courses expose only lesson 1"
+);
+check(
+  accessPolicy.canCompleteLesson("free", 0) && accessPolicy.canCompleteLesson("free", 3) &&
+  !accessPolicy.canCompleteLesson("premium", 0) && !accessPolicy.canCompleteLesson("premium", 1),
+  "Only free-course lessons can be marked complete in preview mode"
+);
 
 for (const course of courses) {
   const lessons = lessonModule.getCourseLessons(course.slug);
