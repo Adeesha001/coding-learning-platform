@@ -22,7 +22,7 @@ function loadTypeScript(relativePath, dependencies = {}) {
     throw new Error(`Unsupported import "${request}" in ${relativePath}`);
   };
   const execute = vm.runInThisContext(
-    `(function(exports, require, module, __filename, __dirname) { ${output}\\n})`,
+    `(function(exports, require, module, __filename, __dirname) { ${output}\n})`,
     { filename }
   );
   execute(loadedModule.exports, localRequire, loadedModule, filename, path.dirname(filename));
