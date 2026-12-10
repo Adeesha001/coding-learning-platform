@@ -74,7 +74,8 @@ function AssessmentResultContent() {
       const raw = window.localStorage.getItem("clp-assessment-history-v1");
       const parsedHistory: unknown = raw ? JSON.parse(raw) : {};
       const history = parsedHistory && typeof parsedHistory === "object" && !Array.isArray(parsedHistory) ? parsedHistory as Record<string, unknown> : {};
-      const legacyResult = isSavedResult(history[params.courseSlug], params.courseSlug) ? history[params.courseSlug] : null;
+      const legacyCandidate = history[params.courseSlug];
+      const legacyResult: SavedResult | null = isSavedResult(legacyCandidate, params.courseSlug) ? legacyCandidate : null;
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setResult(attemptId ? selectedAttempt ?? null : selectedAttempt ?? legacyResult);
     } catch {
