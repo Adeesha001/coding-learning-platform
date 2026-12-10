@@ -26,7 +26,7 @@ type SavedResult = {
 function isLocalizedText(value: unknown): value is { en: string; si: string } {
   if (!value || typeof value !== "object" || Array.isArray(value)) return false;
   const item = value as Record<string, unknown>;
-  return typeof item.en === "string" && typeof item.si === "string";
+  return typeof item.en === "string" && item.en.trim().length > 0 && typeof item.si === "string" && item.si.trim().length > 0;
 }
 
 function isSavedQuestion(value: unknown): value is SavedQuestion {
@@ -36,13 +36,13 @@ function isSavedQuestion(value: unknown): value is SavedQuestion {
   if (item.options.length < 2 || !item.options.every(isLocalizedText)) return false;
   return Number.isInteger(item.correctIndex) && Number.isInteger(item.selectedIndex) &&
     (item.correctIndex as number) >= 0 && (item.correctIndex as number) < item.options.length &&
-    (item.selectedIndex as number) >= -1 && (item.selectedIndex as number) < item.options.length;
+    (item.selectedIndex as number) >= 0 && (item.selectedIndex as number) < item.options.length;
 }
 
 function isSavedResult(value: unknown, courseSlug: string): value is SavedResult {
   if (!value || typeof value !== "object" || Array.isArray(value)) return false;
   const item = value as Record<string, unknown>;
-  if (item.courseSlug !== courseSlug || !Array.isArray(item.questions) || item.questions.length === 0 ||
+  if ((item.attemptId !== undefined && (typeof item.attemptId !== "string" || !item.attemptId.trim())) || item.courseSlug !== courseSlug || !Array.isArray(item.questions) || item.questions.length === 0 ||
       !item.questions.every(isSavedQuestion) || typeof item.completedAt !== "string" ||
       Number.isNaN(Date.parse(item.completedAt))) return false;
   if (!Number.isInteger(item.score) || !Number.isInteger(item.total) ||
