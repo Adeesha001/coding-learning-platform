@@ -35,14 +35,24 @@ function QuizContent() {
   useEffect(() => {
     try {
       const p = window.localStorage.getItem("clp-learning-progress-v1");
-      const progress = p ? JSON.parse(p) as Record<string, string[]> : {};
+      const parsedProgress: unknown = p ? JSON.parse(p) : {};
+      const progress = parsedProgress && typeof parsedProgress === "object" && !Array.isArray(parsedProgress)
+        ? (parsedProgress as Record<string, unknown>)[params.courseSlug]
+        : null;
+      const validIds = new Set(getCourseLessons(params.courseSlug).map((lesson) => lesson.id));
+      const completed = Array.isArray(progress)
+        ? [...new Set(progress.filter((id): id is string => typeof id === "string" && validIds.has(id)))]
+        : [];
       const r = window.localStorage.getItem("clp-course-assessments-v1");
-      const results = r ? JSON.parse(r) as Record<string, number> : {};
-      // Restore the saved assessment state after mounting.
+      const parsedResults: unknown = r ? JSON.parse(r) : {};
+      const results = parsedResults && typeof parsedResults === "object" && !Array.isArray(parsedResults)
+        ? (parsedResults as Record<string, unknown>)[params.courseSlug]
+        : null;
+      // Restore only known lesson IDs and a valid score.
       // eslint-disable-next-line react-hooks/set-state-in-effect
-      setCompletedLessons(progress[params.courseSlug] ?? []);
+      setCompletedLessons(completed);
       // eslint-disable-next-line react-hooks/set-state-in-effect
-      setBestScore(typeof results[params.courseSlug] === "number" ? results[params.courseSlug] : null);
+      setBestScore(typeof results === "number" && Number.isInteger(results) && results >= 0 && results <= questions.length ? results : null);
     } catch {
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setCompletedLessons([]);
