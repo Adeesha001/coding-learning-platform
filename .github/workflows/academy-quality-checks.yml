@@ -28,6 +28,8 @@ jobs:
         run: npm run lint
       - name: Validate academy course, lesson and assessment data
         run: npm run validate:academy-data
+      - name: Test assessment history storage
+        run: npm run test:assessment-storage
       - name: Check TypeScript
         run: npx tsc --noEmit
       - name: Build production application
