@@ -5,9 +5,10 @@ import { useEffect, useMemo, useState } from "react";
 import { useLanguage } from "@/app/components/language-provider";
 import { courses } from "@/app/academy/course-data";
 import { getCourseLessons } from "@/app/academy/lesson-data";
+import { readAssessmentAttempts, type AssessmentAttemptSummary } from "@/app/academy/assessment-storage";
 
 type Progress = Record<string, string[]>;
-type Assessment = { courseSlug: string; score: number; total: number; percent: number; completedAt: string };
+type Assessment = AssessmentAttemptSummary;
 
 export default function ProfilePage() {
   const { language } = useLanguage();
@@ -33,18 +34,9 @@ export default function ProfilePage() {
       }
 
       const rawHistory = window.localStorage.getItem("clp-assessment-history-v1");
-      const parsedHistory: unknown = rawHistory ? JSON.parse(rawHistory) : {};
-      if (parsedHistory && typeof parsedHistory === "object" && !Array.isArray(parsedHistory)) {
-        const source = parsedHistory as Record<string, unknown>;
-        const safeResults = Object.entries(source).flatMap(([slug, value]) => {
-          if (!courses.some((course) => course.slug === slug) || !value || typeof value !== "object" || Array.isArray(value)) return [];
-          const item = value as Record<string, unknown>;
-          if (item.courseSlug !== slug || typeof item.score !== "number" || !Number.isInteger(item.score) || typeof item.total !== "number" || !Number.isInteger(item.total) || item.total <= 0 || item.score < 0 || item.score > item.total || typeof item.percent !== "number" || item.percent !== Math.round(item.score / item.total * 100) || typeof item.completedAt !== "string" || Number.isNaN(Date.parse(item.completedAt))) return [];
-          return [{ courseSlug: slug, score: item.score, total: item.total, percent: item.percent, completedAt: item.completedAt } as Assessment];
-        }).sort((a, b) => Date.parse(b.completedAt) - Date.parse(a.completedAt));
-        // eslint-disable-next-line react-hooks/set-state-in-effect
-        setAssessments(safeResults);
-      }
+      const rawAttempts = window.localStorage.getItem("clp-assessment-attempts-v1");
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setAssessments(readAssessmentAttempts(rawAttempts, rawHistory));
     } catch {
       // Keep the profile available with empty local data.
     }
@@ -88,7 +80,7 @@ export default function ProfilePage() {
         <article className="academy-detail-panel">
           <p className="academy-eyebrow">{si ? "ඇගයීම් ඉතිහාසය" : "ASSESSMENT HISTORY"}</p>
           <h2>{si ? "අවසන් ඇගයීම්" : "Final assessments"}</h2>
-          {!loaded ? <p className="academy-detail-copy">{si ? "දත්ත ලබාගනිමින්..." : "Loading your results..."}</p> : assessments.length === 0 ? <p className="academy-detail-copy">{si ? "තවම ප්‍රතිඵල නැහැ." : "No assessment results saved yet."}</p> : <div className="dashboard-activity-list">{assessments.map((item) => { const course = courses.find((entry) => entry.slug === item.courseSlug); return <div className="dashboard-activity-item" key={item.courseSlug}><span className="dashboard-activity-score">{item.percent}%</span><div><strong>{course?.title[language] ?? item.courseSlug}</strong><p className="academy-detail-copy">{item.score}/{item.total} · {new Date(item.completedAt).toLocaleString(si ? "si-LK" : "en-US")}</p></div><Link href={"/academy/" + item.courseSlug + "/quiz/result"}>{si ? "විස්තර" : "Details"} →</Link></div>; })}</div>}
+          {!loaded ? <p className="academy-detail-copy">{si ? "දත්ත ලබාගනිමින්..." : "Loading your results..."}</p> : assessments.length === 0 ? <p className="academy-detail-copy">{si ? "තවම ප්‍රතිඵල නැහැ." : "No assessment results saved yet."}</p> : <div className="dashboard-activity-list">{assessments.map((item) => { const course = courses.find((entry) => entry.slug === item.courseSlug); return <div className="dashboard-activity-item" key={item.attemptId}><span className="dashboard-activity-score">{item.percent}%</span><div><strong>{course?.title[language] ?? item.courseSlug}</strong><p className="academy-detail-copy">{item.score}/{item.total} · {new Date(item.completedAt).toLocaleString(si ? "si-LK" : "en-US")}</p></div><Link href={"/academy/" + item.courseSlug + "/quiz/result?attempt=" + encodeURIComponent(item.attemptId)}>{si ? "විස්තර" : "Details"} →</Link></div>; })}</div>}
         </article>
       </section>
       <section className="academy-container dashboard-content"><article className="academy-detail-panel"><p className="academy-eyebrow">{si ? "දත්ත සහ පෞද්ගලිකත්වය" : "DATA & PRIVACY"}</p><h2>{si ? "ඔබේ දත්ත පාලනය" : "Your data stays local"}</h2><p className="academy-detail-copy">{si ? "මෙම පැතිකඩ Browser Local Storage භාවිත කරයි. ගිණුමක්, Cloud Sync එකක් හෝ වෙනත් පරිශීලකයන්ට පෙනෙන පොදු පැතිකඩක් තවම සම්බන්ධ කර නැහැ." : "This profile uses browser Local Storage. Accounts, cloud sync and public student profiles are not connected."}</p><div className="dashboard-links"><Link href="/settings">{si ? "සැකසුම්" : "Settings"} →</Link><Link href="/academy">{si ? "පාඨමාලා" : "Explore courses"} →</Link></div></article></section>
