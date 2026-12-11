@@ -506,8 +506,8 @@ const authoredCourseExamples: Record<string, string[]> = {
     "CREATE TABLE learners (\n  learner_id INTEGER PRIMARY KEY,\n  name TEXT NOT NULL,\n  active BOOLEAN NOT NULL DEFAULT TRUE\n);",
     "SELECT name, active\nFROM learners\nWHERE active = TRUE AND name LIKE 'A%'\nORDER BY name;",
     "SELECT active, COUNT(*) AS learner_count\nFROM learners\nGROUP BY active\nHAVING COUNT(*) >= 2\nORDER BY learner_count DESC;",
-    "SELECT learners.name, courses.title\nFROM learners\nINNER JOIN enrolments ON enrolments.learner_id = learners.learner_id\nINNER JOIN courses ON courses.course_id = enrolments.course_id;",
-    "INSERT INTO learners (learner_id, name) VALUES (1, 'Nimal');\nUPDATE learners SET active = FALSE WHERE learner_id = 1;\n-- Review the WHERE clause before DELETE or UPDATE.",
+    "CREATE TABLE courses (\n  course_id INTEGER PRIMARY KEY,\n  title TEXT NOT NULL\n);\nCREATE TABLE enrolments (\n  learner_id INTEGER NOT NULL REFERENCES learners(learner_id),\n  course_id INTEGER NOT NULL REFERENCES courses(course_id),\n  PRIMARY KEY (learner_id, course_id)\n);\nINSERT INTO courses (course_id, title) VALUES (10, 'Python Basics');\nINSERT INTO enrolments (learner_id, course_id) VALUES (1, 10);\nSELECT learners.name, courses.title\nFROM learners\nINNER JOIN enrolments ON enrolments.learner_id = learners.learner_id\nINNER JOIN courses ON courses.course_id = enrolments.course_id;",
+    "BEGIN;\nINSERT INTO learners (learner_id, name) VALUES (1, 'Nimal');\nUPDATE learners SET active = FALSE WHERE learner_id = 1;\nDELETE FROM learners WHERE learner_id = 1;\n-- Review affected rows in a practice database.\nROLLBACK;",
     "CREATE TABLE enrolments (\n  learner_id INTEGER NOT NULL,\n  course_id INTEGER NOT NULL,\n  enrolled_at DATE NOT NULL,\n  PRIMARY KEY (learner_id, course_id),\n  FOREIGN KEY (learner_id) REFERENCES learners(learner_id)\n);\nCREATE INDEX idx_enrolments_date ON enrolments(enrolled_at);",
     "SELECT courses.title, COUNT(enrolments.learner_id) AS learners\nFROM courses\nLEFT JOIN enrolments ON enrolments.course_id = courses.course_id\nGROUP BY courses.course_id, courses.title\nORDER BY learners DESC;"
   ],
