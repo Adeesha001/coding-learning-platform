@@ -283,6 +283,47 @@ const advancedMemoryText = advancedJsLessons[6].blocks.flatMap((block) => block.
 assert(advancedMemoryText.includes("references") && advancedMemoryText.includes("measure"), "Advanced JavaScript memory lesson must explain retained references and measurement");
 check(true, "Advanced JavaScript examples and bilingual explanations match all nine curriculum topics");
 
+// React course examples must teach component composition, props, state,
+// accessible forms, effects, routing, resilient data loading, lists and tests.
+const reactLessons = lessonModule.getCourseLessons("react");
+const reactExampleRequirements = [
+  ["function CourseWelcome", "learnerName", "return ("],
+  ["function LearnerCard", "onSelect", "learner.id"],
+  ["useState", "setCompleted", "current + 1"],
+  ["htmlFor=", "onSubmit", "event.preventDefault"],
+  ["useEffect", "document.title", "return () =>"],
+  ["React Router", "courseId", "NotFoundPage"],
+  ["AbortController", "response.ok", "Array.isArray"],
+  ["filter(", "map(", "key={course.id}"],
+  ["empty state", "loading indicator", "keyboard users"]
+];
+assert(reactLessons.length === reactExampleRequirements.length, "React must retain its nine-topic lesson sequence");
+for (const [index, lesson] of reactLessons.entries()) {
+  const example = lesson.blocks.find((block) => typeof block.code === "string" && block.code.trim())?.code ?? "";
+  const normalizedExample = example.toLowerCase();
+  for (const concept of reactExampleRequirements[index] ?? []) {
+    assert(
+      normalizedExample.includes(concept.toLowerCase()),
+      `React lesson ${index + 1} is missing its expected worked-example concept: ${concept}`
+    );
+  }
+  const englishParagraphs = lesson.blocks.flatMap((block) => block.paragraphs.en);
+  const sinhalaParagraphs = lesson.blocks.flatMap((block) => block.paragraphs.si);
+  assert(
+    englishParagraphs.some((paragraph) => paragraph.length >= 100) &&
+    sinhalaParagraphs.some((paragraph) => paragraph.length >= 100),
+    `React lesson ${index + 1} needs substantial English and Sinhala explanations`
+  );
+}
+const reactFormsText = reactLessons[2].blocks.flatMap((block) => block.paragraphs.en).join(" ").toLowerCase();
+assert(reactFormsText.includes("controlled") && reactFormsText.includes("validation"), "React forms lesson must explain controlled fields and validation");
+const reactHooksText = reactLessons[3].blocks.flatMap((block) => block.paragraphs.en).join(" ").toLowerCase();
+assert(reactHooksText.includes("cleanup") && reactHooksText.includes("dependencies"), "React Hooks lesson must explain effect cleanup and dependencies");
+const reactRoutingText = reactLessons[4].blocks.flatMap((block) => block.paragraphs.en).join(" ").toLowerCase();
+assert(reactRoutingText.includes("server-verified authorization"), "React routing lesson must distinguish UI routing from server authorization");
+check(true, "React examples and bilingual explanations match all nine curriculum topics");
+
+
 
 
 
