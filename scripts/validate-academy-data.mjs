@@ -144,6 +144,38 @@ for (const course of courses) {
   assert(courseMinutes, `Invalid course duration for ${course.slug}`);
   if (courseMinutes) assert(lessonMinutes === Number(courseMinutes[1]), `Course duration mismatch for ${course.slug}: lessons total ${lessonMinutes} min, course declares ${courseMinutes[1]} min`);
 }
+// Python Basics has a dedicated eight-lesson sequence. Guard its worked examples
+// against accidental replacement with generic snippets or a mismatched topic.
+const pythonLessons = lessonModule.getCourseLessons("python-basics");
+const pythonExampleRequirements = [
+  ["learner_name", "completed_lessons"],
+  ["//", "%", "**"],
+  ["if marks", "for number"],
+  ["def calculate_total", "return price"],
+  ["scores =", "learner ="],
+  ["pathlib", "read_text"],
+  ["class Learner", "self.name"],
+  ["def average", "ValueError"]
+];
+assert(pythonLessons.length === pythonExampleRequirements.length, "Python Basics must retain its eight-topic lesson sequence");
+for (const [index, lesson] of pythonLessons.entries()) {
+  const example = lesson.blocks.find((block) => typeof block.code === "string" && block.code.trim())?.code ?? "";
+  const required = pythonExampleRequirements[index] ?? [];
+  for (const concept of required) {
+    const normalizedExample = example.toLowerCase();
+    assert(
+      normalizedExample.includes(concept.toLowerCase()),
+      `Python Basics lesson ${index + 1} is missing its expected worked-example concept: ${concept}`
+    );
+  }
+  assert(
+    lesson.blocks.some((block) => block.paragraphs.en.some((paragraph) => paragraph.length >= 80)) &&
+    lesson.blocks.some((block) => block.paragraphs.si.some((paragraph) => paragraph.length >= 80)),
+    `Python Basics lesson ${index + 1} needs substantial English and Sinhala explanations`
+  );
+}
+check(true, "Python Basics examples and bilingual explanations match all eight curriculum topics");
+
 check(true, "Lesson content, bilingual fields, worked examples, knowledge checks and duration totals inspected");
 
 // Every lesson contributes one course-specific assessment question. This guards
