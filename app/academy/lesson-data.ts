@@ -520,15 +520,15 @@ const authoredCourseExamples: Record<string, string[]> = {
     "git switch -c feature/new-page\ngit add .\ngit commit -m \"Build new page\"\ngit push -u origin feature/new-page\n# Review checks and feedback before merging"
   ],
   "advanced-javascript": [
-    "function createUser(name) {\n  return { name, createdAt: Date.now() };\n}\nconsole.log(createUser(\"Asha\"));",
-    "function makeCounter() {\n  let count = 0;\n  return () => ++count;\n}\nconst next = makeCounter();\nconsole.log(next(), next());",
-    "const learner = { name: \"Asha\", greet() { return `Hello, ${this.name}`; } };\nconsole.log(learner.greet());",
-    "// Export from one module:\nexport function formatName(value) {\n  return value.trim().toUpperCase();\n}\n// Import in another module:\n// import { formatName } from \"./format.js\";",
-    "async function getProfile() {\n  const response = await fetch(\"/api/profile\");\n  if (!response.ok) throw new Error(\"Could not load profile\");\n  return response.json();\n}",
-    "console.log(\"A: synchronous\");\nsetTimeout(() => console.log(\"C: scheduled\"), 0);\nPromise.resolve().then(() => console.log(\"B: promise\"));\nconsole.log(\"D: synchronous\");",
-    "const records = Array.from({ length: 100 }, (_, id) => ({ id, active: id % 2 === 0 }));\nconst activeCount = records.filter((item) => item.active).length;\nconsole.log(activeCount);",
-    "export function average(values) {\n  if (values.length === 0) return 0;\n  return values.reduce((sum, value) => sum + value, 0) / values.length;\n}\n// Test boundary cases: [], [5], [2, 4, 6].",
-    "// Project structure idea:\n// src/domain/  - business rules\n// src/services/ - external integrations\n// src/ui/ - presentation\n// tests/ - automated checks"
+    "function calculateInvoice(subtotal, taxRate) {\n  const tax = subtotal * taxRate;\n  return { subtotal, tax, total: subtotal + tax };\n}\nconst invoice = calculateInvoice(2000, 0.15);\nconsole.log(invoice.total); // 2300",
+    "function createProgressTracker() {\n  let completed = 0;\n  return {\n    complete() { completed += 1; return completed; },\n    getCount() { return completed; }\n  };\n}\nconst tracker = createProgressTracker();\ntracker.complete();\nconsole.log(tracker.getCount()); // 1",
+    "const learner = {\n  name: \"Asha\",\n  greet() { return `Hello, ${this.name}`; }\n};\nconst detachedGreet = learner.greet;\nconsole.log(learner.greet());\nconsole.log(detachedGreet.call({ name: \"Kamal\" }));",
+    "// learner.js\nexport const learnerName = \"Asha\";\nexport function formatName(value) {\n  return value.trim().toUpperCase();\n}\n\n// app.js\nimport { learnerName, formatName } from \"./learner.js\";\nconsole.log(formatName(learnerName));",
+    "async function loadDashboard() {\n  try {\n    const [profileResponse, courseResponse] = await Promise.all([\n      fetch(\"/api/profile\"), fetch(\"/api/courses\")\n    ]);\n    if (!profileResponse.ok || !courseResponse.ok) throw new Error(\"Dashboard request failed\");\n    return { profile: await profileResponse.json(), courses: await courseResponse.json() };\n  } catch (error) {\n    console.error(\"Unable to load dashboard\", error);\n    throw error;\n  }\n}",
+    "console.log(\"1: synchronous start\");\nsetTimeout(() => console.log(\"4: timer task\"), 0);\nPromise.resolve().then(() => console.log(\"3: promise microtask\"));\nconsole.log(\"2: synchronous end\");\n// Expected order: 1, 2, 3, 4",
+    "const learners = Array.from({ length: 1000 }, (_, id) => ({ id, active: id % 3 === 0 }));\nconst activeLearners = learners.filter((learner) => learner.active);\nconst summary = { total: learners.length, active: activeLearners.length };\nconsole.log(summary);\n// Measure with representative data before optimizing.",
+    "export function average(values) {\n  if (!Array.isArray(values)) throw new TypeError(\"Expected an array\");\n  if (values.length === 0) return 0;\n  return values.reduce((sum, value) => sum + value, 0) / values.length;\n}\n\nconsole.assert(average([]) === 0);\nconsole.assert(average([5]) === 5);\nconsole.assert(average([2, 4, 6]) === 4);",
+    "// src/domain/average.js: pure business logic\n// src/services/course-service.js: external data access\n// src/ui/dashboard.js: presentation\n// tests/average.test.js: unit tests\n// Keep dependencies flowing toward stable domain logic."
   ],
   "react": [
     "function Welcome() {\n  return <h1>Welcome to the Academy</h1>;\n}",
