@@ -245,6 +245,45 @@ const gitConflictText = gitLessons[4].blocks.flatMap((block) => block.paragraphs
 assert(gitConflictText.includes("conflict") && gitConflictText.includes("tests"), "Git conflict lesson must explain review and testing after resolution");
 check(true, "Git & GitHub commands, workflows and bilingual explanations match all six lessons");
 
+// Advanced JavaScript keeps its nine lessons aligned with the deeper language
+// concepts in the curriculum. Verify executable examples and bilingual depth.
+const advancedJsLessons = lessonModule.getCourseLessons("advanced-javascript");
+const advancedJsExampleRequirements = [
+  ["calculateInvoice", "taxRate", "total"],
+  ["createProgressTracker", "completed", "getCount"],
+  ["detachedGreet", ".call(", "this.name"],
+  ["export const", "export function", "import {"],
+  ["Promise.all", "async function", "catch (error)"],
+  ["setTimeout", "Promise.resolve", "microtask"],
+  ["filter(", "activeLearners", "Measure"],
+  ["TypeError", "console.assert", "average("],
+  ["src/domain/", "src/services/", "tests/"]
+];
+assert(advancedJsLessons.length === advancedJsExampleRequirements.length, "Advanced JavaScript must retain its nine-topic lesson sequence");
+for (const [index, lesson] of advancedJsLessons.entries()) {
+  const example = lesson.blocks.find((block) => typeof block.code === "string" && block.code.trim())?.code ?? "";
+  const normalizedExample = example.toLowerCase();
+  for (const concept of advancedJsExampleRequirements[index] ?? []) {
+    assert(
+      normalizedExample.includes(concept.toLowerCase()),
+      `Advanced JavaScript lesson ${index + 1} is missing its expected worked-example concept: ${concept}`
+    );
+  }
+  const englishParagraphs = lesson.blocks.flatMap((block) => block.paragraphs.en);
+  const sinhalaParagraphs = lesson.blocks.flatMap((block) => block.paragraphs.si);
+  assert(
+    englishParagraphs.some((paragraph) => paragraph.length >= 100) &&
+    sinhalaParagraphs.some((paragraph) => paragraph.length >= 100),
+    `Advanced JavaScript lesson ${index + 1} needs substantial English and Sinhala explanations`
+  );
+}
+const advancedAsyncText = advancedJsLessons[4].blocks.flatMap((block) => block.paragraphs.en).join(" ").toLowerCase();
+assert(advancedAsyncText.includes("promise.all") && advancedAsyncText.includes("rejected"), "Advanced JavaScript async lesson must explain Promise.all and rejected operations");
+const advancedMemoryText = advancedJsLessons[6].blocks.flatMap((block) => block.paragraphs.en).join(" ").toLowerCase();
+assert(advancedMemoryText.includes("references") && advancedMemoryText.includes("measure"), "Advanced JavaScript memory lesson must explain retained references and measurement");
+check(true, "Advanced JavaScript examples and bilingual explanations match all nine curriculum topics");
+
+
 
 
 check(true, "Lesson content, bilingual fields, worked examples, knowledge checks and duration totals inspected");
