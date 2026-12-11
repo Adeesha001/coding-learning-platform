@@ -175,6 +175,41 @@ for (const [index, lesson] of pythonLessons.entries()) {
   );
 }
 check(true, "Python Basics examples and bilingual explanations match all eight curriculum topics");
+// SQL Basics must keep one practical query example aligned with each of its
+// seven lessons. These checks catch generic snippets and missing SQL concepts.
+const sqlLessons = lessonModule.getCourseLessons("sql-basics");
+const sqlExampleRequirements = [
+  ["CREATE TABLE", "PRIMARY KEY", "NOT NULL"],
+  ["SELECT", "FROM learners", "WHERE"],
+  ["GROUP BY", "HAVING", "COUNT("],
+  ["INNER JOIN", "ON enrolments", "courses"],
+  ["INSERT INTO", "UPDATE", "WHERE"],
+  ["FOREIGN KEY", "REFERENCES", "CREATE INDEX"],
+  ["LEFT JOIN", "COUNT(", "GROUP BY"]
+];
+assert(sqlLessons.length === sqlExampleRequirements.length, "SQL Basics must retain its seven-topic lesson sequence");
+for (const [index, lesson] of sqlLessons.entries()) {
+  const example = lesson.blocks.find((block) => typeof block.code === "string" && block.code.trim())?.code ?? "";
+  const normalizedExample = example.toLowerCase();
+  for (const concept of sqlExampleRequirements[index] ?? []) {
+    assert(
+      normalizedExample.includes(concept.toLowerCase()),
+      `SQL Basics lesson ${index + 1} is missing its expected query concept: ${concept}`
+    );
+  }
+  const englishParagraphs = lesson.blocks.flatMap((block) => block.paragraphs.en);
+  const sinhalaParagraphs = lesson.blocks.flatMap((block) => block.paragraphs.si);
+  assert(
+    englishParagraphs.some((paragraph) => paragraph.length >= 80) &&
+    sinhalaParagraphs.some((paragraph) => paragraph.length >= 80),
+    `SQL Basics lesson ${index + 1} needs substantial English and Sinhala explanations`
+  );
+}
+const sqlSelectLesson = sqlLessons[1];
+const sqlSelectText = sqlSelectLesson.blocks.flatMap((block) => block.paragraphs.en).join(" ").toLowerCase();
+assert(sqlSelectText.includes("parameterized queries") && sqlSelectText.includes("sql injection"), "SQL filtering lesson must teach parameterized queries and SQL injection prevention");
+check(true, "SQL Basics queries, topic alignment and bilingual explanations match all seven lessons");
+
 
 check(true, "Lesson content, bilingual fields, worked examples, knowledge checks and duration totals inspected");
 
