@@ -182,8 +182,8 @@ const sqlExampleRequirements = [
   ["CREATE TABLE", "PRIMARY KEY", "NOT NULL"],
   ["SELECT", "FROM learners", "WHERE"],
   ["GROUP BY", "HAVING", "COUNT("],
-  ["INNER JOIN", "ON enrolments", "courses"],
-  ["INSERT INTO", "UPDATE", "WHERE"],
+  ["CREATE TABLE courses", "INNER JOIN", "ON enrolments"],
+  ["BEGIN;", "INSERT INTO", "UPDATE", "DELETE FROM", "ROLLBACK;"],
   ["FOREIGN KEY", "REFERENCES", "CREATE INDEX"],
   ["LEFT JOIN", "COUNT(", "GROUP BY"]
 ];
