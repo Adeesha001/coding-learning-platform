@@ -209,6 +209,42 @@ const sqlSelectLesson = sqlLessons[1];
 const sqlSelectText = sqlSelectLesson.blocks.flatMap((block) => block.paragraphs.en).join(" ").toLowerCase();
 assert(sqlSelectText.includes("parameterized queries") && sqlSelectText.includes("sql injection"), "SQL filtering lesson must teach parameterized queries and SQL injection prevention");
 check(true, "SQL Basics queries, topic alignment and bilingual explanations match all seven lessons");
+ 
+// Git & GitHub examples are checked against the six lesson topics so that
+// command snippets remain useful, safe and aligned with the explanations.
+const gitLessons = lessonModule.getCourseLessons("git-github");
+const gitExampleRequirements = [
+  ["git init", "git status", "git add", "git commit"],
+  ["git switch -c", "git merge"],
+  ["git remote -v", "git fetch", "git push"],
+  ["pull request", "git push"],
+  ["git status", "git diff --staged", "git add"],
+  ["git switch -c", "git push", "review"]
+];
+assert(gitLessons.length === gitExampleRequirements.length, "Git & GitHub must retain its six-topic lesson sequence");
+for (const [index, lesson] of gitLessons.entries()) {
+  const example = lesson.blocks.find((block) => typeof block.code === "string" && block.code.trim())?.code ?? "";
+  const normalizedExample = example.toLowerCase();
+  for (const concept of gitExampleRequirements[index] ?? []) {
+    assert(
+      normalizedExample.includes(concept.toLowerCase()),
+      `Git & GitHub lesson ${index + 1} is missing its expected workflow concept: ${concept}`
+    );
+  }
+  const englishParagraphs = lesson.blocks.flatMap((block) => block.paragraphs.en);
+  const sinhalaParagraphs = lesson.blocks.flatMap((block) => block.paragraphs.si);
+  assert(
+    englishParagraphs.some((paragraph) => paragraph.length >= 80) &&
+    sinhalaParagraphs.some((paragraph) => paragraph.length >= 80),
+    `Git & GitHub lesson ${index + 1} needs substantial English and Sinhala explanations`
+  );
+}
+const gitRemoteText = gitLessons[2].blocks.flatMap((block) => block.paragraphs.en).join(" ").toLowerCase();
+assert(gitRemoteText.includes("passwords") && gitRemoteText.includes("tokens"), "Git remote lesson must warn against publishing credentials");
+const gitConflictText = gitLessons[4].blocks.flatMap((block) => block.paragraphs.en).join(" ").toLowerCase();
+assert(gitConflictText.includes("conflict") && gitConflictText.includes("tests"), "Git conflict lesson must explain review and testing after resolution");
+check(true, "Git & GitHub commands, workflows and bilingual explanations match all six lessons");
+
 
 
 check(true, "Lesson content, bilingual fields, worked examples, knowledge checks and duration totals inspected");
