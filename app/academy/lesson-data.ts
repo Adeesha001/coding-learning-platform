@@ -1168,6 +1168,18 @@ function balancePracticeAnswerPositions(lessons: Lesson[]): Lesson[] {
     const practice = lesson.practice;
     if (!practice) return lesson;
 
+    if (
+      !practice.options ||
+      !Array.isArray(practice.options.en) ||
+      !Array.isArray(practice.options.si) ||
+      !practice.question?.en ||
+      !practice.question?.si ||
+      !practice.explanation?.en ||
+      !practice.explanation?.si
+    ) {
+      return lesson;
+    }
+
     const optionCount = practice.options.en.length;
     if (
       optionCount < 2 ||
