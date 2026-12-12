@@ -323,6 +323,54 @@ const reactRoutingText = reactLessons[4].blocks.flatMap((block) => block.paragra
 assert(reactRoutingText.includes("server-verified authorization"), "React routing lesson must distinguish UI routing from server authorization");
 check(true, "React examples and bilingual explanations match all nine curriculum topics");
 
+// Node.js Backend Development needs topic-specific server examples, secure
+// request handling, database access, authorization, tests and deployment checks.
+const nodeBackendLessons = lessonModule.getCourseLessons("node-backend");
+const nodeBackendExampleRequirements = [
+  ["createServer", "node:http", "/health", "writeHead", "listen"],
+  ["app.get", "app.post", "response.status(201)", "response.json"],
+  ["app.use", "next()", "express.json", "limit"],
+  ["pool.query", "where id = $1", "[courseid]"],
+  ["request.user", "ownerid", "403", "401"],
+  ["typeof input.title", "trim()", "120", "valid: false"],
+  ["node:test", "node:assert/strict", "test(", "assert."],
+  ["process.env.port", "sigterm", "server.close", "health"]
+];
+assert(nodeBackendLessons.length === nodeBackendExampleRequirements.length, "Node.js Backend Development must retain its eight-topic lesson sequence");
+for (const [index, lesson] of nodeBackendLessons.entries()) {
+  const example = lesson.blocks.find((block) => typeof block.code === "string" && block.code.trim())?.code ?? "";
+  const normalizedExample = example.toLowerCase();
+  for (const concept of nodeBackendExampleRequirements[index] ?? []) {
+    assert(
+      normalizedExample.includes(concept.toLowerCase()),
+      `Node.js Backend lesson ${index + 1} is missing its expected worked-example concept: ${concept}`
+    );
+  }
+  const englishParagraphs = lesson.blocks.flatMap((block) => block.paragraphs.en);
+  const sinhalaParagraphs = lesson.blocks.flatMap((block) => block.paragraphs.si);
+  assert(
+    englishParagraphs.some((paragraph) => paragraph.length >= 120) &&
+    sinhalaParagraphs.some((paragraph) => paragraph.length >= 120),
+    `Node.js Backend lesson ${index + 1} needs substantial English and Sinhala explanations`
+  );
+}
+const nodeHttpText = nodeBackendLessons[1].blocks.flatMap((block) => block.paragraphs.en).join(" ").toLowerCase();
+assert(nodeHttpText.includes("status code") && nodeHttpText.includes("get requests"), "Node.js HTTP lesson must explain status codes and safe GET behavior");
+const nodeMiddlewareText = nodeBackendLessons[2].blocks.flatMap((block) => block.paragraphs.en).join(" ").toLowerCase();
+assert(nodeMiddlewareText.includes("request-size limits") && nodeMiddlewareText.includes("access tokens"), "Node.js middleware lesson must explain request limits and sensitive-log protection");
+const nodeDatabaseText = nodeBackendLessons[3].blocks.flatMap((block) => block.paragraphs.en).join(" ").toLowerCase();
+assert(nodeDatabaseText.includes("parameterized queries") && nodeDatabaseText.includes("concatenating user input"), "Node.js database lesson must teach parameterized queries");
+const nodeAuthText = nodeBackendLessons[4].blocks.flatMap((block) => block.paragraphs.en).join(" ").toLowerCase();
+assert(nodeAuthText.includes("browser-supplied") && nodeAuthText.includes("least privilege"), "Node.js authentication lesson must reject client-supplied identity and explain least privilege");
+const nodeValidationText = nodeBackendLessons[5].blocks.flatMap((block) => block.paragraphs.en).join(" ").toLowerCase();
+assert(nodeValidationText.includes("stack traces") && nodeValidationText.includes("output encoding"), "Node.js validation lesson must explain safe errors and output encoding");
+const nodeTestingText = nodeBackendLessons[6].blocks.flatMap((block) => block.paragraphs.en).join(" ").toLowerCase();
+assert(nodeTestingText.includes("unit tests") && nodeTestingText.includes("integration tests"), "Node.js testing lesson must distinguish unit and integration tests");
+const nodeDeployText = nodeBackendLessons[7].blocks.flatMap((block) => block.paragraphs.en).join(" ").toLowerCase();
+assert(nodeDeployText.includes("shutdown signals") && nodeDeployText.includes("rollback plan"), "Node.js deployment lesson must explain graceful shutdown and rollback");
+check(true, "Node.js Backend examples, bilingual explanations and secure API practices match all eight lessons");
+
+
 
 
 
