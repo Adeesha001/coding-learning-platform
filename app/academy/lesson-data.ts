@@ -561,7 +561,7 @@ const authoredCourseDetails: Record<string, Array<{ en: string[]; si: string[] }
         "Release කිරීමට පෙර Automated Checks ක්‍රියාත්මක කර, පරීක්ෂා කළ Database Migrations යොදා Health Checks ක්‍රියා කරන බව තහවුරු කරන්න. HTTPS භාවිත කර Logs වෙත ප්‍රවේශය සීමා කරන්න. Credentials හෝ පෞද්ගලික Learner Data Logs තුළ සටහන් නොකරන්න. Shutdown Signals ලැබුණු විට නව Requests නවතා Resources නිසි ලෙස වසා දැමීමට Server එක සකසන්න. Errors නිරීක්ෂණය කර පරීක්ෂා කළ Rollback Plan එකක් තබාගන්න."
       ]
     }
-  ],,
+  ],
   "full-stack": [
   {
     "en": [
