@@ -370,6 +370,39 @@ const nodeDeployText = nodeBackendLessons[7].blocks.flatMap((block) => block.par
 assert(nodeDeployText.includes("shutdown signals") && nodeDeployText.includes("rollback plan"), "Node.js deployment lesson must explain graceful shutdown and rollback");
 check(true, "Node.js Backend examples, bilingual explanations and secure API practices match all eight lessons");
 
+// Full-Stack course quality: each curriculum topic must have substantive
+// bilingual teaching notes and a topic-specific worked example.
+const fullStackLessons = lessonModule.getCourseLessons("full-stack");
+const fullStackExampleRequirements = [
+  ["CourseList", "courses.filter", "published", "key="],
+  ["useEffect", "AbortController", "fetch", "setStatus"],
+  ["app.get", "app.post", "response.status(201)", "next(error)"],
+  ["CREATE TABLE courses", "REFERENCES learners", "PRIMARY KEY", "CREATE INDEX"],
+  ["request.user", "401", "403", "404"],
+  ["node:test", "node:assert/strict", "validateCourse", "integration tests"],
+  ["process.env.database_url", "process.env.port", "NODE_ENV", "health endpoint"],
+  ["acceptance checklist", "authorized staff", "progress persist", "end-to-end tests"]
+];
+assert(fullStackLessons.length === 8, "Full-Stack Development must contain eight lessons");
+for (const [index, lesson] of fullStackLessons.entries()) {
+  const paragraphs = lesson.blocks.flatMap((block) => block.paragraphs.en);
+  const sinhalaParagraphs = lesson.blocks.flatMap((block) => block.paragraphs.si);
+  const example = lesson.blocks.find((block) => typeof block.code === "string" && block.code.trim())?.code ?? "";
+  const normalized = example.toLowerCase();
+  for (const concept of fullStackExampleRequirements[index]) {
+    assert(normalized.includes(concept.toLowerCase()), `Full-Stack lesson ${index + 1} is missing example concept: ${concept}`);
+  }
+  assert(paragraphs.length >= 4 && paragraphs.every((paragraph) => paragraph.length >= 90), `Full-Stack lesson ${index + 1} needs substantive English explanations`);
+  assert(sinhalaParagraphs.length >= 4 && sinhalaParagraphs.every((paragraph) => paragraph.length >= 70), `Full-Stack lesson ${index + 1} needs substantive Sinhala explanations`);
+  assert(lesson.practice, `Full-Stack lesson ${index + 1} needs its bilingual knowledge check`);
+}
+const fullStackSecurity = fullStackLessons[4].blocks.flatMap((block) => block.paragraphs.en).join(" ").toLowerCase();
+assert(fullStackSecurity.includes("least privilege") && fullStackSecurity.includes("browser"), "Full-Stack security lesson must explain least privilege and distrust of browser-supplied identity");
+const fullStackDatabase = fullStackLessons[3].blocks.flatMap((block) => block.paragraphs.en).join(" ").toLowerCase();
+assert(fullStackDatabase.includes("parameterized queries") && fullStackDatabase.includes("migrations"), "Full-Stack database lesson must explain safe queries and migrations");
+check(true, "Full-Stack examples, bilingual teaching notes and topic-specific quality checks match all eight lessons");
+
+
 
 
 
