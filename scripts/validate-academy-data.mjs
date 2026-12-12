@@ -328,7 +328,7 @@ check(true, "React examples and bilingual explanations match all nine curriculum
 const nodeBackendLessons = lessonModule.getCourseLessons("node-backend");
 const nodeBackendExampleRequirements = [
   ["createServer", "node:http", "/health", "writeHead", "listen"],
-  ["app.get", "app.post", "response.status(201)", "response.json"],
+  ["app.get", "app.post", "response.status(201)", "status(201).json"],
   ["app.use", "next()", "express.json", "limit"],
   ["pool.query", "where id = $1", "[courseid]"],
   ["request.user", "ownerid", "403", "401"],
