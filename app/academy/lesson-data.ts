@@ -561,7 +561,89 @@ const authoredCourseDetails: Record<string, Array<{ en: string[]; si: string[] }
         "Release කිරීමට පෙර Automated Checks ක්‍රියාත්මක කර, පරීක්ෂා කළ Database Migrations යොදා Health Checks ක්‍රියා කරන බව තහවුරු කරන්න. HTTPS භාවිත කර Logs වෙත ප්‍රවේශය සීමා කරන්න. Credentials හෝ පෞද්ගලික Learner Data Logs තුළ සටහන් නොකරන්න. Shutdown Signals ලැබුණු විට නව Requests නවතා Resources නිසි ලෙස වසා දැමීමට Server එක සකසන්න. Errors නිරීක්ෂණය කර පරීක්ෂා කළ Rollback Plan එකක් තබාගන්න."
       ]
     }
-  ],
+  ],,
+  "full-stack": [
+  {
+    "en": [
+      "Frontend foundations cover the browser-facing part of an application: semantic page structure, accessible controls, responsive layout and clear interaction states. The frontend should present data and collect user input, but it should not be trusted to enforce permissions or protect private records.",
+      "Separate reusable interface components from data-fetching and business rules. Represent loading, empty, success and error states explicitly. Validate input for a helpful user experience, then repeat all important validation on the server because browser code can be changed by a user."
+    ],
+    "si": [
+      "Frontend මූලික කරුණු යනු Application එකක Browser එකෙන් පෙනෙන කොටසයි. එයට Semantic Page Structure, භාවිතයට පහසු Controls, Responsive Layout සහ පැහැදිලි Interaction States ඇතුළත් වේ. Frontend එක Data පෙන්වීම සහ User Input ලබාගැනීම කළ යුතු නමුත් Permissions හෝ පෞද්ගලික Records ආරක්ෂා කිරීම සඳහා එය පමණක් විශ්වාස නොකළ යුතුයි.",
+      "නැවත භාවිත කළ හැකි UI Components, Data Fetching සහ Business Rules වලින් වෙන් කරන්න. Loading, Empty, Success සහ Error States පැහැදිලිව පෙන්වන්න. පරිශීලක අත්දැකීම සඳහා Input Validate කළත් Browser Code වෙනස් කළ හැකි බැවින් වැදගත් Validation Server එකේද නැවත කරන්න."
+    ]
+  },
+  {
+    "en": [
+      "React applications are commonly organized as a tree of components. Keep each component focused, pass data through props and keep state close to the components that need it. Move shared state upward only when multiple parts of the interface must coordinate.",
+      "Use stable keys when rendering lists, keep side effects in the appropriate effect or event handler, and avoid duplicating values that can be derived from existing state. Organize routes, shared UI, feature logic and API access so that the application remains understandable as it grows."
+    ],
+    "si": [
+      "React Applications සාමාන්‍යයෙන් Components Tree එකක් ලෙස සංවිධානය කරයි. එක් Component එකකට පැහැදිලි වගකීමක් ලබාදී Props මඟින් Data යවන්න. අවශ්‍ය Components අසල State තබාගන්න. Interface කොටස් කිහිපයකට එකම State එක අවශ්‍ය වූ විට පමණක් එය ඉහළ මට්ටමකට ගෙන යන්න.",
+      "Lists පෙන්වීමේදී Stable Keys භාවිත කරන්න. Side Effects සුදුසු Effect හෝ Event Handler තුළ තබන්න. පවතින State වලින් ගණනය කළ හැකි Values නැවත වෙනම ගබඩා කිරීමෙන් වළකින්න. Application එක විශාල වන විටත් තේරුම් ගැනීමට පහසු වන ලෙස Routes, Shared UI, Feature Logic සහ API Access සංවිධානය කරන්න."
+    ]
+  },
+  {
+    "en": [
+      "A backend API defines the operations a client may request and the data shape returned for each outcome. Use resource-oriented routes and suitable HTTP methods, validate request bodies, return consistent JSON and select status codes that describe success or failure.",
+      "Keep route handlers thin: authenticate the request, authorize the action, validate input and call a service or repository. Handle expected errors deliberately and avoid exposing stack traces, database details or secrets. The API contract should be clear enough that a frontend can use it without guessing."
+    ],
+    "si": [
+      "Backend API එකක් මඟින් Client එකකට ඉල්ලා සිටිය හැකි Operations සහ එක් එක් ප්‍රතිඵලයට ලැබෙන Data Structure නිර්වචනය කරයි. Resources මත පදනම් වූ Routes සහ සුදුසු HTTP Methods භාවිත කර Request Bodies Validate කර සමාන JSON Responses සහ ප්‍රතිඵලයට ගැළපෙන Status Codes ලබාදෙන්න.",
+      "Route Handlers සරලව තබන්න: Request එක Authenticate කර Action එක Authorize කර Input Validate කර Service හෝ Repository එකක් කැඳවන්න. අපේක්ෂිත Errors නිසි ලෙස හසුරුවා Stack Traces, Database Details හෝ Secrets හෙළි නොකරන්න. අනුමාන කිරීමකින් තොරව Frontend එකට භාවිත කළ හැකි පැහැදිලි API Contract එකක් සකසන්න."
+    ]
+  },
+  {
+    "en": [
+      "Database design starts by identifying the entities the application stores and the relationships between them. Give each record a stable primary key, use foreign keys for relationships, choose appropriate data types and add constraints for rules that must always hold.",
+      "Normalize repeated information where appropriate, index columns used frequently for lookups and review query plans when performance becomes important. Use migrations to make schema changes repeatable, and use parameterized queries or a safe data-access library rather than joining untrusted input into SQL."
+    ],
+    "si": [
+      "Database Design ආරම්භ වන්නේ Application එකේ ගබඩා කරන Entities සහ ඒවා අතර Relationships හඳුනාගැනීමෙනි. සෑම Record එකකටම ස්ථාවර Primary Key එකක් ලබාදී Relationships සඳහා Foreign Keys, සුදුසු Data Types සහ අනිවාර්ය නීති සඳහා Constraints යොදන්න.",
+      "අවශ්‍ය තැන්වල නැවත නැවත ඇති දත්ත Normalize කරන්න. නිතර Search කරන Columns සඳහා Indexes යොදා Performance වැදගත් වන විට Query Plans පරීක්ෂා කරන්න. Schema වෙනස්කම් නැවත ක්‍රියාත්මක කළ හැකි ලෙස Migrations භාවිත කරන්න. විශ්වාස කළ නොහැකි Input SQL සමඟ සෘජුව එකතු නොකර Parameterized Queries හෝ ආරක්ෂිත Data-access Library එකක් භාවිත කරන්න."
+    ]
+  },
+  {
+    "en": [
+      "Authentication establishes who is making a request, while authorization checks whether that identity may perform a particular action on a particular resource. A successful sign-in does not automatically grant access to every learner, course or administrative feature.",
+      "Verify sessions or tokens on the server, check permissions and record ownership for every protected operation, and apply least privilege. Protect session cookies, use secure transport, provide clear sign-out behavior and avoid trusting role names or user IDs supplied only by the browser."
+    ],
+    "si": [
+      "Authentication මඟින් Request එකක් එවන්නේ කවුදැයි තහවුරු කරන අතර Authorization මඟින් එම පරිශීලකයාට නිශ්චිත Resource එකක නිශ්චිත Action එකක් කළ හැකිදැයි පරීක්ෂා කරයි. Sign-in වීමෙන් සියලු Learners, Courses හෝ Admin Features වෙත ස්වයංක්‍රීය අවසරයක් ලැබෙන්නේ නැත.",
+      "Server එකේ Sessions හෝ Tokens තහවුරු කර සෑම ආරක්ෂිත Operation එකකදීම Permissions සහ Record Ownership පරීක්ෂා කරන්න. Least Privilege අනුගමනය කරන්න. Session Cookies ආරක්ෂා කර Secure Transport භාවිත කර පැහැදිලි Sign-out ක්‍රියාවලියක් සපයන්න. Browser එකෙන් පමණක් ලැබෙන Role Names හෝ User IDs විශ්වාස නොකරන්න."
+    ]
+  },
+  {
+    "en": [
+      "Unit tests verify small functions or components in isolation. Integration tests verify that connected parts such as an API route and its data layer work together. End-to-end tests exercise a complete user journey through the application as a learner would experience it.",
+      "Test normal behavior and boundary cases: empty lists, invalid input, missing records, permission failures and network errors. Use predictable test data, isolate tests from real learner accounts and check both visible outcomes and important side effects. Run the full automated suite before merging a change."
+    ],
+    "si": [
+      "Unit Tests මඟින් කුඩා Functions හෝ Components වෙන වෙනම පරීක්ෂා කරයි. Integration Tests මඟින් API Route එකක් සහ Data Layer එකක් වැනි සම්බන්ධිත කොටස් එකට ක්‍රියා කරන ආකාරය පරීක්ෂා කරයි. End-to-end Tests මඟින් Learner කෙනෙකු Application එක භාවිත කරන සම්පූර්ණ User Journey එක පරීක්ෂා කරයි.",
+      "සාමාන්‍ය හැසිරීම් සහ සීමා අවස්ථා පරීක්ෂා කරන්න: හිස් Lists, අවලංගු Input, නොමැති Records, Permission Failures සහ Network Errors. පුරෝකථනය කළ හැකි Test Data භාවිත කර සැබෑ Learner Accounts වලින් Tests වෙන් කරන්න. පෙනෙන ප්‍රතිඵල සහ වැදගත් Side Effects දෙකම පරීක්ෂා කරන්න. වෙනසක් Merge කිරීමට පෙර සම්පූර්ණ Automated Test Suite එක ක්‍රියාත්මක කරන්න."
+    ]
+  },
+  {
+    "en": [
+      "Deployment moves a tested application into a hosting environment. Configure runtime versions, environment variables, database connectivity, HTTPS, health checks and access to operational logs. Keep development and production configuration separate, and never commit credentials or private keys to source control.",
+      "Monitoring helps detect availability, error-rate and response-time changes after release. Review alerts, protect logs from sensitive data, back up important records and document a rollback procedure. Apply database migrations carefully and confirm the deployed version is healthy before directing normal traffic to it."
+    ],
+    "si": [
+      "Deployment මඟින් පරීක්ෂා කළ Application එක Hosting Environment එකකට ගෙන යයි. Runtime Versions, Environment Variables, Database Connectivity, HTTPS, Health Checks සහ Operational Logs වෙත ප්‍රවේශය සකසන්න. Development සහ Production Configurations වෙන් කර Credentials හෝ Private Keys Source Control තුළ Commit නොකරන්න.",
+      "Release කිරීමෙන් පසු Availability, Error Rates සහ Response Times වෙනස්වීම් හඳුනාගැනීමට Monitoring උපකාරී වේ. Alerts පරීක්ෂා කර Logs තුළ පෞද්ගලික දත්ත ආරක්ෂා කර වැදගත් Records Backup කර Rollback ක්‍රමයක් ලේඛනගත කරන්න. Database Migrations සැලකිල්ලෙන් ක්‍රියාත්මක කර සාමාන්‍ය Traffic යැවීමට පෙර Deploy කළ Version එක නිවැරදිව ක්‍රියා කරන බව තහවුරු කරන්න."
+    ]
+  },
+  {
+    "en": [
+      "A capstone combines the skills from the earlier lessons into one coherent application. Begin with a small problem statement, identify the users and their permitted actions, sketch the main screens, define the API contract and model the data before implementation.",
+      "Build one complete vertical journey first, such as browsing a course and viewing its details. Then add protected editing, validation, progress persistence and useful error states. Finish with automated tests, an accessibility review, setup documentation and a deployment checklist. A feature is complete only when its expected behavior has been tested."
+    ],
+    "si": [
+      "Capstone Project එකක් මඟින් පෙර පාඩම්වල ඉගෙනගත් කුසලතා එකම සම්පූර්ණ Application එකකට එක් කරයි. කුඩා Problem Statement එකකින් ආරම්භ කර Users, ඔවුන්ට අවසර ඇති Actions, ප්‍රධාන Screens, API Contract සහ Data Model එක Implementation කිරීමට පෙර සැලසුම් කරන්න.",
+      "Course එකක් Browse කර එහි විස්තර බැලීම වැනි සම්පූර්ණ User Journey එකක් මුලින් සාදන්න. ඉන්පසු ආරක්ෂිත Editing, Validation, Progress Persistence සහ ප්‍රයෝජනවත් Error States එක් කරන්න. අවසානයේ Automated Tests, Accessibility Review, Setup Documentation සහ Deployment Checklist සම්පූර්ණ කරන්න. Feature එකක් සම්පූර්ණ වන්නේ එහි අපේක්ෂිත හැසිරීම පරීක්ෂා කළ පසුවයි."
+    ]
+  }
+]
 };
 
 const authoredCourseExamples: Record<string, string[]> = {
@@ -770,7 +852,17 @@ const expandedCourseKnowledgeChecks: Record<string, Array<NonNullable<Lesson["pr
     { question: { en: "What is a sensible first response to a security incident?", si: "Security Incident එකකට සුදුසු පළමු ප්‍රතිචාරය කුමක්ද?" }, options: { en: ["Follow the approved response plan and notify responsible people", "Delete all records immediately", "Post private details publicly"], si: ["අනුමත Response Plan එක අනුගමනය කර වගකිවයුතු අයට දැනුම්දීම", "සියලු Records වහාම මකා දැමීම", "Private Details Public කිරීම"] }, answerIndex: 0, explanation: { en: "Use the approved incident process, preserve relevant evidence and contact responsible staff.", si: "අනුමත Incident Process එක භාවිත කර අදාළ සාක්ෂි සුරකිමින් වගකිවයුතු අය සම්බන්ධ කරගන්න." } },
     { question: { en: "What is data minimization in privacy?", si: "Privacy හි Data Minimization යනු කුමක්ද?" }, options: { en: ["Collect only data needed for a clear purpose", "Collect all possible personal details", "Keep data forever"], si: ["පැහැදිලි අරමුණකට අවශ්‍ය Data පමණක් එකතු කිරීම", "හැකි සියලු Personal Details එකතු කිරීම", "Data සදාකාලිකව තබාගැනීම"] }, answerIndex: 0, explanation: { en: "Minimizing collection reduces privacy exposure and unnecessary retention.", si: "දත්ත එකතු කිරීම අවම කිරීමෙන් Privacy Exposure සහ අනවශ්‍ය Retention අඩු වේ." } },
     { question: { en: "What is the ethical boundary for security testing?", si: "Security Testing සඳහා Ethical සීමාව කුමක්ද?" }, options: { en: ["Test only systems with explicit permission and clear scope", "Test any public system without asking", "Share discovered private data"], si: ["පැහැදිලි අවසරය සහ Scope ඇති Systems පමණක් පරීක්ෂා කිරීම", "අවසර නොගෙන ඕනෑම Public System එකක් පරීක්ෂා කිරීම", "සොයාගත් Private Data බෙදාහැරීම"] }, answerIndex: 0, explanation: { en: "Security testing requires authorization, a defined scope and responsible handling of findings.", si: "Security Testing සඳහා Authorization, නිශ්චිත Scope සහ සොයාගැනීම් වගකීමෙන් හසුරුවීම අවශ්‍ය වේ." } }
-  ]
+  ],
+  "full-stack": [
+  "type Course = { id: string; title: string; published: boolean };\n\nexport function CourseList({ courses }: { courses: Course[] }) {\n  if (courses.length === 0) return <p>No courses are available yet.</p>;\n\n  return (\n    <ul>\n      {courses.filter((course) => course.published).map((course) => (\n        <li key={course.id}>{course.title}</li>\n      ))}\n    </ul>\n  );\n}",
+  "import { useEffect, useState } from \"react\";\n\ntype Course = { id: string; title: string };\n\nexport function CoursePanel() {\n  const [courses, setCourses] = useState<Course[]>([]);\n  const [status, setStatus] = useState(\"loading\");\n\n  useEffect(() => {\n    const controller = new AbortController();\n\n    async function load() {\n      try {\n        const response = await fetch(\"/api/courses\", { signal: controller.signal });\n        if (!response.ok) throw new Error(\"Could not load courses\");\n        setCourses(await response.json());\n        setStatus(\"ready\");\n      } catch (error) {\n        if (!controller.signal.aborted) setStatus(\"error\");\n      }\n    }\n\n    void load();\n    return () => controller.abort();\n  }, []);\n\n  if (status === \"loading\") return <p>Loading courses…</p>;\n  if (status === \"error\") return <p>Courses could not be loaded.</p>;\n  return <CourseList courses={courses} />;\n}",
+  "// Express-style route; authentication and validation middleware\n// are registered before this handler.\napp.get(\"/api/courses\", async (_request, response, next) => {\n  try {\n    const courses = await courseService.listPublished();\n    response.status(200).json({ data: courses });\n  } catch (error) {\n    next(error);\n  }\n});\n\napp.post(\"/api/courses\", requireAdmin, validateCourse, async (request, response, next) => {\n  try {\n    const course = await courseService.create(request.body);\n    response.status(201).json({ data: course });\n  } catch (error) {\n    next(error);\n  }\n});",
+  "CREATE TABLE courses (\n  id UUID PRIMARY KEY,\n  title VARCHAR(120) NOT NULL,\n  published BOOLEAN NOT NULL DEFAULT FALSE,\n  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()\n);\n\nCREATE TABLE enrolments (\n  learner_id UUID NOT NULL REFERENCES learners(id),\n  course_id UUID NOT NULL REFERENCES courses(id),\n  enrolled_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),\n  PRIMARY KEY (learner_id, course_id)\n);\n\nCREATE INDEX idx_courses_published ON courses(published);",
+  "async function updateCourse(request, response) {\n  const user = request.user; // Set only by verified server-side authentication.\n  const course = await courseRepository.findById(request.params.courseId);\n\n  if (!user) return response.status(401).json({ error: \"Sign in required\" });\n  if (!course) return response.status(404).json({ error: \"Course not found\" });\n  if (user.role !== \"admin\" && course.ownerId !== user.id) {\n    return response.status(403).json({ error: \"Not allowed\" });\n  }\n\n  const updated = await courseRepository.update(course.id, request.body);\n  return response.status(200).json({ data: updated });\n}",
+  "import test from \"node:test\";\nimport assert from \"node:assert/strict\";\n\ntest(\"course title is trimmed before saving\", () => {\n  assert.equal(validateCourse({ title: \"  HTML  \" }).value.title, \"HTML\");\n});\n\ntest(\"empty course title is rejected\", () => {\n  assert.equal(validateCourse({ title: \"   \" }).valid, false);\n});\n\n// Integration tests should also verify API status codes,\n// database persistence and permission failures.",
+  "// Example production environment configuration (values are supplied\n// by the hosting platform, not committed to source control).\nconst config = {\n  port: Number(process.env.PORT ?? 3000),\n  databaseUrl: process.env.DATABASE_URL,\n  nodeEnv: process.env.NODE_ENV ?? \"development\"\n};\n\nif (!config.databaseUrl) throw new Error(\"DATABASE_URL is required\");\n\n// Expose a health endpoint and monitor request failures.\n// Keep credentials out of logs and browser bundles.",
+  "// Capstone acceptance checklist:\n// [ ] A learner can browse published courses.\n// [ ] Course details load from the backend API.\n// [ ] Only authorized staff can edit course content.\n// [ ] Invalid input receives a clear validation response.\n// [ ] Enrolment and progress persist in the database.\n// [ ] Loading, empty and error states are accessible.\n// [ ] Unit, integration and end-to-end tests pass.\n// [ ] Setup, environment and deployment steps are documented."
+]
 };
 
 const expandedCourseNotes: Record<string, { en: string[]; si: string[] }> = {
