@@ -480,6 +480,88 @@ const authoredCourseDetails: Record<string, Array<{ en: string[]; si: string[] }
     { en: ["A merge conflict occurs when Git cannot automatically combine overlapping edits. Inspect conflict markers, decide the intended final content and remove the markers before continuing.", "Run the relevant tests after resolving a conflict. Review the final diff and ask a teammate when the correct behavior is unclear."], si: ["එකිනෙකට ගැටෙන වෙනස්කම් Git හට ස්වයංක්‍රීයව එකතු කළ නොහැකි විට Merge Conflict එකක් ඇති වේ. Conflict Markers පරීක්ෂා කර අවශ්‍ය අවසන් අන්තර්ගතය තෝරා Markers ඉවත් කරන්න.", "Conflict විසඳූ පසු අදාළ Tests ධාවනය කරන්න. අවසන් Diff එක පරීක්ෂා කර නිවැරදි හැසිරීම පැහැදිලි නැත්නම් කණ්ඩායමේ අයෙකුගෙන් විමසන්න."] },
     { en: ["A safe team workflow uses an issue or task, a feature branch, focused commits, a pull request, review, automated checks and a deliberate merge.", "Protect the main branch, require review for important changes and keep credentials out of version control. Record release notes for user-visible updates."], si: ["ආරක්ෂිත Team Workflow එකක Task එකක්, Feature Branch එකක්, අදාළ Commits, Pull Request, Review, Automated Checks සහ සැලකිලිමත් Merge එකක් ඇතුළත් වේ.", "Main Branch එක ආරක්ෂා කර වැදගත් වෙනස්කම් සඳහා Review අවශ්‍ය කරන්න. Credentials Version Control තුළ නොතබා පරිශීලකයන්ට පෙනෙන Updates සඳහා Release Notes ලියන්න."] }
   ]
+  "node-backend": [
+    {
+      en: [
+        "Node.js is a JavaScript runtime that lets JavaScript run outside a browser. It is commonly used for servers, command-line tools and automation. The built-in node:http module can create a small HTTP server without adding a web framework. A server listens on a port, receives requests and sends responses.",
+        "A request contains details such as its method, URL and headers. A response should include an appropriate status code, a content type and a body. Keep the server's responsibilities small: accept a request, call the relevant application logic and return a predictable result. Use the PORT environment variable so the hosting platform can choose the listening port."
+      ],
+      si: [
+        "Node.js යනු Browser එකෙන් පිටත JavaScript ක්‍රියාත්මක කිරීමට ඉඩදෙන Runtime එකකි. Servers, Command-line Tools සහ Automation සඳහා එය භාවිත වේ. අමතර Web Framework එකක් නොමැතිව කුඩා HTTP Server එකක් සෑදීමට Built-in node:http Module එක භාවිත කළ හැකියි. Server එකක් Port එකක Listen කර Requests ලබාගෙන Responses යවයි.",
+        "Request එකක Method, URL සහ Headers වැනි තොරතුරු අඩංගු වේ. Response එකකට සුදුසු Status Code එකක්, Content Type එකක් සහ Body එකක් තිබිය යුතුයි. Server එකේ වගකීම් සරලව තබාගන්න: Request එක ලබාගෙන අදාළ Application Logic ක්‍රියාත්මක කර පුරෝකථනය කළ හැකි ප්‍රතිඵලයක් ලබාදෙන්න. Hosting Platform එකට Port එක තෝරාගත හැකි වන ලෙස PORT Environment Variable එක භාවිත කරන්න."
+      ]
+    },
+    {
+      en: [
+        "HTTP provides the request-and-response rules used by web APIs. REST-style APIs commonly use GET to read resources, POST to create a resource, PATCH to make a partial update and DELETE to remove a resource. A route should make its resource and action clear, for example GET /api/courses and POST /api/courses.",
+        "Choose status codes that describe the outcome: 200 for a successful read, 201 for a created resource, 400 for invalid input and 404 when a resource does not exist. Return consistent JSON shapes and do not report success before the operation has actually completed. GET requests should retrieve information rather than secretly changing stored data."
+      ],
+      si: [
+        "Web APIs භාවිත කරන Request සහ Response නීති HTTP මඟින් සපයයි. REST ආකාරයේ APIs සාමාන්‍යයෙන් Resources කියවීමට GET, Resource එකක් සෑදීමට POST, කොටසක් යාවත්කාලීන කිරීමට PATCH සහ Resource එකක් ඉවත් කිරීමට DELETE භාවිත කරයි. උදාහරණයක් ලෙස GET /api/courses සහ POST /api/courses වැනි Routes මඟින් Resource එක සහ ක්‍රියාව පැහැදිලි කළ යුතුයි.",
+        "ප්‍රතිඵලය විස්තර කරන Status Codes තෝරන්න: සාර්ථක Read එකකට 200, අලුතින් සාදන Resource එකකට 201, අවලංගු Input එකකට 400 සහ Resource එකක් නොමැති විට 404. එකම ආකාරයේ JSON Response ලබාදෙන්න. Operation එක සැබවින්ම අවසන් වීමට පෙර සාර්ථක බව නොපෙන්වන්න. GET Requests මඟින් තොරතුරු ලබාගත යුතු අතර ගබඩා කළ දත්ත රහසිගතව වෙනස් නොකළ යුතුයි."
+      ]
+    },
+    {
+      en: [
+        "Middleware is a function that runs during the request-and-response cycle. It can inspect a request, add information, finish the response or pass control to the next middleware with next(). Common uses include request logging, JSON body parsing, authentication checks and input validation.",
+        "Register middleware in a deliberate order because earlier middleware runs first. Parse request bodies before routes that read them, and place error-handling middleware where it can receive errors from route handlers. Set sensible request-size limits and avoid logging passwords, access tokens or private request bodies."
+      ],
+      si: [
+        "Middleware යනු Request සහ Response ක්‍රියාවලිය අතරතුර ක්‍රියාත්මක වන Function එකකි. එයට Request එකක් පරීක්ෂා කිරීම, තොරතුරු එක් කිරීම, Response එක අවසන් කිරීම හෝ next() මඟින් ඊළඟ Middleware එකට පාලනය ලබාදීම කළ හැකියි. Request Logging, JSON Body Parsing, Authentication Checks සහ Input Validation පොදු භාවිතයන් වේ.",
+        "Middleware ක්‍රියාත්මක වන අනුපිළිවෙළ වැදගත් බැවින් ඒවා සැලසුම් කර Register කරන්න. Request Body කියවන Routes වලට පෙර Body Parser එක යොදන්න. Route Handlers වලින් ලැබෙන Errors ලබාගත හැකි ස්ථානයක Error-handling Middleware තබන්න. Request Size සීමා යොදා Passwords, Access Tokens හෝ පෞද්ගලික Request Bodies Logs තුළ තබන්න එපා."
+      ]
+    },
+    {
+      en: [
+        "A backend normally separates route handlers from data-access code. A route validates the request and decides which operation is needed; a repository or service performs the database work. This separation makes each part easier to test and change without mixing HTTP details with SQL.",
+        "Use parameterized queries for values supplied by a request. With the node-postgres style, placeholders such as $1 are paired with a separate values array. Never build SQL by concatenating user input into the query string. Handle a missing record explicitly and return only the fields the API needs."
+      ],
+      si: [
+        "Backend එකක Route Handlers සහ Data-access Code වෙන වෙනම තබාගැනීම සාමාන්‍ය ක්‍රමයකි. Route එක Request එක Validate කර අවශ්‍ය Operation එක තීරණය කරයි. Repository හෝ Service එක Database කාර්යය සිදු කරයි. මෙසේ වෙන් කිරීමෙන් HTTP Details සහ SQL එකට මිශ්‍ර නොකර එක් එක් කොටස පරීක්ෂා කිරීම හා වෙනස් කිරීම පහසු වේ.",
+        "Request එකකින් ලැබෙන Values සඳහා Parameterized Queries භාවිත කරන්න. node-postgres ආකාරයේදී $1 වැනි Placeholders වෙනම Values Array එකක් සමඟ යොදයි. User Input Query String එකට එකතු කර SQL සෑදීමෙන් වළකින්න. Record එකක් නොමැති අවස්ථාව පැහැදිලිව හසුරුවා API එකට අවශ්‍ය Fields පමණක් ලබාදෙන්න."
+      ]
+    },
+    {
+      en: [
+        "Authentication verifies the identity of a user; authorization decides what that verified user is allowed to do. A backend should establish identity from a validated session or token and then check permissions for each protected operation. A browser-supplied user ID or role is not proof of identity or permission.",
+        "Apply least privilege: learners should access only their own private records, while administrative actions require a separately verified admin role. Check ownership on the server for every read or change involving private data. Return 401 when authentication is missing and 403 when an authenticated user lacks permission."
+      ],
+      si: [
+        "Authentication මඟින් පරිශීලකයාගේ අනන්‍යතාව තහවුරු කරයි. Authorization මඟින් එසේ තහවුරු කළ පරිශීලකයාට කළ හැකි දේ තීරණය කරයි. Backend එකක් Validate කළ Session හෝ Token එකකින් අනන්‍යතාව ලබාගෙන ආරක්ෂිත සෑම Operation එකකටම අවසර පරීක්ෂා කළ යුතුයි. Browser එකෙන් එවන User ID හෝ Role එක අනන්‍යතාවයට හෝ අවසරයට සාක්ෂියක් නොවේ.",
+        "Least Privilege මූලධර්මය අනුගමනය කරන්න: Learners තමන්ගේ පෞද්ගලික Records පමණක් ලබාගත යුතු අතර Administrative Actions සඳහා වෙනම තහවුරු කළ Admin Role එකක් අවශ්‍ය වේ. පෞද්ගලික දත්ත කියවන හෝ වෙනස් කරන සෑම අවස්ථාවකම Server එකේ Ownership පරීක්ෂා කරන්න. Authentication නොමැති විට 401 ද, තහවුරු කළ පරිශීලකයාට අවසර නොමැති විට 403 ද ලබාදෙන්න."
+      ]
+    },
+    {
+      en: [
+        "Validate data on the server even when a form also validates it in the browser. Treat every request body as untrusted: check that it has the expected shape, that required values have the correct type and that text is trimmed and kept within a sensible length. Reject unexpected fields when the API contract requires a fixed shape.",
+        "Use safe defaults and return clear validation errors without exposing stack traces or internal database details. Limit request-body size, use parameterized database queries, keep secrets in protected environment configuration and update dependencies deliberately. Validation improves data quality, but it does not replace authentication, authorization or output encoding."
+      ],
+      si: [
+        "Form එකක් Browser එකේ Validation කළත් Server එකේද Data Validate කළ යුතුයි. සෑම Request Body එකක්ම විශ්වාස කළ නොහැකි Input එකක් ලෙස සලකන්න: අපේක්ෂිත Structure එක තිබේද, අවශ්‍ය Values නිවැරදි Type එකකද, Text Trim කර සාධාරණ දිගකට සීමා කර තිබේද යන්න පරීක්ෂා කරන්න. API Contract එකට ස්ථාවර Structure එකක් අවශ්‍ය නම් අනපේක්ෂිත Fields ප්‍රතික්ෂේප කරන්න.",
+        "ආරක්ෂිත Defaults භාවිත කර Stack Traces හෝ අභ්‍යන්තර Database තොරතුරු හෙළි නොකර පැහැදිලි Validation Errors ලබාදෙන්න. Request Body Size සීමා කරන්න, Parameterized Database Queries භාවිත කරන්න, Secrets ආරක්ෂිත Environment Configuration තුළ තබන්න සහ Dependencies සැලකිල්ලෙන් යාවත්කාලීන කරන්න. Validation මඟින් Data Quality වැඩි කළත් Authentication, Authorization හෝ Output Encoding වෙනුවට එය භාවිත කළ නොහැක."
+      ]
+    },
+    {
+      en: [
+        "Test backend behavior at more than one level. Unit tests check small functions such as validators; integration tests check how routes, middleware and data services work together. Include successful requests as well as missing fields, invalid values, unknown IDs and service failures.",
+        "Node.js includes the node:test and node:assert modules for a built-in test runner and assertions. Tests should verify both the returned status or value and important side effects. Keep test data isolated, avoid real learner records and make failures explain which behavior was expected."
+      ],
+      si: [
+        "Backend හැසිරීම මට්ටම් කිහිපයකින් පරීක්ෂා කරන්න. Unit Tests මඟින් Validators වැනි කුඩා Functions පරීක්ෂා කරයි. Integration Tests මඟින් Routes, Middleware සහ Data Services එකට ක්‍රියා කරන ආකාරය පරීක්ෂා කරයි. සාර්ථක Requests පමණක් නොව Missing Fields, Invalid Values, නොමැති IDs සහ Service Failures ද ඇතුළත් කරන්න.",
+        "Node.js තුළ Built-in Test Runner එකක් සහ Assertions සඳහා node:test හා node:assert Modules ඇත. Tests මඟින් ආපසු ලැබෙන Status හෝ Value පමණක් නොව වැදගත් Side Effects ද තහවුරු කළ යුතුයි. Test Data වෙන් කර තබා සැබෑ Learner Records භාවිත නොකරන්න. අපේක්ෂිත හැසිරීම කුමක්දැයි පැහැදිලි වන ලෙස Failures සකසන්න."
+      ]
+    },
+    {
+      en: [
+        "Prepare a backend for deployment by configuring its runtime version, environment variables, database connection and health endpoint. The server should listen on the port supplied by the hosting environment. Keep development settings separate from production settings and never commit secret values to the repository.",
+        "Before release, run automated checks, apply reviewed database migrations and confirm that health checks work. Use HTTPS, restrict access to logs and avoid recording credentials or private learner data. Handle shutdown signals so the server can stop accepting new requests and close resources cleanly; monitor errors and keep a tested rollback plan."
+      ],
+      si: [
+        "Backend එකක් Deployment සඳහා සූදානම් කිරීමේදී Runtime Version, Environment Variables, Database Connection සහ Health Endpoint සකසන්න. Hosting Environment එකෙන් ලබාදෙන Port එකේ Server එක Listen කළ යුතුයි. Development Settings සහ Production Settings වෙන් කර තබා Secret Values Repository එකට Commit නොකරන්න.",
+        "Release කිරීමට පෙර Automated Checks ක්‍රියාත්මක කර, පරීක්ෂා කළ Database Migrations යොදා Health Checks ක්‍රියා කරන බව තහවුරු කරන්න. HTTPS භාවිත කර Logs වෙත ප්‍රවේශය සීමා කරන්න. Credentials හෝ පෞද්ගලික Learner Data Logs තුළ සටහන් නොකරන්න. Shutdown Signals ලැබුණු විට නව Requests නවතා Resources නිසි ලෙස වසා දැමීමට Server එක සකසන්න. Errors නිරීක්ෂණය කර පරීක්ෂා කළ Rollback Plan එකක් තබාගන්න."
+      ]
+    }
+  ],
 };
 
 const authoredCourseExamples: Record<string, string[]> = {
@@ -542,14 +624,14 @@ const authoredCourseExamples: Record<string, string[]> = {
     "// User-visible component test scenarios:\n// 1. Renders the course heading from props.\n// 2. Shows a helpful empty state for an empty course list.\n// 3. Shows a loading indicator while data is pending.\n// 4. Displays an error message after a failed request.\n// 5. Keyboard users can activate buttons and submit forms.\n// 6. Selecting a course calls the expected callback."
   ],
   "node-backend": [
-    "import { createServer } from \"node:http\";\nconst server = createServer((_request, response) => {\n  response.writeHead(200, { \"content-type\": \"application/json\" });\n  response.end(JSON.stringify({ status: \"ok\" }));\n});\nserver.listen(3000);",
-    "// GET /api/courses should return a list.\n// POST /api/courses should validate and create one item.\n// Use correct status codes and JSON response bodies.",
-    "function requireCourseId(request, response, next) {\n  if (!request.params.courseId) return response.status(400).json({ error: \"Course ID required\" });\n  next();\n}",
-    "const courseRepository = {\n  async findById(database, id) {\n    return database.query(\"SELECT id, title FROM courses WHERE id = ?\", [id]);\n  }\n};",
-    "// Authentication identifies the signed-in user.\n// Authorization checks whether that user may perform this action.\n// Never treat a client-supplied role as proof of permission.",
-    "function validateCourse(input) {\n  if (typeof input.title !== \"string\" || input.title.trim() === \"\") {\n    return { valid: false, message: \"Title is required\" };\n  }\n  return { valid: true };\n}",
-    "// Test a route with:\n// - a valid request\n// - a missing required field\n// - an unknown record\n// - an unexpected service error",
-    "// Before deployment:\n// configure environment variables\n// run migrations and tests\n// enable HTTPS and safe logging\n// document rollback and health checks"
+    "import { createServer } from \"node:http\";\n\nconst server = createServer((request, response) => {\n  if (request.method === \"GET\" && request.url === \"/health\") {\n    response.writeHead(200, { \"content-type\": \"application/json\" });\n    response.end(JSON.stringify({ status: \"ok\" }));\n    return;\n  }\n\n  response.writeHead(404, { \"content-type\": \"application/json\" });\n  response.end(JSON.stringify({ error: \"Not found\" }));\n});\n\nconst port = Number(process.env.PORT ?? 3000);\nserver.listen(port);",
+    "app.get(\"/api/courses\", async (_request, response) => {\n  const courses = await courseService.listPublished();\n  response.status(200).json({ data: courses });\n});\n\napp.post(\"/api/courses\", async (request, response) => {\n  const result = await courseService.create(request.body);\n  if (!result.valid) return response.status(400).json({ error: result.message });\n  response.status(201).json({ data: result.course });\n});",
+    "function requestLogger(request, _response, next) {\n  console.info(request.method, request.path);\n  next();\n}\n\napp.use(requestLogger);\napp.use(express.json({ limit: \"20kb\" }));\napp.use(\"/api/courses\", courseRoutes);",
+    "const courseRepository = {\n  async findById(pool, courseId) {\n    const result = await pool.query(\n      \"SELECT id, title FROM courses WHERE id = $1\",\n      [courseId]\n    );\n    return result.rows[0] ?? null;\n  }\n};",
+    "function canEditCourse(request, response, next) {\n  const user = request.user; // Set by verified authentication middleware.\n  const course = request.course;\n  if (!user) return response.status(401).json({ error: \"Sign in required\" });\n  if (user.role !== \"admin\" && course.ownerId !== user.id) {\n    return response.status(403).json({ error: \"Not allowed\" });\n  }\n  next();\n}",
+    "function validateCourse(input) {\n  if (!input || typeof input.title !== \"string\") {\n    return { valid: false, message: \"Title must be text\" };\n  }\n  const title = input.title.trim();\n  if (title.length === 0 || title.length > 120) {\n    return { valid: false, message: \"Title must contain 1 to 120 characters\" };\n  }\n  return { valid: true, value: { title } };\n}\n\n// Always run this validation on the server.",
+    "import test from \"node:test\";\nimport assert from \"node:assert/strict\";\n\ntest(\"course title validation accepts a trimmed title\", () => {\n  assert.deepEqual(validateCourse({ title: \"  HTML  \" }), {\n    valid: true, value: { title: \"HTML\" }\n  });\n});\n\ntest(\"course title validation rejects empty input\", () => {\n  assert.equal(validateCourse({ title: \"  \" }).valid, false);\n});",
+    "const port = Number(process.env.PORT ?? 3000);\nserver.listen(port, () => console.info(`API listening on port ${port}`));\n\nprocess.on(\"SIGTERM\", () => {\n  server.close(() => {\n    databasePool.end().finally(() => process.exit(0));\n  });\n});\n\n// Expose a health endpoint; never log secrets or private learner data."
   ],
   "full-stack": [
     "// Browser UI -> API request -> server route -> database\n// The server returns JSON; the UI renders the response.\n// Keep responsibilities separated at each layer.",
