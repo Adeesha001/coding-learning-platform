@@ -84,6 +84,12 @@ for (const course of courses) {
   assert(lessons.length === course.lessons, `Lesson count mismatch for ${course.slug}: expected ${course.lessons}, received ${lessons.length}`);
   assert(course.curriculum.en.length === lessons.length, `English curriculum count mismatch for ${course.slug}`);
   assert(course.curriculum.si.length === lessons.length, `Sinhala curriculum count mismatch for ${course.slug}`);
+  for (const [index, lesson] of lessons.entries()) {
+    assert(lesson.practice && Array.isArray(lesson.practice.options?.en) && Array.isArray(lesson.practice.options?.si), `Missing bilingual practice options in ${course.slug}/lesson-${index + 1}`);
+    assert(lesson.practice.options.en.length >= 2 && lesson.practice.options.en.length === lesson.practice.options.si.length, `Invalid practice option count in ${course.slug}/lesson-${index + 1}`);
+    assert(Number.isInteger(lesson.practice.answerIndex) && lesson.practice.answerIndex >= 0 && lesson.practice.answerIndex < lesson.practice.options.en.length, `Invalid practice answer index in ${course.slug}/lesson-${index + 1}`);
+    assert(lesson.practice.question?.en && lesson.practice.question?.si && lesson.practice.explanation?.en && lesson.practice.explanation?.si, `Incomplete bilingual practice text in ${course.slug}/lesson-${index + 1}`);
+  }
   const lessonIds = new Set();
   const lessonExamples = [];
   let lessonMinutes = 0;
