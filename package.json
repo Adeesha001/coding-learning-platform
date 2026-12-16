@@ -11,7 +11,8 @@
     "test:assessment-storage": "node scripts/test-assessment-storage.mjs",
     "check": "npm run lint && npx tsc --noEmit && npm run validate:academy-data && npm run test:assessment-storage && npm run test:practice-drafts && npm run test:access-policy && npm run build",
     "test:practice-drafts": "node scripts/test-practice-drafts.mjs",
-    "test:access-policy": "node scripts/test-access-policy.mjs"
+    "test:access-policy": "node scripts/test-access-policy.mjs",
+    "test:feedback-storage": "node scripts/test-feedback-storage.mjs"
   },
   "dependencies": {
     "next": "16.4.6",
