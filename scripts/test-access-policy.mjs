@@ -26,9 +26,9 @@ assert.equal(canAccessLesson("free", 8), true, "free courses allow later lessons
 assert.equal(canCompleteLesson("free", 0), true, "free course lessons can be completed");
 assert.equal(canCompleteLesson("free", 8), true, "later free course lessons can be completed");
 
-assert.equal(isPremiumPreviewLesson("premium", 0), true, "the first premium lesson is the preview");
-assert.equal(canAccessLesson("premium", 0), true, "the first premium lesson is accessible");
-assert.equal(canCompleteLesson("premium", 0), false, "preview lessons do not grant completion");
+assert.equal(isPremiumPreviewLesson("premium", 0), false, "premium courses do not offer lesson previews");
+assert.equal(canAccessLesson("premium", 0), false, "the first premium lesson is locked without a preview");
+assert.equal(canCompleteLesson("premium", 0), false, "premium lessons cannot be completed without access");
 assert.equal(isPremiumPreviewLesson("premium", 1), false, "later premium lessons are not previews");
 assert.equal(canAccessLesson("premium", 1), false, "later premium lessons remain locked");
 assert.equal(canCompleteLesson("premium", 1), false, "locked premium lessons cannot be completed");
@@ -37,4 +37,4 @@ assert.equal(canAccessLesson("free", -1), false, "negative lesson indexes are in
 assert.equal(canAccessLesson("premium", -1), false, "negative premium lesson indexes are invalid");
 assert.equal(canCompleteLesson("free", -1), false, "invalid lesson indexes cannot be completed");
 
-console.log("Access policy tests passed: free access, premium preview, locked lessons and invalid indexes.");
+console.log("Access policy tests passed: free access, fully locked premium lessons and invalid indexes.");
