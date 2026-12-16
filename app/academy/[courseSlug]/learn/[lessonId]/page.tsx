@@ -25,7 +25,7 @@ function readProgress(raw: string | null): Progress {
   return Object.fromEntries(courses.map((course) => {
     const validIds = new Set(getCourseLessons(course.slug).map((item) => item.id));
     const value = source[course.slug];
-    const ids = Array.isArray(value) ? value.filter((id): id is string => typeof id === "string" && validIds.has(id)) : [];
+    const ids = Array.isArray(value) ? value.filter((id): id is string => typeof id === "string" && validIds.has(id) && canCompleteLesson(course.access, getCourseLessons(course.slug).findIndex((item) => item.id === id))) : [];
     return [course.slug, [...new Set(ids)]];
   }));
 }
