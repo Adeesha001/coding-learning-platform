@@ -6,7 +6,7 @@ import { Suspense, useEffect, useState } from "react";
 import { useLanguage } from "@/app/components/language-provider";
 import { courses } from "../../../course-data";
 import { getCourseLessons, getLesson } from "../../../lesson-data";
-import { canAccessLesson, canCompleteLesson, isPremiumPreviewLesson } from "../../../access-policy";
+import { canAccessLesson, canCompleteLesson } from "../../../access-policy";
 
 const progressKey = "clp-learning-progress-v1";
 
@@ -38,7 +38,6 @@ function LessonContent() {
   const lesson = getLesson(params.courseSlug, params.lessonId);
   const lessons = getCourseLessons(params.courseSlug);
   const lessonIndex = lessons.findIndex((item) => item.id === params.lessonId);
-  const isPremiumPreview = course ? isPremiumPreviewLesson(course.access, lessonIndex) : false;
   const [completed, setCompleted] = useState(false);
   const [savedProgress, setSavedProgress] = useState(false);
   const [practiceAnswer, setPracticeAnswer] = useState<number | null>(null);
@@ -102,19 +101,13 @@ function LessonContent() {
       <section className="academy-detail-hero">
         <div className="academy-container">
           <Link href={`/academy/${course.slug}`} className="academy-back">← {si ? "පාඨමාලාවට ආපසු" : "Back to course"}</Link>
-          <p className="academy-eyebrow">{isPremiumPreview ? (si ? "නොමිලේ පෙරදසුන් පාඩම" : "FREE PREVIEW LESSON") : (si ? "නොමිලේ පාඩම්" : "FREE COURSE LESSON")}</p>
+          <p className="academy-eyebrow">{si ? "නොමිලේ පාඨමාලාවේ පාඩම" : "FREE COURSE LESSON"}</p>
           <h1 className="lesson-page-title">{lesson.title[language]}</h1>
           <p className="academy-intro">{course.title[language]} · {lesson.duration}</p>
-          {isPremiumPreview ? (
-            <p className="lesson-progress-label">{si ? "Premium පාඨමාලාවේ පළමු පාඩමේ පෙරදසුන" : "Preview of lesson 1 in this Premium course"}</p>
-          ) : (
-            <>
-              <div className="lesson-progress-track" aria-label={si ? "පාඩම් ප්‍රගතිය" : "Lesson progress"}>
-                <span style={{ width: `${((currentIndex + 1) / lessons.length) * 100}%` }} />
-              </div>
-              <p className="lesson-progress-label">{si ? `පාඩම ${currentIndex + 1} / ${lessons.length}` : `Lesson ${currentIndex + 1} of ${lessons.length}`}</p>
-            </>
-          )}
+          <div className="lesson-progress-track" aria-label={si ? "පාඩම් ප්‍රගතිය" : "Lesson progress"}>
+            <span style={{ width: `${((currentIndex + 1) / lessons.length) * 100}%` }} />
+          </div>
+          <p className="lesson-progress-label">{si ? `පාඩම ${currentIndex + 1} / ${lessons.length}` : `Lesson ${currentIndex + 1} of ${lessons.length}`}</p>
         </div>
       </section>
 
@@ -172,8 +165,7 @@ function LessonContent() {
               {completed ? (si ? "සම්පූර්ණයි ✓" : "Completed ✓") : lesson.practice && (!practiceChecked || practiceAnswer !== lesson.practice.answerIndex) ? (si ? "දැනුම පරීක්ෂාව නිවැරදිව සම්පූර්ණ කරන්න" : "Pass the knowledge check to continue") : (si ? "සම්පූර්ණ කළ ලෙස සලකුණු කරන්න" : "Mark as complete")}
             </button>
           </div>}
-          {isPremiumPreview && <section className="academy-detail-panel"><p className="academy-eyebrow">{si ? "PREMIUM" : "PREMIUM"}</p><h2>{si ? "මෙය නොමිලේ පෙරදසුන් පාඩමකි" : "You are viewing the free preview"}</h2><p className="academy-detail-copy">{si ? "ඉතිරි පාඩම් සහ සම්පූර්ණ පුහුණුව සඳහා Premium ප්‍රවේශය අවශ්‍යයි." : "Premium access is required for the remaining lessons and full learning activities."}</p><Link className="academy-primary-button" href={`/academy/${course.slug}`}>{si ? "පාඨමාලාවට ආපසු" : "Back to course"} →</Link></section>}
-          {!savedProgress && !isPremiumPreview && <p className="lesson-storage-warning">{si ? "මෙම Browser එකේ ප්‍රගතිය සුරැකීමට නොහැකි විය." : "Progress could not be saved in this browser."}</p>}
+          {!savedProgress && <p className="lesson-storage-warning">{si ? "මෙම Browser එකේ ප්‍රගතිය සුරැකීමට නොහැකි විය." : "Progress could not be saved in this browser."}</p>}
           {canCompleteLesson(course.access, currentIndex) && <div className="lesson-navigation">
             <Link href={nextLesson ? `/academy/${course.slug}/learn/${nextLesson.id}` : `/academy/${course.slug}`} className="academy-primary-button">
               {nextLesson ? (si ? "ඊළඟ පාඩම" : "Next lesson") : (si ? "පාඨමාලාව අවසන්" : "Finish course")} →
@@ -184,7 +176,7 @@ function LessonContent() {
           <p className="academy-eyebrow">{si ? "පාඩම් ලැයිස්තුව" : "LESSONS"}</p>
           <h2>{course.title[language]}</h2>
           {lessons.map((item, index) => {
-            const lockedPreviewItem = course.access === "premium" && index > 0;
+            const lockedPreviewItem = course.access === "premium";
             if (lockedPreviewItem) {
               return (
                 <div key={item.id} className="lesson-side-link locked" aria-disabled="true">
