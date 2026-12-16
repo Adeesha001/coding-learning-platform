@@ -53,6 +53,7 @@ export default function AdminDashboardPage() {
     { title: si ? "දැනුම්දීම්" : "Notifications", description: si ? "දැනුම්දීම් අත්දැකීම පරීක්ෂා කරන්න." : "Preview the learner notification experience.", href: "/notifications", action: si ? "දැනුම්දීම් බලන්න" : "View notifications", tag: si ? "සන්නිවේදනය" : "COMMUNICATION" },
     { title: si ? "ශිෂ්‍ය අත්දැකීම" : "Student experience", description: si ? "Dashboard සහ ශිෂ්‍ය ප්‍රගති තිරය බලන්න." : "Review the learner dashboard and achievement experience.", href: "/dashboard", action: si ? "Dashboard බලන්න" : "View dashboard", tag: si ? "ශිෂ්‍යයන්" : "STUDENTS" },
     { title: si ? "සැකසුම්" : "Platform settings", description: si ? "දැනුම්දීම් සැකසුම් අත්දැකීම බලන්න." : "Review the current notification preference controls.", href: "/settings", action: si ? "සැකසුම් බලන්න" : "View settings", tag: si ? "පද්ධතිය" : "PLATFORM" },
+    { title: si ? "ප්‍රතිචාර" : "Feedback", description: si ? "ප්‍රතිචාර පෝරමයේ දේශීය පෙරදසුන පරීක්ෂා කරන්න." : "Review the local feedback form preview; submissions are not sent to an admin server.", href: "/feedback", action: si ? "පෝරමය බලන්න" : "Open feedback", tag: si ? "ප්‍රතිචාර" : "FEEDBACK" },
     { title: si ? "ජයග්‍රහණ ශාලාව" : "Hall of Achievement", description: si ? "ජයග්‍රහණ සහ Badges පිළිබඳ ශිෂ්‍ය දර්ශනය බලන්න." : "Preview the public-facing achievements experience.", href: "/hall-of-achievement", action: si ? "බලන්න" : "Preview", tag: si ? "ජයග්‍රහණ" : "ACHIEVEMENTS" },
   ];
 
