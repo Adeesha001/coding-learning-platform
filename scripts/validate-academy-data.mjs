@@ -139,13 +139,18 @@ for (const course of courses) {
       const practice = lesson.practice;
       assert(typeof practice.question?.en === "string" && practice.question.en.trim(), `Missing English practice question in ${course.slug}/${lesson.id}`);
       assert(typeof practice.question?.si === "string" && practice.question.si.trim(), `Missing Sinhala practice question in ${course.slug}/${lesson.id}`);
-      assert(Array.isArray(practice.options?.en) && practice.options.en.length >= 2, `Insufficient English options in ${course.slug}/${lesson.id}`);
-      assert(Array.isArray(practice.options?.si) && practice.options.si.length === practice.options.en.length, `Practice option translations differ in ${course.slug}/${lesson.id}`);
-      assert(Number.isInteger(practice.answerIndex) && practice.answerIndex >= 0 && practice.answerIndex < practice.options.en.length, `Invalid answer index in ${course.slug}/${lesson.id}`);
+      const hasEnglishOptions = Array.isArray(practice.options?.en);
+      const hasSinhalaOptions = Array.isArray(practice.options?.si);
+      assert(hasEnglishOptions && practice.options.en.length >= 2, `Insufficient English options in ${course.slug}/${lesson.id}`);
+      assert(hasSinhalaOptions, `Missing Sinhala practice options in ${course.slug}/${lesson.id}`);
+      if (hasEnglishOptions && hasSinhalaOptions) {
+        assert(practice.options.si.length === practice.options.en.length, `Practice option translations differ in ${course.slug}/${lesson.id}`);
+        assert(Number.isInteger(practice.answerIndex) && practice.answerIndex >= 0 && practice.answerIndex < practice.options.en.length, `Invalid answer index in ${course.slug}/${lesson.id}`);
+        assert(practice.options.en.every((option) => typeof option === "string" && option.trim()), `Invalid English practice option in ${course.slug}/${lesson.id}`);
+        assert(practice.options.si.every((option) => typeof option === "string" && option.trim()), `Invalid Sinhala practice option in ${course.slug}/${lesson.id}`);
+      }
       assert(typeof practice.explanation?.en === "string" && practice.explanation.en.trim(), `Missing English explanation in ${course.slug}/${lesson.id}`);
       assert(typeof practice.explanation?.si === "string" && practice.explanation.si.trim(), `Missing Sinhala explanation in ${course.slug}/${lesson.id}`);
-      assert(practice.options.en.every((option) => typeof option === "string" && option.trim()), `Invalid English practice option in ${course.slug}/${lesson.id}`);
-      assert(practice.options.si.every((option) => typeof option === "string" && option.trim()), `Invalid Sinhala practice option in ${course.slug}/${lesson.id}`);
     }
   }
   assert(new Set(lessonExamples).size === lessons.length, `Worked code examples must be unique across lessons in ${course.slug}`);
