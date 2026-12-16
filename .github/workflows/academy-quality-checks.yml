@@ -30,6 +30,8 @@ jobs:
         run: npm run validate:academy-data
       - name: Test assessment history storage
         run: npm run test:assessment-storage
+      - name: Test practice drafts and challenge validation
+        run: npm run test:practice-drafts
       - name: Check TypeScript
         run: npx tsc --noEmit
       - name: Build production application
