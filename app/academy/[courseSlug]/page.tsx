@@ -6,6 +6,7 @@ import { useParams } from "next/navigation";
 import { courses, categoryLabels } from "../course-data";
 import { getCourseLessons } from "../lesson-data";
 import { useLanguage } from "@/app/components/language-provider";
+import { canCompleteLesson } from "../access-policy";
 
 function CourseDetailContent() {
   const params = useParams<{ courseSlug: string }>();
@@ -21,8 +22,9 @@ function CourseDetailContent() {
         ? (parsed as Record<string, unknown>)[params.courseSlug]
         : null;
       const validIds = new Set(getCourseLessons(params.courseSlug).map((lesson) => lesson.id));
+      const lessons = getCourseLessons(params.courseSlug);
       const completed = Array.isArray(saved)
-        ? [...new Set(saved.filter((id): id is string => typeof id === "string" && validIds.has(id)))]
+        ? [...new Set(saved.filter((id): id is string => typeof id === "string" && validIds.has(id) && canCompleteLesson(course?.access ?? "premium", lessons.findIndex((lesson) => lesson.id === id))))]
         : [];
       // Restore only known lesson IDs for this course.
       // eslint-disable-next-line react-hooks/set-state-in-effect
