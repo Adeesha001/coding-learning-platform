@@ -6,6 +6,7 @@ import { useLanguage } from "@/app/components/language-provider";
 import { courses } from "@/app/academy/course-data";
 import { getCourseLessons } from "@/app/academy/lesson-data";
 import { readAssessmentAttempts, type AssessmentAttemptSummary } from "@/app/academy/assessment-storage";
+import { canCompleteLesson } from "@/app/academy/access-policy";
 
 const progressKey = "clp-learning-progress-v1";
 type Progress = Record<string, string[]>;
@@ -26,7 +27,7 @@ function readProgress(raw: string | null): Progress {
   return Object.fromEntries(courses.map((course) => {
     const value = source[course.slug];
     const validIds = new Set(getCourseLessons(course.slug).map((lesson) => lesson.id));
-    const savedIds = Array.isArray(value) ? value.filter((id): id is string => typeof id === "string" && validIds.has(id)) : [];
+    const savedIds = Array.isArray(value) ? value.filter((id): id is string => typeof id === "string" && validIds.has(id) && canCompleteLesson(course.access, getCourseLessons(course.slug).findIndex((lesson) => lesson.id === id))) : [];
     return [course.slug, [...new Set(savedIds)]];
   }));
 }
@@ -71,7 +72,7 @@ export default function DashboardPage() {
     const savedIds = progress[course.slug] ?? [];
     return [course.slug, new Set(savedIds.filter((lessonId) => validIds.has(lessonId))).size];
   })), [progress]);
-  const totalCompleted = Object.values(validCompletedByCourse).reduce((sum, count) => sum + count, 0);
+  const totalCompleted = courses.filter((course) => course.access === "free").reduce((sum, course) => sum + (validCompletedByCourse[course.slug] ?? 0), 0);
   const freeCourse = courses.find((course) => course.slug === "computer-coding-fundamentals");
   const completedFree = validCompletedByCourse["computer-coding-fundamentals"] ?? 0;
   const fundamentalsLessons = getCourseLessons("computer-coding-fundamentals");
