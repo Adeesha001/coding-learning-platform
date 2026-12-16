@@ -13,7 +13,7 @@ function loadTypeScript(relativePath) {
   }).outputText;
   const loadedModule = { exports: {} };
   const execute = vm.runInThisContext(
-    `(function(exports, require, module) { ${output}\\n})`,
+    `(function(exports, require, module) { ${output}\n})`,
     { filename }
   );
   execute(loadedModule.exports, () => { throw new Error("Unexpected import"); }, loadedModule);
@@ -77,24 +77,24 @@ assert.deepEqual(
   "progress survives a normalized save-and-restore round trip"
 );
 
-const htmlChecks = [/<h1\\b[^>]*>/i, /<p\\b[^>]*>/i];
+const htmlChecks = [/<h1\b[^>]*>/i, /<p\b[^>]*>/i];
 assert.equal(validatePracticeCode("<!-- <h1>fake</h1> --><p>Real</p>", "html", htmlChecks), false,
   "HTML comments cannot satisfy challenge checks");
 assert.equal(validatePracticeCode("<h1>Title</h1><p>Text</p>", "html", htmlChecks), true,
   "valid HTML elements satisfy the expected checks");
-assert.equal(validatePracticeCode("<!-- <h1>fake</h1> -->", "html", [/<h1\\b[^>]*>/i]), false,
+assert.equal(validatePracticeCode("<!-- <h1>fake</h1> -->", "html", [/<h1\b[^>]*>/i]), false,
   "comment-only HTML fails");
-assert.equal(validatePracticeCode("/* padding: 10px; */", "css", [/\\bpadding\\s*:/i]), false,
+assert.equal(validatePracticeCode("/* padding: 10px; */", "css", [/\bpadding\s*:/i]), false,
   "CSS comments cannot satisfy checks");
-assert.equal(validatePracticeCode(".card { padding: 10px; }", "css", [/\\bpadding\\s*:/i]), true,
+assert.equal(validatePracticeCode(".card { padding: 10px; }", "css", [/\bpadding\s*:/i]), true,
   "valid CSS declarations satisfy checks");
-assert.equal(validatePracticeCode("// function greet(name) { return name; }", "js", [/\\bfunction\\s+greet\\s*\\(\\s*name\\s*\\)/]), false,
+assert.equal(validatePracticeCode("// function greet(name) { return name; }", "js", [/\bfunction\s+greet\s*\(\s*name\s*\)/]), false,
   "JavaScript line comments cannot satisfy checks");
-assert.equal(validatePracticeCode("function greet(name) { return name; }", "js", [/\\bfunction\\s+greet\\s*\\(\\s*name\\s*\\)/]), true,
+assert.equal(validatePracticeCode("function greet(name) { return name; }", "js", [/\bfunction\s+greet\s*\(\s*name\s*\)/]), true,
   "valid JavaScript function structure satisfies checks");
 assert.equal(validatePracticeCode("anything", "js", []), false,
   "an empty check list cannot mark a challenge complete");
-const reusablePattern = /<h1\\b[^>]*>/gi;
+const reusablePattern = /<h1\b[^>]*>/gi;
 assert.equal(validatePracticeCode("<h1>First</h1>", "html", [reusablePattern]), true,
   "global regex checks work on the first validation");
 assert.equal(validatePracticeCode("<h1>Second</h1>", "html", [reusablePattern]), true,
