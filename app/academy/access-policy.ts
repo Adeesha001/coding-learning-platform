@@ -5,7 +5,7 @@ export type CourseAccess = "free" | "premium";
  * This is a client-side product rule, not a substitute for server-side
  * authorization when real authentication and protected content are added.
  */
-export function isPremiumPreviewLesson(access: CourseAccess, lessonIndex: number): boolean {
+export function isPremiumPreviewLesson(_access: CourseAccess, _lessonIndex: number): boolean {
   return false;
 }
 
