@@ -44,7 +44,7 @@ export default function ProfilePage() {
     setLoaded(true);
   }, []);
 
-  const activities = useMemo(() => courses.flatMap((course) => {
+  const activities = useMemo(() => courses.filter((course) => course.access === "free").flatMap((course) => {
     const lessons = getCourseLessons(course.slug);
     const completed = new Set(progress[course.slug] ?? []);
     return lessons.filter((lesson) => completed.has(lesson.id)).map((lesson) => ({
@@ -54,7 +54,7 @@ export default function ProfilePage() {
       href: "/academy/" + course.slug + "/learn/" + lesson.id,
     }));
   }), [progress, language]);
-  const totalLessons = courses.reduce((sum, course) => sum + getCourseLessons(course.slug).length, 0);
+  const totalFreeLessons = courses.filter((course) => course.access === "free").reduce((sum, course) => sum + getCourseLessons(course.slug).length, 0);
   const premiumPreviewCount = courses.filter((course) => course.access === "premium").length;
 
   return (
@@ -66,7 +66,7 @@ export default function ProfilePage() {
         <p className="academy-intro">{si ? "මෙම Browser එකේ සුරැකි ඔබේ පාඩම් සහ ඇගයීම් ප්‍රගතිය මෙතැනින් බලන්න." : "Review the lesson progress and assessment results saved in this browser."}</p>
       </div></section>
       <section className="academy-container dashboard-grid">
-        <article className="academy-detail-panel dashboard-stat"><p className="academy-eyebrow">{si ? "සම්පූර්ණ කළ පාඩම්" : "LESSONS COMPLETED"}</p><strong>{loaded ? activities.length : "—"}</strong><p className="academy-detail-copy">{si ? "පාඩම් " + totalLessons + " න්" : "Out of " + totalLessons + " available lessons"}</p></article>
+        <article className="academy-detail-panel dashboard-stat"><p className="academy-eyebrow">{si ? "සම්පූර්ණ කළ පාඩම්" : "LESSONS COMPLETED"}</p><strong>{loaded ? activities.length : "—"}</strong><p className="academy-detail-copy">{si ? "නොමිලේ පාඨමාලාවේ පාඩම් " + totalFreeLessons + " න්" : "Out of " + totalFreeLessons + " free-course lessons"}</p></article>
         <article className="academy-detail-panel dashboard-stat"><p className="academy-eyebrow">{si ? "සම්පූර්ණ කළ ඇගයීම්" : "ASSESSMENTS"}</p><strong>{loaded ? assessments.length : "—"}</strong><p className="academy-detail-copy">{si ? "සුරැකි පාඨමාලා ප්‍රතිඵල" : "Saved course results"}</p></article>
         <article className="academy-detail-panel dashboard-stat"><p className="academy-eyebrow">{si ? "පාඨමාලා" : "COURSES"}</p><strong>{courses.length}</strong><p className="academy-detail-copy">{si ? "නොමිලේ පාඨමාලාව 1ක් සහ Premium පාඨමාලා " + premiumPreviewCount + "ක්" : "1 free course and " + premiumPreviewCount + " Premium courses"}</p></article>
       </section>
