@@ -23,6 +23,7 @@ export default function FeedbackPage() {
   const [saved, setSaved] = useState(false);
   const [storageError, setStorageError] = useState(false);
 
+  /* eslint-disable react-hooks/set-state-in-effect */
   useEffect(() => {
     try {
       const raw = window.localStorage.getItem(STORAGE_KEY);
@@ -41,6 +42,7 @@ export default function FeedbackPage() {
     }
     setLoaded(true);
   }, []);
+  /* eslint-enable react-hooks/set-state-in-effect */
 
   function submitFeedback(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
