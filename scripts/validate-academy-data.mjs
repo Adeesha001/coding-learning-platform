@@ -69,13 +69,13 @@ assert(courses.find((course) => course.slug === "computer-coding-fundamentals")?
 assert(courses.every((course) => course.slug === "computer-coding-fundamentals" || course.access === "premium"), "All non-fundamentals courses must remain Premium");
 check(
   accessPolicy.canAccessLesson("free", 0) && accessPolicy.canAccessLesson("free", 3) &&
-  accessPolicy.canAccessLesson("premium", 0) && !accessPolicy.canAccessLesson("premium", 1),
-  "Free courses allow all lessons while Premium courses expose only lesson 1"
+  !accessPolicy.canAccessLesson("premium", 0) && !accessPolicy.canAccessLesson("premium", 1),
+  "Free courses allow all lessons while Premium courses keep every lesson locked"
 );
 check(
   accessPolicy.canCompleteLesson("free", 0) && accessPolicy.canCompleteLesson("free", 3) &&
   !accessPolicy.canCompleteLesson("premium", 0) && !accessPolicy.canCompleteLesson("premium", 1),
-  "Only free-course lessons can be marked complete in preview mode"
+  "Only free-course lessons can be marked complete"
 );
 
 for (const course of courses) {
