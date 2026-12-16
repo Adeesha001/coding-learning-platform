@@ -78,7 +78,7 @@ export default function NotificationsPage() {
       } catch {
         // Invalid preferences fall back to showing all notification categories.
       }
-      const completed = courses.reduce((sum, course) => {
+      const completed = courses.filter((course) => course.access === "free").reduce((sum, course) => {
         const validIds = new Set(getCourseLessons(course.slug).map((lesson) => lesson.id));
         return sum + new Set((progress[course.slug] ?? []).filter((id) => validIds.has(id))).size;
       }, 0);
