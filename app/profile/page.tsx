@@ -71,7 +71,7 @@ export default function ProfilePage() {
     }));
   }), [progress, language]);
   const totalFreeLessons = courses.filter((course) => course.access === "free").reduce((sum, course) => sum + getCourseLessons(course.slug).length, 0);
-  const premiumPreviewCount = courses.filter((course) => course.access === "premium").length;
+  const premiumCourseCount = courses.filter((course) => course.access === "premium").length;
 
   return (
     <main className="academy-page">
@@ -84,7 +84,7 @@ export default function ProfilePage() {
       <section className="academy-container dashboard-grid">
         <article className="academy-detail-panel dashboard-stat"><p className="academy-eyebrow">{si ? "සම්පූර්ණ කළ පාඩම්" : "LESSONS COMPLETED"}</p><strong>{loaded ? activities.length : "—"}</strong><p className="academy-detail-copy">{si ? "නොමිලේ පාඨමාලාවේ පාඩම් " + totalFreeLessons + " න්" : "Out of " + totalFreeLessons + " free-course lessons"}</p></article>
         <article className="academy-detail-panel dashboard-stat"><p className="academy-eyebrow">{si ? "සම්පූර්ණ කළ ඇගයීම්" : "ASSESSMENTS"}</p><strong>{loaded ? assessments.length : "—"}</strong><p className="academy-detail-copy">{si ? "සුරැකි පාඨමාලා ප්‍රතිඵල" : "Saved course results"}</p></article>
-        <article className="academy-detail-panel dashboard-stat"><p className="academy-eyebrow">{si ? "පාඨමාලා" : "COURSES"}</p><strong>{courses.length}</strong><p className="academy-detail-copy">{si ? "නොමිලේ පාඨමාලාව 1ක් සහ Premium පාඨමාලා " + premiumPreviewCount + "ක්" : "1 free course and " + premiumPreviewCount + " Premium courses"}</p></article>
+        <article className="academy-detail-panel dashboard-stat"><p className="academy-eyebrow">{si ? "පාඨමාලා" : "COURSES"}</p><strong>{courses.length}</strong><p className="academy-detail-copy">{si ? "නොමිලේ පාඨමාලාව 1ක් සහ Premium පාඨමාලා " + premiumCourseCount + "ක්" : "1 free course and " + premiumCourseCount + " Premium courses"}</p></article>
       </section>
       <section className="academy-container dashboard-content">
         <article className="academy-detail-panel">
