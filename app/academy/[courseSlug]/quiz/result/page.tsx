@@ -77,7 +77,7 @@ function AssessmentResultContent() {
       const legacyCandidate = history[params.courseSlug];
       const legacyResult: SavedResult | null = isSavedResult(legacyCandidate, params.courseSlug) ? legacyCandidate : null;
       // eslint-disable-next-line react-hooks/set-state-in-effect
-      setResult(attemptId ? selectedAttempt ?? null : selectedAttempt ?? legacyResult);
+      setResult(attemptId ? selectedAttempt ?? (attemptId === "legacy-" + params.courseSlug ? legacyResult : null) : selectedAttempt ?? legacyResult);
     } catch {
       // Keep the empty state if browser storage is unavailable or invalid.
     }
