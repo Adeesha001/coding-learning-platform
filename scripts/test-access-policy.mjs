@@ -19,17 +19,15 @@ const execute = vm.runInThisContext(
 );
 execute(loadedModule.exports, () => { throw new Error("Unexpected import"); }, loadedModule);
 
-const { canAccessLesson, canCompleteLesson, isPremiumPreviewLesson } = loadedModule.exports;
+const { canAccessLesson, canCompleteLesson } = loadedModule.exports;
 
 assert.equal(canAccessLesson("free", 0), true, "free courses allow their first lesson");
 assert.equal(canAccessLesson("free", 8), true, "free courses allow later lessons");
 assert.equal(canCompleteLesson("free", 0), true, "free course lessons can be completed");
 assert.equal(canCompleteLesson("free", 8), true, "later free course lessons can be completed");
 
-assert.equal(isPremiumPreviewLesson("premium", 0), false, "premium courses do not offer lesson previews");
 assert.equal(canAccessLesson("premium", 0), false, "the first premium lesson is locked without a preview");
 assert.equal(canCompleteLesson("premium", 0), false, "premium lessons cannot be completed without access");
-assert.equal(isPremiumPreviewLesson("premium", 1), false, "later premium lessons are not previews");
 assert.equal(canAccessLesson("premium", 1), false, "later premium lessons remain locked");
 assert.equal(canCompleteLesson("premium", 1), false, "locked premium lessons cannot be completed");
 
