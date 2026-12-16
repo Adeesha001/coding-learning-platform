@@ -87,14 +87,16 @@ function CourseDetailContent() {
               <Link href="/practice" className="academy-secondary-link">{si ? "Coding Practice වෙත යන්න" : "Open Coding Practice"} →</Link>
             </section>
           )}
-          <section className="academy-detail-panel">
-            <p className="academy-eyebrow">{si ? (free ? "පාඨමාලා අන්තර්ගතය" : "පාඨමාලා පෙරදසුන") : (free ? "COURSE CONTENT" : "COURSE PREVIEW")}</p>
-            <h2>{si ? "ඔබ ඉගෙනගන්නා දේ" : "What you’ll explore"}</h2>
-            <p className="academy-detail-copy">{free ? (si ? "මෙම නොමිලේ පාඨමාලාවේ සම්පූර්ණ විෂය අන්තර්ගතය මෙහි දැක්වේ." : "This is the complete curriculum for the free course.") : (si ? "මෙම පෙරදසුන් කොටස් මඟින් පාඨමාලාවේ ඉගැන්වීම් රටාව සහ අන්තර්ගතය හඳුනාගත හැකිය." : "Use these sample topics to understand the course structure and teaching approach.")}</p>
-            <ul className="academy-topic-list">
-              {(free ? course.curriculum[language] : course.preview[language]).map((topic) => <li key={topic}><span>✓</span>{topic}</li>)}
-            </ul>
-          </section>
+          {free && (
+            <section className="academy-detail-panel">
+              <p className="academy-eyebrow">{si ? "පාඨමාලා අන්තර්ගතය" : "COURSE CONTENT"}</p>
+              <h2>{si ? "ඔබ ඉගෙනගන්නා දේ" : "What you’ll learn"}</h2>
+              <p className="academy-detail-copy">{si ? "මෙම නොමිලේ පාඨමාලාවේ සම්පූර්ණ විෂය අන්තර්ගතය මෙහි දැක්වේ." : "This is the complete curriculum for the free course."}</p>
+              <ul className="academy-topic-list">
+                {course.curriculum[language].map((topic) => <li key={topic}><span>✓</span>{topic}</li>)}
+              </ul>
+            </section>
+          )}
           <section className="academy-detail-panel">
             <p className="academy-eyebrow">{si ? "විෂය නිර්දේශය" : "CURRICULUM"}</p>
             <h2>{si ? "සම්පූර්ණ පාඨමාලා මාර්ගය" : "Full learning path"}</h2>
@@ -114,7 +116,7 @@ function CourseDetailContent() {
             <li>✓ {si ? "ප්‍රායෝගික පුහුණුව" : "Hands-on practice"}</li>
             <li>✓ {si ? "ව්‍යාපෘති හා පරීක්ෂණ" : "Projects and assessments"}</li>
           </ul>
-          {courseLessons[0] && <Link href={`/academy/${course.slug}/learn/${courseLessons[0].id}`} className="academy-secondary-link">{si ? "පළමු පාඩම නොමිලේ බලන්න" : "Preview the first lesson for free"} →</Link>}
+
           <Link href="/#premium" className="academy-primary-button">{si ? "Premium ගැන දැනගන්න" : "Explore Premium"} →</Link>
           <Link href="/academy" className="academy-secondary-link">{si ? "වෙනත් පාඨමාලා බලන්න" : "Browse other courses"}</Link>
         </aside> : <aside className="academy-enrol-card"><span className="academy-access preview">{si ? "නොමිලේ" : "FREE"}</span><h2>{si ? "සම්පූර්ණ පාඨමාලාව නොමිලේ" : "The complete course is free"}</h2><p>{si ? "Computer & Coding Fundamentals හි සම්පූර්ණ අන්තර්ගතය නොමිලේ ලබාගත හැකියි." : "The complete Computer & Coding Fundamentals course is free."}</p><Link href="/academy" className="academy-primary-button">{si ? "පාඨමාලා බලන්න" : "Browse courses"} →</Link></aside>}
