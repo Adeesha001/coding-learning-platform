@@ -3,13 +3,7 @@
 import Link from "next/link";
 import { FormEvent, useEffect, useState } from "react";
 import { useLanguage } from "@/app/components/language-provider";
-
-type FeedbackEntry = {
-  id: string;
-  category: string;
-  message: string;
-  createdAt: string;
-};
+import { MAX_FEEDBACK_ENTRIES, readFeedbackEntries, type FeedbackEntry } from "./feedback-storage";
 
 const STORAGE_KEY = "clp-feedback-v1";
 
@@ -27,16 +21,7 @@ export default function FeedbackPage() {
   useEffect(() => {
     try {
       const raw = window.localStorage.getItem(STORAGE_KEY);
-      const parsed: unknown = raw ? JSON.parse(raw) : [];
-      if (Array.isArray(parsed)) {
-        setEntries(parsed.filter((item): item is FeedbackEntry =>
-          Boolean(item) && typeof item === "object" &&
-          typeof item.id === "string" &&
-          typeof item.category === "string" &&
-          typeof item.message === "string" &&
-          typeof item.createdAt === "string"
-        ));
-      }
+      setEntries(readFeedbackEntries(raw));
     } catch {
       setStorageError(true);
     }
@@ -54,7 +39,7 @@ export default function FeedbackPage() {
       message: trimmed,
       createdAt: new Date().toISOString(),
     };
-    const next = [entry, ...entries];
+    const next = [entry, ...entries].slice(0, MAX_FEEDBACK_ENTRIES);
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
       setEntries(next);
