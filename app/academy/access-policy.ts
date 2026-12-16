@@ -1,16 +1,16 @@
 export type CourseAccess = "free" | "premium";
 
 /**
- * Premium courses expose only their first lesson as a public preview.
+ * Premium courses do not offer public lesson previews.
  * This is a client-side product rule, not a substitute for server-side
  * authorization when real authentication and protected content are added.
  */
 export function isPremiumPreviewLesson(access: CourseAccess, lessonIndex: number): boolean {
-  return access === "premium" && lessonIndex === 0;
+  return false;
 }
 
 export function canAccessLesson(access: CourseAccess, lessonIndex: number): boolean {
-  return lessonIndex >= 0 && (access === "free" || isPremiumPreviewLesson(access, lessonIndex));
+  return lessonIndex >= 0 && access === "free";
 }
 
 export function canCompleteLesson(access: CourseAccess, lessonIndex: number): boolean {
