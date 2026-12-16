@@ -2068,3 +2068,20 @@ button {
     overflow-wrap: anywhere;
   }
 }
+
+
+/* Batch 24 — keep long lesson navigation from pushing lesson content below the fold on phones */
+.lesson-sidebar {
+  min-width: 0;
+}
+
+.lesson-side-link span:nth-child(2) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 800px) {
+  .lesson-sidebar {
+    order: 1;
+  }
+}
