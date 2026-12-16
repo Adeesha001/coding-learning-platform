@@ -107,7 +107,7 @@ export default function AdminDashboardPage() {
                 <div className="admin-course-meta">
                   <span className={course.access === "free" ? "admin-access-free" : "admin-access-premium"}>{course.access === "free" ? (si ? "නොමිලේ" : "FREE") : "PREMIUM"}</span>
                   <strong>{course.lessons} {si ? "පාඩම්" : "lessons"}</strong>
-                  <small>{course.access === "premium" ? (si ? "1 වන පාඩම පෙරදසුන" : "Lesson 1 preview") : (si ? "සම්පූර්ණ ප්‍රවේශය" : "Full course access")}</small>
+                  <small>{course.access === "premium" ? (si ? "Premium ප්‍රවේශය අවශ්‍යයි" : "Premium access required") : (si ? "සම්පූර්ණ ප්‍රවේශය" : "Full course access")}</small>
                 </div>
                 <Link href={`/academy/${course.slug}`} className="admin-course-link">{si ? "බලන්න" : "View"} →</Link>
               </article>
