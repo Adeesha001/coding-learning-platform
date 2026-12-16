@@ -32,6 +32,8 @@ jobs:
         run: npm run test:assessment-storage
       - name: Test practice drafts and challenge validation
         run: npm run test:practice-drafts
+      - name: Test course access policy
+        run: npm run test:access-policy
       - name: Check TypeScript
         run: npx tsc --noEmit
       - name: Build production application
