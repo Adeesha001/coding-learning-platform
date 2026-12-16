@@ -428,9 +428,13 @@ for (const course of courses) {
   for (const lesson of lessons) {
     const practice = lesson.practice;
     if (!practice) continue;
+    if (!Array.isArray(practice.options?.en) || !Array.isArray(practice.options?.si)) {
+      assert(false, `Assessment options are missing or malformed for ${course.slug}/${lesson.id}`);
+      continue;
+    }
     assert(practice.options.en.length === practice.options.si.length, `Assessment option language mismatch for ${course.slug}/${lesson.id}`);
-    assert(practice.options.en.length >= 2 && practice.options.en.every((option) => option.trim()), `Assessment options are incomplete for ${course.slug}/${lesson.id}`);
-    assert(practice.options.si.every((option) => option.trim()), `Sinhala assessment options are incomplete for ${course.slug}/${lesson.id}`);
+    assert(practice.options.en.length >= 2 && practice.options.en.every((option) => typeof option === "string" && option.trim()), `Assessment options are incomplete for ${course.slug}/${lesson.id}`);
+    assert(practice.options.si.every((option) => typeof option === "string" && option.trim()), `Sinhala assessment options are incomplete for ${course.slug}/${lesson.id}`);
   }
 }
 check(true, "Every course has one valid bilingual assessment question per lesson");
