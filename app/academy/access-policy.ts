@@ -10,7 +10,7 @@ export function isPremiumPreviewLesson(access: CourseAccess, lessonIndex: number
 }
 
 export function canAccessLesson(access: CourseAccess, lessonIndex: number): boolean {
-  return access === "free" || isPremiumPreviewLesson(access, lessonIndex);
+  return lessonIndex >= 0 && (access === "free" || isPremiumPreviewLesson(access, lessonIndex));
 }
 
 export function canCompleteLesson(access: CourseAccess, lessonIndex: number): boolean {
