@@ -65,7 +65,7 @@ export default function AcademyPage() {
           </div>
           <div className="academy-filter-row" role="group" aria-label={si ? "ප්‍රවේශ පෙරහන" : "Access filter"}>
             {(["all", "free", "premium"] as const).map((item) => (
-              <button key={item} type="button" className={filter === item ? "selected" : ""} onClick={() => setFilter(item)}>
+              <button key={item} type="button" className={filter === item ? "selected" : ""} aria-pressed={filter === item} onClick={() => setFilter(item)}>
                 {item === "all" ? copy.all : item === "free" ? copy.free : copy.premium}
               </button>
             ))}
@@ -76,9 +76,9 @@ export default function AcademyPage() {
       <section className="academy-content academy-container">
         <aside className="academy-sidebar">
           <h2>{copy.category}</h2>
-          <button type="button" className={category === "all" ? "active" : ""} onClick={() => setCategory("all")}>{copy.all}</button>
+          <button type="button" className={category === "all" ? "active" : ""} aria-pressed={category === "all"} onClick={() => setCategory("all")}>{copy.all}</button>
           {categories.map((item) => (
-            <button type="button" key={item} className={category === item ? "active" : ""} onClick={() => setCategory(item)}>
+            <button type="button" key={item} className={category === item ? "active" : ""} aria-pressed={category === item} onClick={() => setCategory(item)}>
               {categoryLabels[item][language]}
             </button>
           ))}
