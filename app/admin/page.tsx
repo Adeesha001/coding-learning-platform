@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { categoryLabels, courses } from "@/app/academy/course-data";
 import { getCourseLessons } from "@/app/academy/lesson-data";
-import { useLanguage } from "@/app/components/language-provider";
+import { useLanguage } from "@/app/components/language-provider";\nimport { countCurriculumMismatches } from "./catalogue-validation";
 
 type AccessFilter = "all" | "free" | "premium";
 
@@ -16,24 +16,7 @@ export default function AdminDashboardPage() {
 
   const freeCourses = courses.filter((course) => course.access === "free").length;
   const premiumCourses = courses.filter((course) => course.access === "premium").length;
-  const curriculumMismatches = courses.filter((course) => {
-    const lessons = getCourseLessons(course.slug);
-    return course.curriculum.en.length !== course.lessons ||
-      course.curriculum.si.length !== course.lessons ||
-      lessons.length !== course.lessons ||
-      lessons.some((lesson) =>
-        !lesson.title.en.trim() || !lesson.title.si.trim() ||
-        lesson.blocks.length === 0 ||
-        lesson.blocks.some((block) =>
-          !block.heading.en.trim() || !block.heading.si.trim() ||
-          block.paragraphs.en.length === 0 || block.paragraphs.si.length === 0 ||
-          block.paragraphs.en.some((paragraph) => !paragraph.trim()) ||
-          block.paragraphs.si.some((paragraph) => !paragraph.trim())
-        )
-      );
-  }).length;
-
-  const filteredCourses = useMemo(() => {
+  const curriculumMismatches = countCurriculumMismatches(courses, getCourseLessons);\n\n  const filteredCourses = useMemo(() => {
     const query = search.trim().toLocaleLowerCase();
     return courses.filter((course) => {
       const matchesAccess = accessFilter === "all" || course.access === accessFilter;
