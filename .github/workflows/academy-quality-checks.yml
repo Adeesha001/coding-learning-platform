@@ -24,6 +24,10 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
+      - name: Report dependency security findings
+        run: |
+          npm audit --json > npm-audit.json || true
+          node -e 'const report = require("./npm-audit.json"); for (const [name, item] of Object.entries(report.vulnerabilities || {})) { const details = (item.via || []).filter((entry) => typeof entry === "object").map((entry) => entry.title + " (" + entry.url + ")").join("; "); console.log(name + ": severity=" + item.severity + "; range=" + item.range + "; direct=" + item.isDirect + "; fixAvailable=" + JSON.stringify(item.fixAvailable) + "; advisories=" + details); }'
       - name: Run ESLint
         run: npm run lint
       - name: Validate academy course, lesson and assessment data
