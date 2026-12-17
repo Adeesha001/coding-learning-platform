@@ -4,7 +4,8 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { categoryLabels, courses } from "@/app/academy/course-data";
 import { getCourseLessons } from "@/app/academy/lesson-data";
-import { useLanguage } from "@/app/components/language-provider";\nimport { countCurriculumMismatches } from "./catalogue-validation";
+import { useLanguage } from "@/app/components/language-provider";
+import { countCurriculumMismatches } from "./catalogue-validation";
 
 type AccessFilter = "all" | "free" | "premium";
 
