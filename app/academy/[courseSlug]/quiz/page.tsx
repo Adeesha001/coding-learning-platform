@@ -49,15 +49,11 @@ function QuizContent() {
         ? (parsedResults as Record<string, unknown>)[params.courseSlug]
         : null;
       // Restore only known lesson IDs and a valid score.
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setCompletedLessons(completed);
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setBestScore(typeof results === "number" && Number.isInteger(results) && results >= 0 && results <= questions.length ? results : null);
+            setCompletedLessons(completed);
+            setBestScore(typeof results === "number" && Number.isInteger(results) && results >= 0 && results <= questions.length ? results : null);
     } catch {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setCompletedLessons([]);
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setBestScore(null);
+            setCompletedLessons([]);
+            setBestScore(null);
     }
   }, [params.courseSlug]);
   if (!course) return <main className="academy-page"><div className="academy-container academy-not-found"><h1>{si ? "පාඨමාලාව හමු වුණේ නැහැ" : "Course not found"}</h1><Link className="academy-primary-button" href="/academy">Academy</Link></div></main>;
