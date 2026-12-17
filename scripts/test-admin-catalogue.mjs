@@ -1,0 +1,23 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import vm from "node:vm";
+import ts from "typescript";
+
+const filename = path.join(process.cwd(), "app/admin/catalogue-validation.ts");
+const source = fs.readFileSync(filename, "utf8");
+const output = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText;
+const loadedModule = { exports: {} };
+const wrapper = "(function(exports, require, module) {\\n" + output + "\\n})";
+const execute = vm.runInThisContext(wrapper, { filename });
+execute(loadedModule.exports, () => { throw new Error("Unexpected import"); }, loadedModule);
+const { countCurriculumMismatches } = loadedModule.exports;
+const lesson = () => ({ title: { en: "Lesson", si: "පාඩම" }, blocks: [{ heading: { en: "Topic", si: "මාතෘකාව" }, paragraphs: { en: ["Text"], si: ["පෙළ"] } }] });
+const course = (overrides = {}) => ({ slug: "sample", lessons: 1, curriculum: { en: ["Lesson"], si: ["පාඩම"] }, ...overrides });
+assert.equal(countCurriculumMismatches([course()], () => [lesson()]), 0);
+assert.equal(countCurriculumMismatches([course()], () => []), 1);
+assert.equal(countCurriculumMismatches([course({ curriculum: { en: [], si: ["පාඩම"] } })], () => [lesson()]), 1);
+assert.equal(countCurriculumMismatches([course()], () => [{ ...lesson(), title: { en: "", si: "පාඩම" } }]), 1);
+assert.equal(countCurriculumMismatches([course()], () => [{ ...lesson(), blocks: [] }]), 1);
+assert.equal(countCurriculumMismatches([course()], () => [{ ...lesson(), blocks: [{ heading: { en: "Topic", si: "මාතෘකාව" }, paragraphs: { en: ["Text"], si: [] } }] }]), 1);
+console.log("Admin catalogue validation tests passed.");
