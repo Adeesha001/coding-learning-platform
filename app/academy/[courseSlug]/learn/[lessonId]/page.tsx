@@ -45,10 +45,8 @@ function LessonContent() {
 
   useEffect(() => {
     // Reset the lesson knowledge check when navigating to another lesson.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setPracticeAnswer(null);
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setPracticeChecked(false);
+        setPracticeAnswer(null);
+        setPracticeChecked(false);
   }, [params.courseSlug, params.lessonId]);
 
   useEffect(() => {
@@ -56,8 +54,7 @@ function LessonContent() {
       const stored = window.localStorage.getItem(progressKey);
       const progress = readProgress(stored);
       // Restore the saved lesson state from browser storage after the page mounts.
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setCompleted(Boolean(progress[params.courseSlug]?.includes(params.lessonId)));
+            setCompleted(Boolean(progress[params.courseSlug]?.includes(params.lessonId)));
       setSavedProgress(true);
     } catch {
       setSavedProgress(false);
