@@ -27,10 +27,8 @@ function CourseDetailContent() {
         ? [...new Set(saved.filter((id): id is string => typeof id === "string" && validIds.has(id) && canCompleteLesson(course?.access ?? "premium", lessons.findIndex((lesson) => lesson.id === id))))]
         : [];
       // Restore only known lesson IDs for this course.
-            // eslint-disable-next-line react-hooks/set-state-in-effect
       setCompletedLessons(completed);
     } catch {
-            // eslint-disable-next-line react-hooks/set-state-in-effect
       setCompletedLessons([]);
     }
   }, [params.courseSlug, course?.access]);
