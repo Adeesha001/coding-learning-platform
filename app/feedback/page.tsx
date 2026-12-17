@@ -74,7 +74,7 @@ export default function FeedbackPage() {
           <form className="feedback-form" onSubmit={submitFeedback}>
             <label>
               <span>{si ? "ප්‍රතිචාර වර්ගය" : "Feedback type"}</span>
-              <select value={category} onChange={(event) => { setCategory(event.target.value); setSaved(false); }}>
+              <select value={category} onChange={(event) => { setCategory(event.target.value as FeedbackCategory); setSaved(false); }}>
                 <option value="suggestion">{categoryLabel("suggestion")}</option>
                 <option value="issue">{categoryLabel("issue")}</option>
                 <option value="content">{categoryLabel("content")}</option>
