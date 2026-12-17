@@ -10,7 +10,7 @@ const output = ts.transpileModule(source, {
   compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 }
 }).outputText;
 const loadedModule = { exports: {} };
-const wrapper = "(function(exports, require, module) {\\n" + output + "\\n})";
+const wrapper = "(function(exports, require, module) {\n" + output + "\n})";
 const execute = vm.runInThisContext(wrapper, { filename });
 execute(loadedModule.exports, () => { throw new Error("Unexpected import"); }, loadedModule);
 const storage = loadedModule.exports;
