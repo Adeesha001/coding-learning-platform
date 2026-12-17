@@ -32,6 +32,8 @@ jobs:
         run: npm run test:assessment-storage
       - name: Test feedback history storage
         run: npm run test:feedback-storage
+      - name: Test admin catalogue validation
+        run: npm run test:admin-catalogue
       - name: Test practice drafts and challenge validation
         run: npm run test:practice-drafts
       - name: Test course access policy
