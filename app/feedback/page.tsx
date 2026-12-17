@@ -3,14 +3,14 @@
 import Link from "next/link";
 import { FormEvent, useEffect, useState } from "react";
 import { useLanguage } from "@/app/components/language-provider";
-import { MAX_FEEDBACK_ENTRIES, readFeedbackEntries, type FeedbackEntry } from "./feedback-storage";
+import { MAX_FEEDBACK_ENTRIES, readFeedbackEntries, type FeedbackCategory, type FeedbackEntry } from "./feedback-storage";
 
 const STORAGE_KEY = "clp-feedback-v1";
 
 export default function FeedbackPage() {
   const { language } = useLanguage();
   const si = language === "si";
-  const [category, setCategory] = useState("suggestion");
+  const [category, setCategory] = useState<FeedbackCategory>("suggestion");
   const [message, setMessage] = useState("");
   const [entries, setEntries] = useState<FeedbackEntry[]>([]);
   const [loaded, setLoaded] = useState(false);
