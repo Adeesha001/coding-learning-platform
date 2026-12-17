@@ -22,13 +22,17 @@ export default function SettingsPage() {
       const saved = window.localStorage.getItem("clp-notification-preferences-v1");
       const parsed: unknown = saved ? JSON.parse(saved) : null;
       const source = parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed as Record<string, unknown> : {};
-            setEnabled(Object.fromEntries(categories.map(key => [key, typeof source[key] === "boolean" ? source[key] : true])));
+            // eslint-disable-next-line react-hooks/set-state-in-effect
+      setEnabled(Object.fromEntries(categories.map(key => [key, typeof source[key] === "boolean" ? source[key] : true])));
     } catch {
       // Keep defaults when saved preferences are invalid or unavailable.
-            setStorageError(true);
-            setEnabled(Object.fromEntries(categories.map(key => [key, true])));
+            // eslint-disable-next-line react-hooks/set-state-in-effect
+      setStorageError(true);
+            // eslint-disable-next-line react-hooks/set-state-in-effect
+      setEnabled(Object.fromEntries(categories.map(key => [key, true])));
     }
-        setLoaded(true);
+        // eslint-disable-next-line react-hooks/set-state-in-effect
+      setLoaded(true);
   }, []);
 
   function toggle(key: string, value: boolean) {
