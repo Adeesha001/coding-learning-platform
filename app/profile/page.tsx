@@ -46,17 +46,14 @@ export default function ProfilePage() {
   useEffect(() => {
     try {
       const rawProgress = window.localStorage.getItem("clp-learning-progress-v1");
-            // eslint-disable-next-line react-hooks/set-state-in-effect
       setProgress(readProgress(rawProgress));
 
       const rawHistory = window.localStorage.getItem("clp-assessment-history-v1");
       const rawAttempts = window.localStorage.getItem("clp-assessment-attempts-v1");
-            // eslint-disable-next-line react-hooks/set-state-in-effect
       setAssessments(readAssessmentAttempts(rawAttempts, rawHistory));
     } catch {
       // Keep the profile available with empty local data.
     }
-        // eslint-disable-next-line react-hooks/set-state-in-effect
       setLoaded(true);
   }, []);
 
