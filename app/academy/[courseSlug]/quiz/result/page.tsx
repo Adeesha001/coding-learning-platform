@@ -76,11 +76,13 @@ function AssessmentResultContent() {
       const history = parsedHistory && typeof parsedHistory === "object" && !Array.isArray(parsedHistory) ? parsedHistory as Record<string, unknown> : {};
       const legacyCandidate = history[params.courseSlug];
       const legacyResult: SavedResult | null = isSavedResult(legacyCandidate, params.courseSlug) ? legacyCandidate : null;
-            setResult(attemptId ? selectedAttempt ?? (attemptId === "legacy-" + params.courseSlug ? legacyResult : null) : selectedAttempt ?? legacyResult);
+            // eslint-disable-next-line react-hooks/set-state-in-effect
+      setResult(attemptId ? selectedAttempt ?? (attemptId === "legacy-" + params.courseSlug ? legacyResult : null) : selectedAttempt ?? legacyResult);
     } catch {
       // Keep the empty state if browser storage is unavailable or invalid.
     }
-        setLoaded(true);
+        // eslint-disable-next-line react-hooks/set-state-in-effect
+      setLoaded(true);
   }, [params.courseSlug, attemptId]);
 
   if (!course) return <main className="academy-page"><div className="academy-container academy-not-found"><h1>{si ? "පාඨමාලාව හමු වුණේ නැහැ" : "Course not found"}</h1><Link className="academy-primary-button" href="/academy">Academy</Link></div></main>;
