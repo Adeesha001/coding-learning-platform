@@ -17,7 +17,9 @@ export default function AdminDashboardPage() {
 
   const freeCourses = courses.filter((course) => course.access === "free").length;
   const premiumCourses = courses.filter((course) => course.access === "premium").length;
-  const curriculumMismatches = countCurriculumMismatches(courses, getCourseLessons);\n\n  const filteredCourses = useMemo(() => {
+  const curriculumMismatches = countCurriculumMismatches(courses, getCourseLessons);
+
+  const filteredCourses = useMemo(() => {
     const query = search.trim().toLocaleLowerCase();
     return courses.filter((course) => {
       const matchesAccess = accessFilter === "all" || course.access === accessFilter;
