@@ -49,21 +49,17 @@ export default function DashboardPage() {
   useEffect(() => {
     try {
       const raw = window.localStorage.getItem(progressKey);
-            // eslint-disable-next-line react-hooks/set-state-in-effect
       setProgress(readProgress(raw));
       const historyRaw = window.localStorage.getItem("clp-assessment-history-v1");
             const attemptsRaw = window.localStorage.getItem("clp-assessment-attempts-v1");
-      // eslint-disable-next-line react-hooks/set-state-in-effect
       setAssessmentHistory(readAssessmentAttempts(attemptsRaw, historyRaw));
       const savedGoal = window.localStorage.getItem("clp-daily-goal-v1");
       if (savedGoal) {
-                // eslint-disable-next-line react-hooks/set-state-in-effect
       setGoal(readDailyGoal(savedGoal));
       }
     } catch {
       // Ignore invalid local browser data and keep safe defaults.
     }
-        // eslint-disable-next-line react-hooks/set-state-in-effect
       setLoaded(true);
   }, []);
 
