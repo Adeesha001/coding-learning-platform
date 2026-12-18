@@ -27,6 +27,17 @@ assert.match(adminPage, /read-only workspace/i,
   "the admin page must remain explicitly read-only");
 assert.match(adminPage, /Server-side authorization/i,
   "the admin roadmap must retain server-side authorization");
+assert.match(adminPage, /Admin tools not implemented yet/i,
+  "the admin page must disclose unavailable management tools");
+for (const label of [
+  "Student account search and management — not available",
+  "Feedback review — no server inbox",
+  "Assessment result administration — not available",
+  "Badge administration — not available",
+  "Audit log viewer — schema table only, no viewer",
+]) {
+  assert.ok(adminPage.includes(label), `missing admin capability status: ${label}`);
+}
 
 const enabledTables = [...schema.matchAll(/ALTER TABLE\s+(?:public\.)?([a-z_][a-z0-9_]*)\s+ENABLE ROW LEVEL SECURITY/gi)]
   .map((match) => match[1].toLowerCase());
