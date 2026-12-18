@@ -64,6 +64,18 @@ function isValidSummary(value: unknown): value is AssessmentAttemptSummary {
     typeof item.completedAt === "string" && !Number.isNaN(Date.parse(item.completedAt));
 }
 
+export function findAssessmentAttempt(
+  attempts: SavedAssessmentResult[],
+  requestedAttemptId: string | null
+): SavedAssessmentResult | undefined {
+  if (requestedAttemptId) {
+    return attempts.find((attempt) => attempt.attemptId === requestedAttemptId);
+  }
+  return [...attempts].sort((a, b) =>
+    Date.parse(b.completedAt) - Date.parse(a.completedAt)
+  )[0];
+}
+
 export function isValidAssessmentResult(value: unknown, courseSlug: string): value is SavedAssessmentResult {
   if (!value || typeof value !== "object" || Array.isArray(value)) return false;
   const item = value as Record<string, unknown>;
