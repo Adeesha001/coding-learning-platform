@@ -5,7 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useLanguage } from "@/app/components/language-provider";
 import { courses } from "@/app/academy/course-data";
 import { getCourseLessons } from "@/app/academy/lesson-data";
-import { readAssessmentAttempts, type AssessmentAttemptSummary } from "@/app/academy/assessment-storage";
+import { getAssessmentResultHref, readAssessmentAttempts, type AssessmentAttemptSummary } from "@/app/academy/assessment-storage";
 import { readLearningProgress, type LearningProgress } from "@/app/academy/progress-storage";
 import { getEarnedBadgeIds } from "@/app/academy/achievement-rules";
 
@@ -111,7 +111,7 @@ export default function DashboardPage() {
         <article className="academy-detail-panel">
           <p className="academy-eyebrow">{si ? "අවසන් ඇගයීම්" : "FINAL ASSESSMENTS"}</p>
           <h2>{si ? "ඔබේ ප්‍රතිඵල" : "Your results"}</h2>
-          {assessmentEntries.length === 0 ? <p className="academy-detail-copy">{si ? "තවම අවසන් ඇගයීමක් සම්පූර්ණ කර නැහැ." : "You have not completed a final assessment yet."}</p> : <div className="dashboard-links">{assessmentEntries.map((item) => { const course = courses.find((entry) => entry.slug === item.courseSlug); return <Link key={item.attemptId} href={"/academy/" + item.courseSlug + "/quiz/result?attempt=" + encodeURIComponent(item.attemptId)}>{course?.title[language] ?? item.courseSlug} · {item.score}/{item.total} ({item.percent}%) · {new Date(item.completedAt).toLocaleDateString(si ? "si-LK" : "en-US")} →</Link>; })}</div>}
+          {assessmentEntries.length === 0 ? <p className="academy-detail-copy">{si ? "තවම අවසන් ඇගයීමක් සම්පූර්ණ කර නැහැ." : "You have not completed a final assessment yet."}</p> : <div className="dashboard-links">{assessmentEntries.map((item) => { const course = courses.find((entry) => entry.slug === item.courseSlug); return <Link key={item.attemptId} href={getAssessmentResultHref(item.courseSlug, item.attemptId)}>{course?.title[language] ?? item.courseSlug} · {item.score}/{item.total} ({item.percent}%) · {new Date(item.completedAt).toLocaleDateString(si ? "si-LK" : "en-US")} →</Link>; })}</div>}
           <p className="practice-code-note">{si ? "මෙම සාරාංශය මෙම Browser එකේ සුරැකි අවසන් ප්‍රතිඵල මත පදනම් වේ. Cloud Sync තවම සම්බන්ධ කර නැහැ." : "This summary uses final results saved in this browser. Cloud sync is not connected yet."}</p>
         </article>
       </section>
