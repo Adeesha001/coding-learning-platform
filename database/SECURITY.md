@@ -10,8 +10,9 @@ This document is a design checklist. It does not mean database security policies
 4. Keep administrator mutations disabled until server-side role checks and audit logging are implemented and tested.
 5. Premium access is granted only from a verified server-side entitlement. Hiding a button or changing local storage is not access control.
 6. Keep quiz answer keys and private assessment material server-only. A learner-facing query must never return `quiz_questions.answer_key`.
-7. Validate ownership for every learner-owned row. A user must not read or modify another user's progress, attempts, notes, bookmarks, submissions, projects, notifications, payments, or entitlements.
+7. Validate ownership for every learner-owned row. A user must not read or modify another user's progress, attempts, notes, bookmarks, submissions, projects, notifications, payments, entitlements or feedback.
 8. Do not store passwords, card numbers, CVV values, raw access tokens, or payment-provider secrets in application tables.
+9. Feedback must not collect IP addresses or user-agent strings. Keep messages length-limited and do not request passwords or unrelated sensitive details.
 
 ## Required authorization matrix
 
@@ -22,6 +23,7 @@ This document is a design checklist. It does not mean database security policies
 | Lesson progress and quiz attempts | Read/write own records | Read only when an authorized admin feature is implemented | Score calculation and ownership validation happen server-side |
 | Notes, bookmarks, projects | Read/write own records | No default access | Enforce row ownership |
 | Notifications/preferences | Read own; update own preferences | No default access | Server creates trusted system notices |
+| Feedback entries | Submit and read own entries | Review through protected, audited endpoints | Derive user ID from verified session; never trust client identity |
 | Users and roles | Read limited own profile fields | Protected server-side management only | Role/status changes cannot be self-service |
 | Payments/subscriptions/entitlements | Read limited own payment history | Protected finance/admin workflow only | Creation, verification, refunds and revocation are server-only |
 | Audit logs | No direct access | Restricted audit viewer | Append-only server writes |
@@ -49,5 +51,7 @@ If Supabase is selected and an authorized adult has completed account and terms 
 - Quiz answer keys are not present in learner-facing API responses.
 - Suspended accounts cannot use protected learner or admin operations.
 - Admin endpoints reject requests without a verified admin role, even when called directly without the UI.
+- Learners cannot read another learner's feedback; unauthorized users cannot list or update feedback status.
+- Feedback status changes produce an audit event.
 
 Until these controls exist and pass tests, keep the database disconnected from real student accounts and keep admin/payment operations disabled.
