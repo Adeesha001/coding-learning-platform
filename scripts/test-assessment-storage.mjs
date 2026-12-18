@@ -51,6 +51,15 @@ const valid = (overrides = {}) => ({
   ...overrides
 });
 const legacy = (entries) => JSON.stringify(entries);
+const selectionAttempts = [
+  valid({ attemptId: "attempt-old", completedAt: "2026-01-01T10:00:00.000Z" }),
+  valid({ attemptId: "attempt-new", completedAt: "2026-01-03T10:00:00.000Z" })
+];
+assert.equal(storage.findAssessmentAttempt(selectionAttempts, "attempt-old")?.attemptId, "attempt-old", "result selection should open the exact requested historical attempt");
+assert.equal(storage.findAssessmentAttempt(selectionAttempts, "missing-attempt"), undefined, "a missing requested attempt ID should not silently open another attempt");
+assert.equal(storage.findAssessmentAttempt(selectionAttempts, null)?.attemptId, "attempt-new", "result selection without an ID should choose the newest attempt");
+assert.deepEqual(selectionAttempts.map((attempt) => attempt.attemptId), ["attempt-old", "attempt-new"], "choosing the newest attempt should not mutate the stored attempt order");
+
 
 assert.equal(storage.isValidAssessmentResult(valid(), "html"), true, "shared result validation should accept a complete current attempt");
 assert.equal(storage.isValidAssessmentResult({ ...valid(), attemptId: undefined }, "html"), true, "shared result validation should accept a detailed legacy result without an attempt ID");
