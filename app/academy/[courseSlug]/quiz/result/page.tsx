@@ -66,7 +66,7 @@ function AssessmentResultContent() {
     try {
       const attemptsRaw = window.localStorage.getItem("clp-assessment-attempts-v1");
       const parsedAttempts: unknown = attemptsRaw ? JSON.parse(attemptsRaw) : [];
-      const attempts = Array.isArray(parsedAttempts) ? parsedAttempts.filter((item) => isSavedResult(item, params.courseSlug)) : [];
+      const attempts = Array.isArray(parsedAttempts) ? parsedAttempts.filter((item) => isSavedResult(item, params.courseSlug) && typeof item.attemptId === "string" && item.attemptId.trim().length > 0) : [];
       const matchingAttempts = attempts;
       const selectedAttempt = attemptId
         ? matchingAttempts.find((item) => item.attemptId === attemptId)
