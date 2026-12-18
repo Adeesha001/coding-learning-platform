@@ -44,6 +44,7 @@ Status: planned contract only. These endpoints are not implemented or live.
 | GET /api/me/notifications | Read own notifications | Verified session and ownership |
 | PATCH /api/me/notifications/:notificationId | Mark own notification read | Verified session and ownership |
 | GET /api/me/entitlements | Read safe summary of own access | Verified session; server-derived entitlement state |
+| POST /api/me/feedback | Submit feedback | Verified session; derive user ID on server; allow-listed category; trimmed message 1–1200 characters |
 
 ## Planned administrator endpoints
 
@@ -54,8 +55,21 @@ Examples only; keep unavailable until authentication and authorization are fully
 - POST /api/admin/courses
 - PATCH /api/admin/courses/:courseId
 - GET /api/admin/users
+- PATCH /api/admin/users/:userId — restricted account-status action only; role changes require a separate reviewed process
+- GET /api/admin/feedback
+- PATCH /api/admin/feedback/:feedbackId — update allowed workflow status only
+- GET /api/admin/assessments — read-only, paginated result review with minimum necessary learner fields
+- GET /api/admin/audit-logs — restricted, paginated, read-only access
 
-Every admin request must verify the current user's role from trusted server-side data, check account status, validate the requested operation and write an audit event. Do not use a browser-side role flag or merely hide the Admin link.
+Every admin request must verify the current user's role from trusted server-side data, check account status, validate the requested operation and write an audit event. Do not use a browser-side role flag or merely hide the Admin link. Admin list endpoints must be paginated and must not return passwords, auth tokens, answer keys, payment secrets or unnecessary profile fields.
+
+## Feedback handling rules
+
+- The current feedback form remains browser-local; the planned database table is not connected.
+- Future submissions must require a verified account and must never accept a client-supplied user ID.
+- Do not collect IP addresses, user-agent strings, passwords or unrelated sensitive personal details.
+- Learners may read only their own submissions. Only authorized administrators may review or change workflow status.
+- Feedback status changes must create an audit event. Do not expose administrator review data to other learners.
 
 ## Payment endpoints
 
