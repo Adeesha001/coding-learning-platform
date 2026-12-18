@@ -13,6 +13,11 @@ assert.match(schema, /account_status TEXT NOT NULL DEFAULT 'active' CHECK \(acco
   "database account statuses must be constrained");
 assert.match(schema, /CREATE TABLE IF NOT EXISTS audit_logs/i,
   "the database foundation must retain an audit log table");
+assert.match(schema, /UNIQUE\(course_id, id\)/i,
+  "lessons must expose the composite key needed for course-consistent quiz links");
+assert.match(schema, /CONSTRAINT quizzes_lesson_matches_course[\s\S]*?FOREIGN KEY \(course_id, lesson_id\)[\s\S]*?REFERENCES lessons\(course_id, id\)/i,
+  "a quiz lesson must belong to the same course as the quiz");
+
 assert.match(schema, /CREATE TABLE IF NOT EXISTS feedback_entries/i,
   "the future feedback inbox must have a database table");
 assert.match(schema, /category TEXT NOT NULL CHECK \(category IN \('suggestion','issue','content','other'\)\)/,
