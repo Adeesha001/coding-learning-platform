@@ -76,12 +76,10 @@ function AssessmentResultContent() {
       const history = parsedHistory && typeof parsedHistory === "object" && !Array.isArray(parsedHistory) ? parsedHistory as Record<string, unknown> : {};
       const legacyCandidate = history[params.courseSlug];
       const legacyResult: SavedResult | null = isSavedResult(legacyCandidate, params.courseSlug) ? legacyCandidate : null;
-      // eslint-disable-next-line react-hooks/set-state-in-effect
       setResult(attemptId ? selectedAttempt ?? (attemptId === "legacy-" + params.courseSlug ? legacyResult : null) : selectedAttempt ?? legacyResult);
     } catch {
       // Keep the empty state if browser storage is unavailable or invalid.
     }
-      // eslint-disable-next-line react-hooks/set-state-in-effect
       setLoaded(true);
   }, [params.courseSlug, attemptId]);
 
