@@ -77,10 +77,13 @@ CREATE TABLE IF NOT EXISTS quiz_questions (
   position INTEGER NOT NULL,
   prompt_en TEXT NOT NULL,
   prompt_si TEXT NOT NULL,
-  options JSONB NOT NULL,
-  answer_key TEXT NOT NULL,
+  options JSONB NOT NULL CHECK (
+    jsonb_typeof(options) = 'array' AND jsonb_array_length(options) >= 2
+  ),
+  answer_key TEXT NOT NULL CHECK (char_length(btrim(answer_key)) > 0),
   explanation_en TEXT NOT NULL DEFAULT '',
   explanation_si TEXT NOT NULL DEFAULT '',
+  CHECK (position > 0),
   UNIQUE(quiz_id, position)
 );
 
@@ -98,7 +101,8 @@ CREATE TABLE IF NOT EXISTS quiz_attempts (
   user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
   quiz_id UUID NOT NULL REFERENCES quizzes(id) ON DELETE CASCADE,
   score NUMERIC(5,2) NOT NULL CHECK (score BETWEEN 0 AND 100),
-  answers JSONB NOT NULL DEFAULT '{}'::jsonb,
+  -- Keep learner submissions as a JSON object; score is calculated by trusted server code.
+  answers JSONB NOT NULL DEFAULT '{}'::jsonb CHECK (jsonb_typeof(answers) = 'object'),
   submitted_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
