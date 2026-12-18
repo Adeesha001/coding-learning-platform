@@ -52,6 +52,12 @@ const valid = (overrides = {}) => ({
 });
 const legacy = (entries) => JSON.stringify(entries);
 
+assert.equal(storage.isValidAssessmentResult(valid(), "html"), true, "shared result validation should accept a complete current attempt");
+assert.equal(storage.isValidAssessmentResult({ ...valid(), attemptId: undefined }, "html"), true, "shared result validation should accept a detailed legacy result without an attempt ID");
+assert.equal(storage.isValidAssessmentResult(valid(), "css"), false, "shared result validation should reject a course mismatch");
+assert.equal(storage.isValidAssessmentResult({ ...valid(), attemptId: " " }, "html"), false, "shared result validation should reject a blank attempt ID");
+assert.equal(storage.isValidAssessmentResult({ ...valid(), score: 3, percent: 60 }, "html"), false, "shared result validation should reject a score that disagrees with saved answers");
+
 let result = storage.readAssessmentAttempts(null, legacy({
   html: valid({ attemptId: undefined, score: 3, total: 4, percent: 75, questions: questionsFor(3, 4), completedAt: "2026-01-01T10:00:00.000Z" })
 }));
