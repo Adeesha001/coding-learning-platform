@@ -121,6 +121,10 @@ export function buildAssessmentSavePayload(
   };
 }
 
+export function getAssessmentResultHref(courseSlug: string, attemptId: string): string {
+  return "/academy/" + encodeURIComponent(courseSlug) + "/quiz/result?attempt=" + encodeURIComponent(attemptId);
+}
+
 export function findAssessmentAttempt(
   attempts: SavedAssessmentResult[],
   requestedAttemptId: string | null
