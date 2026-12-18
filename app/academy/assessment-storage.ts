@@ -68,13 +68,13 @@ export function isValidAssessmentResult(value: unknown, courseSlug: string): val
   if (!value || typeof value !== "object" || Array.isArray(value)) return false;
   const item = value as Record<string, unknown>;
   if (item.attemptId !== undefined && (typeof item.attemptId !== "string" || !item.attemptId.trim())) return false;
-  const normalized = {
+  if (item.courseSlug !== courseSlug) return false;
+  const summaryCandidate: unknown = {
     ...item,
     attemptId: typeof item.attemptId === "string" ? item.attemptId : "legacy-" + courseSlug,
   };
-  return normalized.courseSlug === courseSlug &&
-    isValidSummary(normalized) &&
-    hasValidResultDetails(item, normalized);
+  return isValidSummary(summaryCandidate) &&
+    hasValidResultDetails(item, summaryCandidate);
 }
 
 function parseArray(raw: string | null): unknown[] {
