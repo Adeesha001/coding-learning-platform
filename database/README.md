@@ -15,7 +15,7 @@ This folder contains the provider-neutral PostgreSQL schema for Coding Academy.
 
 - Learner profiles and external authentication identity mapping.
 - Student/admin account roles and account status.
-- Courses, lessons, quizzes and quiz attempts. Quiz-to-lesson relationships are constrained so a quiz cannot point to a lesson from a different course.
+- Courses, lessons, quizzes and quiz attempts. Quiz-to-lesson relationships are constrained so a quiz cannot point to a lesson from a different course. Quiz question options must be JSON arrays with at least two entries, answer keys cannot be blank, question positions must be positive, and submitted answers must use a JSON object.
 - Lesson progress, challenge submissions and saved projects.
 - Notifications, preferences, bookmarks, notes and achievements.
 - Future feedback inbox entries with bounded messages and workflow status.
