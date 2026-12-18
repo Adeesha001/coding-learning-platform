@@ -46,6 +46,7 @@ export default function ProfilePage() {
   useEffect(() => {
     try {
       const rawProgress = window.localStorage.getItem("clp-learning-progress-v1");
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setProgress(readProgress(rawProgress));
 
       const rawHistory = window.localStorage.getItem("clp-assessment-history-v1");
