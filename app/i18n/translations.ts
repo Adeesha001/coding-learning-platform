@@ -168,14 +168,14 @@ const translations = {
         icon: "shield",
         title: "නොමිලේ අරඹා ඉදිරියට යන්න",
         description:
-          "පාඨමාලා පෙරදසුන් බලන්න. සම්පූර්ණ ඉගෙනුම් අත්දැකීම සඳහා ප්‍රිමියම් තෝරන්න.",
+          "සම්පූර්ණ මූලික පාඨමාලාව නොමිලේ ආරම්භ කර, වැඩිදුර ඉගෙනුම් මඟ සඳහා ප්‍රිමියම් තෝරන්න.",
       },
     ],
     freeEyebrow: "ආරම්භ කිරීමට හොඳ තැනක්",
     freeTitle: "නොමිලේ",
     freeAccent: "ඉගෙනීම අරඹන්න.",
     freeDescription:
-      "ඊළඟ පියවර තෝරා ගැනීමට පෙර, Computer & Coding Fundamentals සම්පූර්ණ පාඨමාලාව නොමිලේ ඉගෙනගන්න.",
+      "Computer & Coding Fundamentals සම්පූර්ණ පාඨමාලාව නොමිලේ ඉගෙනගන්න.",
     freeBadge: "නොමිලේ පාඨමාලාව",
     courseLevelBeginner: "ආධුනික",
     courseLessons: "පාඩම්",
