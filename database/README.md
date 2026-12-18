@@ -7,6 +7,7 @@ This folder contains the provider-neutral PostgreSQL schema for Coding Academy.
 - The application still uses local TypeScript course/lesson data and browser-local learning progress.
 - No live database connection or authentication provider is configured.
 - No login, password storage, checkout, or payment collection is active.
+- Feedback submissions are still stored only in the current browser; the feedback table is a future schema foundation, not a live inbox.
 - Premium access must remain locked until a trusted server verifies an entitlement.
 - The SQL schema is a design/migration foundation. Do not run it against a production database yet.
 
@@ -17,9 +18,9 @@ This folder contains the provider-neutral PostgreSQL schema for Coding Academy.
 - Courses, lessons, quizzes and quiz attempts.
 - Lesson progress, challenge submissions and saved projects.
 - Notifications, preferences, bookmarks, notes and achievements.
+- Future feedback inbox entries with bounded messages and workflow status.
 - Subscriptions, payment records, idempotent payment webhook event references.
 - Time-bounded plan/course entitlements and audit logs.
-
 
 ## Provider evaluation (December 2026)
 
