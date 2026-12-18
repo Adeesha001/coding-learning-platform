@@ -6,40 +6,12 @@ import { useLanguage } from "@/app/components/language-provider";
 import { courses } from "@/app/academy/course-data";
 import { getCourseLessons } from "@/app/academy/lesson-data";
 import { readAssessmentAttempts, type AssessmentAttemptSummary } from "@/app/academy/assessment-storage";
-import { canCompleteLesson } from "@/app/academy/access-policy";
-
-type Progress = Record<string, string[]>;
-type Assessment = AssessmentAttemptSummary;
-
-function readProgress(raw: string | null): Progress {
-  if (!raw) return {};
-  let parsed: unknown;
-  try {
-    parsed = JSON.parse(raw);
-  } catch {
-    return {};
-  }
-  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return {};
-  const source = parsed as Record<string, unknown>;
-  return Object.fromEntries(courses.map((course) => {
-    const lessons = getCourseLessons(course.slug);
-    const validIds = new Set(lessons.map((lesson) => lesson.id));
-    const saved = source[course.slug];
-    const ids = Array.isArray(saved)
-      ? saved.filter((id): id is string =>
-          typeof id === "string" &&
-          validIds.has(id) &&
-          canCompleteLesson(course.access, lessons.findIndex((lesson) => lesson.id === id))
-        )
-      : [];
-    return [course.slug, [...new Set(ids)]];
-  }));
-}
+import { readLearningProgress, type LearningProgress } from "@/app/academy/progress-storage";
 
 export default function ProfilePage() {
   const { language } = useLanguage();
   const si = language === "si";
-  const [progress, setProgress] = useState<Progress>({});
+  const [progress, setProgress] = useState<LearningProgress>({});
   const [assessments, setAssessments] = useState<Assessment[]>([]);
   const [loaded, setLoaded] = useState(false);
 
@@ -47,7 +19,7 @@ export default function ProfilePage() {
     try {
       const rawProgress = window.localStorage.getItem("clp-learning-progress-v1");
       // eslint-disable-next-line react-hooks/set-state-in-effect
-      setProgress(readProgress(rawProgress));
+      setProgress(readLearningProgress(rawProgress));
 
       const rawHistory = window.localStorage.getItem("clp-assessment-history-v1");
       const rawAttempts = window.localStorage.getItem("clp-assessment-attempts-v1");
