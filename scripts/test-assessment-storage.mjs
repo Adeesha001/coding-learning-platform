@@ -89,6 +89,35 @@ assert.equal(result[0].score, 4, "the first valid occurrence of a duplicate ID s
 
 result = storage.readAssessmentAttempts(
   JSON.stringify([
+    valid({ attemptId: "html-attempt-2", score: 2, percent: 40, questions: questionsFor(2, 5), completedAt: "2026-01-03T10:00:00.000Z" }),
+    valid({ attemptId: "html-attempt-1", completedAt: "2026-01-02T10:00:00.000Z" }),
+    valid({ attemptId: "invalid-html", score: 1, percent: 20, questions: questionsFor(2, 5) })
+  ]),
+  legacy({
+    html: valid({ attemptId: undefined, score: 5, total: 5, percent: 100, questions: questionsFor(5, 5), completedAt: "2026-01-04T10:00:00.000Z" })
+  })
+);
+assert.deepEqual(
+  result.map((attempt) => attempt.attemptId),
+  ["html-attempt-2", "html-attempt-1"],
+  "multiple valid attempts for one course should be retained newest-first and an invalid current entry should not expose a legacy result"
+);
+
+result = storage.readAssessmentAttempts(
+  JSON.stringify([valid({ attemptId: "only-invalid", score: 2, percent: 40, questions: questionsFor(1, 5) })]),
+  legacy({
+    html: valid({ attemptId: undefined, score: 3, total: 5, percent: 60, questions: questionsFor(3, 5), completedAt: "2026-01-05T10:00:00.000Z" })
+  })
+);
+assert.deepEqual(
+  result.map((attempt) => attempt.attemptId),
+  ["legacy-html"],
+  "a legacy result should remain available when all current attempts for that course are invalid"
+);
+
+
+result = storage.readAssessmentAttempts(
+  JSON.stringify([
     valid({ attemptId: "new-html", completedAt: "2026-01-03T10:00:00.000Z" }),
     valid({ attemptId: "old-python", courseSlug: "python-basics", completedAt: "2026-01-01T10:00:00.000Z" })
   ]),
