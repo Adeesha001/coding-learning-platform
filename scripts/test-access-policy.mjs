@@ -4,6 +4,22 @@ import path from "node:path";
 import vm from "node:vm";
 import ts from "typescript";
 
+const apiContract = fs.readFileSync(path.join(process.cwd(), "database/API_CONTRACT.md"), "utf8");
+const migrationPlan = fs.readFileSync(path.join(process.cwd(), "database/MIGRATION_PLAN.md"), "utf8");
+
+assert.match(apiContract, /all lessons in it is accessible|every lesson in it is accessible/i,
+  "API contract must keep the free Fundamentals course fully accessible");
+assert.match(apiContract, /including Lesson 1/i,
+  "API contract must lock the first Premium lesson too");
+assert.match(apiContract, /Do not expose lesson previews/i,
+  "API contract must explicitly prohibit Premium lesson previews");
+assert.match(migrationPlan, /all lessons in the other 14 courses are Premium-only, including Lesson 1/i,
+  "migration plan must preserve the approved Premium access rule");
+assert.match(migrationPlan, /No course or lesson previews are allowed/i,
+  "migration plan must prohibit course and lesson previews");
+assert.doesNotMatch(migrationPlan, /Lesson 1 available as a preview|Lesson 1 as a preview/i,
+  "migration plan must not reintroduce a Premium Lesson 1 preview");
+
 const filename = path.join(process.cwd(), "app/academy/access-policy.ts");
 const source = fs.readFileSync(filename, "utf8");
 const output = ts.transpileModule(source, {
