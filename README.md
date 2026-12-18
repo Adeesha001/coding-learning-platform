@@ -7,8 +7,8 @@ A bilingual (Sinhala / English), responsive coding-learning platform built with 
 - Responsive mobile and desktop experience.
 - Sinhala and English interface.
 - 15 planned learning courses.
-- Computer & Coding Fundamentals is the only fully free course.
-- All other courses are Premium, with Lesson 1 available as a preview.
+- Computer & Coding Fundamentals is the only fully free course; every lesson in that course is free.
+- All other 14 courses are Premium and fully locked, including Lesson 1. There are no course or lesson previews.
 
 - No certificates.
 - Converter Toolkit remains a separate project.
@@ -27,7 +27,7 @@ A bilingual (Sinhala / English), responsive coding-learning platform built with 
 - Capstone briefs and criteria are learning guidance only: project-file submission, rubric-based grading and instructor review workflows are not connected.
 - No live authentication provider, database connection, payment checkout or payment verification is configured.
 - Premium checkout must remain unavailable until a suitable provider and secure server-side verification are implemented.
-- Premium Lesson 1 preview restrictions are currently a client-side learning-flow rule only. Because lesson content is bundled in the app, this is not secure content protection; before launch, move protected lesson content behind authenticated server-side entitlement checks.
+- Premium access restrictions are currently enforced by the client-side learning-flow policy only. Because lesson content is bundled in the app, this is not secure content protection; before launch, move protected lesson content behind authenticated server-side entitlement checks.
 
 ## Database foundation
 
