@@ -17,6 +17,15 @@ assert.match(schema, /UNIQUE\(course_id, id\)/i,
   "lessons must expose the composite key needed for course-consistent quiz links");
 assert.match(schema, /CONSTRAINT quizzes_lesson_matches_course[\s\S]*?FOREIGN KEY \(course_id, lesson_id\)[\s\S]*?REFERENCES lessons\(course_id, id\)/i,
   "a quiz lesson must belong to the same course as the quiz");
+assert.match(schema, /jsonb_typeof\(options\) = 'array' AND jsonb_array_length\(options\) >= 2/i,
+  "quiz questions must contain at least two structured options");
+assert.match(schema, /answer_key TEXT NOT NULL CHECK \(char_length\(btrim\(answer_key\)\) > 0\)/i,
+  "quiz questions must have a non-empty answer key");
+assert.match(schema, /CHECK \(position > 0\)/i,
+  "quiz question positions must be positive");
+assert.match(schema, /answers JSONB NOT NULL DEFAULT '\{\}'::jsonb CHECK \(jsonb_typeof\(answers\) = 'object'\)/i,
+  "assessment submissions must use a JSON object shape");
+
 
 assert.match(schema, /CREATE TABLE IF NOT EXISTS feedback_entries/i,
   "the future feedback inbox must have a database table");
