@@ -4,8 +4,7 @@ import path from "node:path";
 import vm from "node:vm";
 import ts from "typescript";
 
-const root = process.cwd();
-const filename = path.join(root, "app/notifications/notification-storage.ts");
+const filename = path.join(process.cwd(), "app/notifications/notification-storage.ts");
 const source = fs.readFileSync(filename, "utf8");
 const output = ts.transpileModule(source, {
   compilerOptions: {
@@ -14,14 +13,9 @@ const output = ts.transpileModule(source, {
   },
 }).outputText;
 const loadedModule = { exports: {} };
-const localRequire = (request) => {
-  throw new Error(`Unsupported import "${request}" in notification-storage.ts`);
-};
-const execute = vm.runInThisContext(
-  `(function(exports, require, module) { ${output}\\n})`,
-  { filename }
-);
-execute(loadedModule.exports, localRequire, loadedModule);
+const wrapper = "(function(exports, require, module) {\n" + output + "\n})";
+const execute = vm.runInThisContext(wrapper, { filename });
+execute(loadedModule.exports, () => { throw new Error("Unexpected import"); }, loadedModule);
 const storage = loadedModule.exports;
 
 assert.deepEqual(
