@@ -15,7 +15,7 @@ assert.match(schema, /CREATE TABLE IF NOT EXISTS audit_logs/i,
   "the database foundation must retain an audit log table");
 assert.match(schema, /actor_user_id UUID REFERENCES users\(id\) ON DELETE SET NULL/,
   "audit events must retain a nullable actor reference");
-assert.match(databaseGuide, /derive the application user ID and role from the database/i,
+assert.match(databaseGuide, /server derives the application user ID and role from the database/i,
   "the auth contract must derive roles from verified server-side identity");
 assert.match(databaseGuide, /Admin routes and mutations must enforce authorization on the server/i,
   "the database guide must require server-side authorization");
