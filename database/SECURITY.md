@@ -2,6 +2,8 @@
 
 This document is a design checklist. It does not mean database security policies are deployed or active.
 
+Current schema status: no table currently has Row Level Security (RLS) enabled and no RLS policies are deployed. The application has no live database connection. The current CI check explicitly asserts this non-production state; it does not treat the absence of RLS policies as proof of security. Before connecting any Data API or real learner data, add and test deny-by-default policies for every exposed table.
+
 ## Non-negotiable rules
 
 1. Never expose a database service-role key, provider secret, payment secret, or privileged credential in browser code, public environment variables, Git history, screenshots, or client bundles.
@@ -51,6 +53,8 @@ If Supabase is selected and an authorized adult has completed account and terms 
 - Quiz answer keys are not present in learner-facing API responses.
 - Suspended accounts cannot use protected learner or admin operations.
 - Admin endpoints reject requests without a verified admin role, even when called directly without the UI.
+- Admin student lists are paginated and expose only the minimum support fields; no auth subjects, tokens, payment details or private notes.
+- Admin assessment lists are read-only and omit raw answer submissions and answer keys.
 - Learners cannot read another learner's feedback; unauthorized users cannot list or update feedback status.
 - Feedback status changes produce an audit event.
 
