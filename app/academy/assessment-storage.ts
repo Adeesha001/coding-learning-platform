@@ -9,6 +9,36 @@ export type AssessmentAttemptSummary = {
   completedAt: string;
 };
 
+function isLocalizedText(value: unknown): value is { en: string; si: string } {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return false;
+  const item = value as Record<string, unknown>;
+  return typeof item.en === "string" && item.en.trim().length > 0 &&
+    typeof item.si === "string" && item.si.trim().length > 0;
+}
+
+function hasValidResultDetails(value: unknown, summary: AssessmentAttemptSummary): boolean {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return false;
+  const item = value as Record<string, unknown>;
+  if (item.courseSlug !== summary.courseSlug || !Array.isArray(item.questions) ||
+      item.questions.length !== summary.total) return false;
+
+  let calculatedScore = 0;
+  for (const rawQuestion of item.questions) {
+    if (!rawQuestion || typeof rawQuestion !== "object" || Array.isArray(rawQuestion)) return false;
+    const question = rawQuestion as Record<string, unknown>;
+    if (!isLocalizedText(question.question) || !isLocalizedText(question.explanation) ||
+        !Array.isArray(question.options) || question.options.length < 2 ||
+        !question.options.every(isLocalizedText) ||
+        !Number.isInteger(question.correctIndex) || !Number.isInteger(question.selectedIndex)) return false;
+    const correctIndex = question.correctIndex as number;
+    const selectedIndex = question.selectedIndex as number;
+    if (correctIndex < 0 || correctIndex >= question.options.length ||
+        selectedIndex < 0 || selectedIndex >= question.options.length) return false;
+    if (correctIndex === selectedIndex) calculatedScore += 1;
+  }
+  return calculatedScore === summary.score;
+}
+
 function isValidSummary(value: unknown): value is AssessmentAttemptSummary {
   if (!value || typeof value !== "object" || Array.isArray(value)) return false;
   const item = value as Record<string, unknown>;
@@ -47,7 +77,7 @@ function readLegacyAttempts(legacyRaw: string | null): AssessmentAttemptSummary[
         percent: item.percent,
         completedAt: item.completedAt,
       };
-      return isValidSummary(summary) ? [summary] : [];
+      return isValidSummary(summary) && hasValidResultDetails(value, summary) ? [summary] : [];
     });
   } catch {
     return [];
@@ -55,7 +85,9 @@ function readLegacyAttempts(legacyRaw: string | null): AssessmentAttemptSummary[
 }
 
 export function readAssessmentAttempts(raw: string | null, legacyRaw: string | null): AssessmentAttemptSummary[] {
-  const currentAttempts = parseArray(raw).filter(isValidSummary);
+  const currentAttempts = parseArray(raw).filter((value): value is AssessmentAttemptSummary =>
+    isValidSummary(value) && hasValidResultDetails(value, value)
+  );
   const seenIds = new Set<string>();
   const uniqueCurrent = currentAttempts.filter((item) => {
     if (seenIds.has(item.attemptId)) return false;
