@@ -14,11 +14,14 @@ const output = ts.transpileModule(source, {
   },
 }).outputText;
 const loadedModule = { exports: {} };
+const localRequire = (request) => {
+  throw new Error(`Unsupported import "${request}" in notification-storage.ts`);
+};
 const execute = vm.runInThisContext(
   `(function(exports, require, module) { ${output}\\n})`,
   { filename }
 );
-execute(loadedModule.exports, require, loadedModule);
+execute(loadedModule.exports, localRequire, loadedModule);
 const storage = loadedModule.exports;
 
 assert.deepEqual(
