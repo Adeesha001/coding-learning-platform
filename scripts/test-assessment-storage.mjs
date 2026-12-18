@@ -57,6 +57,13 @@ assert.equal(storage.isValidAssessmentResult({ ...valid(), attemptId: undefined 
 assert.equal(storage.isValidAssessmentResult(valid(), "css"), false, "shared result validation should reject a course mismatch");
 assert.equal(storage.isValidAssessmentResult({ ...valid(), attemptId: " " }, "html"), false, "shared result validation should reject a blank attempt ID");
 assert.equal(storage.isValidAssessmentResult({ ...valid(), score: 3, percent: 60 }, "html"), false, "shared result validation should reject a score that disagrees with saved answers");
+assert.equal(storage.isValidAssessmentResult({ ...valid(), questions: questionsFor(4, 4) }, "html"), false, "shared result validation should reject a question count that disagrees with the summary");
+assert.equal(storage.isValidAssessmentResult({ ...valid(), questions: questionsFor(4, 5).map((item, index) => index === 0 ? { ...item, question: { en: " ", si: "ප්‍රශ්නය" } } : item) }, "html"), false, "shared result validation should reject blank localized question text");
+assert.equal(storage.isValidAssessmentResult({ ...valid(), questions: questionsFor(4, 5).map((item, index) => index === 0 ? { ...item, explanation: { en: "Explanation", si: " " } } : item) }, "html"), false, "shared result validation should reject blank localized explanations");
+assert.equal(storage.isValidAssessmentResult({ ...valid(), questions: questionsFor(4, 5).map((item, index) => index === 0 ? { ...item, options: [item.options[0]] } : item) }, "html"), false, "shared result validation should reject questions with fewer than two options");
+assert.equal(storage.isValidAssessmentResult({ ...valid(), questions: questionsFor(4, 5).map((item, index) => index === 0 ? { ...item, correctIndex: 2 } : item) }, "html"), false, "shared result validation should reject an out-of-range correct answer index");
+assert.equal(storage.isValidAssessmentResult({ ...valid(), questions: questionsFor(4, 5).map((item, index) => index === 0 ? { ...item, selectedIndex: -1 } : item) }, "html"), false, "shared result validation should reject an out-of-range selected answer index");
+
 
 let result = storage.readAssessmentAttempts(null, legacy({
   html: valid({ attemptId: undefined, score: 3, total: 4, percent: 75, questions: questionsFor(3, 4), completedAt: "2026-01-01T10:00:00.000Z" })
