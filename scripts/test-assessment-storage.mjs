@@ -33,6 +33,13 @@ const courseModule = loadTypeScript("app/academy/course-data.ts");
 const storage = loadTypeScript("app/academy/assessment-storage.ts", {
   "./course-data": courseModule
 });
+const questionsFor = (score, total) => Array.from({ length: total }, (_, index) => ({
+  question: { en: `Question ${index + 1}`, si: `ප්‍රශ්නය ${index + 1}` },
+  options: [{ en: "Correct", si: "නිවැරදි" }, { en: "Wrong", si: "වැරදි" }],
+  correctIndex: 0,
+  selectedIndex: index < score ? 0 : 1,
+  explanation: { en: "Explanation", si: "පැහැදිලි කිරීම" }
+}));
 const valid = (overrides = {}) => ({
   attemptId: "attempt-1",
   courseSlug: "html",
@@ -40,14 +47,15 @@ const valid = (overrides = {}) => ({
   total: 5,
   percent: 80,
   completedAt: "2026-01-02T10:00:00.000Z",
+  questions: questionsFor(4, 5),
   ...overrides
 });
 const legacy = (entries) => JSON.stringify(entries);
 
 let result = storage.readAssessmentAttempts(null, legacy({
-  html: { score: 3, total: 4, percent: 75, completedAt: "2026-01-01T10:00:00.000Z" }
+  html: valid({ attemptId: undefined, score: 3, total: 4, percent: 75, questions: questionsFor(3, 4), completedAt: "2026-01-01T10:00:00.000Z" })
 }));
-assert.equal(result.length, 1, "legacy results should remain readable");
+assert.equal(result.length, 1, "legacy detailed results should remain readable");
 assert.equal(result[0].attemptId, "legacy-html");
 
 result = storage.readAssessmentAttempts("{broken", "{broken");
@@ -55,13 +63,15 @@ assert.deepEqual(result, [], "malformed storage should safely return an empty li
 
 result = storage.readAssessmentAttempts(JSON.stringify([
   valid(),
-  valid({ attemptId: "attempt-1", score: 1, percent: 20 }),
+  valid({ attemptId: "attempt-1", score: 1, percent: 20, questions: questionsFor(1, 5) }),
   valid({ attemptId: "attempt-2", courseSlug: "unknown-course" }),
   valid({ attemptId: "attempt-3", score: 6, percent: 120 }),
   valid({ attemptId: "attempt-4", completedAt: "not-a-date" }),
-  valid({ attemptId: "attempt-5", total: 0, percent: 0 })
+  valid({ attemptId: "attempt-5", total: 0, percent: 0 }),
+  valid({ attemptId: "attempt-6", questions: [] }),
+  valid({ attemptId: "attempt-7", questions: questionsFor(3, 5) })
 ]), null);
-assert.equal(result.length, 1, "invalid records and duplicate attempt IDs should be removed");
+assert.equal(result.length, 1, "invalid summaries, incomplete details and duplicate IDs should be removed");
 assert.equal(result[0].score, 4, "the first valid occurrence of a duplicate ID should be retained");
 
 result = storage.readAssessmentAttempts(
@@ -70,14 +80,14 @@ result = storage.readAssessmentAttempts(
     valid({ attemptId: "old-python", courseSlug: "python-basics", completedAt: "2026-01-01T10:00:00.000Z" })
   ]),
   legacy({
-    html: { score: 1, total: 2, percent: 50, completedAt: "2026-01-04T10:00:00.000Z" },
-    css: { score: 2, total: 2, percent: 100, completedAt: "2026-01-02T10:00:00.000Z" }
+    html: valid({ attemptId: undefined, score: 1, total: 2, percent: 50, questions: questionsFor(1, 2), completedAt: "2026-01-04T10:00:00.000Z" }),
+    css: valid({ attemptId: undefined, courseSlug: "css", score: 2, total: 2, percent: 100, questions: questionsFor(2, 2), completedAt: "2026-01-02T10:00:00.000Z" })
   })
 );
 assert.deepEqual(
   result.map((attempt) => attempt.attemptId),
   ["new-html", "legacy-css", "old-python"],
-  "current attempts should override legacy course results and all results should be newest-first"
+  "current detailed attempts should override legacy course results and all results should be newest-first"
 );
 
-console.log("Assessment storage tests passed: malformed data, legacy fallback, validation, duplicate IDs, course precedence and sorting.");
+console.log("Assessment storage tests passed: malformed storage, legacy detailed results, full-detail validation, score consistency, duplicate IDs, course precedence and sorting.");
