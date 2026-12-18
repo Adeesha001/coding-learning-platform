@@ -6,6 +6,7 @@ import { useLanguage } from "@/app/components/language-provider";
 import { courses } from "@/app/academy/course-data";
 import { getCourseLessons } from "@/app/academy/lesson-data";
 import { readAssessmentAttempts } from "@/app/academy/assessment-storage";
+import { mergeReadNotificationIds, readKnownNotificationIds } from "./notification-storage";
 
 type Assessment = {
   courseSlug: string;
@@ -58,13 +59,6 @@ export default function NotificationsPage() {
         // Keep progress and achievement notices available if assessment data is invalid.
       }
       const savedRead = window.localStorage.getItem(READ_KEY);
-      let read: string[] = [];
-      try {
-        const parsedRead: unknown = savedRead ? JSON.parse(savedRead) : [];
-        read = Array.isArray(parsedRead) ? parsedRead.filter((id): id is string => typeof id === "string") : [];
-      } catch {
-        // Invalid read markers simply reset the read state.
-      }
       const preferencesRaw = window.localStorage.getItem("clp-notification-preferences-v1");
       let preferences: Record<string, boolean> = {};
       try {
@@ -119,10 +113,10 @@ export default function NotificationsPage() {
         category: "achievements",
       }));
 
+      const validNoticeIds = next.map((notice) => notice.id);
       const visibleNotices = next.filter((notice) => preferences[notice.category] !== false);
-      const validNoticeIds = new Set(visibleNotices.map((notice) => notice.id));
       setNotices(visibleNotices);
-      setReadIds([...new Set(read.filter((id) => validNoticeIds.has(id)))]);
+      setReadIds(readKnownNotificationIds(savedRead, validNoticeIds));
     } catch {
       setNotices([]);
       setReadIds([]);
@@ -140,7 +134,7 @@ export default function NotificationsPage() {
   }
 
   function markAllRead() {
-    const allIds = notices.map((notice) => notice.id);
+    const allIds = mergeReadNotificationIds(readIds, notices.map((notice) => notice.id));
     setReadIds(allIds);
     try { window.localStorage.setItem(READ_KEY, JSON.stringify(allIds)); } catch { /* Keep the current view usable. */ }
   }
