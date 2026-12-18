@@ -54,16 +54,21 @@ CREATE TABLE IF NOT EXISTS lessons (
   content_si JSONB NOT NULL DEFAULT '[]'::jsonb,
   published BOOLEAN NOT NULL DEFAULT false,
   UNIQUE(course_id, slug),
-  UNIQUE(course_id, position)
+  UNIQUE(course_id, position),
+  -- Composite key lets quizzes enforce that their lesson belongs to the same course.
+  UNIQUE(course_id, id)
 );
 
 CREATE TABLE IF NOT EXISTS quizzes (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   course_id UUID NOT NULL REFERENCES courses(id) ON DELETE CASCADE,
-  lesson_id UUID REFERENCES lessons(id) ON DELETE CASCADE,
+  lesson_id UUID,
   title_en TEXT NOT NULL,
   title_si TEXT NOT NULL,
-  is_final BOOLEAN NOT NULL DEFAULT false
+  is_final BOOLEAN NOT NULL DEFAULT false,
+  CONSTRAINT quizzes_lesson_matches_course
+    FOREIGN KEY (course_id, lesson_id)
+    REFERENCES lessons(course_id, id) ON DELETE CASCADE
 );
 
 CREATE TABLE IF NOT EXISTS quiz_questions (
