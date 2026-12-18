@@ -12,7 +12,7 @@ export default function ProfilePage() {
   const { language } = useLanguage();
   const si = language === "si";
   const [progress, setProgress] = useState<LearningProgress>({});
-  const [assessments, setAssessments] = useState<Assessment[]>([]);
+  const [assessments, setAssessments] = useState<AssessmentAttemptSummary[]>([]);
   const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
