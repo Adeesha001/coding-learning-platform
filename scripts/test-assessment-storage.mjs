@@ -91,6 +91,10 @@ assert.throws(
   "saving should reject an invalid assessment result"
 );
 
+assert.equal(storage.getAssessmentResultHref("html", "attempt-1"), "/academy/html/quiz/result?attempt=attempt-1", "assessment result links should include the exact course and attempt");
+assert.equal(storage.getAssessmentResultHref("html", "attempt with spaces&symbols"), "/academy/html/quiz/result?attempt=attempt%20with%20spaces%26symbols", "assessment result links should safely encode attempt IDs");
+assert.equal(storage.getAssessmentResultHref("course/slug", "attempt-1"), "/academy/course%2Fslug/quiz/result?attempt=attempt-1", "assessment result links should encode course slugs as path segments");
+
 const selectionAttempts = [
   valid({ attemptId: "attempt-old", completedAt: "2026-01-01T10:00:00.000Z" }),
   valid({ attemptId: "attempt-new", completedAt: "2026-01-03T10:00:00.000Z" })
