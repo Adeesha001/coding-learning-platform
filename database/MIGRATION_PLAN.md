@@ -7,6 +7,7 @@ Status: design only. No provider is connected and no data has been migrated.
 - Course catalogue: `app/academy/course-data.ts`.
 - Lesson content: `app/academy/lesson-data.ts`.
 - Learning progress and notification state: browser-local storage in the current client experience.
+- Feedback history: browser-local storage only; the new `feedback_entries` table is a future server-side design and is not connected.
 - Assessment and achievement experience: current application code and browser-local state; inspect each feature's exact storage key and data shape before writing a migration adapter.
 
 ## Verified course catalogue snapshot
@@ -29,7 +30,8 @@ The current course data file contains 15 courses:
 7. Keep unpublished/draft records unavailable to anonymous learners.
 8. Do not import browser-local progress until a verified user identity exists and the learner explicitly chooses to associate that browser's progress with the account.
 9. Never upload real student data, email addresses or browser storage dumps to a test database.
-10. Record import version, timestamp, source commit and row counts; verify counts before and after every import.
+10. Do not automatically upload existing browser-local feedback. Any future feedback migration requires explicit user choice, message validation and removal of unrelated sensitive details.
+11. Record import version, timestamp, source commit and row counts; verify counts before and after every import.
 
 ## Suggested migration order
 
