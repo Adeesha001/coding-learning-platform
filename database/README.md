@@ -76,7 +76,8 @@ The browser must never activate Premium by setting local storage, changing a URL
 
 ## Important product constraints
 
-- Keep the single fully free Computer & Coding Fundamentals course and the 14-course Premium catalogue unchanged; Lesson 1 of each Premium course remains a preview.
+- Keep Computer & Coding Fundamentals as the only fully free course, with all of its lessons accessible.
+- Keep all 14 other courses fully Premium-locked, including Lesson 1; do not add course or lesson previews.
 - Do not add certificates.
 - Keep Converter Toolkit as a separate project.
 - Preserve Sinhala and English support.
