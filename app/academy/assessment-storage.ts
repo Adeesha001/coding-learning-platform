@@ -64,6 +64,63 @@ function isValidSummary(value: unknown): value is AssessmentAttemptSummary {
     typeof item.completedAt === "string" && !Number.isNaN(Date.parse(item.completedAt));
 }
 
+export type AssessmentSavePayload = {
+  attemptsRaw: string;
+  historyRaw: string;
+  bestScoresRaw: string;
+  bestScore: number;
+};
+
+export function buildAssessmentSavePayload(
+  attempt: SavedAssessmentResult & { attemptId: string },
+  attemptsRaw: string | null,
+  historyRaw: string | null,
+  bestScoresRaw: string | null
+): AssessmentSavePayload {
+  if (!isValidAssessmentResult(attempt, attempt.courseSlug) ||
+      typeof attempt.attemptId !== "string" || !attempt.attemptId.trim()) {
+    throw new Error("Cannot save an invalid assessment attempt.");
+  }
+
+  const parsedAttempts: unknown = attemptsRaw ? JSON.parse(attemptsRaw) : [];
+  if (!Array.isArray(parsedAttempts)) {
+    throw new Error("Saved assessment attempts have an invalid format.");
+  }
+  if (parsedAttempts.some((item) =>
+    item && typeof item === "object" && !Array.isArray(item) &&
+    (item as Record<string, unknown>).attemptId === attempt.attemptId
+  )) {
+    throw new Error("This assessment attempt ID already exists.");
+  }
+
+  const parsedHistory: unknown = historyRaw ? JSON.parse(historyRaw) : {};
+  if (!parsedHistory || typeof parsedHistory !== "object" || Array.isArray(parsedHistory)) {
+    throw new Error("Saved assessment history has an invalid format.");
+  }
+
+  const parsedBestScores: unknown = bestScoresRaw ? JSON.parse(bestScoresRaw) : {};
+  if (!parsedBestScores || typeof parsedBestScores !== "object" || Array.isArray(parsedBestScores)) {
+    throw new Error("Saved assessment scores have an invalid format.");
+  }
+
+  const history = { ...(parsedHistory as Record<string, unknown>), [attempt.courseSlug]: attempt };
+  const bestScores = { ...(parsedBestScores as Record<string, unknown>) };
+  const existingBest = bestScores[attempt.courseSlug];
+  const validExistingBest = typeof existingBest === "number" &&
+    Number.isInteger(existingBest) && existingBest >= 0 && existingBest <= attempt.total
+      ? existingBest
+      : 0;
+  const bestScore = Math.max(validExistingBest, attempt.score);
+  bestScores[attempt.courseSlug] = bestScore;
+
+  return {
+    attemptsRaw: JSON.stringify([...parsedAttempts, attempt]),
+    historyRaw: JSON.stringify(history),
+    bestScoresRaw: JSON.stringify(bestScores),
+    bestScore,
+  };
+}
+
 export function findAssessmentAttempt(
   attempts: SavedAssessmentResult[],
   requestedAttemptId: string | null
