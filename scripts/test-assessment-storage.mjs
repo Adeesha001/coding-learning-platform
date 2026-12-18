@@ -51,6 +51,46 @@ const valid = (overrides = {}) => ({
   ...overrides
 });
 const legacy = (entries) => JSON.stringify(entries);
+
+const saveAttempt = valid({ attemptId: "save-attempt-1" });
+const savedPayload = storage.buildAssessmentSavePayload(
+  saveAttempt,
+  JSON.stringify([valid({ attemptId: "previous-attempt" })]),
+  JSON.stringify({ css: { retained: true } }),
+  JSON.stringify({ html: 3, css: 2 })
+);
+assert.equal(JSON.parse(savedPayload.attemptsRaw).length, 2, "saving should append a new attempt without removing earlier attempts");
+assert.equal(JSON.parse(savedPayload.historyRaw).css.retained, true, "saving should preserve other courses' legacy history");
+assert.equal(JSON.parse(savedPayload.historyRaw).html.attemptId, "save-attempt-1", "saving should update the current course legacy pointer");
+assert.equal(savedPayload.bestScore, 4, "saving should retain the best score when the previous best is higher");
+assert.equal(JSON.parse(savedPayload.bestScoresRaw).css, 2, "saving should preserve other courses' best scores");
+
+assert.throws(
+  () => storage.buildAssessmentSavePayload(saveAttempt, JSON.stringify({ broken: true }), "{}", "{}"),
+  /invalid format/,
+  "saving should reject a non-array attempts store rather than overwrite it"
+);
+assert.throws(
+  () => storage.buildAssessmentSavePayload(saveAttempt, "[]", "[]", "{}"),
+  /invalid format/,
+  "saving should reject a non-object legacy history rather than overwrite it"
+);
+assert.throws(
+  () => storage.buildAssessmentSavePayload(saveAttempt, "[]", "{}", "[]"),
+  /invalid format/,
+  "saving should reject a non-object best-score store rather than overwrite it"
+);
+assert.throws(
+  () => storage.buildAssessmentSavePayload(saveAttempt, JSON.stringify([saveAttempt]), "{}", "{}"),
+  /already exists/,
+  "saving should reject a duplicate attempt ID"
+);
+assert.throws(
+  () => storage.buildAssessmentSavePayload({ ...saveAttempt, percent: 1 }, "[]", "{}", "{}"),
+  /invalid assessment attempt/,
+  "saving should reject an invalid assessment result"
+);
+
 const selectionAttempts = [
   valid({ attemptId: "attempt-old", completedAt: "2026-01-01T10:00:00.000Z" }),
   valid({ attemptId: "attempt-new", completedAt: "2026-01-03T10:00:00.000Z" })
