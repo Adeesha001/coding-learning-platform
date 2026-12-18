@@ -7,6 +7,7 @@ import { courses } from "@/app/academy/course-data";
 import { getCourseLessons } from "@/app/academy/lesson-data";
 import { readAssessmentAttempts, type AssessmentAttemptSummary } from "@/app/academy/assessment-storage";
 import { canCompleteLesson } from "@/app/academy/access-policy";
+import { getEarnedBadgeIds } from "@/app/academy/achievement-rules";
 
 const progressKey = "clp-learning-progress-v1";
 type Progress = Record<string, string[]>;
@@ -52,16 +53,16 @@ export default function DashboardPage() {
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setProgress(readProgress(raw));
       const historyRaw = window.localStorage.getItem("clp-assessment-history-v1");
-            const attemptsRaw = window.localStorage.getItem("clp-assessment-attempts-v1");
+      const attemptsRaw = window.localStorage.getItem("clp-assessment-attempts-v1");
       setAssessmentHistory(readAssessmentAttempts(attemptsRaw, historyRaw));
       const savedGoal = window.localStorage.getItem("clp-daily-goal-v1");
       if (savedGoal) {
-      setGoal(readDailyGoal(savedGoal));
+        setGoal(readDailyGoal(savedGoal));
       }
     } catch {
       // Ignore invalid local browser data and keep safe defaults.
     }
-      setLoaded(true);
+    setLoaded(true);
   }, []);
 
   const validCompletedByCourse = useMemo(() => Object.fromEntries(courses.map((course) => {
@@ -79,11 +80,12 @@ export default function DashboardPage() {
   const percent = totalFree ? Math.min(100, Math.round((completedFree / totalFree) * 100)) : 0;
   const assessmentEntries = assessmentHistory;
   const averageAssessmentPercent = assessmentEntries.length ? Math.round(assessmentEntries.reduce((sum, item) => sum + item.percent, 0) / assessmentEntries.length) : 0;
+  const earnedBadgeIds = new Set(getEarnedBadgeIds(totalCompleted, totalFree, assessmentEntries.length));
   const earnedBadges = [
-    { title: si ? "පළමු පියවර" : "First steps", detail: si ? "පළමු පාඩම සම්පූර්ණ කළා" : "Completed your first lesson", earned: totalCompleted >= 1 },
-    { title: si ? "ඉගෙනුම් අඛණ්ඩතාව" : "Learning progress", detail: si ? "පාඩම් 5ක් සම්පූර්ණ කළා" : "Completed 5 lessons", earned: totalCompleted >= 5 },
-    { title: si ? "පළමු ඇගයීම" : "First assessment", detail: si ? "අවසන් ඇගයීමක් සම්පූර්ණ කළා" : "Completed a final assessment", earned: assessmentEntries.length >= 1 },
-    { title: si ? "Fundamentals සම්පූර්ණයි" : "Fundamentals complete", detail: si ? "නොමිලේ පාඨමාලාවේ පාඩම් සියල්ල සම්පූර්ණයි" : "Completed every free course lesson", earned: completedFree === totalFree && totalFree > 0 },
+    { title: si ? "පළමු පියවර" : "First steps", detail: si ? "පළමු පාඩම සම්පූර්ණ කළා" : "Completed your first lesson", earned: earnedBadgeIds.has("first-steps") },
+    { title: si ? "ඉගෙනුම් අඛණ්ඩතාව" : "Learning progress", detail: si ? "පාඩම් 5ක් සම්පූර්ණ කළා" : "Completed 5 lessons", earned: earnedBadgeIds.has("learning-progress") },
+    { title: si ? "පළමු ඇගයීම" : "First assessment", detail: si ? "අවසන් ඇගයීමක් සම්පූර්ණ කළා" : "Completed a final assessment", earned: earnedBadgeIds.has("first-assessment") },
+    { title: si ? "Fundamentals සම්පූර්ණයි" : "Fundamentals complete", detail: si ? "නොමිලේ පාඨමාලාවේ පාඩම් සියල්ල සම්පූර්ණයි" : "Completed every free course lesson", earned: earnedBadgeIds.has("fundamentals-complete") },
   ];
 
   function updateGoal(value: number) {
