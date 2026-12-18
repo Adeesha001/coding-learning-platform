@@ -191,6 +191,23 @@ CREATE TABLE IF NOT EXISTS notifications (
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
+-- Future authenticated feedback inbox. No email, IP address or user-agent is copied here.
+-- Keep access disabled until server-side authorization and RLS policies are implemented.
+CREATE TABLE IF NOT EXISTS feedback_entries (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID REFERENCES users(id) ON DELETE SET NULL,
+  category TEXT NOT NULL CHECK (category IN ('suggestion','issue','content','other')),
+  message TEXT NOT NULL CHECK (char_length(btrim(message)) BETWEEN 1 AND 1200),
+  status TEXT NOT NULL DEFAULT 'new' CHECK (status IN ('new','reviewed','resolved','archived')),
+  reviewed_by UUID REFERENCES users(id) ON DELETE SET NULL,
+  reviewed_at TIMESTAMPTZ,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  CHECK (
+    (status = 'new' AND reviewed_at IS NULL) OR
+    (status <> 'new' AND reviewed_at IS NOT NULL)
+  )
+);
+
 CREATE TABLE IF NOT EXISTS bookmarks (
   user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
   lesson_id UUID NOT NULL REFERENCES lessons(id) ON DELETE CASCADE,
@@ -246,6 +263,8 @@ CREATE INDEX IF NOT EXISTS idx_notifications_user_created ON notifications(user_
 CREATE INDEX IF NOT EXISTS idx_subscriptions_user_status ON subscriptions(user_id, status);
 CREATE INDEX IF NOT EXISTS idx_attempts_user_submitted ON quiz_attempts(user_id, submitted_at DESC);
 CREATE INDEX IF NOT EXISTS idx_submissions_user_created ON challenge_submissions(user_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_feedback_status_created ON feedback_entries(status, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_feedback_user_created ON feedback_entries(user_id, created_at DESC);
 
 CREATE INDEX IF NOT EXISTS idx_users_role_status ON users(account_role, account_status);
 CREATE INDEX IF NOT EXISTS idx_entitlements_user_status ON user_entitlements(user_id, status, starts_at, ends_at);
