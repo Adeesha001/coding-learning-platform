@@ -9,6 +9,19 @@ export type AssessmentAttemptSummary = {
   completedAt: string;
 };
 
+export type SavedAssessmentQuestion = {
+  question: { en: string; si: string };
+  options: { en: string; si: string }[];
+  correctIndex: number;
+  selectedIndex: number;
+  explanation: { en: string; si: string };
+};
+
+export type SavedAssessmentResult = Omit<AssessmentAttemptSummary, "attemptId"> & {
+  attemptId?: string;
+  questions: SavedAssessmentQuestion[];
+};
+
 function isLocalizedText(value: unknown): value is { en: string; si: string } {
   if (!value || typeof value !== "object" || Array.isArray(value)) return false;
   const item = value as Record<string, unknown>;
@@ -49,6 +62,19 @@ function isValidSummary(value: unknown): value is AssessmentAttemptSummary {
     item.score >= 0 && item.score <= item.total &&
     typeof item.percent === "number" && item.percent === Math.round(item.score / item.total * 100) &&
     typeof item.completedAt === "string" && !Number.isNaN(Date.parse(item.completedAt));
+}
+
+export function isValidAssessmentResult(value: unknown, courseSlug: string): value is SavedAssessmentResult {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return false;
+  const item = value as Record<string, unknown>;
+  if (item.attemptId !== undefined && (typeof item.attemptId !== "string" || !item.attemptId.trim())) return false;
+  const normalized = {
+    ...item,
+    attemptId: typeof item.attemptId === "string" ? item.attemptId : "legacy-" + courseSlug,
+  };
+  return normalized.courseSlug === courseSlug &&
+    isValidSummary(normalized) &&
+    hasValidResultDetails(item, normalized);
 }
 
 function parseArray(raw: string | null): unknown[] {
