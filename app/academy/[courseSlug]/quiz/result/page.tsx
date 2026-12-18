@@ -5,52 +5,9 @@ import { Suspense, useEffect, useState } from "react";
 import { useParams, useSearchParams } from "next/navigation";
 import { useLanguage } from "@/app/components/language-provider";
 import { courses } from "@/app/academy/course-data";
+import { isValidAssessmentResult, type SavedAssessmentResult } from "@/app/academy/assessment-storage";
 
-type SavedQuestion = {
-  question: { en: string; si: string };
-  options: { en: string; si: string }[];
-  correctIndex: number;
-  selectedIndex: number;
-  explanation: { en: string; si: string };
-};
-type SavedResult = {
-  attemptId?: string;
-  courseSlug: string;
-  score: number;
-  total: number;
-  percent: number;
-  completedAt: string;
-  questions: SavedQuestion[];
-};
-
-function isLocalizedText(value: unknown): value is { en: string; si: string } {
-  if (!value || typeof value !== "object" || Array.isArray(value)) return false;
-  const item = value as Record<string, unknown>;
-  return typeof item.en === "string" && item.en.trim().length > 0 && typeof item.si === "string" && item.si.trim().length > 0;
-}
-
-function isSavedQuestion(value: unknown): value is SavedQuestion {
-  if (!value || typeof value !== "object" || Array.isArray(value)) return false;
-  const item = value as Record<string, unknown>;
-  if (!isLocalizedText(item.question) || !isLocalizedText(item.explanation) || !Array.isArray(item.options)) return false;
-  if (item.options.length < 2 || !item.options.every(isLocalizedText)) return false;
-  return Number.isInteger(item.correctIndex) && Number.isInteger(item.selectedIndex) &&
-    (item.correctIndex as number) >= 0 && (item.correctIndex as number) < item.options.length &&
-    (item.selectedIndex as number) >= 0 && (item.selectedIndex as number) < item.options.length;
-}
-
-function isSavedResult(value: unknown, courseSlug: string): value is SavedResult {
-  if (!value || typeof value !== "object" || Array.isArray(value)) return false;
-  const item = value as Record<string, unknown>;
-  if ((item.attemptId !== undefined && (typeof item.attemptId !== "string" || !item.attemptId.trim())) || item.courseSlug !== courseSlug || !Array.isArray(item.questions) || item.questions.length === 0 ||
-      !item.questions.every(isSavedQuestion) || typeof item.completedAt !== "string" ||
-      Number.isNaN(Date.parse(item.completedAt))) return false;
-  if (!Number.isInteger(item.score) || !Number.isInteger(item.total) ||
-      item.total !== item.questions.length || (item.score as number) < 0 ||
-      (item.score as number) > (item.total as number)) return false;
-  const calculatedScore = item.questions.filter((question) => question.selectedIndex === question.correctIndex).length;
-  return item.score === calculatedScore && item.percent === Math.round(calculatedScore / (item.total as number) * 100);
-}
+type SavedResult = SavedAssessmentResult;
 
 function AssessmentResultContent() {
   const params = useParams<{ courseSlug: string }>();
@@ -66,7 +23,7 @@ function AssessmentResultContent() {
     try {
       const attemptsRaw = window.localStorage.getItem("clp-assessment-attempts-v1");
       const parsedAttempts: unknown = attemptsRaw ? JSON.parse(attemptsRaw) : [];
-      const attempts = Array.isArray(parsedAttempts) ? parsedAttempts.filter((item) => isSavedResult(item, params.courseSlug) && typeof item.attemptId === "string" && item.attemptId.trim().length > 0) : [];
+      const attempts = Array.isArray(parsedAttempts) ? parsedAttempts.filter((item): item is SavedResult => isValidAssessmentResult(item, params.courseSlug) && typeof item.attemptId === "string" && item.attemptId.trim().length > 0) : [];
       const matchingAttempts = attempts;
       const selectedAttempt = attemptId
         ? matchingAttempts.find((item) => item.attemptId === attemptId)
@@ -75,7 +32,7 @@ function AssessmentResultContent() {
       const parsedHistory: unknown = raw ? JSON.parse(raw) : {};
       const history = parsedHistory && typeof parsedHistory === "object" && !Array.isArray(parsedHistory) ? parsedHistory as Record<string, unknown> : {};
       const legacyCandidate = history[params.courseSlug];
-      const legacyResult: SavedResult | null = isSavedResult(legacyCandidate, params.courseSlug) ? legacyCandidate : null;
+      const legacyResult: SavedResult | null = isValidAssessmentResult(legacyCandidate, params.courseSlug) ? legacyCandidate : null;
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setResult(attemptId ? selectedAttempt ?? (attemptId === "legacy-" + params.courseSlug ? legacyResult : null) : selectedAttempt ?? legacyResult);
     } catch {
