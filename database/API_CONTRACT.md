@@ -54,14 +54,18 @@ Examples only; keep unavailable until authentication and authorization are fully
 - GET /api/admin/courses
 - POST /api/admin/courses
 - PATCH /api/admin/courses/:courseId
-- GET /api/admin/users
-- PATCH /api/admin/users/:userId — restricted account-status action only; role changes require a separate reviewed process
+- GET /api/admin/users — paginated student list; optional allow-listed search by display name/email and account-status filter
+- PATCH /api/admin/users/:userId — restricted account-status action only; role changes are not supported through this endpoint
 - GET /api/admin/feedback
 - PATCH /api/admin/feedback/:feedbackId — update allowed workflow status only
 - GET /api/admin/assessments — read-only, paginated result review with minimum necessary learner fields
 - GET /api/admin/audit-logs — restricted, paginated, read-only access
 
-Every admin request must verify the current user's role from trusted server-side data, check account status, validate the requested operation and write an audit event. Do not use a browser-side role flag or merely hide the Admin link. Admin list endpoints must be paginated and must not return passwords, auth tokens, answer keys, payment secrets or unnecessary profile fields.
+Every admin request must verify the current user's role from trusted server-side data, check account status, validate the requested operation and write an audit event. Do not use a browser-side role flag or merely hide the Admin link. Admin list endpoints must be paginated with a bounded page size and stable ordering; never return an unbounded student, feedback, assessment or audit-log collection.
+
+The student list may return only the minimum fields needed for account support: application user ID, display name, email address, account status, preferred language and account creation date. Never return authentication provider subjects, tokens, password data, learning goals, payment details or private learning notes in the list.
+
+Assessment review is read-only. It may return attempt ID, learner display name, course/quiz label, score and submission timestamp. Never return raw answer submissions, answer keys, private explanations or unnecessary profile data in the admin list. Score values must have been calculated by trusted server-side grading code, not accepted from a client request.
 
 ## Feedback handling rules
 
