@@ -395,10 +395,10 @@ export default function HomePage() {
               <h3>{t.premiumCardTitle}</h3>
               <p>{t.premiumCardDescription}</p>
             </div>
-            <a className="button button-light" href="#free-courses">
+            <Link className="button button-light" href="/premium">
               {t.premiumCardCta}
               <Icon name="arrow" />
-            </a>
+            </Link>
           </div>
         </div>
       </section>
@@ -413,11 +413,9 @@ export default function HomePage() {
             <p>{t.footerTagline}</p>
           </div>
           <nav className="footer-links" aria-label="Footer navigation">
-            <a href="#home">{t.footerAbout}</a>
-            <a href="#home">{t.footerContact}</a>
-            <a href="#home">{t.footerHelp}</a>
-            <a href="#home">{t.footerTerms}</a>
-            <a href="#home">{t.footerPrivacy}</a>
+            <a href="#features">{t.footerAbout}</a>
+            <Link href="/feedback">{t.footerContact}</Link>
+            <Link href="/feedback">{t.footerHelp}</Link>
           </nav>
           <p className="footer-copyright">{t.footerCopyright}</p>
         </div>
