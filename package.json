@@ -13,7 +13,8 @@
     "test:practice-drafts": "node scripts/test-practice-drafts.mjs",
     "test:access-policy": "node scripts/test-access-policy.mjs",
     "test:feedback-storage": "node scripts/test-feedback-storage.mjs",
-    "test:admin-catalogue": "node scripts/test-admin-catalogue.mjs"
+    "test:admin-catalogue": "node scripts/test-admin-catalogue.mjs",
+    "test:notification-storage": "node scripts/test-notification-storage.mjs"
   },
   "dependencies": {
     "next": "16.4.6",
