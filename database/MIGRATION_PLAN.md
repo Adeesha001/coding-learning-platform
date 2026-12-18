@@ -15,15 +15,15 @@ The current course data file contains 15 courses:
 
 - 1 fully free course: `computer-coding-fundamentals`.
 - 14 Premium courses: `html`, `css`, `javascript-basics`, `python-basics`, `sql-basics`, `git-github`, `advanced-javascript`, `react`, `node-backend`, `full-stack`, `ai-app-development`, `app-development`, `game-development`, `cybersecurity`.
-- Product access rule: the free course remains free; all other courses remain Premium, with Lesson 1 available as a preview.
-- Do not add courses, change access tiers, or change the preview rule as part of migration.
+- Product access rule: the free Fundamentals course remains fully accessible; all lessons in the other 14 courses are Premium-only, including Lesson 1. No course or lesson previews are allowed.
+- Do not add courses, change access tiers, or introduce preview exceptions as part of migration.
 
 ## Migration principles
 
 1. Treat the TypeScript data files as the authoritative content source until a reviewed migration is approved.
 2. Use stable slugs and lesson positions as import keys. Do not rely on newly generated UUIDs to match records across repeated imports.
 3. Import in a transaction and make the import repeatable (upsert by stable unique keys).
-4. Preserve both Sinhala and English titles, descriptions, lesson content, curriculum order and preview information.
+4. Preserve both Sinhala and English titles, descriptions, lesson content and curriculum order. Do not create preview exceptions during import.
 5. Store structured lesson blocks as JSONB only after validating their shape. Preserve code samples as text without rewriting them.
 6. Keep quiz answer keys and grading logic out of learner-facing API payloads.
 7. Keep unpublished/draft records unavailable to anonymous learners.
@@ -40,14 +40,15 @@ The current course data file contains 15 courses:
 5. Import quizzes and questions into protected tables; verify answer keys are never exposed by public reads.
 6. Import achievements and challenge definitions.
 7. Add authentication and server-side identity mapping.
-8. Build a one-time, opt-in browser-progress import after account sign-in, with schema validation, duplicate handling and a preview/confirmation step.
-9. Verify access rules, bilingual content, lesson ordering, preview access and counts before any app read path switches to the database.
+8. Build a one-time, opt-in browser-progress import after account sign-in, with schema validation, duplicate handling and a preview/confirmation step. This data-import confirmation is not a lesson preview or a course-access exception.
+9. Verify access rules, bilingual content, lesson ordering and counts before any app read path switches to the database.
 
 ## Required validation
 
 - Exactly 15 courses: 1 free and 14 Premium.
-- Premium courses expose only Lesson 1 as a preview to non-entitled visitors.
-- The free fundamentals course remains fully accessible.
+- Every lesson in the free Fundamentals course remains accessible.
+- Every lesson in all 14 Premium courses, including Lesson 1, remains locked without a verified server-side Premium entitlement.
+- No Premium course or lesson preview is exposed to non-entitled visitors.
 - Every imported lesson belongs to the correct course and preserves its order.
 - Sinhala and English fields are both present and retain their source text.
 - Re-running an import does not create duplicate courses, lessons, quizzes or achievements.
