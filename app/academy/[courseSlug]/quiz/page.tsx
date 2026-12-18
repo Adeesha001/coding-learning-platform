@@ -49,6 +49,7 @@ function QuizContent() {
         ? (parsedResults as Record<string, unknown>)[params.courseSlug]
         : null;
       // Restore only known lesson IDs and a valid score.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setCompletedLessons(completed);
       setBestScore(typeof results === "number" && Number.isInteger(results) && results >= 0 && results <= questions.length ? results : null);
     } catch {
