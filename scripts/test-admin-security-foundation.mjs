@@ -13,12 +13,37 @@ assert.match(schema, /account_status TEXT NOT NULL DEFAULT 'active' CHECK \(acco
   "database account statuses must be constrained");
 assert.match(schema, /CREATE TABLE IF NOT EXISTS audit_logs/i,
   "the database foundation must retain an audit log table");
+assert.match(schema, /CREATE TABLE IF NOT EXISTS feedback_entries/i,
+  "the future feedback inbox must have a database table");
+assert.match(schema, /category TEXT NOT NULL CHECK \(category IN \('suggestion','issue','content','other'\)\)/,
+  "feedback categories must be allow-listed");
+assert.match(schema, /char_length\(btrim\(message\)\) BETWEEN 1 AND 1200/i,
+  "feedback messages must be trimmed and length-limited");
+assert.match(schema, /status TEXT NOT NULL DEFAULT 'new' CHECK \(status IN \('new','reviewed','resolved','archived'\)\)/,
+  "feedback workflow states must be constrained");
+assert.match(schema, /idx_feedback_status_created/i,
+  "the future feedback inbox must have a status/date index");
+assert.match(databaseGuide, /Feedback submissions are still stored only in the current browser/i,
+  "documentation must not imply that the feedback inbox is live");
+
 assert.match(schema, /actor_user_id UUID REFERENCES users\(id\) ON DELETE SET NULL/,
   "audit events must retain a nullable actor reference");
 assert.match(databaseGuide, /server derives the application user ID and role from the database/i,
   "the auth contract must derive roles from verified server-side identity");
 assert.match(databaseGuide, /Admin routes and mutations must enforce authorization on the server/i,
   "the database guide must require server-side authorization");
+const apiContract = read("database/API_CONTRACT.md");
+const securityGuide = read("database/SECURITY.md");
+assert.match(apiContract, /POST \/api\/me\/feedback/i,
+  "the future API contract must include learner feedback submission");
+assert.match(apiContract, /GET \/api\/admin\/feedback/i,
+  "the future API contract must include a protected admin feedback inbox");
+assert.match(apiContract, /GET \/api\/admin\/assessments/i,
+  "the future API contract must include read-only assessment review");
+assert.match(apiContract, /GET \/api\/admin\/audit-logs/i,
+  "the future API contract must include a restricted audit viewer");
+assert.match(securityGuide, /Learners cannot read another learner's feedback/i,
+  "feedback ownership and admin authorization must be documented");
 assert.match(databaseGuide, /row-level data ownership policies before enabling account-specific APIs/i,
   "the database guide must require data ownership policies before APIs");
 assert.match(adminPage, /This is not an operational admin system yet/i,
