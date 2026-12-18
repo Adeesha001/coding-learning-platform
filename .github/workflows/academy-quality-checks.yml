@@ -38,6 +38,8 @@ jobs:
         run: npm run test:feedback-storage
       - name: Test notification read-state storage
         run: npm run test:notification-storage
+      - name: Test shared achievement rules
+        run: npm run test:achievement-rules
       - name: Test admin catalogue validation
         run: npm run test:admin-catalogue
       - name: Test practice drafts and challenge validation
