@@ -6,32 +6,13 @@ import { useLanguage } from "@/app/components/language-provider";
 import { courses } from "@/app/academy/course-data";
 import { getCourseLessons } from "@/app/academy/lesson-data";
 import { readAssessmentAttempts, type AssessmentAttemptSummary } from "@/app/academy/assessment-storage";
-import { canCompleteLesson } from "@/app/academy/access-policy";
+import { readLearningProgress, type LearningProgress } from "@/app/academy/progress-storage";
 import { getEarnedBadgeIds } from "@/app/academy/achievement-rules";
 
 const progressKey = "clp-learning-progress-v1";
-type Progress = Record<string, string[]>;
 type AssessmentHistory = AssessmentAttemptSummary[];
 
 const dailyGoalOptions = [15, 30, 60, 120];
-
-function readProgress(raw: string | null): Progress {
-  if (!raw) return {};
-  let parsed: unknown;
-  try {
-    parsed = JSON.parse(raw);
-  } catch {
-    return {};
-  }
-  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return {};
-  const source = parsed as Record<string, unknown>;
-  return Object.fromEntries(courses.map((course) => {
-    const value = source[course.slug];
-    const validIds = new Set(getCourseLessons(course.slug).map((lesson) => lesson.id));
-    const savedIds = Array.isArray(value) ? value.filter((id): id is string => typeof id === "string" && validIds.has(id) && canCompleteLesson(course.access, getCourseLessons(course.slug).findIndex((lesson) => lesson.id === id))) : [];
-    return [course.slug, [...new Set(savedIds)]];
-  }));
-}
 
 function readDailyGoal(raw: string | null): number {
   const value = Number(raw);
@@ -42,7 +23,7 @@ function readDailyGoal(raw: string | null): number {
 export default function DashboardPage() {
   const { language } = useLanguage();
   const si = language === "si";
-  const [progress, setProgress] = useState<Progress>({});
+  const [progress, setProgress] = useState<LearningProgress>({});
   const [goal, setGoal] = useState(30);
   const [loaded, setLoaded] = useState(false);
   const [assessmentHistory, setAssessmentHistory] = useState<AssessmentHistory>([]);
@@ -51,7 +32,7 @@ export default function DashboardPage() {
     try {
       const raw = window.localStorage.getItem(progressKey);
       // eslint-disable-next-line react-hooks/set-state-in-effect
-      setProgress(readProgress(raw));
+      setProgress(readLearningProgress(raw));
       const historyRaw = window.localStorage.getItem("clp-assessment-history-v1");
       const attemptsRaw = window.localStorage.getItem("clp-assessment-attempts-v1");
       setAssessmentHistory(readAssessmentAttempts(attemptsRaw, historyRaw));
