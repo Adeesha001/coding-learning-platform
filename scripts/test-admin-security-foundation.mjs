@@ -42,6 +42,21 @@ assert.match(apiContract, /GET \/api\/admin\/assessments/i,
   "the future API contract must include read-only assessment review");
 assert.match(apiContract, /GET \/api\/admin\/audit-logs/i,
   "the future API contract must include a restricted audit viewer");
+assert.match(apiContract, /paginated with a bounded page size/i,
+  "admin lists must be paginated and bounded");
+assert.match(apiContract, /authentication provider subjects, tokens/i,
+  "student lists must exclude authentication secrets and identifiers");
+assert.match(apiContract, /Never return raw answer submissions, answer keys/i,
+  "assessment review must not expose answer submissions or answer keys");
+assert.match(schema, /idx_attempts_quiz_submitted/i,
+  "assessment result queries must have a quiz/time index");
+assert.match(schema, /idx_users_created_at/i,
+  "student lists must have a chronological index");
+assert.match(schema, /idx_audit_logs_created/i,
+  "audit log review must have a chronological index");
+assert.match(securityGuide, /no table currently has Row Level Security \(RLS\) enabled/i,
+  "security documentation must disclose the current no-RLS state");
+
 assert.match(securityGuide, /Learners cannot read another learner's feedback/i,
   "feedback ownership and admin authorization must be documented");
 assert.match(databaseGuide, /row-level data ownership policies before enabling account-specific APIs/i,
@@ -75,5 +90,7 @@ for (const table of enabledTables) {
   assert.ok((policiesByTable.get(table) || 0) > 0,
     `RLS is enabled on ${table} but no policy is defined for it`);
 }
+assert.equal(enabledTables.length, 0,
+  "the current schema is a disconnected foundation and must not imply RLS is deployed");
 
-console.log(`Admin security foundation tests passed: role/status constraints, audit-log foundation, server-side authorization contract, read-only disclosure, and ${enabledTables.length} RLS-enabled tables with policies.`);
+console.log(`Admin security foundation tests passed: role/status constraints, audit-log foundation, server-side authorization contract, read-only disclosure, and explicit confirmation that RLS is not yet enabled in this disconnected schema.`);
