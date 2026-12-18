@@ -49,6 +49,7 @@ export default function DashboardPage() {
   useEffect(() => {
     try {
       const raw = window.localStorage.getItem(progressKey);
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setProgress(readProgress(raw));
       const historyRaw = window.localStorage.getItem("clp-assessment-history-v1");
             const attemptsRaw = window.localStorage.getItem("clp-assessment-attempts-v1");
