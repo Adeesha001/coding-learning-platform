@@ -117,6 +117,15 @@ export default function AdminDashboardPage() {
             <li>{si ? "Database මත පදනම් වූ ශිෂ්‍ය සහ පාඨමාලා දත්ත" : "Database-backed student and course records"}</li>
             <li>{si ? "Audit logs සහ ආරක්ෂිත කළමනාකරණ ක්‍රියාකාරකම්" : "Audit logs and protected management actions"}</li>
           </ul>
+          <h3>{si ? "තවම ක්‍රියාත්මක කර නොමැති Admin මෙවලම්" : "Admin tools not implemented yet"}</h3>
+          <p className="practice-code-note">{si ? "පහත පහසුකම් දැනට ක්‍රියාත්මක නොවේ. මේවාට අදාළ දත්ත හෝ ක්‍රියාකාරකම් මෙහි අනුමාන කර පෙන්වන්නේ නැහැ." : "The following tools are not operational. This preview does not invent student records or management actions."}</p>
+          <ul>
+            <li>{si ? "ශිෂ්‍ය ගිණුම් සෙවීම සහ කළමනාකරණය — තවම නැහැ" : "Student account search and management — not available"}</li>
+            <li>{si ? "ලැබුණු ප්‍රතිචාර පරීක්ෂා කිරීම — Server Inbox එකක් නැහැ" : "Feedback review — no server inbox"}</li>
+            <li>{si ? "ඇගයීම් ප්‍රතිඵල පරිපාලනය — තවම නැහැ" : "Assessment result administration — not available"}</li>
+            <li>{si ? "Badges පරිපාලනය — තවම නැහැ" : "Badge administration — not available"}</li>
+            <li>{si ? "Audit Log පරීක්ෂා කිරීම — දත්ත වගුව පමණයි, viewer එකක් නැහැ" : "Audit log viewer — schema table only, no viewer"}</li>
+          </ul>
         </article>
       </section>
     </main>
