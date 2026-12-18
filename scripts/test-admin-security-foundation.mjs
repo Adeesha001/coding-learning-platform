@@ -83,6 +83,17 @@ assert.match(adminPage, /Server-side authorization/i,
   "the admin roadmap must retain server-side authorization");
 assert.match(adminPage, /Admin tools not implemented yet/i,
   "the admin page must disclose unavailable management tools");
+assert.match(adminPage, /Student accounts/i,
+  "the admin preview must include a student accounts status panel");
+assert.match(adminPage, /No student records are available to display/i,
+  "the student preview must not invent student records");
+assert.match(adminPage, /Learner assessment history currently remains in the local browser only/i,
+  "the assessment preview must disclose browser-local storage");
+assert.match(adminPage, /Answer keys and learner answer submissions are not displayed here/i,
+  "the assessment preview must not expose answer keys or submissions");
+assert.match(adminPage, /The feedback form does not send submissions to an admin server inbox yet/i,
+  "the feedback preview must disclose the missing server inbox");
+
 for (const label of [
   "Student account search and management — not available",
   "Feedback review — no server inbox",
