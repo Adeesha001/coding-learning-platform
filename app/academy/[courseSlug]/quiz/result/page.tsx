@@ -5,7 +5,7 @@ import { Suspense, useEffect, useState } from "react";
 import { useParams, useSearchParams } from "next/navigation";
 import { useLanguage } from "@/app/components/language-provider";
 import { courses } from "@/app/academy/course-data";
-import { isValidAssessmentResult, type SavedAssessmentResult } from "@/app/academy/assessment-storage";
+import { findAssessmentAttempt, isValidAssessmentResult, type SavedAssessmentResult } from "@/app/academy/assessment-storage";
 
 type SavedResult = SavedAssessmentResult;
 
@@ -24,10 +24,7 @@ function AssessmentResultContent() {
       const attemptsRaw = window.localStorage.getItem("clp-assessment-attempts-v1");
       const parsedAttempts: unknown = attemptsRaw ? JSON.parse(attemptsRaw) : [];
       const attempts = Array.isArray(parsedAttempts) ? parsedAttempts.filter((item): item is SavedResult => isValidAssessmentResult(item, params.courseSlug) && typeof item.attemptId === "string" && item.attemptId.trim().length > 0) : [];
-      const matchingAttempts = attempts;
-      const selectedAttempt = attemptId
-        ? matchingAttempts.find((item) => item.attemptId === attemptId)
-        : matchingAttempts.sort((a, b) => Date.parse(b.completedAt) - Date.parse(a.completedAt))[0];
+      const selectedAttempt = findAssessmentAttempt(attempts, attemptId);
       const raw = window.localStorage.getItem("clp-assessment-history-v1");
       const parsedHistory: unknown = raw ? JSON.parse(raw) : {};
       const history = parsedHistory && typeof parsedHistory === "object" && !Array.isArray(parsedHistory) ? parsedHistory as Record<string, unknown> : {};
