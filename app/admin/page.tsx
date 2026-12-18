@@ -108,6 +108,40 @@ export default function AdminDashboardPage() {
           <span className="admin-module-tag">{section.tag}</span><h3>{section.title}</h3><p className="academy-detail-copy">{section.description}</p><Link href={section.href}>{section.action} →</Link>
         </article>)}</div>
 
+        <div className="admin-section-heading">
+          <div>
+            <p className="academy-eyebrow">{si ? "දත්ත කළමනාකරණ පෙරදසුන" : "DATA MANAGEMENT PREVIEW"}</p>
+            <h2>{si ? "ශිෂ්‍ය සහ ඇගයීම්" : "Students and assessments"}</h2>
+          </div>
+          <span>{si ? "දත්ත සම්බන්ධ කර නැත" : "NO LIVE DATA"}</span>
+        </div>
+
+        <div className="admin-module-grid">
+          <article className="academy-detail-panel admin-module">
+            <span className="admin-module-tag">{si ? "ශිෂ්‍ය කළමනාකරණය" : "STUDENT MANAGEMENT"}</span>
+            <h3>{si ? "ශිෂ්‍ය ගිණුම්" : "Student accounts"}</h3>
+            <p className="academy-detail-copy">{si ? "සැබෑ ශිෂ්‍ය ගිණුම් තවම Database එකකට සම්බන්ධ කර නැත." : "Real student accounts are not connected to a database yet."}</p>
+            <p className="practice-code-note">{si ? "දැනට පෙන්විය හැකි ශිෂ්‍ය වාර්තා නොමැත. සෙවීම, තත්ත්ව වෙනස් කිරීම සහ ගිණුම් කළමනාකරණය අක්‍රියයි." : "No student records are available to display. Search, status changes and account management are unavailable."}</p>
+            <strong>{si ? "දත්ත මූලාශ්‍රය: සම්බන්ධ කර නැත" : "Data source: not connected"}</strong>
+          </article>
+
+          <article className="academy-detail-panel admin-module">
+            <span className="admin-module-tag">{si ? "ඇගයීම් ප්‍රතිඵල" : "ASSESSMENT RESULTS"}</span>
+            <h3>{si ? "ප්‍රතිඵල සමාලෝචනය" : "Results review"}</h3>
+            <p className="academy-detail-copy">{si ? "ශිෂ්‍ය ප්‍රතිඵල දැනට Browser එකේ දේශීයව පමණක් පවතී." : "Learner assessment history currently remains in the local browser only."}</p>
+            <p className="practice-code-note">{si ? "සැබෑ ප්‍රතිඵල ලැයිස්තුවක් හෝ Admin කියවීමේ API එකක් නොමැත. Answer Keys සහ ශිෂ්‍ය පිළිතුරු මෙහි පෙන්වන්නේ නැත." : "There is no live results list or admin read API. Answer keys and learner answer submissions are not displayed here."}</p>
+            <strong>{si ? "දත්ත මූලාශ්‍රය: දේශීය Browser ගබඩාව" : "Data source: browser-local storage"}</strong>
+          </article>
+
+          <article className="academy-detail-panel admin-module">
+            <span className="admin-module-tag">{si ? "ප්‍රතිචාර Inbox" : "FEEDBACK INBOX"}</span>
+            <h3>{si ? "ශිෂ්‍ය ප්‍රතිචාර" : "Learner feedback"}</h3>
+            <p className="academy-detail-copy">{si ? "ප්‍රතිචාර පෝරමය තවම Admin Server Inbox එකකට යවන්නේ නැත." : "The feedback form does not send submissions to an admin server inbox yet."}</p>
+            <p className="practice-code-note">{si ? "ප්‍රතිචාර පරීක්ෂා කිරීම හෝ තත්ත්වය වෙනස් කිරීම තවම ලබාගත නොහැක." : "Reviewing feedback or changing its status is not available yet."}</p>
+            <strong>{si ? "දත්ත මූලාශ්‍රය: Server Inbox නැත" : "Data source: no server inbox"}</strong>
+          </article>
+        </div>
+
         <article className="academy-detail-panel admin-roadmap">
           <p className="academy-eyebrow">{si ? "ඊළඟ සංවර්ධන අදියර" : "UPCOMING DEVELOPMENT"}</p>
           <h2>{si ? "සැබෑ Admin පහසුකම් සඳහා අවශ්‍ය පදනම" : "Foundation required for live admin tools"}</h2>
