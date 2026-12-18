@@ -11,7 +11,7 @@ on:
       - "package-lock.json"
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   preview:
@@ -35,6 +35,7 @@ jobs:
         run: |
           npm audit --json > npm-audit-after.json || true
           node -e 'const report = require("./npm-audit-after.json"); for (const [name, item] of Object.entries(report.vulnerabilities || {})) { const details = (item.via || []).filter((entry) => typeof entry === "object").map((entry) => entry.title).join("; "); console.log(name + ": severity=" + item.severity + "; range=" + item.range + "; fixAvailable=" + JSON.stringify(item.fixAvailable) + "; advisories=" + details); }'
+          node -e 'const report = require("./npm-audit-after.json"); const total = report.metadata?.vulnerabilities?.total ?? Object.keys(report.vulnerabilities || {}).length; if (total !== 0) { console.error("Dependency vulnerabilities remain: " + total); process.exit(1); }'
       - name: Run ESLint
         run: npm run lint
       - name: Validate academy course, lesson and assessment data
@@ -53,6 +54,18 @@ jobs:
         run: npx tsc --noEmit
       - name: Build production application
         run: npm run build
+      - name: Commit reviewed security lock file to development branch
+        if: success() && startsWith(github.ref, 'refs/heads/development/')
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package-lock.json
+          if git diff --cached --quiet; then
+            echo "No dependency lockfile changes to commit."
+          else
+            git commit -m "Update reviewed security dependency lockfile"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
       - name: Upload reviewed dependency lock file
         if: always()
         uses: actions/upload-artifact@v4
