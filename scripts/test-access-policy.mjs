@@ -19,7 +19,7 @@ const execute = vm.runInThisContext(
 );
 execute(loadedModule.exports, () => { throw new Error("Unexpected import"); }, loadedModule);
 
-const { canAccessLesson, canCompleteLesson } = loadedModule.exports;
+const { canAccessLesson, canCompleteLesson, canAccessAiTutor } = loadedModule.exports;
 
 assert.equal(canAccessLesson("free", 0), true, "free courses allow their first lesson");
 assert.equal(canAccessLesson("free", 8), true, "free courses allow later lessons");
@@ -35,4 +35,8 @@ assert.equal(canAccessLesson("free", -1), false, "negative lesson indexes are in
 assert.equal(canAccessLesson("premium", -1), false, "negative premium lesson indexes are invalid");
 assert.equal(canCompleteLesson("free", -1), false, "invalid lesson indexes cannot be completed");
 
-console.log("Access policy tests passed: free access, fully locked premium lessons and invalid indexes.");
+assert.equal(canAccessAiTutor(true), true, "Premium members can access the AI Tutor");
+assert.equal(canAccessAiTutor(false), false, "free members cannot access the AI Tutor");
+assert.equal(canAccessAiTutor(undefined), false, "unknown membership cannot grant AI Tutor access");
+
+console.log("Access policy tests passed: course access, Premium-only AI Tutor and invalid indexes.");
