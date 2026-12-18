@@ -6,6 +6,7 @@ import { useLanguage } from "@/app/components/language-provider";
 import { courses } from "@/app/academy/course-data";
 import { getCourseLessons } from "@/app/academy/lesson-data";
 import { readAssessmentAttempts } from "@/app/academy/assessment-storage";
+import { getEarnedBadgeIds } from "@/app/academy/achievement-rules";
 import { mergeReadNotificationIds, readKnownNotificationIds } from "./notification-storage";
 
 type Assessment = {
@@ -76,6 +77,11 @@ export default function NotificationsPage() {
         const validIds = new Set(getCourseLessons(course.slug).map((lesson) => lesson.id));
         return sum + new Set((progress[course.slug] ?? []).filter((id) => validIds.has(id))).size;
       }, 0);
+      const totalFreeLessons = courses.filter((course) => course.access === "free").reduce(
+        (sum, course) => sum + getCourseLessons(course.slug).length,
+        0
+      );
+      const earnedBadgeIds = new Set(getEarnedBadgeIds(completed, totalFreeLessons, attempts.length));
 
       const next: Notice[] = [];
       if (completed > 0) {
@@ -101,11 +107,12 @@ export default function NotificationsPage() {
       });
 
       const earned = [
-        { id: "badge-first-lesson", title: si ? "පළමු පියවර Badge එක ලබාගත්තා" : "You earned the First Steps badge", detail: si ? "ඔබේ පළමු පාඩම සම්පූර්ණ කිරීම වෙනුවෙන්." : "For completing your first lesson.", earned: completed >= 1 },
-        { id: "badge-five-lessons", title: si ? "ඉගෙනුම් ප්‍රගති Badge එක ලබාගත්තා" : "You earned the Learning Progress badge", detail: si ? "පාඩම් පහක් සම්පූර්ණ කිරීම වෙනුවෙන්." : "For completing five lessons.", earned: completed >= 5 },
-        { id: "badge-first-assessment", title: si ? "පළමු ඇගයීම Badge එක ලබාගත්තා" : "You earned the First Assessment badge", detail: si ? "අවසන් ඇගයීමක් සම්පූර්ණ කිරීම වෙනුවෙන්." : "For completing a final assessment.", earned: attempts.length > 0 },
+        { id: "badge-first-lesson", badgeId: "first-steps", title: si ? "පළමු පියවර Badge එක ලබාගත්තා" : "You earned the First Steps badge", detail: si ? "ඔබේ පළමු පාඩම සම්පූර්ණ කිරීම වෙනුවෙන්." : "For completing your first lesson." },
+        { id: "badge-five-lessons", badgeId: "learning-progress", title: si ? "ඉගෙනුම් ප්‍රගති Badge එක ලබාගත්තා" : "You earned the Learning Progress badge", detail: si ? "පාඩම් පහක් සම්පූර්ණ කිරීම වෙනුවෙන්." : "For completing five lessons." },
+        { id: "badge-first-assessment", badgeId: "first-assessment", title: si ? "පළමු ඇගයීම Badge එක ලබාගත්තා" : "You earned the First Assessment badge", detail: si ? "අවසන් ඇගයීමක් සම්පූර්ණ කිරීම වෙනුවෙන්." : "For completing a final assessment." },
+        { id: "badge-fundamentals-complete", badgeId: "fundamentals-complete", title: si ? "Fundamentals පාඨමාලාව සම්පූර්ණ කළා" : "You completed the Fundamentals course", detail: si ? "නොමිලේ පාඨමාලාවේ සියලු පාඩම් සම්පූර්ණ කිරීම වෙනුවෙන්." : "For completing every lesson in the free Fundamentals course." },
       ];
-      earned.filter((item) => item.earned).forEach((item) => next.push({
+      earned.filter((item) => earnedBadgeIds.has(item.badgeId as ReturnType<typeof getEarnedBadgeIds>[number])).forEach((item) => next.push({
         id: item.id,
         title: item.title,
         detail: item.detail,
