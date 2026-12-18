@@ -2104,3 +2104,34 @@ button {
 .feedback-entry p{margin:8px 0;color:#d0dbea;font-size:12px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
 .feedback-entry small{color:#8293ab;font-size:10px}
 @media(max-width:760px){.feedback-layout{grid-template-columns:1fr}.feedback-form .academy-primary-button{width:100%}}
+
+
+/* Batch 25 — improve touch targets and keyboard focus in the Academy mobile filters */
+.academy-search-wrap button,
+.academy-filter-row button,
+.academy-sidebar button {
+  min-height: 44px;
+}
+
+.academy-search-wrap button:focus-visible,
+.academy-filter-row button:focus-visible,
+.academy-sidebar button:focus-visible,
+.academy-search-wrap input:focus-visible {
+  outline: 2px solid #8db0ff;
+  outline-offset: 3px;
+}
+
+@media (max-width: 680px) {
+  .academy-sidebar {
+    max-width: 100%;
+    overscroll-behavior-x: contain;
+  }
+
+  .academy-filter-row {
+    gap: 8px;
+  }
+
+  .academy-filter-row button {
+    padding-inline: 12px;
+  }
+}
