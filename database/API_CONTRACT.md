@@ -15,13 +15,20 @@ Status: planned contract only. These endpoints are not implemented or live.
 - Rate-limit authentication, assessment submission and other abuse-sensitive endpoints.
 - Use pagination and bounded request sizes for list endpoints.
 
+## Product access rules
+
+- Computer & Coding Fundamentals is the only free course; every lesson in it is accessible.
+- All other 14 courses are Premium-only. Every lesson is locked without a verified server-side Premium entitlement, including Lesson 1.
+- Do not expose lesson previews, preview metadata, or preview exceptions for Premium courses.
+- The browser must never grant access by changing local storage, query parameters or client-supplied membership flags.
+
 ## Planned public content reads
 
 | Method and path | Purpose | Access |
 | --- | --- | --- |
 | GET /api/courses | Published course catalogue and access metadata | Public; never includes private course content |
-| GET /api/courses/:courseSlug | Course overview, curriculum and preview metadata | Public |
-| GET /api/courses/:courseSlug/lessons/:lessonSlug | Lesson content after preview/entitlement check | Public preview only; otherwise verified entitlement required |
+| GET /api/courses/:courseSlug | Course overview and curriculum metadata | Public; lesson bodies remain protected by course access |
+| GET /api/courses/:courseSlug/lessons/:lessonSlug | Lesson content | Public only for the fully free Fundamentals course; otherwise verified Premium entitlement required |
 | GET /api/health | Minimal service availability signal | Public; no environment or infrastructure details |
 
 ## Planned learner endpoints
@@ -74,7 +81,7 @@ Expected status families: 400 invalid input, 401 unauthenticated, 403 forbidden 
 1. Select and approve provider/account arrangements.
 2. Add server-only database and authentication modules.
 3. Implement session verification and current-user resolution.
-4. Implement public course reads with preview enforcement.
+4. Implement public course reads with strict free-course/Premium entitlement enforcement and no Premium previews.
 5. Implement learner-owned progress and assessment APIs.
 6. Add RLS/database policies and cross-user isolation tests.
 7. Add admin APIs only after role enforcement and audit logging tests pass.
