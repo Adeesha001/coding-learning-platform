@@ -41,4 +41,14 @@ assert.deepEqual(entries.map((entry) => entry.id), ["feedback-1", "valid-2"], "i
 const many = Array.from({ length: 105 }, (_, index) => valid({ id: `feedback-${index}` }));
 assert.equal(storage.readFeedbackEntries(JSON.stringify(many)).length, 100, "history should be capped at 100 entries");
 
-console.log("Feedback storage tests passed: malformed data, category/date/message validation, duplicate IDs and history limit.");
+const feedbackPage = fs.readFileSync(path.join(process.cwd(), "app/feedback/page.tsx"), "utf8");
+assert.match(feedbackPage, /Feedback is not sent to a server or administrator yet/i,
+  "the feedback page must clearly disclose that submissions are browser-local");
+assert.match(feedbackPage, /Do not include passwords or sensitive personal information/i,
+  "the feedback page must warn learners not to submit sensitive information");
+assert.match(feedbackPage, /window\\.localStorage\\.setItem\\(STORAGE_KEY, JSON\\.stringify\\(next\\)\\)/,
+  "the current feedback form must save only to browser-local storage");
+assert.doesNotMatch(feedbackPage, /\\bfetch\\s*\\(/i,
+  "the local feedback preview must not imply or perform a server submission");
+
+console.log("Feedback storage tests passed: malformed data, category/date/message validation, duplicate IDs, history limit, and local-only privacy disclosures.");
