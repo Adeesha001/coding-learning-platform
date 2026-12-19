@@ -4,7 +4,12 @@ import path from "node:path";
 
 const profile = fs.readFileSync(path.join(process.cwd(), "app/profile/page.tsx"), "utf8");
 
-assert.match(profile, /role="list" aria-label=\{si \? "ඇගයීම් ප්‍රතිඵල ලැයිස්තුව" : "Assessment results list"\}/,\n  "profile assessment history must expose a localized accessible list name");\nassert.match(profile, /className="dashboard-activity-item" role="listitem" key=\{item\.attemptId\}/,\n  "each assessment history entry must expose list item semantics");\n\nassert.match(profile, /<time dateTime=\{item\.completedAt\}>/,
+assert.match(profile, /role="list" aria-label=\{si \? "ඇගයීම් ප්‍රතිඵල ලැයිස්තුව" : "Assessment results list"\}/,
+  "profile assessment history must expose a localized accessible list name");
+assert.match(profile, /className="dashboard-activity-item" role="listitem" key=\{item\.attemptId\}/,
+  "each assessment history entry must expose list item semantics");
+
+assert.match(profile, /<time dateTime=\{item\.completedAt\}>/,
   "profile assessment history dates must expose machine-readable timestamps");
 
 assert.match(profile, /const completionPercent = totalFreeLessons/,
