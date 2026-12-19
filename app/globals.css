@@ -2172,3 +2172,18 @@ button {
     animation-iteration-count: 1 !important;
   }
 }
+
+/* Batch 27 — dashboard keyboard focus and touch targets */
+.dashboard-links a,
+.dashboard-activity-item > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  border-radius: 4px;
+}
+
+.dashboard-links a:focus-visible,
+.dashboard-activity-item > a:focus-visible {
+  outline: 2px solid #8db0ff;
+  outline-offset: 3px;
+}
