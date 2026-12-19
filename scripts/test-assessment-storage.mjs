@@ -244,4 +244,10 @@ assert.deepEqual(
   "current detailed attempts should override legacy course results and all results should be newest-first"
 );
 
+const resultPageSource = fs.readFileSync(path.join(root, "app/academy/[courseSlug]/quiz/result/page.tsx"), "utf8");
+assert.match(resultPageSource, /readAssessmentAttempts\(attemptsRaw, historyRaw\)/, "the result page should use the shared validated assessment reader");
+assert.match(resultPageSource, /findAssessmentAttempt\(attempts, attemptId\)/, "the result page should select the exact requested attempt");
+assert.match(resultPageSource, /setResult\(selectedAttempt \?\? null\)/, "a missing requested attempt should show the empty state instead of falling back to another result");
+assert.doesNotMatch(resultPageSource, /isValidAssessmentResult/, "the result page should not maintain a separate assessment validation path");
+
 console.log("Assessment storage tests passed: malformed storage, legacy detailed results, full-detail validation, score consistency, duplicate IDs, course precedence and sorting.");
