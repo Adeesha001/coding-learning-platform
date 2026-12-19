@@ -5,7 +5,7 @@ import { Suspense, useEffect, useState } from "react";
 import { useParams, useSearchParams } from "next/navigation";
 import { useLanguage } from "@/app/components/language-provider";
 import { courses } from "@/app/academy/course-data";
-import { findAssessmentAttempt, readAssessmentAttempts, type SavedAssessmentResult } from "@/app/academy/assessment-storage";
+import { findAssessmentAttempt, readAssessmentResultDetails, type SavedAssessmentResult } from "@/app/academy/assessment-storage";
 
 type SavedResult = SavedAssessmentResult;
 
@@ -23,7 +23,7 @@ function AssessmentResultContent() {
     try {
       const attemptsRaw = window.localStorage.getItem("clp-assessment-attempts-v1");
       const historyRaw = window.localStorage.getItem("clp-assessment-history-v1");
-      const attempts = readAssessmentAttempts(attemptsRaw, historyRaw)
+      const attempts = readAssessmentResultDetails(attemptsRaw, historyRaw)
         .filter((item) => item.courseSlug === params.courseSlug);
       const selectedAttempt = findAssessmentAttempt(attempts, attemptId);
       // eslint-disable-next-line react-hooks/set-state-in-effect
