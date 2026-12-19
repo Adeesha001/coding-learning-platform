@@ -250,4 +250,13 @@ assert.match(resultPageSource, /findAssessmentAttempt\(attempts, attemptId\)/, "
 assert.match(resultPageSource, /setResult\(selectedAttempt \?\? null\)/, "a missing requested attempt should show the empty state instead of falling back to another result");
 assert.doesNotMatch(resultPageSource, /isValidAssessmentResult/, "the result page should not maintain a separate assessment validation path");
 
+const dashboardSource = fs.readFileSync(path.join(root, "app/dashboard/page.tsx"), "utf8");
+const profileSource = fs.readFileSync(path.join(root, "app/profile/page.tsx"), "utf8");
+for (const [name, source] of [["dashboard", dashboardSource], ["profile", profileSource]]) {
+  assert.match(source, /readAssessmentAttempts\(rawAttempts, rawHistory\)|readAssessmentAttempts\(attemptsRaw, historyRaw\)/, name + " should use the shared validated assessment reader");
+  assert.match(source, /readLearningProgress\(raw\)|readLearningProgress\(rawProgress\)/, name + " should use the shared validated learning-progress reader");
+}
+assert.match(dashboardSource, /!loaded \?/, "dashboard data-dependent sections should wait for local data loading");
+assert.match(profileSource, /!loaded \?/, "profile data-dependent sections should wait for local data loading");
+
 console.log("Assessment storage tests passed: malformed storage, legacy detailed results, full-detail validation, score consistency, duplicate IDs, course precedence and sorting.");
