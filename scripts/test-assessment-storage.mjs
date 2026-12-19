@@ -294,6 +294,10 @@ const profileSource = fs.readFileSync(path.join(root, "app/profile/page.tsx"), "
 for (const [name, source] of [["dashboard", dashboardSource], ["profile", profileSource]]) {
   assert.match(source, /readAssessmentAttempts\(rawAttempts, rawHistory\)|readAssessmentAttempts\(attemptsRaw, historyRaw\)/, name + " should use the shared validated assessment reader");
   assert.match(source, /readLearningProgress\(raw\)|readLearningProgress\(rawProgress\)/, name + " should use the shared validated learning-progress reader");
+  assert.match(source, /clp-assessment-attempts-v1/,
+    name + " should read the shared assessment attempts key");
+  assert.match(source, /clp-assessment-history-v1/,
+    name + " should read the same legacy assessment history key");
 }
 assert.match(dashboardSource, /!loaded \?/, "dashboard data-dependent sections should wait for local data loading");
 assert.match(profileSource, /!loaded \?/, "profile data-dependent sections should wait for local data loading");
