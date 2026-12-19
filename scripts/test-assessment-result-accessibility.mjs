@@ -7,7 +7,7 @@ const styles = fs.readFileSync(path.join(process.cwd(), "app/globals.css"), "utf
 
 assert.match(source, /<strong>\{result\.percent\}%<\/strong>/,
   "the assessment result must continue to display the percentage as text");
-assert.match(source, /<time dateTime=\\{result\\.completedAt\\}>/,
+assert.match(source, /<time dateTime=\{result\.completedAt\}>/,
   "the completion date must expose its machine-readable timestamp");
 
 assert.match(source, /className="dashboard-progress" role="progressbar"/,
