@@ -4,6 +4,9 @@ import path from "node:path";
 
 const profile = fs.readFileSync(path.join(process.cwd(), "app/profile/page.tsx"), "utf8");
 
+assert.match(profile, /<time dateTime=\{item\.completedAt\}>/,
+  "profile assessment history dates must expose machine-readable timestamps");
+
 assert.match(profile, /const completionPercent = totalFreeLessons/,
   "profile progress must be calculated from validated completed free lessons");
 assert.match(profile, /className="dashboard-progress" role="progressbar"/,
