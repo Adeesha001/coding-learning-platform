@@ -99,7 +99,7 @@ export default function DashboardPage() {
         <article className="academy-detail-panel">
           <p className="academy-eyebrow">{si ? "ජයග්‍රහණ" : "ACHIEVEMENTS"}</p>
           <h2>{si ? "ඔබ ලබාගත් Badges" : "Your badges"}</h2>
-          <div className="dashboard-links" role="list" aria-label={si ? "ඔබේ ජයග්‍රහණ ලැයිස්තුව" : "Your achievements list"}>{earnedBadges.map((badge) => <div key={badge.title} className="dashboard-badge" role="listitem"><strong>{!loaded ? "—" : badge.earned ? "★" : "☆"} {badge.title}</strong><p className="academy-detail-copy">{badge.detail}</p><span>{!loaded ? (si ? "දත්ත ලබාගනිමින්..." : "Loading...") : badge.earned ? (si ? "ලබාගෙන ඇත" : "Earned") : (si ? "තවම ලබාගෙන නැහැ" : "Not earned yet")}</span></div>)}</div>
+          <div className="dashboard-links" role="list" aria-label={si ? "ඔබේ ජයග්‍රහණ ලැයිස්තුව" : "Your achievements list"} aria-busy={!loaded}>{earnedBadges.map((badge) => <div key={badge.title} className="dashboard-badge" role="listitem"><strong>{!loaded ? "—" : badge.earned ? "★" : "☆"} {badge.title}</strong><p className="academy-detail-copy">{badge.detail}</p><span>{!loaded ? (si ? "දත්ත ලබාගනිමින්..." : "Loading...") : badge.earned ? (si ? "ලබාගෙන ඇත" : "Earned") : (si ? "තවම ලබාගෙන නැහැ" : "Not earned yet")}</span></div>)}</div>
         </article>
       </section>
       <section className="academy-container dashboard-grid">
