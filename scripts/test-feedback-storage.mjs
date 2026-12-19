@@ -48,7 +48,7 @@ assert.match(feedbackPage, /Do not include passwords or sensitive personal infor
   "the feedback page must warn learners not to submit sensitive information");
 assert.match(feedbackPage, /window\\.localStorage\\.setItem\\(STORAGE_KEY, JSON\\.stringify\\(next\\)\\)/,
   "the current feedback form must save only to browser-local storage");
-assert.doesNotMatch(feedbackPage, /\\bfetch\\s*\\(/i,
 assert.doesNotMatch(feedbackPage, /fetch\s*\(/i,
+  "the local feedback preview must not imply or perform a server submission");
 
 console.log("Feedback storage tests passed: malformed data, category/date/message validation, duplicate IDs, history limit, and local-only privacy disclosures.");
