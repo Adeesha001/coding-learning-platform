@@ -50,7 +50,7 @@ function AssessmentResultContent() {
       <article className="academy-detail-panel dashboard-stat"><p className="academy-eyebrow">{si ? "ප්‍රතිශතය" : "PERCENTAGE"}</p><strong>{result.percent}%</strong><div className="dashboard-progress" role="progressbar" aria-label={si ? "ඇගයීමේ ප්‍රතිශතය" : "Assessment percentage"} aria-valuemin={0} aria-valuemax={100} aria-valuenow={result.percent} aria-valuetext={result.percent + "%"}><span style={{ width: result.percent + "%" }} /></div></article>
       <article className="academy-detail-panel dashboard-stat"><p className="academy-eyebrow">{si ? "සම්පූර්ණ කළ දිනය" : "COMPLETED"}</p><strong>{new Date(result.completedAt).toLocaleDateString(language === "si" ? "si-LK" : "en-US")}</strong></article>
     </section>
-    <section className="academy-container dashboard-content" aria-labelledby="assessment-answer-review-title"><div className="quiz-list">
+    <section className="academy-container dashboard-content assessment-answer-review" aria-labelledby="assessment-answer-review-title"><div className="quiz-list">
       <h2 id="assessment-answer-review-title">{si ? "පිළිතුරු සමාලෝචනය" : "Answer review"}</h2>
       {result.questions.map((item, index) => <article className="academy-detail-panel quiz-question" key={index} aria-labelledby={"assessment-question-" + index}>
         <p className="academy-eyebrow">{si ? "ප්‍රශ්නය" : "QUESTION"} {index + 1}</p>
