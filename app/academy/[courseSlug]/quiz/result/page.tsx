@@ -55,6 +55,7 @@ function AssessmentResultContent() {
       {result.questions.map((item, index) => <article className="academy-detail-panel quiz-question" key={index} aria-labelledby={"assessment-question-" + index}>
         <p className="academy-eyebrow">{si ? "ප්‍රශ්නය" : "QUESTION"} {index + 1}</p>
         <h2 id={"assessment-question-" + index}>{item.question[language]}</h2>
+        <p className={item.selectedIndex === item.correctIndex ? "quiz-result-status is-correct" : "quiz-result-status is-incorrect"}>{item.selectedIndex === item.correctIndex ? (si ? "නිවැරදියි" : "Correct") : (si ? "වැරදියි" : "Incorrect")}</p>
         <p>{si ? "ඔබේ පිළිතුර" : "Your answer"}: {item.options[item.selectedIndex]?.[language] ?? "—"}</p>
         <p>{si ? "නිවැරදි පිළිතුර" : "Correct answer"}: {item.options[item.correctIndex]?.[language]}</p>
         <p className="quiz-explanation">{item.explanation[language]}</p>
