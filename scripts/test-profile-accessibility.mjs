@@ -36,6 +36,9 @@ assert.match(profile, /aria-label=\{si \? "සම්පූර්ණ කළ ප�
   "profile progress must have a localized accessible name");
 assert.match(profile, /aria-valuetext=\{loaded \?/,
   "profile progress must expose localized loading and percentage text");
+assert.equal((profile.match(/aria-busy=\{!loaded\}/g) ?? []).length, 2,
+  "profile learning activity and assessment history panels must expose their loading state");
+
 assert.match(profile, /This profile uses browser Local Storage/i,
   "profile must retain its local-only data disclosure");
 
