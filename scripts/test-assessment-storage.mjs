@@ -169,6 +169,8 @@ assert.equal(storage.isValidAssessmentResult({ ...valid(), attemptId: undefined 
 assert.equal(storage.isValidAssessmentResult(valid(), "css"), false, "shared result validation should reject a course mismatch");
 assert.equal(storage.isValidAssessmentResult({ ...valid(), attemptId: " " }, "html"), false, "shared result validation should reject a blank attempt ID");
 assert.equal(storage.isValidAssessmentResult({ ...valid(), score: 3, percent: 60 }, "html"), false, "shared result validation should reject a score that disagrees with saved answers");
+assert.equal(storage.isValidAssessmentResult({ ...valid(), completedAt: "2026-02-30T10:00:00.000Z" }, "html"), false, "shared result validation should reject normalized impossible calendar dates");
+assert.equal(storage.isValidAssessmentResult({ ...valid(), completedAt: "2026-01-02" }, "html"), false, "shared result validation should require the canonical ISO timestamp format");
 assert.equal(storage.isValidAssessmentResult({ ...valid(), questions: questionsFor(4, 4) }, "html"), false, "shared result validation should reject a question count that disagrees with the summary");
 assert.equal(storage.isValidAssessmentResult({ ...valid(), questions: questionsFor(4, 5).map((item, index) => index === 0 ? { ...item, question: { en: " ", si: "ප්‍රශ්නය" } } : item) }, "html"), false, "shared result validation should reject blank localized question text");
 assert.equal(storage.isValidAssessmentResult({ ...valid(), questions: questionsFor(4, 5).map((item, index) => index === 0 ? { ...item, explanation: { en: "Explanation", si: " " } } : item) }, "html"), false, "shared result validation should reject blank localized explanations");
