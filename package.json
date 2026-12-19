@@ -17,7 +17,8 @@
     "test:feedback-storage": "node scripts/test-feedback-storage.mjs",
     "test:admin-catalogue": "node scripts/test-admin-catalogue.mjs",
     "test:admin-security-foundation": "node scripts/test-admin-security-foundation.mjs",
-    "check": "npm run lint && npx tsc --noEmit && npm run validate:academy-data && npm run test:assessment-storage && npm run test:progress-storage && npm run test:notification-storage && npm run test:achievement-rules && npm run test:practice-drafts && npm run test:access-policy && npm run test:feedback-storage && npm run test:admin-catalogue && npm run test:admin-security-foundation && npm run build"
+    "test:dashboard-accessibility": "node scripts/test-dashboard-accessibility.mjs",
+    "check": "npm run lint && npx tsc --noEmit && npm run validate:academy-data && npm run test:assessment-storage && npm run test:progress-storage && npm run test:notification-storage && npm run test:achievement-rules && npm run test:practice-drafts && npm run test:access-policy && npm run test:feedback-storage && npm run test:admin-catalogue && npm run test:admin-security-foundation && npm run test:dashboard-accessibility && npm run build"
   },
   "dependencies": {
     "next": "16.4.6",
