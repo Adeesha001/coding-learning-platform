@@ -5,7 +5,7 @@ import { Suspense, useEffect, useState } from "react";
 import { useParams, useSearchParams } from "next/navigation";
 import { useLanguage } from "@/app/components/language-provider";
 import { courses } from "@/app/academy/course-data";
-import { findAssessmentAttempt, isValidAssessmentResult, type SavedAssessmentResult } from "@/app/academy/assessment-storage";
+import { findAssessmentAttempt, readAssessmentAttempts, type SavedAssessmentResult } from "@/app/academy/assessment-storage";
 
 type SavedResult = SavedAssessmentResult;
 
@@ -22,16 +22,12 @@ function AssessmentResultContent() {
   useEffect(() => {
     try {
       const attemptsRaw = window.localStorage.getItem("clp-assessment-attempts-v1");
-      const parsedAttempts: unknown = attemptsRaw ? JSON.parse(attemptsRaw) : [];
-      const attempts = Array.isArray(parsedAttempts) ? parsedAttempts.filter((item): item is SavedResult => isValidAssessmentResult(item, params.courseSlug) && typeof item.attemptId === "string" && item.attemptId.trim().length > 0) : [];
+      const historyRaw = window.localStorage.getItem("clp-assessment-history-v1");
+      const attempts = readAssessmentAttempts(attemptsRaw, historyRaw)
+        .filter((item) => item.courseSlug === params.courseSlug);
       const selectedAttempt = findAssessmentAttempt(attempts, attemptId);
-      const raw = window.localStorage.getItem("clp-assessment-history-v1");
-      const parsedHistory: unknown = raw ? JSON.parse(raw) : {};
-      const history = parsedHistory && typeof parsedHistory === "object" && !Array.isArray(parsedHistory) ? parsedHistory as Record<string, unknown> : {};
-      const legacyCandidate = history[params.courseSlug];
-      const legacyResult: SavedResult | null = isValidAssessmentResult(legacyCandidate, params.courseSlug) ? legacyCandidate : null;
       // eslint-disable-next-line react-hooks/set-state-in-effect
-      setResult(attemptId ? selectedAttempt ?? (attemptId === "legacy-" + params.courseSlug ? legacyResult : null) : selectedAttempt ?? legacyResult);
+      setResult(selectedAttempt ?? null);
     } catch {
       // Keep the empty state if browser storage is unavailable or invalid.
     }
