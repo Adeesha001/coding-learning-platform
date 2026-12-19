@@ -2187,3 +2187,29 @@ button {
   outline: 2px solid #8db0ff;
   outline-offset: 3px;
 }
+
+/* Assessment result review — full-width, readable on desktop and mobile */
+.assessment-answer-review {
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+}
+.assessment-answer-review .quiz-list {
+  min-width: 0;
+  width: 100%;
+}
+.assessment-answer-review .quiz-question {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.assessment-answer-review .quiz-question > p {
+  line-height: 1.7;
+}
+@media (max-width: 560px) {
+  .assessment-answer-review .quiz-question {
+    padding: 16px;
+  }
+  .assessment-answer-review .quiz-question h2 {
+    font-size: 17px;
+    line-height: 1.45;
+  }
+}
