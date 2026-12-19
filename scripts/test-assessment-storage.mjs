@@ -77,6 +77,17 @@ assert.deepEqual(retainedAttempts.map((item) => item.attemptId), ["previous-atte
 assert.equal(JSON.parse(retakePayload.historyRaw).html.attemptId, "save-attempt-2", "the course history pointer should reference the latest retake");
 assert.equal(retakePayload.bestScore, 4, "a lower retake score should not reduce the saved best score");
 
+const improvedRetake = valid({ attemptId: "save-attempt-3", score: 5, percent: 100, questions: questionsFor(5, 5), completedAt: "2026-01-04T10:00:00.000Z" });
+const improvedPayload = storage.buildAssessmentSavePayload(
+  improvedRetake,
+  retakePayload.attemptsRaw,
+  retakePayload.historyRaw,
+  retakePayload.bestScoresRaw
+);
+assert.equal(improvedPayload.bestScore, 5, "a higher retake score should update the saved best score");
+assert.equal(JSON.parse(improvedPayload.bestScoresRaw).html, 5, "the improved best score should be persisted for the course");
+assert.equal(JSON.parse(improvedPayload.attemptsRaw).length, 4, "every retake should remain in the attempt history");
+
 assert.throws(
   () => storage.buildAssessmentSavePayload(saveAttempt, JSON.stringify({ broken: true }), "{}", "{}"),
   /invalid format/,
