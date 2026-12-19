@@ -24,6 +24,15 @@ assert.match(profile, /aria-label=\{si \? \(course\?\.title\[language\] \?\? ite
 assert.match(profile, /<time dateTime=\{item\.completedAt\}>/,
   "profile assessment history dates must expose machine-readable timestamps");
 
+assert.match(profile, /courses\.filter\(\(course\) => course\.access === "free"\)\.flatMap/,
+  "profile learning activity must include only lessons from free courses");
+assert.match(profile, /lessons\.filter\(\(lesson\) => completed\.has\(lesson\.id\)\)/,
+  "profile learning activity must count only completed lessons belonging to the course");
+assert.match(profile, /const totalFreeLessons = courses\.filter\(\(course\) => course\.access === "free"\)/,
+  "profile completion denominator must include only free-course lessons");
+assert.match(profile, /Math\.min\(100, Math\.round\(\(activities\.length \/ totalFreeLessons\) \* 100\)\)/,
+  "profile completion percentage must be rounded and capped at 100 percent");
+
 assert.match(profile, /const completionPercent = totalFreeLessons/,
   "profile progress must be calculated from validated completed free lessons");
 assert.match(profile, /className="dashboard-progress" role="progressbar"/,
