@@ -1,0 +1,18 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+
+const dashboard = fs.readFileSync(path.join(process.cwd(), "app/dashboard/page.tsx"), "utf8");
+
+assert.match(dashboard, /className="dashboard-progress" role="progressbar"/,
+  "the visual course progress indicator must expose progressbar semantics");
+assert.match(dashboard, /aria-valuemin=\{0\} aria-valuemax=\{100\}/,
+  "the progressbar must expose its valid range");
+assert.match(dashboard, /aria-valuenow=\{loaded \? percent : 0\}/,
+  "the progressbar must expose a safe numeric value while loading and after loading");
+assert.match(dashboard, /aria-label=\{si \? "Fundamentals පාඨමාලා ප්‍රගතිය" : "Fundamentals course progress"\}/,
+  "the progressbar must have a localized accessible name");
+assert.match(dashboard, /aria-valuetext=\{loaded \? `\$\{percent\}%` : \(si \? "දත්ත ලබාගනිමින්" : "Loading progress"\)\}/,
+  "the progressbar must announce its localized loading or percentage text");
+
+console.log("Dashboard accessibility tests passed: localized progressbar name, range, value and loading state.");
