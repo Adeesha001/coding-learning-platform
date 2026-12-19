@@ -1,0 +1,22 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+
+const profile = fs.readFileSync(path.join(process.cwd(), "app/profile/page.tsx"), "utf8");
+
+assert.match(profile, /const completionPercent = totalFreeLessons/,
+  "profile progress must be calculated from validated completed free lessons");
+assert.match(profile, /className="dashboard-progress" role="progressbar"/,
+  "profile progress must expose progressbar semantics");
+assert.match(profile, /aria-valuemin=\{0\} aria-valuemax=\{100\}/,
+  "profile progress must expose a valid range");
+assert.match(profile, /aria-valuenow=\{loaded \? completionPercent : 0\}/,
+  "profile progress must expose a safe loading and loaded numeric value");
+assert.match(profile, /aria-label=\{si \? "සම්පූර්ණ කළ පාඩම් ප්‍රගතිය" : "Completed lesson progress"\}/,
+  "profile progress must have a localized accessible name");
+assert.match(profile, /aria-valuetext=\{loaded \?/,
+  "profile progress must expose localized loading and percentage text");
+assert.match(profile, /This profile uses browser Local Storage/i,
+  "profile must retain its local-only data disclosure");
+
+console.log("Profile accessibility tests passed: validated completion percentage and localized progressbar semantics.");
