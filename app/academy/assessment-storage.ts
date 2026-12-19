@@ -61,7 +61,8 @@ function isValidSummary(value: unknown): value is AssessmentAttemptSummary {
     typeof item.total === "number" && Number.isInteger(item.total) && item.total > 0 &&
     item.score >= 0 && item.score <= item.total &&
     typeof item.percent === "number" && item.percent === Math.round(item.score / item.total * 100) &&
-    typeof item.completedAt === "string" && !Number.isNaN(Date.parse(item.completedAt));
+    typeof item.completedAt === "string" && Number.isFinite(Date.parse(item.completedAt)) &&
+    new Date(item.completedAt).toISOString() === item.completedAt;
 }
 
 export type AssessmentSavePayload = {
