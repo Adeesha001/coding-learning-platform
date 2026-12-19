@@ -2135,3 +2135,40 @@ button {
     padding-inline: 12px;
   }
 }
+
+
+/* Batch 26 — keyboard accessibility and touch usability for the read-only admin catalogue */
+.admin-search-label input,
+.admin-filter-label select,
+.admin-course-link,
+.admin-module a,
+.admin-content a {
+  scroll-margin-block: 1rem;
+}
+
+.admin-search-label input:focus-visible,
+.admin-filter-label select:focus-visible,
+.admin-course-link:focus-visible,
+.admin-module a:focus-visible,
+.admin-content a:focus-visible {
+  outline: 2px solid #8db0ff;
+  outline-offset: 3px;
+}
+
+.admin-course-link,
+.admin-module a {
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-content *,
+  .admin-content *::before,
+  .admin-content *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
