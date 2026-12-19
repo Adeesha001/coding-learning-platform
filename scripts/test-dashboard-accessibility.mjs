@@ -4,6 +4,9 @@ import path from "node:path";
 
 const dashboard = fs.readFileSync(path.join(process.cwd(), "app/dashboard/page.tsx"), "utf8");
 
+assert.match(dashboard, /<time dateTime=\{item\.completedAt\}>/,
+  "dashboard assessment history dates must expose machine-readable timestamps");
+
 assert.match(dashboard, /className="dashboard-progress" role="progressbar"/,
   "the visual course progress indicator must expose progressbar semantics");
 assert.match(dashboard, /aria-valuemin=\{0\} aria-valuemax=\{100\}/,
