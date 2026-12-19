@@ -245,10 +245,25 @@ assert.deepEqual(
 );
 
 const resultPageSource = fs.readFileSync(path.join(root, "app/academy/[courseSlug]/quiz/result/page.tsx"), "utf8");
-assert.match(resultPageSource, /readAssessmentAttempts\(attemptsRaw, historyRaw\)/, "the result page should use the shared validated assessment reader");
+assert.match(resultPageSource, /readAssessmentResultDetails\(attemptsRaw, historyRaw\)/, "the result page should use the shared validated assessment detail reader");
 assert.match(resultPageSource, /findAssessmentAttempt\(attempts, attemptId\)/, "the result page should select the exact requested attempt");
 assert.match(resultPageSource, /setResult\(selectedAttempt \?\? null\)/, "a missing requested attempt should show the empty state instead of falling back to another result");
 assert.doesNotMatch(resultPageSource, /isValidAssessmentResult/, "the result page should not maintain a separate assessment validation path");
+
+const detailedAttempts = storage.readAssessmentResultDetails(
+  JSON.stringify([
+    valid({ attemptId: "details-old", completedAt: "2026-01-01T10:00:00.000Z" }),
+    valid({ attemptId: "details-new", completedAt: "2026-01-03T10:00:00.000Z" }),
+    valid({ attemptId: "details-invalid", score: 1, percent: 20, questions: questionsFor(2, 5) })
+  ]),
+  legacy({
+    html: valid({ attemptId: undefined, score: 5, total: 5, percent: 100, questions: questionsFor(5, 5), completedAt: "2026-01-04T10:00:00.000Z" }),
+    css: valid({ attemptId: undefined, courseSlug: "css", score: 2, total: 2, percent: 100, questions: questionsFor(2, 2), completedAt: "2026-01-02T10:00:00.000Z" })
+  })
+);
+assert.deepEqual(detailedAttempts.map((item) => item.attemptId), ["details-new", "details-old", "legacy-css"], "detailed reader should retain valid current attempts, suppress legacy duplicates and sort newest-first");
+assert.equal(detailedAttempts[0].questions.length, 5, "detailed reader should preserve validated question details");
+assert.equal(storage.findAssessmentAttempt(detailedAttempts, "missing-detail") , undefined, "detailed reader should not substitute another result for a missing ID");
 
 const dashboardSource = fs.readFileSync(path.join(root, "app/dashboard/page.tsx"), "utf8");
 const profileSource = fs.readFileSync(path.join(root, "app/profile/page.tsx"), "utf8");
