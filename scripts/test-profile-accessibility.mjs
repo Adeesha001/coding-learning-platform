@@ -16,6 +16,11 @@ assert.match(profile, /className="dashboard-activity-item" role="listitem" key=\
 assert.equal((profile.match(/role="status" aria-live="polite"/g) ?? []).length, 5,
   "profile progress, activity, and assessment loading/empty states must be announced politely to assistive technology");
 
+assert.match(profile, /aria-label=\{si \? item\.lessonTitle \+ " - නැවත බලන්න" : "Review " \+ item\.lessonTitle\}/,
+  "completed lesson review links must have descriptive localized accessible names");
+assert.match(profile, /aria-label=\{si \? \(course\?\.title\[language\] \?\? item\.courseSlug\) \+ " - විස්තර" : "Details for " \+ \(course\?\.title\[language\] \?\? item\.courseSlug\)\}/,
+  "assessment detail links must have descriptive localized accessible names");
+
 assert.match(profile, /<time dateTime=\{item\.completedAt\}>/,
   "profile assessment history dates must expose machine-readable timestamps");
 
