@@ -17,4 +17,9 @@ assert.match(source, /aria-valuetext=\{result\.percent \+ "%"/,
 assert.match(source, /style=\{\{ width: result\.percent \+ "%"/,
   "the visual progress indicator must match the saved percentage");
 
+assert.match(source, /<section className="academy-container dashboard-content" aria-labelledby="assessment-answer-review-title">/,
+  "the answer review section must be programmatically associated with its heading");
+assert.match(source, /<h2 id="assessment-answer-review-title">\{si \? "පිළිතුරු සමාලෝචනය" : "Answer review"\}<\/h2>/,
+  "the answer review heading must provide a localized accessible section name");
+
 console.log("Assessment result accessibility tests passed: visible score, localized progressbar name, range and percentage.");
