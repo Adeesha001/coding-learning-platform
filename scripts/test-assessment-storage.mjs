@@ -201,6 +201,26 @@ result = storage.readAssessmentAttempts(JSON.stringify([
 assert.equal(result.length, 1, "invalid summaries, incomplete details and duplicate IDs should be removed");
 assert.equal(result[0].score, 4, "the first valid occurrence of a duplicate ID should be retained");
 
+result = storage.readAssessmentAttempts(JSON.stringify([
+  valid({ attemptId: "shared-id", courseSlug: "html" }),
+  valid({ attemptId: "shared-id", courseSlug: "python-basics" })
+]), null);
+assert.deepEqual(
+  result.map((attempt) => attempt.courseSlug),
+  ["html"],
+  "attempt IDs should be unique across courses, not only within one course"
+);
+
+const crossCourseDetails = storage.readAssessmentResultDetails(JSON.stringify([
+  valid({ attemptId: "shared-detail-id", courseSlug: "html" }),
+  valid({ attemptId: "shared-detail-id", courseSlug: "python-basics" })
+]), null);
+assert.deepEqual(
+  crossCourseDetails.map((attempt) => attempt.courseSlug),
+  ["html"],
+  "detailed assessment history should also reject duplicate IDs across courses"
+);
+
 result = storage.readAssessmentAttempts(
   JSON.stringify([
     valid({ attemptId: "html-attempt-2", score: 2, percent: 40, questions: questionsFor(2, 5), completedAt: "2026-01-03T10:00:00.000Z" }),
