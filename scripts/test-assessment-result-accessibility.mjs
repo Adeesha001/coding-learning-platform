@@ -22,4 +22,9 @@ assert.match(source, /<section className="academy-container dashboard-content" a
 assert.match(source, /<h2 id="assessment-answer-review-title">\{si \? "පිළිතුරු සමාලෝචනය" : "Answer review"\}<\/h2>/,
   "the answer review heading must provide a localized accessible section name");
 
+assert.match(source, /<article className="academy-detail-panel quiz-question" key=\{index\} aria-labelledby=\{"assessment-question-" \+ index\}>/,
+  "each answer review card must be associated with its question heading");
+assert.match(source, /<h2 id=\{"assessment-question-" \+ index\}>\{item\.question\[language\]\}<\/h2>/,
+  "each reviewed question must expose a stable accessible heading identifier");
+
 console.log("Assessment result accessibility tests passed: visible score, localized progressbar name, range and percentage.");
