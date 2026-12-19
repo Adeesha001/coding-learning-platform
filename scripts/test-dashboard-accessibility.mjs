@@ -25,6 +25,8 @@ assert.ok(dashboard.includes('aria-valuetext={loaded ? `${percent}%` : (si ? "�
   "the progressbar must announce its localized loading or percentage text");
 
 assert.ok(dashboard.includes('role="list" aria-label={si ? "ඔබේ ජයග්‍රහණ ලැයිස්තුව" : "Your achievements list"}'),
+assert.ok(dashboard.includes('aria-busy={!loaded}'),
+  "dashboard achievements must expose when their content is still loading");
   "dashboard achievements must expose a localized accessible list name");
 assert.ok(dashboard.includes('className="dashboard-badge" role="listitem"'),
   "each dashboard achievement must expose list item semantics");
