@@ -6,6 +6,7 @@ import { useLanguage } from "@/app/components/language-provider";
 import { courses } from "@/app/academy/course-data";
 import { getCourseLessons } from "@/app/academy/lesson-data";
 import { getAssessmentResultHref, readAssessmentAttempts } from "@/app/academy/assessment-storage";
+import { readLearningProgress } from "@/app/academy/progress-storage";
 import { getEarnedBadgeIds } from "@/app/academy/achievement-rules";
 import { mergeReadNotificationIds, readKnownNotificationIds } from "./notification-storage";
 
@@ -39,18 +40,9 @@ export default function NotificationsPage() {
   useEffect(() => {
     try {
       const progressRaw = window.localStorage.getItem("clp-learning-progress-v1");
-      let progress: Record<string, string[]> = {};
-      try {
-        const parsedProgress: unknown = progressRaw ? JSON.parse(progressRaw) : {};
-        if (parsedProgress && typeof parsedProgress === "object" && !Array.isArray(parsedProgress)) {
-          progress = Object.fromEntries(Object.entries(parsedProgress as Record<string, unknown>).map(([slug, value]) => [
-            slug,
-            Array.isArray(value) ? value.filter((id): id is string => typeof id === "string") : [],
-          ]));
-        }
-      } catch {
-        // A damaged progress record must not hide other notifications.
-      }
+      // Use the same validated progress reader as Dashboard and Profile.
+      // A damaged progress record must not hide other notifications.
+      const progress = readLearningProgress(progressRaw);
       const historyRaw = window.localStorage.getItem("clp-assessment-history-v1");
       const attemptsRaw = window.localStorage.getItem("clp-assessment-attempts-v1");
       let attempts: Assessment[] = [];
