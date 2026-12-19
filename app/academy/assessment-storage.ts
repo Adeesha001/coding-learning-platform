@@ -152,6 +152,39 @@ export function getAssessmentResultHref(courseSlug: string, attemptId: string): 
   return "/academy/" + encodeURIComponent(courseSlug) + "/quiz/result?attempt=" + encodeURIComponent(attemptId);
 }
 
+export function readAssessmentResultDetails(raw: string | null, legacyRaw: string | null): SavedAssessmentResult[] {
+  const current = parseArray(raw).filter((value): value is SavedAssessmentResult => {
+    if (!value || typeof value !== "object" || Array.isArray(value)) return false;
+    const item = value as Record<string, unknown>;
+    return typeof item.courseSlug === "string" && isValidAssessmentResult(value, item.courseSlug);
+  });
+  const seenIds = new Set<string>();
+  const uniqueCurrent = current.filter((item) => {
+    const id = item.attemptId;
+    if (!id || seenIds.has(id)) return false;
+    seenIds.add(id);
+    return true;
+  });
+  const currentCourses = new Set(uniqueCurrent.map((item) => item.courseSlug));
+  const legacy: SavedAssessmentResult[] = [];
+  if (legacyRaw) {
+    try {
+      const parsed: unknown = JSON.parse(legacyRaw);
+      if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+        for (const [slug, value] of Object.entries(parsed as Record<string, unknown>)) {
+          if (currentCourses.has(slug) || !isValidAssessmentResult(value, slug)) continue;
+          legacy.push({ ...value, attemptId: "legacy-" + slug } as SavedAssessmentResult);
+        }
+      }
+    } catch {
+      // Ignore malformed legacy history, matching the shared summary reader.
+    }
+  }
+  return [...uniqueCurrent, ...legacy].sort((a, b) =>
+    Date.parse(b.completedAt) - Date.parse(a.completedAt)
+  );
+}
+
 export function findAssessmentAttempt(
   attempts: SavedAssessmentResult[],
   requestedAttemptId: string | null
