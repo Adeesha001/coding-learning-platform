@@ -99,9 +99,9 @@ assert.match(adminPage, /The feedback form does not send submissions to an admin
 // verified server-side authentication and authorization exist.
 for (const unsafePattern of [
   /localStorage|sessionStorage/i,
-  /\\bfetch\\s*\\(/i,
+  /\bfetch\s*\(/i,
   /onSubmit|onClick/i,
-  /<form\\b|<button\\b/i,
+  /<form\b|<button\b/i,
 ]) {
   assert.doesNotMatch(adminPage, unsafePattern,
     `the read-only admin preview must not contain unsafe data access or mutation surface: ${unsafePattern}`);
