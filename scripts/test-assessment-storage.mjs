@@ -247,6 +247,7 @@ assert.deepEqual(
 const resultPageSource = fs.readFileSync(path.join(root, "app/academy/[courseSlug]/quiz/result/page.tsx"), "utf8");
 assert.match(resultPageSource, /readAssessmentResultDetails\(attemptsRaw, historyRaw\)/, "the result page should use the shared validated assessment detail reader");
 assert.match(resultPageSource, /findAssessmentAttempt\(attempts, attemptId\)/, "the result page should select the exact requested attempt");
+assert.match(resultPageSource, /filter\(\(item\) => item\.courseSlug === params\.courseSlug\)/, "the result page should only display attempts for the route course");
 assert.match(resultPageSource, /setResult\(selectedAttempt \?\? null\)/, "a missing requested attempt should show the empty state instead of falling back to another result");
 assert.doesNotMatch(resultPageSource, /isValidAssessmentResult/, "the result page should not maintain a separate assessment validation path");
 
@@ -254,6 +255,7 @@ const detailedAttempts = storage.readAssessmentResultDetails(
   JSON.stringify([
     valid({ attemptId: "details-old", completedAt: "2026-01-01T10:00:00.000Z" }),
     valid({ attemptId: "details-new", completedAt: "2026-01-03T10:00:00.000Z" }),
+    valid({ attemptId: "details-new", score: 1, percent: 20, questions: questionsFor(1, 5) }),
     valid({ attemptId: "details-invalid", score: 1, percent: 20, questions: questionsFor(2, 5) })
   ]),
   legacy({
