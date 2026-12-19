@@ -42,6 +42,7 @@ export default function ProfilePage() {
   }), [progress, language]);
   const totalFreeLessons = courses.filter((course) => course.access === "free").reduce((sum, course) => sum + getCourseLessons(course.slug).length, 0);
   const premiumCourseCount = courses.filter((course) => course.access === "premium").length;
+  const completionPercent = totalFreeLessons ? Math.min(100, Math.round((activities.length / totalFreeLessons) * 100)) : 0;
 
   return (
     <main className="academy-page">
@@ -60,6 +61,10 @@ export default function ProfilePage() {
         <article className="academy-detail-panel">
           <p className="academy-eyebrow">{si ? "ඉගෙනුම් ක්‍රියාකාරකම්" : "LEARNING ACTIVITY"}</p>
           <h2>{si ? "සම්පූර්ණ කළ පාඩම්" : "Completed lessons"}</h2>
+          <p className="academy-detail-copy">{loaded ? `${activities.length} / ${totalFreeLessons} ${si ? "පාඩම්" : "lessons"} · ${completionPercent}%` : (si ? "දත්ත ලබාගනිමින්..." : "Loading progress...")}</p>
+          <div className="dashboard-progress" role="progressbar" aria-label={si ? "සම්පූර්ණ කළ පාඩම් ප්‍රගතිය" : "Completed lesson progress"} aria-valuemin={0} aria-valuemax={100} aria-valuenow={loaded ? completionPercent : 0} aria-valuetext={loaded ? `${completionPercent}%` : (si ? "දත්ත ලබාගනිමින්" : "Loading progress")}>
+            <span style={{ width: (loaded ? completionPercent : 0) + "%" }} />
+          </div>
           {!loaded ? <p className="academy-detail-copy">{si ? "දත්ත ලබාගනිමින්..." : "Loading your activity..."}</p> : activities.length === 0 ? <p className="academy-detail-copy">{si ? "තවම පාඩමක් සම්පූර්ණ කර නැහැ." : "No completed lessons yet."}</p> : <div className="dashboard-activity-list">{activities.map((item) => <div className="dashboard-activity-item" key={item.id}><span className="dashboard-activity-check">✓</span><div><strong>{item.lessonTitle}</strong><p className="academy-detail-copy">{item.courseTitle}</p></div><Link href={item.href}>{si ? "නැවත බලන්න" : "Review"} →</Link></div>)}</div>}
           <p className="practice-code-note">{si ? "පාඩම් සම්පූර්ණ කළ දිනයන් දැනට ගබඩා නොකරන නිසා ඒවා දිනය අනුව නොපෙන්වයි." : "Lesson completion dates are not currently stored, so lesson activity is not shown as a dated timeline."}</p>
         </article>
