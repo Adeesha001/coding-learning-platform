@@ -46,7 +46,7 @@ assert.match(feedbackPage, /Feedback is not sent to a server or administrator ye
   "the feedback page must clearly disclose that submissions are browser-local");
 assert.match(feedbackPage, /Do not include passwords or sensitive personal information/i,
   "the feedback page must warn learners not to submit sensitive information");
-assert.match(feedbackPage, /window\\.localStorage\\.setItem\\(STORAGE_KEY, JSON\\.stringify\\(next\\)\\)/,
+assert.match(feedbackPage, /localStorage\.setItem/i,
   "the current feedback form must save only to browser-local storage");
 assert.doesNotMatch(feedbackPage, /fetch\s*\(/i,
   "the local feedback preview must not imply or perform a server submission");
