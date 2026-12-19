@@ -2235,3 +2235,32 @@ button {
   border-color: rgba(245, 116, 116, .32);
   background: rgba(245, 116, 116, .09);
 }
+
+
+/* Batch 28 — keep dashboard cards and long assessment entries within narrow viewports */
+.dashboard-grid > *,
+.dashboard-content > * {
+  min-width: 0;
+}
+
+.dashboard-links[role="list"] {
+  min-width: 0;
+}
+
+.dashboard-links[role="list"] > [role="listitem"] {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 560px) {
+  .dashboard-stat,
+  .dashboard-content > article {
+    padding-inline: 16px;
+  }
+
+  .dashboard-links[role="list"] > [role="listitem"] {
+    width: 100%;
+    line-height: 1.65;
+  }
+}
