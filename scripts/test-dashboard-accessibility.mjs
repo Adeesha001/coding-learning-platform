@@ -24,4 +24,14 @@ assert.match(dashboard, /aria-label=\\{si \\? "Fundamentals පාඨමාල�
 assert.match(dashboard, /aria-valuetext=\\{loaded \\? `\\$\\{percent\\}%` : \\(si \\? "දත්ත ලබාගනිමින්" : "Loading progress"\\)\\}/,
   "the progressbar must announce its localized loading or percentage text");
 
+assert.match(dashboard, /role="list" aria-label=\\{si \\? "ඔබේ ජයග්‍රහණ ලැයිස්තුව" : "Your achievements list"\\}/,
+  "dashboard achievements must expose a localized accessible list name");
+assert.match(dashboard, /className="dashboard-badge" role="listitem"/,
+  "each dashboard achievement must expose list item semantics");
+assert.match(dashboard, /Finding your next lesson\\.\\.\\.|ඔබේ ඊළඟ පාඩම ලබාගනිමින්/,
+  "dashboard must retain its localized next-lesson loading message");
+assert.match(dashboard, /role="status" aria-live="polite">\\{si \\? "ප්‍රතිඵල ලබාගනිමින්\\.\\.\\." : "Loading your results\\.\\.\\."\\}/,
+  "dashboard assessment loading state must be announced politely");
+
+
 console.log("Dashboard accessibility tests passed: localized assessment list and progressbar semantics.");
