@@ -4,7 +4,7 @@ import path from "node:path";
 
 const dashboard = fs.readFileSync(path.join(process.cwd(), "app/dashboard/page.tsx"), "utf8");
 
-assert.match(dashboard, /<time dateTime=\{item\.completedAt\}>/,
+assert.match(dashboard, /role="list" aria-label=\{si \? "ඇගයීම් ප්‍රතිඵල ලැයිස්තුව" : "Assessment results list"\}/,\n  "dashboard assessment history must expose a localized accessible list name");\nassert.match(dashboard, /<div role="listitem" key=\{item\.attemptId\}>/,\n  "each dashboard assessment result must expose list item semantics");\nassert.match(dashboard, /aria-label=\{si \? \(course\?\.title\[language\] \?\? item\.courseSlug\) \+ " - විස්තර" : "Details for " \+ \(course\?\.title\[language\] \?\? item\.courseSlug\)\}/,\n  "dashboard assessment links must have descriptive localized accessible names");\n\nassert.match(dashboard, /<time dateTime=\{item\.completedAt\}>/,
   "dashboard assessment history dates must expose machine-readable timestamps");
 
 assert.match(dashboard, /className="dashboard-progress" role="progressbar"/,
