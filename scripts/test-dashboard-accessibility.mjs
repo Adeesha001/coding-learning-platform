@@ -30,7 +30,7 @@ assert.ok(dashboard.includes("aria-busy={!loaded}"),
   "dashboard achievements must expose when their content is still loading");
 assert.ok(dashboard.includes('className="dashboard-badge" role="listitem"'),
   "each dashboard achievement must expose list item semantics");
-assert.ok(dashboard.includes('role="status" aria-live="polite">{si ? "ප්‍රතිඵල ලබාගනිමින්..." : "Loading your results..." }'),
+assert.ok(dashboard.includes('role="status" aria-live="polite">{si ? "ප්‍රතිඵල ලබාගනිමින්..." : "Loading your results..."}'),
   "dashboard assessment loading state must be announced politely");
 assert.ok(dashboard.includes('role="status" aria-live="polite">{si ? "තවම අවසන් ඇගයීමක් සම්පූර්ණ කර නැහැ." : "You have not completed a final assessment yet."}'),
   "dashboard assessment empty state must be announced politely");
