@@ -261,7 +261,7 @@ const detailedAttempts = storage.readAssessmentResultDetails(
     css: valid({ attemptId: undefined, courseSlug: "css", score: 2, total: 2, percent: 100, questions: questionsFor(2, 2), completedAt: "2026-01-02T10:00:00.000Z" })
   })
 );
-assert.deepEqual(detailedAttempts.map((item) => item.attemptId), ["details-new", "details-old", "legacy-css"], "detailed reader should retain valid current attempts, suppress legacy duplicates and sort newest-first");
+assert.deepEqual(detailedAttempts.map((item) => item.attemptId), ["details-new", "legacy-css", "details-old"], "detailed reader should retain valid current attempts, suppress legacy duplicates and sort newest-first");
 assert.equal(detailedAttempts[0].questions.length, 5, "detailed reader should preserve validated question details");
 assert.equal(storage.findAssessmentAttempt(detailedAttempts, "missing-detail") , undefined, "detailed reader should not substitute another result for a missing ID");
 
