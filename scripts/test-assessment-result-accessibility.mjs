@@ -35,4 +35,13 @@ assert.match(styles, /\.assessment-answer-review\s*\{\s*grid-template-columns:\s
 assert.match(styles, /\.assessment-answer-review \.quiz-question\s*\{[^}]*overflow-wrap:\s*anywhere;/,
   "long question and answer text must wrap safely in narrow layouts");
 
+assert.match(source, /className=\{item\.selectedIndex === item\.correctIndex \? "quiz-result-status is-correct" : "quiz-result-status is-incorrect"\}/,
+  "each reviewed answer must clearly distinguish correct from incorrect responses");
+assert.match(source, /\(si \? "නිවැරදියි" : "Correct"\).*\(si \? "වැරදියි" : "Incorrect"\)/,
+  "answer correctness status must be localized in Sinhala and English");
+assert.match(styles, /\.assessment-answer-review \.quiz-result-status\.is-correct/,
+  "correct answers must have a distinct visual status");
+assert.match(styles, /\.assessment-answer-review \.quiz-result-status\.is-incorrect/,
+  "incorrect answers must have a distinct visual status");
+
 console.log("Assessment result accessibility tests passed: visible score, localized progressbar name, range and percentage.");
