@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const source = fs.readFileSync(path.join(process.cwd(), "app/academy/[courseSlug]/quiz/result/page.tsx"), "utf8");
+const styles = fs.readFileSync(path.join(process.cwd(), "app/globals.css"), "utf8");
 
 assert.match(source, /<strong>\{result\.percent\}%<\/strong>/,
   "the assessment result must continue to display the percentage as text");
@@ -26,5 +27,12 @@ assert.match(source, /<article className="academy-detail-panel quiz-question" ke
   "each answer review card must be associated with its question heading");
 assert.match(source, /<h2 id=\{"assessment-question-" \+ index\}>\{item\.question\[language\]\}<\/h2>/,
   "each reviewed question must expose a stable accessible heading identifier");
+
+assert.match(source, /className="academy-container dashboard-content assessment-answer-review"/,
+  "the answer review must use its dedicated responsive layout");
+assert.match(styles, /\.assessment-answer-review\s*\{\s*grid-template-columns:\s*minmax\(0,\s*1fr\);/,
+  "the answer review must use the full available width instead of an unused second grid column");
+assert.match(styles, /\.assessment-answer-review \.quiz-question\s*\{[^}]*overflow-wrap:\s*anywhere;/,
+  "long question and answer text must wrap safely in narrow layouts");
 
 console.log("Assessment result accessibility tests passed: visible score, localized progressbar name, range and percentage.");
