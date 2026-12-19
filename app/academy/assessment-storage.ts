@@ -71,6 +71,33 @@ export type AssessmentSavePayload = {
   bestScore: number;
 };
 
+export function persistAssessmentSavePayload(
+  storage: Pick<Storage, "getItem" | "setItem" | "removeItem">,
+  payload: AssessmentSavePayload
+): void {
+  const keys = [
+    ["clp-assessment-attempts-v1", payload.attemptsRaw],
+    ["clp-assessment-history-v1", payload.historyRaw],
+    ["clp-course-assessments-v1", payload.bestScoresRaw],
+  ] as const;
+  const previous = keys.map(([key]) => storage.getItem(key));
+
+  try {
+    keys.forEach(([key, value]) => storage.setItem(key, value));
+  } catch (error) {
+    keys.forEach(([key], index) => {
+      try {
+        const oldValue = previous[index];
+        if (oldValue === null) storage.removeItem(key);
+        else storage.setItem(key, oldValue);
+      } catch {
+        // Preserve the original write error; rollback is best-effort.
+      }
+    });
+    throw error;
+  }
+}
+
 export function buildAssessmentSavePayload(
   attempt: SavedAssessmentResult & { attemptId: string },
   attemptsRaw: string | null,
