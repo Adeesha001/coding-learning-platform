@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const dashboard = fs.readFileSync(path.join(process.cwd(), "app/dashboard/page.tsx"), "utf8");
+const styles = fs.readFileSync(path.join(process.cwd(), "app/globals.css"), "utf8");
 
 assert.ok(dashboard.includes('role="list" aria-label={si ? "ඇගයීම් ප්‍රතිඵල ලැයිස්තුව" : "Assessment results list"}'),
   "dashboard assessment history must expose a localized accessible list name");
@@ -34,5 +35,13 @@ assert.ok(dashboard.includes('role="status" aria-live="polite">{si ? "ප්‍�
   "dashboard assessment loading state must be announced politely");
 assert.ok(dashboard.includes('role="status" aria-live="polite">{si ? "තවම අවසන් ඇගයීමක් සම්පූර්ණ කර නැහැ." : "You have not completed a final assessment yet."}'),
   "dashboard assessment empty state must be announced politely");
+assert.ok(dashboard.includes('<article className="academy-detail-panel" aria-busy={!loaded}>'),
+  "dashboard assessment panel must expose its loading state");
+assert.ok(styles.includes(".dashboard-grid > *,\n.dashboard-content > * {\n  min-width: 0;"),
+  "dashboard cards must be allowed to shrink inside narrow layouts");
+assert.ok(styles.includes(".dashboard-links[role=\"list\"] > [role=\"listitem\"] {\n  min-width: 0;\n  max-width: 100%;\n  overflow-wrap: anywhere;"),
+  "dashboard assessment entries must wrap long content instead of overflowing");
+assert.ok(styles.includes("@media (max-width: 560px) {\n  .dashboard-stat,\n  .dashboard-content > article {\n    padding-inline: 16px;"),
+  "dashboard panels must retain compact horizontal padding on small screens");
 
 console.log("Dashboard accessibility tests passed: localized lists, progressbar and status announcements.");
