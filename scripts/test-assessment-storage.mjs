@@ -53,6 +53,42 @@ const valid = (overrides = {}) => ({
 const legacy = (entries) => JSON.stringify(entries);
 
 const saveAttempt = valid({ attemptId: "save-attempt-1" });
+
+const fakeStorage = (initial = {}, failOnKey = null) => {
+  const values = new Map(Object.entries(initial));
+  return {
+    getItem(key) { return values.has(key) ? values.get(key) : null; },
+    setItem(key, value) {
+      if (key === failOnKey) throw new Error("simulated storage failure");
+      values.set(key, value);
+    },
+    removeItem(key) { values.delete(key); },
+    values
+  };
+};
+const atomicStorage = fakeStorage({
+  "clp-assessment-attempts-v1": "old-attempts",
+  "clp-assessment-history-v1": "old-history",
+  "clp-course-assessments-v1": "old-best"
+}, "clp-assessment-history-v1");
+assert.throws(
+  () => storage.persistAssessmentSavePayload(atomicStorage, {
+    attemptsRaw: "new-attempts", historyRaw: "new-history", bestScoresRaw: "new-best", bestScore: 4
+  }),
+  /simulated storage failure/,
+  "storage write failures should be surfaced"
+);
+assert.equal(atomicStorage.getItem("clp-assessment-attempts-v1"), "old-attempts", "a failed multi-key save should roll back an earlier write");
+assert.equal(atomicStorage.getItem("clp-assessment-history-v1"), "old-history", "a failed write should preserve the original history");
+assert.equal(atomicStorage.getItem("clp-course-assessments-v1"), "old-best", "a failed write should preserve the original best score");
+
+const freshStorage = fakeStorage();
+storage.persistAssessmentSavePayload(freshStorage, {
+  attemptsRaw: "new-attempts", historyRaw: "new-history", bestScoresRaw: "new-best", bestScore: 4
+});
+assert.equal(freshStorage.getItem("clp-assessment-attempts-v1"), "new-attempts", "a successful save should persist attempts");
+assert.equal(freshStorage.getItem("clp-assessment-history-v1"), "new-history", "a successful save should persist history");
+assert.equal(freshStorage.getItem("clp-course-assessments-v1"), "new-best", "a successful save should persist best scores");
 const savedPayload = storage.buildAssessmentSavePayload(
   saveAttempt,
   JSON.stringify([valid({ attemptId: "previous-attempt" })]),
