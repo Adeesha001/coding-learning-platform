@@ -7,6 +7,9 @@ const styles = fs.readFileSync(path.join(process.cwd(), "app/globals.css"), "utf
 
 assert.match(source, /<strong>\{result\.percent\}%<\/strong>/,
   "the assessment result must continue to display the percentage as text");
+assert.match(source, /<time dateTime=\\{result\\.completedAt\\}>/,
+  "the completion date must expose its machine-readable timestamp");
+
 assert.match(source, /className="dashboard-progress" role="progressbar"/,
   "the assessment percentage must expose progressbar semantics");
 assert.match(source, /aria-valuemin=\{0\} aria-valuemax=\{100\} aria-valuenow=\{result\.percent\}/,
@@ -18,8 +21,8 @@ assert.match(source, /aria-valuetext=\{result\.percent \+ "%"/,
 assert.match(source, /style=\{\{ width: result\.percent \+ "%"/,
   "the visual progress indicator must match the saved percentage");
 
-assert.match(source, /<section className="academy-container dashboard-content" aria-labelledby="assessment-answer-review-title">/,
-  "the answer review section must be programmatically associated with its heading");
+assert.match(source, /<section className="academy-container dashboard-content assessment-answer-review" aria-labelledby="assessment-answer-review-title">/,
+  "the answer review section must use its responsive class and be programmatically associated with its heading");
 assert.match(source, /<h2 id="assessment-answer-review-title">\{si \? "පිළිතුරු සමාලෝචනය" : "Answer review"\}<\/h2>/,
   "the answer review heading must provide a localized accessible section name");
 
