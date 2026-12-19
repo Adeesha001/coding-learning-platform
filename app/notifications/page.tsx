@@ -5,7 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useLanguage } from "@/app/components/language-provider";
 import { courses } from "@/app/academy/course-data";
 import { getCourseLessons } from "@/app/academy/lesson-data";
-import { readAssessmentAttempts } from "@/app/academy/assessment-storage";
+import { getAssessmentResultHref, readAssessmentAttempts } from "@/app/academy/assessment-storage";
 import { getEarnedBadgeIds } from "@/app/academy/achievement-rules";
 import { mergeReadNotificationIds, readKnownNotificationIds } from "./notification-storage";
 
@@ -101,7 +101,7 @@ export default function NotificationsPage() {
           title: si ? "අවසන් ඇගයීම සම්පූර්ණයි" : "Final assessment completed",
           detail: (course?.title[language] ?? item.courseSlug) + " · " + item.score + "/" + item.total + " (" + item.percent + "%)",
           date: item.completedAt,
-          href: "/academy/" + item.courseSlug + "/quiz/result?attempt=" + encodeURIComponent(item.attemptId),
+          href: getAssessmentResultHref(item.courseSlug, item.attemptId),
           category: "courseUpdates",
         });
       });
