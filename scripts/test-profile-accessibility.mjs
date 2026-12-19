@@ -8,6 +8,10 @@ assert.match(profile, /role="list" aria-label=\{si \? "ඇගයීම් ප්
   "profile assessment history must expose a localized accessible list name");
 assert.match(profile, /className="dashboard-activity-item" role="listitem" key=\{item\.attemptId\}/,
   "each assessment history entry must expose list item semantics");
+assert.match(profile, /role="list" aria-label=\{si \? "සම්පූර්ණ කළ පාඩම් ලැයිස්තුව" : "Completed lessons list"\}/,
+  "profile learning activity must expose a localized accessible list name");
+assert.match(profile, /className="dashboard-activity-item" role="listitem" key=\{item\.id\}/,
+  "each completed lesson activity must expose list item semantics");
 
 assert.equal((profile.match(/role="status" aria-live="polite"/g) ?? []).length, 5,
   "profile progress, activity, and assessment loading/empty states must be announced politely to assistive technology");
