@@ -9,7 +9,7 @@ assert.match(profile, /role="list" aria-label=\{si \? "ඇගයීම් ප්
 assert.match(profile, /className="dashboard-activity-item" role="listitem" key=\{item\.attemptId\}/,
   "each assessment history entry must expose list item semantics");
 
-assert.match(profile, /<time dateTime=\{item\.completedAt\}>/,
+assert.match(profile, /role="status" aria-live="polite"/g,\n  "profile assessment loading and empty states must be announced politely to assistive technology");\n\nassert.match(profile, /<time dateTime=\{item\.completedAt\}>/,
   "profile assessment history dates must expose machine-readable timestamps");
 
 assert.match(profile, /const completionPercent = totalFreeLessons/,
