@@ -52,9 +52,9 @@ function AssessmentResultContent() {
     </section>
     <section className="academy-container dashboard-content" aria-labelledby="assessment-answer-review-title"><div className="quiz-list">
       <h2 id="assessment-answer-review-title">{si ? "පිළිතුරු සමාලෝචනය" : "Answer review"}</h2>
-      {result.questions.map((item, index) => <article className="academy-detail-panel quiz-question" key={index}>
+      {result.questions.map((item, index) => <article className="academy-detail-panel quiz-question" key={index} aria-labelledby={"assessment-question-" + index}>
         <p className="academy-eyebrow">{si ? "ප්‍රශ්නය" : "QUESTION"} {index + 1}</p>
-        <h2>{item.question[language]}</h2>
+        <h2 id={"assessment-question-" + index}>{item.question[language]}</h2>
         <p>{si ? "ඔබේ පිළිතුර" : "Your answer"}: {item.options[item.selectedIndex]?.[language] ?? "—"}</p>
         <p>{si ? "නිවැරදි පිළිතුර" : "Correct answer"}: {item.options[item.correctIndex]?.[language]}</p>
         <p className="quiz-explanation">{item.explanation[language]}</p>
