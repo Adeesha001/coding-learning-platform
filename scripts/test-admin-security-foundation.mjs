@@ -94,6 +94,19 @@ assert.match(adminPage, /Answer keys and learner answer submissions are not disp
 assert.match(adminPage, /The feedback form does not send submissions to an admin server inbox yet/i,
   "the feedback preview must disclose the missing server inbox");
 
+// The current admin route is intentionally a catalogue-only preview. It must
+// not start reading private learner data or expose mutation controls before
+// verified server-side authentication and authorization exist.
+for (const unsafePattern of [
+  /localStorage|sessionStorage/i,
+  /\\bfetch\\s*\\(/i,
+  /onSubmit|onClick/i,
+  /<form\\b|<button\\b/i,
+]) {
+  assert.doesNotMatch(adminPage, unsafePattern,
+    `the read-only admin preview must not contain unsafe data access or mutation surface: ${unsafePattern}`);
+}
+
 for (const label of [
   "Student account search and management — not available",
   "Feedback review — no server inbox",
