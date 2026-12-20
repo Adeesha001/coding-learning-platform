@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const page = fs.readFileSync(path.join(process.cwd(), "app/notifications/page.tsx"), "utf8");
+const styles = fs.readFileSync(path.join(process.cwd(), "app/globals.css"), "utf8");
 
 assert.match(page, /const \[storageError, setStorageError\] = useState\(false\)/,
   "notification centre must track read-state persistence failures");
@@ -35,5 +36,12 @@ assert.match(markAllRead, /catch \{\s*setStorageError\(true\);\s*\}/,
   "failed mark-all persistence must report an error");
 assert.match(page, /setStorageError\(false\)/,
   "successful persistence must clear the previous storage error");
+
+assert.match(styles, /\.notification-actions a,\.notification-actions button \{ display:inline-flex; align-items:center; min-height:40px;/,
+  "notification actions must provide touch-friendly target height");
+assert.match(styles, /\.notification-actions a:focus-visible,\.notification-actions button:focus-visible/,
+  "notification actions must expose a visible keyboard focus style");
+assert.match(styles, /@media\(max-width:560px\)\{\.notification-heading\{align-items:flex-start;flex-direction:column\}\.notification-mark-all\{width:100%\}\.notification-item\{padding:18px\}\}/,
+  "notification heading and cards must adapt to narrow mobile viewports");
 
 console.log("Notification accessibility tests passed: persistence-first read state and bilingual loading/read-state announcements.");
