@@ -83,7 +83,7 @@ export default function AdminDashboardPage() {
             </label>
           </div>
           <p className="admin-result-count" role="status" aria-live="polite" aria-atomic="true">{si ? "පෙන්වන පාඨමාලා" : "Courses shown"}: {filteredCourses.length} / {courses.length}</p>
-          <div className="admin-course-list" role="region" aria-label={si ? "පෙරහනට ගැළපෙන පාඨමාලා" : "Filtered course results"} aria-live="polite">
+          <div className="admin-course-list" role="region" aria-label={si ? "පෙරහනට ගැළපෙන පාඨමාලා" : "Filtered course results"}>
             {filteredCourses.map((course) => (
               <article className="admin-course-row" key={course.slug}>
                 <div className="admin-course-main">
