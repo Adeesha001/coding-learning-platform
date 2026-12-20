@@ -4,6 +4,8 @@ import path from "node:path";
 
 const profile = fs.readFileSync(path.join(process.cwd(), "app/profile/page.tsx"), "utf8");
 
+assert.match(profile, /<nav className="dashboard-links" aria-label=\{si \? "පැතිකඩ සබැඳි" : "Profile links"\}>/, "profile quick links must be exposed as a localized named navigation landmark");
+
 assert.match(profile, /role="list" aria-label=\{si \? "ඇගයීම් ප්‍රතිඵල ලැයිස්තුව" : "Assessment results list"\}/,
   "profile assessment history must expose a localized accessible list name");
 assert.match(profile, /className="dashboard-activity-item" role="listitem" key=\{item\.attemptId\}/,
