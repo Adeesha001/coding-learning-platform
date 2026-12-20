@@ -50,6 +50,8 @@ jobs:
         run: npm run test:settings-accessibility
       - name: Test notification accessibility
         run: npm run test:notification-accessibility
+      - name: Test feedback accessibility
+        run: npm run test:feedback-accessibility
       - name: Test shared achievement rules
         run: npm run test:achievement-rules
       - name: Test admin catalogue validation
