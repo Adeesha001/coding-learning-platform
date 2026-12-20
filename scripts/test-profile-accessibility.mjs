@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const profile = fs.readFileSync(path.join(process.cwd(), "app/profile/page.tsx"), "utf8");
+const styles = fs.readFileSync(path.join(process.cwd(), "app/globals.css"), "utf8");
 
 assert.match(profile, /<nav className="dashboard-links" aria-label=\{si \? "පැතිකඩ සබැඳි" : "Profile links"\}>/, "profile quick links must be exposed as a localized named navigation landmark");
 
@@ -53,4 +54,9 @@ assert.equal((profile.match(/aria-busy=\{!loaded\}/g) ?? []).length, 2,
 assert.match(profile, /This profile uses browser Local Storage/i,
   "profile must retain its local-only data disclosure");
 
-console.log("Profile accessibility tests passed: validated completion percentage and localized progressbar semantics.");
+assert.ok(styles.includes(".dashboard-activity-item > a {\n  min-height: 44px;"),
+  "profile activity links must provide comfortable touch targets");
+assert.ok(styles.includes("@media (max-width: 560px) {\n  .dashboard-activity-item {\n    gap: 12px;"),
+  "profile activity rows must add spacing on narrow screens");
+
+console.log("Profile accessibility tests passed: validated progress, localized semantics and touch targets.");
