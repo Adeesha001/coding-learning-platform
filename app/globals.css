@@ -1951,7 +1951,7 @@ button {
 .notification-new { color:#9ec0ff; font-size:10px; font-weight:800; letter-spacing:.08em; }
 .notification-date { margin-top:10px; color:#8293ab; font-size:11px; }
 .notification-actions { display:flex; align-items:center; flex-wrap:wrap; gap:16px; margin-top:16px; }
-.notification-actions a,.notification-actions button { border:0; padding:0; background:none; color:#9ec0ff; font-size:12px; cursor:pointer; text-decoration:none; }
+.notification-actions a,.notification-actions button { display:inline-flex; align-items:center; min-height:40px; border:0; padding:8px 0; background:none; color:#9ec0ff; font-size:12px; cursor:pointer; text-decoration:none; }
 .notification-empty { padding:28px; }
 .notification-empty .academy-primary-button { margin-top:12px; }
 @media(max-width:560px){.notification-heading{align-items:flex-start;flex-direction:column}.notification-mark-all{width:100%}.notification-item{padding:18px}}
