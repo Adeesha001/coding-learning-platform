@@ -70,6 +70,8 @@ jobs:
         run: npm run test:admin-accessibility
       - name: Test home page accessibility
         run: npm run test:home-accessibility
+      - name: Test keyboard focus visibility
+        run: npm run test:keyboard-focus
       - name: Test bilingual language preference and document language
         run: npm run test:language-provider
       - name: Test practice drafts and challenge validation
