@@ -1,0 +1,21 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+
+const page = fs.readFileSync(path.join(process.cwd(), "app/academy/page.tsx"), "utf8");
+
+assert.match(page, /useLanguage\(\)/, "course catalogue must use the shared language preference");
+assert.match(page, /aria-label=\{copy\.search\}/, "course search must have a localized accessible name");
+assert.match(page, /role="group" aria-label=\{si \? "ප්‍රවේශ පෙරහන" : "Access filter"\}/, "access filters must be grouped and named in both languages");
+assert.match(page, /aria-pressed=\{filter === item\}/, "access filter buttons must expose their selected state");
+assert.match(page, /aria-labelledby="academy-category-heading"/, "category filter region must be labelled by its heading");
+assert.match(page, /id="academy-category-heading"/, "category filter heading must have a stable label target");
+assert.match(page, /aria-pressed=\{category === item\}/, "category filter buttons must expose their selected state");
+assert.match(page, /<h2 role="status" aria-live="polite" aria-atomic="true">\{visibleCourses\.length\} \{copy\.results\}<\/h2>/, "updated course result count must be announced politely");
+assert.match(page, /No courses match your search\./, "English empty-search message must be present");
+assert.match(page, /ගැළපෙන පාඨමාලා හමු වුණේ නැහැ\./, "Sinhala empty-search message must be present");
+assert.match(page, /setQuery\("".*setFilter\("all"\).*setCategory\("all"\)/, "clear filters must reset search, access and category filters");
+assert.match(page, /Only Computer & Coding Fundamentals is fully free\./, "catalogue must explain the approved free-course rule");
+assert.match(page, /අනෙකුත් සියලු පාඨමාලා Premium වේ\./, "Sinhala catalogue must explain that other courses are Premium");
+
+console.log("Course catalogue accessibility tests passed: bilingual search, named filters, selected states, live result count and empty state.");
