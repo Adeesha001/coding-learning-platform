@@ -88,7 +88,7 @@ export default function AcademyPage() {
           <div className="academy-results-heading">
             <div>
               <p className="academy-eyebrow">{si ? "පාඨමාලා පුස්තකාලය" : "COURSE LIBRARY"}</p>
-              <h2>{visibleCourses.length} {copy.results}</h2>
+              <h2 role="status" aria-live="polite" aria-atomic="true">{visibleCourses.length} {copy.results}</h2>
             </div>
             <span className="academy-preview-note">{copy.previewNote}</span>
           </div>
