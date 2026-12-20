@@ -7,8 +7,12 @@ const lesson = fs.readFileSync(path.join(process.cwd(), "app/academy/[courseSlug
 const policy = fs.readFileSync(path.join(process.cwd(), "app/academy/access-policy.ts"), "utf8");
 
 assert.ok(course.includes('role="progressbar" aria-label={si ? "පාඨමාලා ප්‍රගතිය" : "Course progress"}'), "course progress must expose a localized progressbar name");
-assert.ok(course.includes("aria-valuemin={0} aria-valuemax={100}"), "course progress must expose its valid range");
-assert.ok(course.includes("aria-valuetext={si ?"), "course progress must announce its localized percentage");
+assert.ok(course.includes('aria-busy={!progressLoaded}'), "course progress must expose when saved progress is loading");
+assert.ok(course.includes('aria-valuenow={progressLoaded ? progressPercent : 0}'), "course progress must expose a safe value while loading");
+assert.ok(course.includes('aria-valuetext={progressLoaded ?'), "course progress must announce loading or its localized percentage");
+assert.ok(course.includes('role={!progressLoaded ? "status" : undefined}'), "course progress loading text must be announced");
+assert.ok(course.includes('{progressLoaded && <Link href={"/academy/" + course.slug + "/learn/"'), "continue learning must wait until saved progress is read");
+assert.ok(course.includes('{progressLoaded && <Link href={"/academy/" + course.slug + "/quiz"}'), "assessment navigation must wait until saved progress is read");
 assert.ok(lesson.includes('role="progressbar" aria-label={si ? "පාඩම් ප්‍රගතිය" : "Lesson progress"}'), "lesson progress must expose a localized progressbar name");
 assert.ok(lesson.includes("aria-valuemin={0} aria-valuemax={100}"), "lesson progress must expose its valid range");
 assert.ok(lesson.includes("aria-valuenow={Math.round(((currentIndex + 1) / lessons.length) * 100)}"), "lesson progress must expose its current percentage");
@@ -21,4 +25,4 @@ assert.ok(lesson.includes('disabled={completed || Boolean(lesson.practice && (!p
 assert.ok(lesson.includes("if (!course || !lesson || !canAccessLesson(course.access, lessonIndex))"), "lesson route must reject missing and inaccessible lessons");
 assert.ok(policy.includes('lessonIndex >= 0 && access === "free"'), "lesson access must be limited to free courses and valid lesson indexes");
 assert.ok(policy.includes('access === "free" && lessonIndex >= 0'), "lesson completion must be limited to free courses and valid lesson indexes");
-console.log("Course and lesson accessibility tests passed: localized progress semantics, named knowledge-check group and lesson access guard.");
+console.log("Course and lesson accessibility tests passed: progress loading, named knowledge-check group and lesson access guard.");
