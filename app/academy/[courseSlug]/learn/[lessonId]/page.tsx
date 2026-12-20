@@ -125,8 +125,8 @@ function LessonContent() {
             <section className="academy-detail-panel lesson-block lesson-practice-check">
               <p className="academy-eyebrow">{si ? "දැනුම පරීක්ෂාව" : "KNOWLEDGE CHECK"}</p>
               <h2>{si ? "ඔබට තේරුණාද?" : "Check your understanding"}</h2>
-              <p className="academy-detail-copy">{lesson.practice.question[language]}</p>
-              <div className="lesson-practice-options">
+              <p className="academy-detail-copy" id="lesson-practice-question">{lesson.practice.question[language]}</p>
+              <div className="lesson-practice-options" role="group" aria-labelledby="lesson-practice-question">
                 {lesson.practice.options[language].map((option, index) => (
                   <button
                     key={option}
