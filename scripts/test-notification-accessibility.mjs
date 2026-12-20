@@ -12,6 +12,13 @@ assert.ok(page.includes('role="status" aria-live="polite">{si ? "දැනුම
   "notification loading text must be announced politely in both languages");
 assert.ok(page.includes('notification-dot" role="img" aria-label={isRead ? (si ? "කියවා ඇත" : "Read") : (si ? "නොකියවූ" : "Unread")}'),
   "read and unread indicators must expose a localized accessible name");
+assert.match(page, /aria-labelledby=\{"notification-title-" \+ notice\.id\}/,
+  "each notification card must be associated with its own title");
+assert.match(page, /<h2 id=\{"notification-title-" \+ notice\.id\}>\{notice\.title\}<\\/h2>/,
+  "each notification title must expose the identifier used by its card");
+assert.match(page, /<time dateTime=\{notice\.date\}>/,
+  "notification dates must expose machine-readable timestamps");
+
 assert.match(page, /role="alert"/,
   "notification storage failures must be announced to assistive technology");
 assert.match(page, /si \? "කියවූ තත්ත්වය Browser එකේ සුරැකීමට නොහැකි වුණා\.[^"]+" : "Read status could not be saved in this browser\.[^"]+"/,
