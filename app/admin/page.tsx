@@ -66,8 +66,8 @@ export default function AdminDashboardPage() {
           <article className="academy-detail-panel admin-stat"><span>{si ? "දත්ත පරීක්ෂාව" : "CURRICULUM CHECK"}</span><strong>{curriculumMismatches === 0 ? (si ? "හරි" : "OK") : curriculumMismatches}</strong><small>{si ? "පාඩම් ගණන හා විෂයමාලාව" : "Lesson count vs curriculum"}</small></article>
         </div>
 
-        <section className="academy-detail-panel admin-course-library">
-          <div className="admin-section-heading"><div><p className="academy-eyebrow">{si ? "පාඨමාලා කළමනාකරණ පෙරදසුන" : "COURSE MANAGEMENT PREVIEW"}</p><h2>{si ? "පාඨමාලා පුස්තකාලය" : "Course library"}</h2></div><span>{si ? "කියවීමට පමණයි" : "READ ONLY"}</span></div>
+        <section className="academy-detail-panel admin-course-library" aria-labelledby="admin-course-library-heading">
+          <div className="admin-section-heading"><div><p className="academy-eyebrow">{si ? "පාඨමාලා කළමනාකරණ පෙරදසුන" : "COURSE MANAGEMENT PREVIEW"}</p><h2 id="admin-course-library-heading">{si ? "පාඨමාලා පුස්තකාලය" : "Course library"}</h2></div><span>{si ? "කියවීමට පමණයි" : "READ ONLY"}</span></div>
           <div className="admin-course-tools">
             <label className="admin-search-label">
               <span>{si ? "පාඨමාලා සොයන්න" : "Search courses"}</span>
@@ -82,8 +82,8 @@ export default function AdminDashboardPage() {
               </select>
             </label>
           </div>
-          <p className="admin-result-count">{si ? "පෙන්වන පාඨමාලා" : "Courses shown"}: {filteredCourses.length} / {courses.length}</p>
-          <div className="admin-course-list">
+          <p className="admin-result-count" role="status" aria-live="polite" aria-atomic="true">{si ? "පෙන්වන පාඨමාලා" : "Courses shown"}: {filteredCourses.length} / {courses.length}</p>
+          <div className="admin-course-list" role="region" aria-label={si ? "පෙරහනට ගැළපෙන පාඨමාලා" : "Filtered course results"} aria-live="polite">
             {filteredCourses.map((course) => (
               <article className="admin-course-row" key={course.slug}>
                 <div className="admin-course-main">
