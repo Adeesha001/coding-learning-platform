@@ -21,6 +21,15 @@ assert.match(source, /aria-valuetext=\{result\.percent \+ "%"/,
 assert.match(source, /style=\{\{ width: result\.percent \+ "%"/,
   "the visual progress indicator must match the saved percentage");
 
+assert.match(source, /if \(!loaded\) return <main className="academy-page" aria-busy="true">/,
+  "the result page must expose its busy state while saved data loads");
+assert.match(source, /<h1 role="status" aria-live="polite">\{si \? "ප්‍රතිඵල ලබාගනිමින්\.\.\." : "Loading result\.\.\."\}<\/h1>/,
+  "the localized result loading message must be announced politely");
+assert.match(source, /fallback=\{<main className="academy-page" aria-busy="true">/,
+  "the suspense fallback must expose its busy state");
+assert.match(source, /<h1 role="status" aria-live="polite">Loading result…<\/h1>/,
+  "the suspense fallback loading message must be announced");
+
 assert.match(source, /<section className="academy-container dashboard-content assessment-answer-review" aria-labelledby="assessment-answer-review-title">/,
   "the answer review section must use its responsive class and be programmatically associated with its heading");
 assert.match(source, /<h2 id="assessment-answer-review-title">\{si \? "පිළිතුරු සමාලෝචනය" : "Answer review"\}<\/h2>/,
@@ -47,4 +56,4 @@ assert.match(styles, /\.assessment-answer-review \.quiz-result-status\.is-correc
 assert.match(styles, /\.assessment-answer-review \.quiz-result-status\.is-incorrect/,
   "incorrect answers must have a distinct visual status");
 
-console.log("Assessment result accessibility tests passed: visible score, localized progressbar name, range and percentage.");
+console.log("Assessment result accessibility tests passed: score, answer review and announced loading states.");
