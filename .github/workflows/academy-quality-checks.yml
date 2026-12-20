@@ -68,6 +68,8 @@ jobs:
         run: npm run test:admin-security-foundation
       - name: Test admin accessibility
         run: npm run test:admin-accessibility
+      - name: Test quiz question accessibility
+        run: npm run test:quiz-accessibility
       - name: Test home page accessibility
         run: npm run test:home-accessibility
       - name: Test keyboard focus visibility
