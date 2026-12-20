@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const page = fs.readFileSync(path.join(process.cwd(), "app/admin/page.tsx"), "utf8");
+const styles = fs.readFileSync(path.join(process.cwd(), "app/globals.css"), "utf8");
 
 assert.match(page, /useLanguage\(\)/, "admin preview must use the shared language preference");
 assert.match(page, /<main className="academy-page admin-page">/, "admin preview must have a main landmark");
