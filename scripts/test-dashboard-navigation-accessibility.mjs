@@ -10,7 +10,7 @@ assert.match(css, /\.dashboard-links a,\s*\.dashboard-activity-item > a\s*\{[^}]
   "dashboard and profile activity links must have a comfortable minimum touch target");
 assert.match(css, /\.dashboard-links a:focus-visible,\s*\.dashboard-activity-item > a:focus-visible\s*\{[^}]*outline:/s,
   "dashboard and profile activity links must show a visible keyboard focus indicator");
-assert.match(dashboard, /className="dashboard-links"/, "dashboard quick links must remain present");
+assert.match(dashboard, /<nav className="dashboard-links" aria-label=\{si \? "ඉක්මන් සබැඳි" : "Quick links"\}>/, "dashboard quick links must be exposed as a localized named navigation landmark");
 assert.match(profile, /className="dashboard-activity-list"/, "profile activity links must remain present");
 
 console.log("Dashboard navigation accessibility tests passed: touch target size and visible keyboard focus.");
