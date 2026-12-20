@@ -26,7 +26,8 @@
     "test:notification-accessibility": "node scripts/test-notification-accessibility.mjs",
     "test:feedback-accessibility": "node scripts/test-feedback-accessibility.mjs",
     "test:practice-accessibility": "node scripts/test-practice-accessibility.mjs",
-    "test:course-lesson-accessibility": "node scripts/test-course-lesson-accessibility.mjs",\n    "test:premium-ai-tutor": "node scripts/test-premium-ai-tutor.mjs"
+    "test:course-lesson-accessibility": "node scripts/test-course-lesson-accessibility.mjs",
+    "test:premium-ai-tutor": "node scripts/test-premium-ai-tutor.mjs"
   },
   "dependencies": {
     "next": "16.4.6",
