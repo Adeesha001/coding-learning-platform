@@ -6,7 +6,7 @@ const page = fs.readFileSync(path.join(process.cwd(), "app/notifications/page.ts
 
 assert.match(page, /const \[storageError, setStorageError\] = useState\(false\)/,
   "notification centre must track read-state persistence failures");
-assert.match(page, /role="alert"/,
+assert.match(page, /notification-section" aria-busy=\{!loaded\}/,\n  "notification centre must expose its loading state");\nassert.match(page, /role="status" aria-live="polite"\}\>{si \? "දැනුම්දීම් ලබාගනිමින්\\.\\.\\." : "Loading notifications\\.\\.\\."}/,\n  "notification loading text must be announced politely in both languages");\nassert.match(page, /notification-dot" role="img" aria-label=\{isRead \? \(si \? "කියවා ඇත" : "Read"\) : \(si \? "නොකියවූ" : "Unread"\)\}/,\n  "read and unread indicators must expose a localized accessible name");\nassert.match(page, /role="alert"/,
   "notification storage failures must be announced to assistive technology");
 assert.match(page, /si \? "කියවූ තත්ත්වය Browser එකේ සුරැකීමට නොහැකි වුණා\.[^"]+" : "Read status could not be saved in this browser\.[^"]+"/,
   "notification storage failure feedback must be bilingual");
