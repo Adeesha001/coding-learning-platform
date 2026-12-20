@@ -14,6 +14,7 @@ function CourseDetailContent() {
   const si = language === "si";
   const course = courses.find((item) => item.slug === params.courseSlug);
   const [completedLessons, setCompletedLessons] = useState<string[]>([]);
+  const [progressLoaded, setProgressLoaded] = useState(false);
   useEffect(() => {
     try {
       const raw = window.localStorage.getItem("clp-learning-progress-v1");
@@ -32,6 +33,9 @@ function CourseDetailContent() {
     } catch {
       setCompletedLessons([]);
     }
+    // The saved progress has now been read, including the safe empty fallback.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setProgressLoaded(true);
   }, [params.courseSlug, course?.access]);
 
   if (!course) {
@@ -76,13 +80,13 @@ function CourseDetailContent() {
       <section className="academy-container academy-detail-content">
         <div className="academy-detail-main">
           {course.slug === "computer-coding-fundamentals" && free && (
-            <section className="academy-detail-panel lesson-start-panel">
+            <section className="academy-detail-panel lesson-start-panel" aria-busy={!progressLoaded}>
               <p className="academy-eyebrow">{si ? "ආරම්භ කරන්න" : "START LEARNING"}</p>
-              <h2>{validCompleted === courseLessons.length ? (si ? "පාඩම් සියල්ල සම්පූර්ණයි" : "All lessons completed") : (si ? "ඔබේ ඉගෙනීම ඉදිරියට ගෙනයන්න" : "Continue your learning")}</h2>
-              <p className="academy-detail-copy">{si ? "සම්පූර්ණ කළ පාඩම් " + validCompleted + " / " + courseLessons.length + " · " + progressPercent + "%" : validCompleted + " of " + courseLessons.length + " lessons completed · " + progressPercent + "%"}</p>
-              <div className="dashboard-progress" role="progressbar" aria-label={si ? "පාඨමාලා ප්‍රගතිය" : "Course progress"} aria-valuenow={progressPercent} aria-valuemin={0} aria-valuemax={100} aria-valuetext={si ? `${progressPercent}% සම්පූර්ණයි` : `${progressPercent}% complete`}><span style={{ width: progressPercent + "%" }} /></div>
-              <Link href={"/academy/" + course.slug + "/learn/" + (nextLesson?.id ?? "lesson-1")} className="academy-primary-button">{validCompleted === courseLessons.length ? (si ? "නැවත පාඩම් බලන්න" : "Review lessons") : (si ? "ඊළඟ පාඩමට යන්න" : "Continue learning")} →</Link>
-              <Link href={"/academy/" + course.slug + "/quiz"} className="academy-secondary-link">{validCompleted === courseLessons.length ? (si ? "අවසන් පරීක්ෂණය ආරම්භ කරන්න" : "Start final assessment") : (si ? "පාඩම් සම්පූර්ණ කළ පසු අවසන් පරීක්ෂණය විවෘත වේ" : "Final assessment unlocks after all lessons")} →</Link>
+              <h2>{!progressLoaded ? (si ? "ප්‍රගතිය ලබාගනිමින්..." : "Loading your progress...") : validCompleted === courseLessons.length ? (si ? "පාඩම් සියල්ල සම්පූර්ණයි" : "All lessons completed") : (si ? "ඔබේ ඉගෙනීම ඉදිරියට ගෙනයන්න" : "Continue your learning")}</h2>
+              <p className="academy-detail-copy" role={!progressLoaded ? "status" : undefined} aria-live={!progressLoaded ? "polite" : undefined}>{!progressLoaded ? (si ? "ඔබේ සුරැකි පාඩම් ප්‍රගතිය පරීක්ෂා කරමින්..." : "Checking your saved lesson progress...") : si ? "සම්පූර්ණ කළ පාඩම් " + validCompleted + " / " + courseLessons.length + " · " + progressPercent + "%" : validCompleted + " of " + courseLessons.length + " lessons completed · " + progressPercent + "%"}</p>
+              <div className="dashboard-progress" role="progressbar" aria-label={si ? "පාඨමාලා ප්‍රගතිය" : "Course progress"} aria-busy={!progressLoaded} aria-valuenow={progressLoaded ? progressPercent : 0} aria-valuemin={0} aria-valuemax={100} aria-valuetext={progressLoaded ? (si ? `${progressPercent}% සම්පූර්ණයි` : `${progressPercent}% complete`) : (si ? "දත්ත ලබාගනිමින්" : "Loading progress")}><span style={{ width: (progressLoaded ? progressPercent : 0) + "%" }} /></div>
+              {progressLoaded && <Link href={"/academy/" + course.slug + "/learn/" + (nextLesson?.id ?? "lesson-1")} className="academy-primary-button">{validCompleted === courseLessons.length ? (si ? "නැවත පාඩම් බලන්න" : "Review lessons") : (si ? "ඊළඟ පාඩමට යන්න" : "Continue learning")} →</Link>}
+              {progressLoaded && <Link href={"/academy/" + course.slug + "/quiz"} className="academy-secondary-link">{validCompleted === courseLessons.length ? (si ? "අවසන් පරීක්ෂණය ආරම්භ කරන්න" : "Start final assessment") : (si ? "පාඩම් සම්පූර්ණ කළ පසු අවසන් පරීක්ෂණය විවෘත වේ" : "Final assessment unlocks after all lessons")} →</Link>}
               <Link href="/practice" className="academy-secondary-link">{si ? "Coding Practice වෙත යන්න" : "Open Coding Practice"} →</Link>
             </section>
           )}
