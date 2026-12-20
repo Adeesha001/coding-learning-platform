@@ -58,6 +58,8 @@ jobs:
         run: npm run test:course-lesson-accessibility
       - name: Test Premium and AI Tutor safeguards
         run: npm run test:premium-ai-tutor
+      - name: Test Hall of Achievement integrity and accessibility
+        run: npm run test:hall-of-achievement
       - name: Test shared achievement rules
         run: npm run test:achievement-rules
       - name: Test admin catalogue validation
