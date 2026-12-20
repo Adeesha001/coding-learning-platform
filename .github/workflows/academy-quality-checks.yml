@@ -66,6 +66,8 @@ jobs:
         run: npm run test:admin-catalogue
       - name: Test admin security foundation
         run: npm run test:admin-security-foundation
+      - name: Test admin accessibility
+        run: npm run test:admin-accessibility
       - name: Test practice drafts and challenge validation
         run: npm run test:practice-drafts
       - name: Test course access policy
