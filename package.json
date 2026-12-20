@@ -19,7 +19,7 @@
     "test:admin-security-foundation": "node scripts/test-admin-security-foundation.mjs",
     "test:dashboard-accessibility": "node scripts/test-dashboard-accessibility.mjs",
     "test:profile-accessibility": "node scripts/test-profile-accessibility.mjs",
-    "check": "npm run lint && npx tsc --noEmit && npm run validate:academy-data && npm run test:assessment-storage && npm run test:progress-storage && npm run test:notification-storage && npm run test:achievement-rules && npm run test:practice-drafts && npm run test:access-policy && npm run test:feedback-storage && npm run test:admin-catalogue && npm run test:admin-security-foundation && npm run test:dashboard-accessibility && npm run test:profile-accessibility && npm run test:dashboard-navigation-accessibility && npm run test:assessment-result-accessibility && npm run test:settings-accessibility && npm run test:notification-accessibility && npm run test:feedback-accessibility && npm run test:practice-accessibility && npm run test:course-lesson-accessibility && npm run test:premium-ai-tutor && npm run build",
+    "check": "npm run lint && npx tsc --noEmit && npm run validate:academy-data && npm run test:assessment-storage && npm run test:progress-storage && npm run test:notification-storage && npm run test:achievement-rules && npm run test:practice-drafts && npm run test:access-policy && npm run test:feedback-storage && npm run test:admin-catalogue && npm run test:admin-security-foundation && npm run test:dashboard-accessibility && npm run test:profile-accessibility && npm run test:dashboard-navigation-accessibility && npm run test:assessment-result-accessibility && npm run test:settings-accessibility && npm run test:notification-accessibility && npm run test:feedback-accessibility && npm run test:practice-accessibility && npm run test:course-lesson-accessibility && npm run test:premium-ai-tutor && npm run test:hall-of-achievement && npm run build",
     "test:dashboard-navigation-accessibility": "node scripts/test-dashboard-navigation-accessibility.mjs",
     "test:assessment-result-accessibility": "node scripts/test-assessment-result-accessibility.mjs",
     "test:settings-accessibility": "node scripts/test-settings-accessibility.mjs",
@@ -27,7 +27,8 @@
     "test:feedback-accessibility": "node scripts/test-feedback-accessibility.mjs",
     "test:practice-accessibility": "node scripts/test-practice-accessibility.mjs",
     "test:course-lesson-accessibility": "node scripts/test-course-lesson-accessibility.mjs",
-    "test:premium-ai-tutor": "node scripts/test-premium-ai-tutor.mjs"
+    "test:premium-ai-tutor": "node scripts/test-premium-ai-tutor.mjs",
+    "test:hall-of-achievement": "node scripts/test-hall-of-achievement.mjs"
   },
   "dependencies": {
     "next": "16.4.6",
