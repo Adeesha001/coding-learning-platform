@@ -4,23 +4,29 @@ import path from "node:path";
 
 const page = fs.readFileSync(path.join(process.cwd(), "app/notifications/page.tsx"), "utf8");
 
-assert.match(page, /const \[storageError, setStorageError\] = useState\(false\)/,
+assert.match(page, /const \\[storageError, setStorageError\\] = useState\\(false\\)/,
   "notification centre must track read-state persistence failures");
-assert.match(page, /notification-section" aria-busy=\{!loaded\}/,\n  "notification centre must expose its loading state");\nassert.match(page, /role="status" aria-live="polite"\}\>{si \? "දැනුම්දීම් ලබාගනිමින්\\.\\.\\." : "Loading notifications\\.\\.\\."}/,\n  "notification loading text must be announced politely in both languages");\nassert.match(page, /notification-dot" role="img" aria-label=\{isRead \? \(si \? "කියවා ඇත" : "Read"\) : \(si \? "නොකියවූ" : "Unread"\)\}/,\n  "read and unread indicators must expose a localized accessible name");\nassert.match(page, /role="alert"/,
+assert.match(page, /notification-section" aria-busy=\\{!loaded\\}/,
+  "notification centre must expose its loading state");
+assert.match(page, /role="status" aria-live="polite"\\}\\>{si \\? "දැනුම්දීම් ලබාගනිමින්\\.\\.\\." : "Loading notifications\\.\\.\\."}/,
+  "notification loading text must be announced politely in both languages");
+assert.match(page, /notification-dot" role="img" aria-label=\\{isRead \\? \\(si \\? "කියවා ඇත" : "Read"\\) : \\(si \\? "නොකියවූ" : "Unread"\\)\\}/,
+  "read and unread indicators must expose a localized accessible name");
+assert.match(page, /role="alert"/,
   "notification storage failures must be announced to assistive technology");
-assert.match(page, /si \? "කියවූ තත්ත්වය Browser එකේ සුරැකීමට නොහැකි වුණා\.[^"]+" : "Read status could not be saved in this browser\.[^"]+"/,
+assert.match(page, /si \\? "කියවූ තත්ත්වය Browser එකේ සුරැකීමට නොහැකි වුණා\\.[^"]+" : "Read status could not be saved in this browser\\.[^"]+"/,
   "notification storage failure feedback must be bilingual");
 const markRead = page.slice(page.indexOf("  function markRead("), page.indexOf("  function markAllRead("));
 assert.ok(markRead.indexOf("window.localStorage.setItem") < markRead.indexOf("setReadIds(next)"),
   "a notice must only appear read after its updated state is persisted");
-assert.match(markRead, /catch \{\s*setStorageError\(true\);\s*\}/,
+assert.match(markRead, /catch \\{\\s*setStorageError\\(true\\);\\s*\\}/,
   "failed single-notice persistence must preserve current read state and report an error");
-const markAllRead = page.slice(page.indexOf("  function markAllRead("), page.indexOf("\n\n  return ("));
+const markAllRead = page.slice(page.indexOf("  function markAllRead("), page.indexOf("\\n\\n  return ("));
 assert.ok(markAllRead.indexOf("window.localStorage.setItem") < markAllRead.indexOf("setReadIds(allIds)"),
   "mark-all must only update read state after successful persistence");
-assert.match(markAllRead, /catch \{\s*setStorageError\(true\);\s*\}/,
+assert.match(markAllRead, /catch \\{\\s*setStorageError\\(true\\);\\s*\\}/,
   "failed mark-all persistence must report an error");
-assert.match(page, /setStorageError\(false\)/,
+assert.match(page, /setStorageError\\(false\\)/,
   "successful persistence must clear the previous storage error");
 
-console.log("Notification accessibility tests passed: persistence-first read state and bilingual storage error feedback.");
+console.log("Notification accessibility tests passed: persistence-first read state and bilingual loading/read-state announcements.");
