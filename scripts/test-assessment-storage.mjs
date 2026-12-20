@@ -296,6 +296,7 @@ assert.equal(storage.findAssessmentAttempt(detailedAttempts, "missing-detail") ,
 const quizSource = fs.readFileSync(path.join(root, "app/academy/[courseSlug]/quiz/page.tsx"), "utf8");
 assert.match(quizSource, /role="status" aria-live="polite" aria-atomic="true"/, "quiz answer progress should be announced politely and atomically");
 assert.match(quizSource, /questions answered|ප්‍රශ්න .*කට පිළිතුරු ලබාදී ඇත/, "quiz answer progress should include a bilingual answered-question count");
+assert.match(quizSource, /Object\.keys\(answers\)\.length/, "the announced answer count should update from the current selected answers");
 
 const dashboardSource = fs.readFileSync(path.join(root, "app/dashboard/page.tsx"), "utf8");
 const profileSource = fs.readFileSync(path.join(root, "app/profile/page.tsx"), "utf8");
