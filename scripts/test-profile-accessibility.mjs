@@ -27,7 +27,7 @@ assert.match(profile, /aria-label=\{si \? \(course\?\.title\[language\] \?\? ite
 assert.ok(!profile.includes("Loading your activity..."),
   "profile must not announce a second duplicate activity loading message");
 
-assert.match(profile, /<time dateTime=\{item\.completedAt\}>/,
+assert.match(profile, /<time dateTime=\{item\.completedAt\}>/, 
   "profile assessment history dates must expose machine-readable timestamps");
 
 assert.match(profile, /courses\.filter\(\(course\) => course\.access === "free"\)\.flatMap/,
