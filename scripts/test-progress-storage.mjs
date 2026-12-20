@@ -58,6 +58,8 @@ for (const page of ["app/dashboard/page.tsx", "app/profile/page.tsx"]) {
     `${page} must use the shared progress reader`);
   assert.match(source, /clp-learning-progress-v1/,
     `${page} must read the same local progress key`);
+  assert.match(source, /useEffect\(\(\) => \{[\s\S]*?try\s*\{[\s\S]*?\}\s*catch\s*\{[\s\S]*?\}\s*setLoaded\(true\);/,
+    `${page} must recover from unavailable or throwing browser storage and release its loading state`);
 }
 
 console.log("Progress storage tests passed: malformed input, known IDs, duplicate removal, Premium exclusion and shared Dashboard/Profile source.");
