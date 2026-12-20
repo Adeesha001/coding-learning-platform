@@ -22,11 +22,12 @@ assert.match(settings, /window\.localStorage\.setItem\("clp-notification-prefere
 assert.match(settings, /push and email delivery are not connected yet/i,
   "settings must disclose that remote notification delivery is not connected");
 
-assert.match(styles, /\.settings-row\s*\{[^}]*min-height:\s*54px;/,
+assert.ok(styles.includes(".settings-row {\n  min-height: 54px;\n  box-sizing: border-box;"),
   "settings preference rows must maintain a comfortable minimum touch height");
-assert.match(styles, /\.settings-row input\s*\{[^}]*min-height:\s*20px;/,
+assert.ok(styles.includes(".settings-row input {\n  flex: 0 0 20px;\n  min-width: 20px;\n  min-height: 20px;"),
   "settings checkboxes must maintain a usable minimum control size");
-assert.match(styles, /@media\s*\(max-width:\s*560px\)\s*\{[^}]*\.settings-row\s*\{[^}]*gap:\s*12px;[^}]*font-size:\s*12px;/s,
+assert.ok(styles.includes("@media (max-width: 560px) {\n  .settings-panel {") &&
+  styles.includes(".settings-row {\n    gap: 12px;\n    font-size: 12px;"),
   "settings rows must use compact spacing on narrow mobile viewports");
 
 console.log("Settings accessibility tests passed: loading state, bilingual status, labelled controls, local-only preferences and mobile touch sizing.");
