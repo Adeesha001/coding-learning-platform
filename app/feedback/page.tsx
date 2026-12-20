@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { FormEvent, useEffect, useState } from "react";
 import { useLanguage } from "@/app/components/language-provider";
-import { MAX_FEEDBACK_ENTRIES, readFeedbackEntries, type FeedbackCategory, type FeedbackEntry } from "./feedback-storage";
+import { MAX_FEEDBACK_ENTRIES, MAX_FEEDBACK_LENGTH, readFeedbackEntries, type FeedbackCategory, type FeedbackEntry } from "./feedback-storage";
 
 const STORAGE_KEY = "clp-feedback-v1";
 
@@ -32,7 +32,7 @@ export default function FeedbackPage() {
   function submitFeedback(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const trimmed = message.trim();
-    if (!trimmed || trimmed.length > 1200) return;
+    if (!trimmed || trimmed.length > MAX_FEEDBACK_LENGTH) return;
     const entry: FeedbackEntry = {
       id: Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 9),
       category,
@@ -83,10 +83,10 @@ export default function FeedbackPage() {
             </label>
             <label>
               <span>{si ? "ඔබේ අදහස" : "Your feedback"}</span>
-              <textarea value={message} onChange={(event) => { setMessage(event.target.value); setSaved(false); }} rows={6} maxLength={1200} required placeholder={si ? "ඔබේ අදහස මෙහි ලියන්න..." : "Write your suggestion or describe the issue..."} />
+              <textarea value={message} onChange={(event) => { setMessage(event.target.value); setSaved(false); }} rows={6} maxLength={MAX_FEEDBACK_LENGTH} aria-describedby="feedback-message-count" required placeholder={si ? "ඔබේ අදහස මෙහි ලියන්න..." : "Write your suggestion or describe the issue..."} />
             </label>
-            <p className="feedback-character-count">{message.length}/1200</p>
-            <button className="academy-primary-button" type="submit" disabled={!loaded || !message.trim() || message.trim().length > 1200}>{si ? "ප්‍රතිචාරය සුරකින්න" : "Save feedback"}</button>
+            <p id="feedback-message-count" className="feedback-character-count">{message.length}/{MAX_FEEDBACK_LENGTH}</p>
+            <button className="academy-primary-button" type="submit" disabled={!loaded || !message.trim() || message.trim().length > MAX_FEEDBACK_LENGTH}>{si ? "ප්‍රතිචාරය සුරකින්න" : "Save feedback"}</button>
           </form>
           {saved && <p className="feedback-status" role="status">{si ? "ඔබේ ප්‍රතිචාරය මෙම Browser එකේ සුරැකුණා." : "Your feedback has been saved in this browser."}</p>}
           {storageError && <p className="practice-code-note" role="alert">{si ? "Browser Storage භාවිත කළ නොහැකි නිසා ප්‍රතිචාරය සුරැකීමට නොහැකි වුණා." : "Feedback could not be saved because browser storage is unavailable."}</p>}
