@@ -103,7 +103,7 @@ function LessonContent() {
           <p className="academy-eyebrow">{si ? "නොමිලේ පාඨමාලාවේ පාඩම" : "FREE COURSE LESSON"}</p>
           <h1 className="lesson-page-title">{lesson.title[language]}</h1>
           <p className="academy-intro">{course.title[language]} · {lesson.duration}</p>
-          <div className="lesson-progress-track" aria-label={si ? "පාඩම් ප්‍රගතිය" : "Lesson progress"}>
+          <div className="lesson-progress-track" role="progressbar" aria-label={si ? "පාඩම් ප්‍රගතිය" : "Lesson progress"} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(((currentIndex + 1) / lessons.length) * 100)} aria-valuetext={si ? `පාඩම ${currentIndex + 1} / ${lessons.length}` : `Lesson ${currentIndex + 1} of ${lessons.length}`}>
             <span style={{ width: `${((currentIndex + 1) / lessons.length) * 100}%` }} />
           </div>
           <p className="lesson-progress-label">{si ? `පාඩම ${currentIndex + 1} / ${lessons.length}` : `Lesson ${currentIndex + 1} of ${lessons.length}`}</p>
