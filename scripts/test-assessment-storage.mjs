@@ -272,6 +272,10 @@ assert.match(resultPageSource, /findAssessmentAttempt\(attempts, attemptId\)/, "
 assert.match(resultPageSource, /filter\(\(item\) => item\.courseSlug === params\.courseSlug\)/, "the result page should only display attempts for the route course");
 assert.match(resultPageSource, /setResult\(selectedAttempt \?\? null\)/, "a missing requested attempt should show the empty state instead of falling back to another result");
 assert.doesNotMatch(resultPageSource, /isValidAssessmentResult/, "the result page should not maintain a separate assessment validation path");
+assert.match(resultPageSource, /aria-busy="true"/, "the result page should expose its loading state to assistive technology");
+assert.match(resultPageSource, /role="status" aria-live="polite"/, "the result page should announce loading status politely");
+assert.match(resultPageSource, /try\s*\{[\s\S]*?window\.localStorage\.getItem[\s\S]*?\}\s*catch\s*\{[\s\S]*?\}\s*setLoaded\(true\);/, "the result page should release loading even when browser storage access fails");
+assert.match(resultPageSource, /if \(!result\)[\s\S]*?No saved result found/, "a missing or invalid requested attempt should show a clear empty state");
 
 const detailedAttempts = storage.readAssessmentResultDetails(
   JSON.stringify([
