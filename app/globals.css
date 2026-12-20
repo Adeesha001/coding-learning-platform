@@ -2306,3 +2306,24 @@ button {
     overflow-wrap: anywhere;
   }
 }
+
+
+/* Batch 30 — strengthen dashboard and profile controls for mobile touch use */
+.dashboard-goals button {
+  min-height: 44px;
+}
+
+.dashboard-activity-item > a {
+  min-height: 44px;
+  padding-inline: 4px;
+}
+
+@media (max-width: 560px) {
+  .dashboard-activity-item {
+    gap: 12px;
+  }
+
+  .dashboard-activity-item > a {
+    max-width: 100%;
+  }
+}
