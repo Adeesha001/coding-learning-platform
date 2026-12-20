@@ -17,5 +17,6 @@ assert.ok(lesson.includes('aria-pressed={practiceAnswer === index}'), "lesson kn
 assert.ok(lesson.includes('role="status"'), "lesson knowledge-check feedback must be announced");
 assert.ok(lesson.includes('disabled={completed || Boolean(lesson.practice && (!practiceChecked || practiceAnswer !== lesson.practice.answerIndex))}'), "lesson completion must remain gated by a passed knowledge check");
 assert.ok(lesson.includes("if (!course || !lesson || !canAccessLesson(course.access, lessonIndex))"), "lesson route must reject missing and inaccessible lessons");
-assert.ok(policy.includes('courseAccess === "free" && lessonIndex >= 0'), "only lessons in the free course may pass the local access policy");
+assert.ok(policy.includes('lessonIndex >= 0 && access === "free"'), "lesson access must be limited to free courses and valid lesson indexes");
+assert.ok(policy.includes('access === "free" && lessonIndex >= 0'), "lesson completion must be limited to free courses and valid lesson indexes");
 console.log("Course and lesson accessibility tests passed: localized progress semantics, knowledge-check state and lesson access guard.");
