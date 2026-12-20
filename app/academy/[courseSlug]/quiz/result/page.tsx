@@ -35,7 +35,7 @@ function AssessmentResultContent() {
   }, [params.courseSlug, attemptId]);
 
   if (!course) return <main className="academy-page"><div className="academy-container academy-not-found"><h1>{si ? "පාඨමාලාව හමු වුණේ නැහැ" : "Course not found"}</h1><Link className="academy-primary-button" href="/academy">Academy</Link></div></main>;
-  if (!loaded) return <main className="academy-page"><div className="academy-container academy-not-found"><h1>{si ? "ප්‍රතිඵල ලබාගනිමින්..." : "Loading result..."}</h1></div></main>;
+  if (!loaded) return <main className="academy-page" aria-busy="true"><div className="academy-container academy-not-found"><h1 role="status" aria-live="polite">{si ? "ප්‍රතිඵල ලබාගනිමින්..." : "Loading result..."}</h1></div></main>;
   if (!result) return <main className="academy-page"><div className="academy-container academy-not-found"><h1>{si ? "මෙම ඇගයීමේ ප්‍රතිඵලයක් හමු වුණේ නැහැ" : "No saved result found"}</h1><Link className="academy-primary-button" href={"/academy/" + course.slug + "/quiz"}>{si ? "ඇගයීමට යන්න" : "Open assessment"}</Link></div></main>;
 
   return <main className="academy-page">
@@ -67,5 +67,5 @@ function AssessmentResultContent() {
 
 
 export default function AssessmentResultPage() {
-  return <Suspense fallback={<main className="academy-page"><div className="academy-container academy-not-found"><h1>Loading result…</h1></div></main>}><AssessmentResultContent /></Suspense>;
+  return <Suspense fallback={<main className="academy-page" aria-busy="true"><div className="academy-container academy-not-found"><h1 role="status" aria-live="polite">Loading result…</h1></div></main>}><AssessmentResultContent /></Suspense>;
 }
