@@ -35,6 +35,7 @@ export default function NotificationsPage() {
   const [notices, setNotices] = useState<Notice[]>([]);
   const [readIds, setReadIds] = useState<string[]>([]);
   const [loaded, setLoaded] = useState(false);
+  const [storageError, setStorageError] = useState(false);
 
   /* eslint-disable react-hooks/set-state-in-effect */
   useEffect(() => {
@@ -128,14 +129,24 @@ export default function NotificationsPage() {
 
   function markRead(id: string) {
     const next = readIds.includes(id) ? readIds : [...readIds, id];
-    setReadIds(next);
-    try { window.localStorage.setItem(READ_KEY, JSON.stringify(next)); } catch { /* Keep the current view usable. */ }
+    try {
+      window.localStorage.setItem(READ_KEY, JSON.stringify(next));
+      setReadIds(next);
+      setStorageError(false);
+    } catch {
+      setStorageError(true);
+    }
   }
 
   function markAllRead() {
     const allIds = mergeReadNotificationIds(readIds, notices.map((notice) => notice.id));
-    setReadIds(allIds);
-    try { window.localStorage.setItem(READ_KEY, JSON.stringify(allIds)); } catch { /* Keep the current view usable. */ }
+    try {
+      window.localStorage.setItem(READ_KEY, JSON.stringify(allIds));
+      setReadIds(allIds);
+      setStorageError(false);
+    } catch {
+      setStorageError(true);
+    }
   }
 
   return (
@@ -147,6 +158,7 @@ export default function NotificationsPage() {
         <p className="academy-intro">{si ? "ඔබේ පාඩම් ප්‍රගතිය, ඇගයීම් සහ ජයග්‍රහණ පිළිබඳ යාවත්කාලීන මෙතැනින් බලන්න." : "Keep track of your lesson progress, assessment results and achievements."}</p>
       </div></section>
       <section className="academy-container notification-section">
+        {storageError && <p className="practice-code-note" role="alert">{si ? "කියවූ තත්ත්වය Browser එකේ සුරැකීමට නොහැකි වුණා. Storage සැකසුම් පරීක්ෂා කර නැවත උත්සාහ කරන්න." : "Read status could not be saved in this browser. Check browser storage settings and try again."}</p>}
         <div className="notification-heading">
           <div><p className="academy-eyebrow">{si ? "දැනුම්දීම් මධ්‍යස්ථානය" : "NOTIFICATION CENTRE"}</p><h2>{loaded ? (si ? "නොකියවූ " + unreadCount : unreadCount + " unread") : "—"}</h2></div>
           <button type="button" className="academy-primary-button notification-mark-all" onClick={markAllRead} disabled={!loaded || unreadCount === 0}>{si ? "සියල්ල කියවූ ලෙස සලකුණු කරන්න" : "Mark all as read"}</button>
