@@ -167,10 +167,10 @@ export default function NotificationsPage() {
           notices.length === 0 ? <article className="academy-detail-panel notification-empty"><h2>{si ? "දැනුම්දීම් තවම නැහැ" : "You’re all caught up"}</h2><p className="academy-detail-copy">{si ? "පාඩමක් සම්පූර්ණ කළාම හෝ ඇගයීමක් කළාම මෙතැන යාවත්කාලීන පෙන්වයි." : "Updates will appear here as you complete lessons and assessments."}</p><Link className="academy-primary-button" href="/academy">{si ? "පාඨමාලා බලන්න" : "Explore courses"} →</Link></article> :
           <div className="notification-list">{notices.map((notice) => {
             const isRead = readIds.includes(notice.id);
-            return <article className={"academy-detail-panel notification-item" + (isRead ? " is-read" : " is-unread")} key={notice.id}>
+            return <article className={"academy-detail-panel notification-item" + (isRead ? " is-read" : " is-unread")} key={notice.id} aria-labelledby={"notification-title-" + notice.id}>
               <div className="notification-item-top"><span className="notification-dot" role="img" aria-label={isRead ? (si ? "කියවා ඇත" : "Read") : (si ? "නොකියවූ" : "Unread")} />{!isRead && <span className="notification-new">{si ? "අලුත්" : "NEW"}</span>}</div>
-              <h2>{notice.title}</h2><p className="academy-detail-copy">{notice.detail}</p>
-              {notice.date && <p className="notification-date">{new Date(notice.date).toLocaleString(si ? "si-LK" : "en-US")}</p>}
+              <h2 id={"notification-title-" + notice.id}>{notice.title}</h2><p className="academy-detail-copy">{notice.detail}</p>
+              {notice.date && <p className="notification-date"><time dateTime={notice.date}>{new Date(notice.date).toLocaleString(si ? "si-LK" : "en-US")}</time></p>}
               <div className="notification-actions"><Link href={notice.href} onClick={() => markRead(notice.id)}>{si ? "විස්තර බලන්න" : "View details"} →</Link>{!isRead && <button type="button" onClick={() => markRead(notice.id)}>{si ? "කියවූ ලෙස සලකුණු කරන්න" : "Mark as read"}</button>}</div>
             </article>;
           })}</div>}
