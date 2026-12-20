@@ -38,6 +38,18 @@ jobs:
         run: npm run test:feedback-storage
       - name: Test notification read-state storage
         run: npm run test:notification-storage
+      - name: Test dashboard accessibility
+        run: node scripts/test-dashboard-accessibility.mjs
+      - name: Test profile accessibility
+        run: node scripts/test-profile-accessibility.mjs
+      - name: Test dashboard navigation accessibility
+        run: node scripts/test-dashboard-navigation-accessibility.mjs
+      - name: Test assessment result accessibility
+        run: node scripts/test-assessment-result-accessibility.mjs
+      - name: Test settings accessibility
+        run: npm run test:settings-accessibility
+      - name: Test notification accessibility
+        run: npm run test:notification-accessibility
       - name: Test shared achievement rules
         run: npm run test:achievement-rules
       - name: Test admin catalogue validation
