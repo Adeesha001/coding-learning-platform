@@ -293,6 +293,10 @@ assert.deepEqual(detailedAttempts.map((item) => item.attemptId), ["details-new",
 assert.equal(detailedAttempts[0].questions.length, 5, "detailed reader should preserve validated question details");
 assert.equal(storage.findAssessmentAttempt(detailedAttempts, "missing-detail") , undefined, "detailed reader should not substitute another result for a missing ID");
 
+const quizSource = fs.readFileSync(path.join(root, "app/academy/[courseSlug]/quiz/page.tsx"), "utf8");
+assert.match(quizSource, /role="status" aria-live="polite" aria-atomic="true"/, "quiz answer progress should be announced politely and atomically");
+assert.match(quizSource, /questions answered|ප්‍රශ්න .*කට පිළිතුරු ලබාදී ඇත/, "quiz answer progress should include a bilingual answered-question count");
+
 const dashboardSource = fs.readFileSync(path.join(root, "app/dashboard/page.tsx"), "utf8");
 const profileSource = fs.readFileSync(path.join(root, "app/profile/page.tsx"), "utf8");
 for (const [name, source] of [["dashboard", dashboardSource], ["profile", profileSource]]) {
