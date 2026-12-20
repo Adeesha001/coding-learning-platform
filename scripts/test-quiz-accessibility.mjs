@@ -1,0 +1,22 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+
+const source = fs.readFileSync(path.join(process.cwd(), "app/academy/[courseSlug]/quiz/page.tsx"), "utf8");
+
+assert.ok(source.includes('aria-labelledby={"quiz-question-" + index}'),
+  "each quiz question must expose a programmatic name");
+assert.ok(source.includes('id={"quiz-question-" + index}>{item.q[language]}</h2>'),
+  "each quiz question heading must provide the matching accessible label target");
+assert.match(source, /<label className=\{submitted&&optionIndex===item\.answer\?/,
+  "answer options must remain native labelled radio controls");
+assert.match(source, /name=\{[^}]*question-/,
+  "radio answers must remain grouped by question");
+assert.match(source, /checked=\{answers\[index\]===optionIndex\}/,
+  "selected answer state must remain exposed by the native radio control");
+assert.match(source, /disabled=\{submitted\}/,
+  "answer options must become unavailable after submission");
+assert.match(source, /disabled=\{Object\.keys\(answers\)\.length!==assessmentQuestions\.length\}/,
+  "submission must remain unavailable until every question is answered");
+
+console.log("Quiz accessibility tests passed: named question groups, native radio labels, selection and submission state.");
