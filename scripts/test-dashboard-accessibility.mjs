@@ -44,4 +44,9 @@ assert.ok(styles.includes(".dashboard-links[role=\"list\"] > [role=\"listitem\"]
 assert.ok(styles.includes("@media (max-width: 560px) {\n  .dashboard-stat,\n  .dashboard-content > article {\n    padding-inline: 16px;"),
   "dashboard panels must retain compact horizontal padding on small screens");
 
-console.log("Dashboard accessibility tests passed: localized lists, progressbar and status announcements.");
+assert.ok(styles.includes(".dashboard-goals button {\n  min-height: 44px;"),
+  "dashboard daily-goal controls must provide a comfortable mobile touch target");
+assert.ok(styles.includes(".dashboard-goals button:focus-visible"),
+  "dashboard daily-goal controls must retain a visible keyboard focus style");
+
+console.log("Dashboard accessibility tests passed: localized lists, progressbar, status announcements and touch targets.");
