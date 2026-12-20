@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const settings = fs.readFileSync(path.join(process.cwd(), "app/settings/page.tsx"), "utf8");
+const styles = fs.readFileSync(path.join(process.cwd(), "app/globals.css"), "utf8");
 
 assert.match(settings, /<article className="academy-detail-panel settings-panel" aria-busy=\{!loaded\}>/,
   "notification settings panel must expose its loading state");
@@ -21,4 +22,11 @@ assert.match(settings, /window\.localStorage\.setItem\("clp-notification-prefere
 assert.match(settings, /push and email delivery are not connected yet/i,
   "settings must disclose that remote notification delivery is not connected");
 
-console.log("Settings accessibility tests passed: loading state, bilingual status, labelled controls and local-only preferences.");
+assert.match(styles, /\.settings-row\s*\{[^}]*min-height:\s*54px;/,
+  "settings preference rows must maintain a comfortable minimum touch height");
+assert.match(styles, /\.settings-row input\s*\{[^}]*min-height:\s*20px;/,
+  "settings checkboxes must maintain a usable minimum control size");
+assert.match(styles, /@media\s*\(max-width:\s*560px\)\s*\{[^}]*\.settings-row\s*\{[^}]*gap:\s*12px;[^}]*font-size:\s*12px;/s,
+  "settings rows must use compact spacing on narrow mobile viewports");
+
+console.log("Settings accessibility tests passed: loading state, bilingual status, labelled controls, local-only preferences and mobile touch sizing.");
