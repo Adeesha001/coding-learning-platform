@@ -56,7 +56,7 @@ jobs:
         run: npm run test:practice-accessibility
       - name: Test course and lesson accessibility
         run: npm run test:course-lesson-accessibility
-      - name: Test shared achievement rules
+      - name: Test Premium and AI Tutor safeguards\n        run: npm run test:premium-ai-tutor\n      - name: Test shared achievement rules
         run: npm run test:achievement-rules
       - name: Test admin catalogue validation
         run: npm run test:admin-catalogue
