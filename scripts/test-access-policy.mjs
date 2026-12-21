@@ -30,7 +30,7 @@ const output = ts.transpileModule(source, {
 }).outputText;
 const loadedModule = { exports: {} };
 const execute = vm.runInThisContext(
-  `(function(exports, require, module) { ${output}\n})`,
+  `(function(exports, require, module) { ${output}\\n})`,
   { filename }
 );
 execute(loadedModule.exports, () => { throw new Error("Unexpected import"); }, loadedModule);
@@ -47,9 +47,11 @@ assert.equal(canCompleteLesson("premium", 0), false, "premium lessons cannot be 
 assert.equal(canAccessLesson("premium", 1), false, "later premium lessons remain locked");
 assert.equal(canCompleteLesson("premium", 1), false, "locked premium lessons cannot be completed");
 
-assert.equal(canAccessLesson("free", -1), false, "negative lesson indexes are invalid");
-assert.equal(canAccessLesson("premium", -1), false, "negative premium lesson indexes are invalid");
-assert.equal(canCompleteLesson("free", -1), false, "invalid lesson indexes cannot be completed");
+for (const invalidIndex of [-1, 0.5, 1.25, Number.NaN, Number.POSITIVE_INFINITY]) {
+  assert.equal(canAccessLesson("free", invalidIndex), false, `invalid lesson index ${invalidIndex} cannot be accessed`);
+  assert.equal(canCompleteLesson("free", invalidIndex), false, `invalid lesson index ${invalidIndex} cannot be completed`);
+  assert.equal(canAccessLesson("premium", invalidIndex), false, `invalid Premium lesson index ${invalidIndex} cannot be accessed`);
+}
 
 assert.equal(canAccessAiTutor(true), true, "Premium members can access the AI Tutor");
 assert.equal(canAccessAiTutor(false), false, "free members cannot access the AI Tutor");
