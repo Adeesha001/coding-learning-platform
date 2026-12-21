@@ -58,6 +58,8 @@ jobs:
         run: npm run test:practice-accessibility
       - name: Test course and lesson accessibility
         run: npm run test:course-lesson-accessibility
+      - name: Test course catalogue accessibility
+        run: npm run test:course-catalogue-accessibility
       - name: Test Premium and AI Tutor safeguards
         run: npm run test:premium-ai-tutor
       - name: Test Hall of Achievement integrity and accessibility
