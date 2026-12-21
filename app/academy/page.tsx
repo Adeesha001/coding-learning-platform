@@ -74,8 +74,8 @@ export default function AcademyPage() {
       </section>
 
       <section className="academy-content academy-container">
-        <aside className="academy-sidebar">
-          <h2>{copy.category}</h2>
+        <aside className="academy-sidebar" aria-labelledby="academy-category-heading">
+          <h2 id="academy-category-heading">{copy.category}</h2>
           <button type="button" className={category === "all" ? "active" : ""} aria-pressed={category === "all"} onClick={() => setCategory("all")}>{copy.all}</button>
           {categories.map((item) => (
             <button type="button" key={item} className={category === item ? "active" : ""} aria-pressed={category === item} onClick={() => setCategory(item)}>
