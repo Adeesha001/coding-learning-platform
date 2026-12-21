@@ -11,7 +11,7 @@ assert.ok(course.includes('aria-busy={!progressLoaded}'), "course progress must 
 assert.ok(course.includes('aria-valuenow={progressLoaded ? progressPercent : 0}'), "course progress must expose a safe value while loading");
 assert.ok(course.includes('aria-valuetext={progressLoaded ?'), "course progress must announce loading or its localized percentage");
 assert.ok(course.includes('role={!progressLoaded ? "status" : undefined}'), "course progress loading text must be announced");
-assert.ok(course.includes('{progressLoaded && <Link href={"/academy/" + course.slug + "/learn/"'), "continue learning must wait until saved progress is read");
+assert.ok(course.includes('{progressLoaded && <Link href={"/academy/" + course.slug + "/learn/'), "continue learning must wait until saved progress is read");
 assert.ok(course.includes('{progressLoaded && <Link href={"/academy/" + course.slug + "/quiz"}'), "assessment navigation must wait until saved progress is read");
 assert.ok(lesson.includes('role="progressbar" aria-label={si ? "පාඩම් ප්‍රගතිය" : "Lesson progress"}'), "lesson progress must expose a localized progressbar name");
 assert.ok(lesson.includes("aria-valuemin={0} aria-valuemax={100}"), "lesson progress must expose its valid range");
@@ -19,10 +19,11 @@ assert.ok(lesson.includes("aria-valuenow={Math.round(((currentIndex + 1) / lesso
 assert.ok(lesson.includes("aria-valuetext={si ?"), "lesson progress must announce its localized position");
 assert.ok(lesson.includes('id="lesson-practice-question"'), "lesson knowledge-check question must have an identifier");
 assert.ok(lesson.includes('role="group" aria-labelledby="lesson-practice-question"'), "lesson answer options must be grouped and named by their question");
-assert.ok(lesson.includes('aria-pressed={practiceAnswer === index}'), "lesson knowledge-check options must expose their pressed state");
+assert.ok(lesson.includes("aria-pressed={practiceAnswer === index}"), "lesson knowledge-check options must expose their pressed state");
 assert.ok(lesson.includes('role="status"'), "lesson knowledge-check feedback must be announced");
 assert.ok(lesson.includes('disabled={completed || Boolean(lesson.practice && (!practiceChecked || practiceAnswer !== lesson.practice.answerIndex))}'), "lesson completion must remain gated by a passed knowledge check");
 assert.ok(lesson.includes("if (!course || !lesson || !canAccessLesson(course.access, lessonIndex))"), "lesson route must reject missing and inaccessible lessons");
-assert.ok(policy.includes('lessonIndex >= 0 && access === "free"'), "lesson access must be limited to free courses and valid lesson indexes");
-assert.ok(policy.includes('access === "free" && lessonIndex >= 0'), "lesson completion must be limited to free courses and valid lesson indexes");
-console.log("Course and lesson accessibility tests passed: progress loading, named knowledge-check group and lesson access guard.");
+assert.ok(policy.includes("function isValidLessonIndex(lessonIndex: number): boolean"), "lesson policy must centralize strict integer index validation");
+assert.ok(policy.includes('access === "free" && isValidLessonIndex(lessonIndex)'), "lesson access must be limited to free courses and valid integer lesson indexes");
+assert.ok(policy.includes('access === "free" && isValidLessonIndex(lessonIndex)'), "lesson completion must be limited to free courses and valid integer lesson indexes");
+console.log("Course and lesson accessibility tests passed: progress loading, named knowledge-check group and strict lesson access guard.");
