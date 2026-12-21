@@ -311,8 +311,8 @@ for (const [name, source] of [["dashboard", dashboardSource], ["profile", profil
 assert.match(dashboardSource, /!loaded \?/, "dashboard data-dependent sections should wait for local data loading");
 assert.match(profileSource, /!loaded \?/, "profile data-dependent sections should wait for local data loading");
 
-assert.match(dashboardSource, /assessmentEntries\\.map\\(\\(item\\) =>[\\s\\S]*?getAssessmentResultHref\\(item\\.courseSlug, item\\.attemptId\\)/, "dashboard history should link each displayed assessment to its exact saved attempt");
-assert.match(profileSource, /assessments\\.map\\(\\(item\\) =>[\\s\\S]*?getAssessmentResultHref\\(item\\.courseSlug, item\\.attemptId\\)/, "profile history should link each displayed assessment to its exact saved attempt");
+assert.match(dashboardSource, /assessmentEntries\.map\(\(item\) =>[\s\S]*?getAssessmentResultHref\(item\.courseSlug, item\.attemptId\)/, "dashboard history should link each displayed assessment to its exact saved attempt");
+assert.match(profileSource, /assessments\.map\(\(item\) =>[\s\S]*?getAssessmentResultHref\(item\.courseSlug, item\.attemptId\)/, "profile history should link each displayed assessment to its exact saved attempt");
 assert.match(dashboardSource, /assessmentEntries\\[0\\]\\.percent/, "dashboard latest assessment should use the newest validated attempt");
 assert.match(profileSource, /assessments\\.length === 0/, "profile should show an empty state when the shared reader returns no valid assessments");
 assert.match(dashboardSource, /assessmentEntries\\.length === 0/, "dashboard should show an empty state when the shared reader returns no valid assessments");
