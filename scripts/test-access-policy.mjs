@@ -56,5 +56,14 @@ for (const invalidIndex of [-1, 0.5, 1.25, Number.NaN, Number.POSITIVE_INFINITY,
 assert.equal(canAccessAiTutor(true), true, "Premium members can access the AI Tutor");
 assert.equal(canAccessAiTutor(false), false, "free members cannot access the AI Tutor");
 assert.equal(canAccessAiTutor(undefined), false, "unknown membership cannot grant AI Tutor access");
+for (const invalidAccess of ["", "FREE", "unknown", null, undefined, true]) {
+  assert.equal(canAccessLesson(invalidAccess, 0), false, `invalid course access ${invalidAccess} cannot grant lesson access`);
+  assert.equal(canCompleteLesson(invalidAccess, 0), false, `invalid course access ${invalidAccess} cannot grant lesson completion`);
+}
+
+for (const invalidMembership of ["true", 1, "premium", null]) {
+  assert.equal(canAccessAiTutor(invalidMembership), false, `invalid membership ${invalidMembership} cannot grant AI Tutor access`);
+}
+
 
 console.log("Access policy tests passed: course access, Premium-only AI Tutor and invalid indexes.");
