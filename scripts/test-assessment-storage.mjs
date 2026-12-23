@@ -221,6 +221,23 @@ assert.deepEqual(
   "detailed assessment history should also reject duplicate IDs across courses"
 );
 
+const collidingLegacy = legacy({
+  css: valid({ attemptId: undefined, courseSlug: "css", score: 2, total: 2, percent: 100, questions: questionsFor(2, 2) })
+});
+const currentWithLegacyId = JSON.stringify([
+  valid({ attemptId: "legacy-css", courseSlug: "html" })
+]);
+assert.deepEqual(
+  storage.readAssessmentAttempts(currentWithLegacyId, collidingLegacy).map((attempt) => attempt.attemptId),
+  ["legacy-css"],
+  "a generated legacy summary ID must not collide with a current attempt from another course"
+);
+assert.deepEqual(
+  storage.readAssessmentResultDetails(currentWithLegacyId, collidingLegacy).map((attempt) => attempt.attemptId),
+  ["legacy-css"],
+  "a generated legacy detail ID must not collide with a current attempt from another course"
+);
+
 result = storage.readAssessmentAttempts(
   JSON.stringify([
     valid({ attemptId: "html-attempt-2", score: 2, percent: 40, questions: questionsFor(2, 5), completedAt: "2026-01-03T10:00:00.000Z" }),
