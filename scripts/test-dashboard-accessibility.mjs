@@ -9,8 +9,8 @@ assert.ok(dashboard.includes('role="list" aria-label={si ? "ඇගයීම් �
   "dashboard assessment history must expose a localized accessible list name");
 assert.ok(dashboard.includes('<div role="listitem" key={item.attemptId}>'),
   "each dashboard assessment result must expose list item semantics");
-assert.ok(dashboard.includes('aria-label={si ? (course?.title[language] ?? item.courseSlug) + " - විස්තර" : "Details for " + (course?.title[language] ?? item.courseSlug)}'),
-  "dashboard assessment links must have descriptive localized accessible names");
+assert.ok(dashboard.includes('item.score}/${item.total} (${item.percent}%)') && dashboard.includes('toLocaleDateString("si-LK")') && dashboard.includes('toLocaleDateString("en-US")'),
+  "dashboard assessment link names must include localized course, score and date details");
 assert.ok(dashboard.includes('<time dateTime={item.completedAt}>'),
   "dashboard assessment history dates must expose machine-readable timestamps");
 

@@ -21,8 +21,8 @@ assert.equal((profile.match(/role="status" aria-live="polite"/g) ?? []).length, 
 
 assert.match(profile, /aria-label=\{si \? item\.lessonTitle \+ " - නැවත බලන්න" : "Review " \+ item\.lessonTitle\}/,
   "completed lesson review links must have descriptive localized accessible names");
-assert.match(profile, /aria-label=\{si \? \(course\?\.title\[language\] \?\? item\.courseSlug\) \+ " - විස්තර" : "Details for " \+ \(course\?\.title\[language\] \?\? item\.courseSlug\)\}/,
-  "assessment detail links must have descriptive localized accessible names");
+assert.ok(profile.includes('item.score}/${item.total} (${item.percent}%)') && profile.includes('toLocaleDateString("si-LK")') && profile.includes('toLocaleDateString("en-US")'),
+  "assessment detail link names must include localized course, score and date details");
 
 assert.ok(!profile.includes("Loading your activity..."),
   "profile must not announce a second duplicate activity loading message");
