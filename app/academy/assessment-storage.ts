@@ -173,8 +173,10 @@ export function readAssessmentResultDetails(raw: string | null, legacyRaw: strin
       const parsed: unknown = JSON.parse(legacyRaw);
       if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
         for (const [slug, value] of Object.entries(parsed as Record<string, unknown>)) {
-          if (currentCourses.has(slug) || !isValidAssessmentResult(value, slug)) continue;
-          legacy.push({ ...value, attemptId: "legacy-" + slug } as SavedAssessmentResult);
+          const legacyAttemptId = "legacy-" + slug;
+          if (currentCourses.has(slug) || seenIds.has(legacyAttemptId) || !isValidAssessmentResult(value, slug)) continue;
+          seenIds.add(legacyAttemptId);
+          legacy.push({ ...value, attemptId: legacyAttemptId } as SavedAssessmentResult);
         }
       }
     } catch {
@@ -255,6 +257,8 @@ export function readAssessmentAttempts(raw: string | null, legacyRaw: string | n
     return true;
   });
   const currentCourses = new Set(uniqueCurrent.map((item) => item.courseSlug));
-  const legacyAttempts = readLegacyAttempts(legacyRaw).filter((item) => !currentCourses.has(item.courseSlug));
+  const legacyAttempts = readLegacyAttempts(legacyRaw).filter((item) =>
+    !currentCourses.has(item.courseSlug) && !seenIds.has(item.attemptId)
+  );
   return [...uniqueCurrent, ...legacyAttempts].sort((a, b) => Date.parse(b.completedAt) - Date.parse(a.completedAt));
 }
