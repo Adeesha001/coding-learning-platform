@@ -283,6 +283,24 @@ assert.deepEqual(
   "current detailed attempts should override legacy course results and all results should be newest-first"
 );
 
+const legacyIdCollision = storage.readAssessmentAttempts(
+  JSON.stringify([valid({ attemptId: "legacy-css", courseSlug: "html" })]),
+  legacy({
+    css: valid({ attemptId: undefined, courseSlug: "css", score: 5, total: 5, percent: 100, questions: questionsFor(5, 5) })
+  })
+);
+assert.deepEqual(legacyIdCollision.map((item) => item.attemptId), ["legacy-css"],
+  "legacy summary IDs must not collide with current attempt IDs from another course");
+
+const legacyDetailIdCollision = storage.readAssessmentResultDetails(
+  JSON.stringify([valid({ attemptId: "legacy-css", courseSlug: "html" })]),
+  legacy({
+    css: valid({ attemptId: undefined, courseSlug: "css", score: 5, total: 5, percent: 100, questions: questionsFor(5, 5) })
+  })
+);
+assert.deepEqual(legacyDetailIdCollision.map((item) => item.attemptId), ["legacy-css"],
+  "legacy detailed-result IDs must not collide with current attempt IDs from another course");
+
 const resultPageSource = fs.readFileSync(path.join(root, "app/academy/[courseSlug]/quiz/result/page.tsx"), "utf8");
 assert.match(resultPageSource, /readAssessmentResultDetails\(attemptsRaw, historyRaw\)/, "the result page should use the shared validated assessment detail reader");
 assert.match(resultPageSource, /findAssessmentAttempt\(attempts, attemptId\)/, "the result page should select the exact requested attempt");
