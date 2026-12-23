@@ -257,8 +257,10 @@ export function readAssessmentAttempts(raw: string | null, legacyRaw: string | n
     return true;
   });
   const currentCourses = new Set(uniqueCurrent.map((item) => item.courseSlug));
-  const legacyAttempts = readLegacyAttempts(legacyRaw).filter((item) =>
-    !currentCourses.has(item.courseSlug) && !seenIds.has(item.attemptId)
-  );
+  const legacyAttempts = readLegacyAttempts(legacyRaw).filter((item) => {
+    if (currentCourses.has(item.courseSlug) || seenIds.has(item.attemptId)) return false;
+    seenIds.add(item.attemptId);
+    return true;
+  });
   return [...uniqueCurrent, ...legacyAttempts].sort((a, b) => Date.parse(b.completedAt) - Date.parse(a.completedAt));
 }
