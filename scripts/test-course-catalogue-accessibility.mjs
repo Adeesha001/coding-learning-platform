@@ -21,6 +21,7 @@ assert.match(page, /අනෙකුත් සියලු පාඨමාලා 
 
 const styles = fs.readFileSync(path.join(process.cwd(), "app/globals.css"), "utf8");
 assert.match(styles, /\.academy-search-wrap button \{ display: grid; width: 44px; min-width: 44px; min-height: 44px;/, "search clear control must provide a comfortable touch target");
+assert.match(styles, /\.academy-filter-row button \{ min-height: 44px;/, "access filter buttons must provide comfortable touch targets");
 assert.match(styles, /\.academy-sidebar button \{ display: block; min-height: 44px;/, "category filters must provide comfortable touch targets");
 
 console.log("Course catalogue accessibility tests passed: bilingual search, named filters, selected states, live result count and empty state.");
