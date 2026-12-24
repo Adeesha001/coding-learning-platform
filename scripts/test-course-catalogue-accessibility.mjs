@@ -13,9 +13,14 @@ assert.match(page, /id="academy-category-heading"/, "category filter heading mus
 assert.match(page, /aria-pressed=\{category === item\}/, "category filter buttons must expose their selected state");
 assert.match(page, /<h2 role="status" aria-live="polite" aria-atomic="true">\{visibleCourses\.length\} \{copy\.results\}<\/h2>/, "updated course result count must be announced politely");
 assert.match(page, /No courses match your search\./, "English empty-search message must be present");
+assert.match(page, /<div className="academy-empty" role="status" aria-live="polite" aria-atomic="true">/, "empty course search results must be announced politely as one atomic status");
 assert.match(page, /ගැළපෙන පාඨමාලා හමු වුණේ නැහැ\./, "Sinhala empty-search message must be present");
 assert.match(page, /setQuery\("".*setFilter\("all"\).*setCategory\("all"\)/, "clear filters must reset search, access and category filters");
 assert.match(page, /Only Computer & Coding Fundamentals is fully free\./, "catalogue must explain the approved free-course rule");
 assert.match(page, /අනෙකුත් සියලු පාඨමාලා Premium වේ\./, "Sinhala catalogue must explain that other courses are Premium");
+
+const styles = fs.readFileSync(path.join(process.cwd(), "app/globals.css"), "utf8");
+assert.match(styles, /\.academy-search-wrap button \{ display: grid; width: 44px; min-width: 44px; min-height: 44px;/, "search clear control must provide a comfortable touch target");
+assert.match(styles, /\.academy-sidebar button \{ display: block; min-height: 44px;/, "category filters must provide comfortable touch targets");
 
 console.log("Course catalogue accessibility tests passed: bilingual search, named filters, selected states, live result count and empty state.");
