@@ -116,7 +116,7 @@ export default function AcademyPage() {
               ))}
             </div>
           ) : (
-            <div className="academy-empty">
+            <div className="academy-empty" role="status" aria-live="polite" aria-atomic="true">
               <span aria-hidden="true">⌕</span>
               <p>{copy.empty}</p>
               <button type="button" onClick={() => { setQuery(""); setFilter("all"); setCategory("all"); }}>{copy.reset}</button>
