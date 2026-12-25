@@ -1777,6 +1777,7 @@ button {
 .academy-primary-button:hover { filter: brightness(1.1); }
 .academy-enrol-card .academy-primary-button { width: 100%; }
 .academy-secondary-link { display: block; margin-top: 15px; color: #91b1ff; font-size: 10px; text-align: center; }
+.academy-detail-content .academy-secondary-link { display: flex; min-height: 44px; align-items: center; justify-content: center; }
 .academy-not-found { padding-top: 90px; padding-bottom: 120px; }
 .academy-not-found h1 { margin: 0 0 25px; font-size: 36px; }
 @media (max-width: 900px) {
