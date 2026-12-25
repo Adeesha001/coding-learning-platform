@@ -9,6 +9,7 @@ const styles = fs.readFileSync(path.join(process.cwd(), "app/globals.css"), "utf
 assert.ok(styles.includes(".academy-detail-heading h1 { overflow-wrap: anywhere; }"), "long course titles must wrap within the mobile detail layout");
 assert.ok(styles.includes(".academy-curriculum-list li { grid-template-columns: 28px minmax(0, 1fr) auto; gap: 7px; font-size: 10px; }"), "mobile curriculum rows must allow the topic column to shrink without forcing horizontal overflow");
 assert.ok(styles.includes(".academy-curriculum-list li > :nth-child(2) { min-width: 0; overflow-wrap: anywhere; }"), "long curriculum topics must wrap inside their grid column");
+assert.ok(styles.includes(".academy-detail-content .academy-secondary-link { display: flex; min-height: 44px; align-items: center; justify-content: center; }"), "course detail secondary links must provide a comfortable mobile tap target");
 
 
 assert.ok(course.includes('role="progressbar" aria-label={si ? "පාඨමාලා ප්‍රගතිය" : "Course progress"}'), "course progress must expose a localized progressbar name");
