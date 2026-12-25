@@ -5,6 +5,11 @@ import path from "node:path";
 const course = fs.readFileSync(path.join(process.cwd(), "app/academy/[courseSlug]/page.tsx"), "utf8");
 const lesson = fs.readFileSync(path.join(process.cwd(), "app/academy/[courseSlug]/learn/[lessonId]/page.tsx"), "utf8");
 const policy = fs.readFileSync(path.join(process.cwd(), "app/academy/access-policy.ts"), "utf8");
+const styles = fs.readFileSync(path.join(process.cwd(), "app/globals.css"), "utf8");
+assert.ok(styles.includes(".academy-detail-heading h1 { overflow-wrap: anywhere; }"), "long course titles must wrap within the mobile detail layout");
+assert.ok(styles.includes(".academy-curriculum-list li { grid-template-columns: 28px minmax(0, 1fr) auto; gap: 7px; font-size: 10px; }"), "mobile curriculum rows must allow the topic column to shrink without forcing horizontal overflow");
+assert.ok(styles.includes(".academy-curriculum-list li > :nth-child(2) { min-width: 0; overflow-wrap: anywhere; }"), "long curriculum topics must wrap inside their grid column");
+
 
 assert.ok(course.includes('role="progressbar" aria-label={si ? "පාඨමාලා ප්‍රගතිය" : "Course progress"}'), "course progress must expose a localized progressbar name");
 assert.ok(course.includes('aria-busy={!progressLoaded}'), "course progress must expose when saved progress is loading");
