@@ -105,7 +105,7 @@ function CourseDetailContent() {
             <h2>{si ? "සම්පූර්ණ පාඨමාලා මාර්ගය" : "Full learning path"}</h2>
             <p className="academy-detail-copy">{free ? (si ? "මෙම පාඨමාලාවේ සියලුම මාතෘකා නොමිලේ ලබාදේ." : "All topics in this course are available for free.") : (si ? "පහත දැක්වෙන්නේ Premium පාඨමාලාවේ ප්‍රධාන මාතෘකා ලැයිස්තුවයි." : "The following is an overview of the Premium course topics.")}</p>
             <ol className="academy-curriculum-list">
-              {course.curriculum[language].map((topic, index) => <li key={topic}><span>{String(index + 1).padStart(2, "0")}</span>{topic}<b>{premium && "🔒"}</b></li>)}
+              {course.curriculum[language].map((topic, index) => <li key={topic}><span>{String(index + 1).padStart(2, "0")}</span>{topic}{premium && <b role="img" aria-label={si ? "Premium පාඩම් මාතෘකාව" : "Premium lesson topic"}>🔒</b>}</li>)}
             </ol>
           </section>
         </div>
