@@ -4,6 +4,13 @@ import path from "node:path";
 
 const source = fs.readFileSync(path.join(process.cwd(), "app/academy/[courseSlug]/quiz/page.tsx"), "utf8");
 
+assert.match(source, /import \{ readLearningProgress \} from "\.\.\/\.\.\/progress-storage"/,
+  "quiz unlock must use the shared validated learning-progress reader");
+assert.match(source, /readLearningProgress\(p\)\[params\.courseSlug\]/,
+  "quiz unlock must use the same normalized lesson progress as Dashboard and Profile");
+assert.match(source, /setStorageError\(true\)/,
+  "a browser storage read failure must be exposed to the learner");
+
 assert.ok(source.includes('aria-labelledby={"quiz-question-" + index}'),
   "each quiz question must expose a programmatic name");
 assert.ok(source.includes('id={"quiz-question-" + index}>{item.q[language]}</h2>'),
