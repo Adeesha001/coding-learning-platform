@@ -8,6 +8,7 @@ import { courses } from "../../course-data";
 import { getCourseLessons } from "../../lesson-data";
 import { finalAssessmentTasks } from "../../final-assessment-data";
 import { buildAssessmentSavePayload, persistAssessmentSavePayload } from "../../assessment-storage";
+import { readLearningProgress } from "../../progress-storage";
 
 const questions = [
   { q: { en: "Which statement best describes a computer?", si: "පරිගණකයක් වඩාත් නිවැරදිව විස්තර කරන්නේ කුමක්ද?" }, options: [{en:"A device that only stores files",si:"ගොනු පමණක් ගබඩා කරන උපකරණයක්"},{en:"A device that accepts data, processes it and produces output",si:"දත්ත ලබාගෙන සකසා ප්‍රතිදානය ලබාදෙන උපකරණයක්"},{en:"A device that works without instructions",si:"උපදෙස් නොමැතිව ක්‍රියා කරන උපකරණයක්"}], answer: 1, explain: {en:"A computer accepts input, processes data according to instructions, stores information and produces output.",si:"පරිගණකයක් Input ලබාගෙන උපදෙස් අනුව දත්ත සකසා, තොරතුරු ගබඩා කර Output ලබාදෙයි."} },
@@ -36,14 +37,8 @@ function QuizContent() {
   useEffect(() => {
     try {
       const p = window.localStorage.getItem("clp-learning-progress-v1");
-      const parsedProgress: unknown = p ? JSON.parse(p) : {};
-      const progress = parsedProgress && typeof parsedProgress === "object" && !Array.isArray(parsedProgress)
-        ? (parsedProgress as Record<string, unknown>)[params.courseSlug]
-        : null;
-      const validIds = new Set(getCourseLessons(params.courseSlug).map((lesson) => lesson.id));
-      const completed = Array.isArray(progress)
-        ? [...new Set(progress.filter((id): id is string => typeof id === "string" && validIds.has(id)))]
-        : [];
+      // Use the same validated progress reader as Dashboard and Profile.
+      const completed = readLearningProgress(p)[params.courseSlug] ?? [];
       const r = window.localStorage.getItem("clp-course-assessments-v1");
       const parsedResults: unknown = r ? JSON.parse(r) : {};
       const results = parsedResults && typeof parsedResults === "object" && !Array.isArray(parsedResults)
@@ -56,6 +51,7 @@ function QuizContent() {
     } catch {
       setCompletedLessons([]);
       setBestScore(null);
+      setStorageError(true);
     }
   }, [params.courseSlug]);
   if (!course) return <main className="academy-page"><div className="academy-container academy-not-found"><h1>{si ? "පාඨමාලාව හමු වුණේ නැහැ" : "Course not found"}</h1><Link className="academy-primary-button" href="/academy">Academy</Link></div></main>;
