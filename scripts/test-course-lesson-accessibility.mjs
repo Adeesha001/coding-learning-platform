@@ -13,7 +13,7 @@ assert.ok(styles.includes(".academy-detail-content .academy-secondary-link { dis
 
 
 assert.ok(course.includes('role="progressbar" aria-label={si ? "පාඨමාලා ප්‍රගතිය" : "Course progress"}'), "course progress must expose a localized progressbar name");
-assert.ok(course.includes('{premium && <b role="img" aria-label={si ? "Premium පාඩම් මාතෘකාව" : "Premium lesson topic"}>🔒</b>}'), "Premium curriculum lock icons must have localized accessible names");
+assert.ok(course.includes('{premium && <b role="img" aria-label={si ? "අගුළු දැමූ Premium පාඩම් මාතෘකාව" : "Locked Premium lesson topic"}>🔒</b>}'), "Premium curriculum lock icons must have localized accessible names");
 assert.ok(course.includes('{topic}{premium && <b role="img"'), "curriculum lock indicators must only render for Premium courses");
 assert.ok(course.includes('aria-busy={!progressLoaded}'), "course progress must expose when saved progress is loading");
 assert.ok(course.includes('aria-valuenow={progressLoaded ? progressPercent : 0}'), "course progress must expose a safe value while loading");
