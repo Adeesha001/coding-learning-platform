@@ -31,6 +31,9 @@ assert.ok(lesson.includes("aria-pressed={practiceAnswer === index}"), "lesson kn
 assert.ok(lesson.includes('role="status"'), "lesson knowledge-check feedback must be announced");
 assert.ok(lesson.includes('disabled={completed || Boolean(lesson.practice && (!practiceChecked || practiceAnswer !== lesson.practice.answerIndex))}'), "lesson completion must remain gated by a passed knowledge check");
 assert.ok(lesson.includes("if (!course || !lesson || !canAccessLesson(course.access, lessonIndex))"), "lesson route must reject missing and inaccessible lessons");
+assert.ok(lesson.includes("const [progressLoaded, setProgressLoaded] = useState(false);"), "lesson storage status must distinguish initial loading from a storage failure");
+assert.ok(lesson.includes("{progressLoaded && !savedProgress && <p className=\"lesson-storage-warning\""), "lesson storage warning must only appear after the initial storage read fails");
+assert.ok(lesson.includes("setProgressLoaded(true);\n    } catch {\n      setSavedProgress(false);\n      setProgressLoaded(true);"), "lesson progress loading must finish on both successful and failed storage reads");
 assert.ok(policy.includes("function isValidLessonIndex(lessonIndex: number): boolean"), "lesson policy must centralize strict integer index validation");
 assert.ok(policy.includes('access === "free" && isValidLessonIndex(lessonIndex)'), "lesson access must be limited to free courses and valid integer lesson indexes");
 assert.ok(policy.includes('access === "free" && isValidLessonIndex(lessonIndex)'), "lesson completion must be limited to free courses and valid integer lesson indexes");
