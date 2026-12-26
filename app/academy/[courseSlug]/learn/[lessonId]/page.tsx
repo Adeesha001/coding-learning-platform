@@ -40,6 +40,7 @@ function LessonContent() {
   const lessonIndex = lessons.findIndex((item) => item.id === params.lessonId);
   const [completed, setCompleted] = useState(false);
   const [savedProgress, setSavedProgress] = useState(false);
+  const [progressLoaded, setProgressLoaded] = useState(false);
   const [practiceAnswer, setPracticeAnswer] = useState<number | null>(null);
   const [practiceChecked, setPracticeChecked] = useState(false);
 
@@ -51,6 +52,9 @@ function LessonContent() {
   }, [params.courseSlug, params.lessonId]);
 
   useEffect(() => {
+    // Avoid showing a storage warning before the initial read has finished.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setProgressLoaded(false);
     try {
       const stored = window.localStorage.getItem(progressKey);
       const progress = readProgress(stored);
@@ -58,8 +62,10 @@ function LessonContent() {
             // eslint-disable-next-line react-hooks/set-state-in-effect
       setCompleted(Boolean(progress[params.courseSlug]?.includes(params.lessonId)));
       setSavedProgress(true);
+      setProgressLoaded(true);
     } catch {
       setSavedProgress(false);
+      setProgressLoaded(true);
     }
   }, [params.courseSlug, params.lessonId]);
 
@@ -164,7 +170,7 @@ function LessonContent() {
               {completed ? (si ? "සම්පූර්ණයි ✓" : "Completed ✓") : lesson.practice && (!practiceChecked || practiceAnswer !== lesson.practice.answerIndex) ? (si ? "දැනුම පරීක්ෂාව නිවැරදිව සම්පූර්ණ කරන්න" : "Pass the knowledge check to continue") : (si ? "සම්පූර්ණ කළ ලෙස සලකුණු කරන්න" : "Mark as complete")}
             </button>
           </div>}
-          {!savedProgress && <p className="lesson-storage-warning">{si ? "මෙම Browser එකේ ප්‍රගතිය සුරැකීමට නොහැකි විය." : "Progress could not be saved in this browser."}</p>}
+          {progressLoaded && !savedProgress && <p className="lesson-storage-warning">{si ? "මෙම Browser එකේ ප්‍රගතිය සුරැකීමට නොහැකි විය." : "Progress could not be saved in this browser."}</p>}
           {canCompleteLesson(course.access, currentIndex) && <div className="lesson-navigation">
             <Link href={nextLesson ? `/academy/${course.slug}/learn/${nextLesson.id}` : `/academy/${course.slug}`} className="academy-primary-button">
               {nextLesson ? (si ? "ඊළඟ පාඩම" : "Next lesson") : (si ? "පාඨමාලාව අවසන්" : "Finish course")} →
