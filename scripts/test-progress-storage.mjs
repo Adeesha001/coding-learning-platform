@@ -59,6 +59,11 @@ assert.match(lessonPage, /from "\.\.\/\.\.\/\.\.\/progress-storage"/,
   "lesson page must import the shared progress reader");
 assert.doesNotMatch(lessonPage, /function readProgress\(/,
   "lesson page must not maintain a duplicate progress validator");
+assert.equal((lessonPage.match(/readLearningProgress\(stored\)/g) ?? []).length, 2,
+  "lesson page must use the shared progress reader both when loading and saving completion");
+assert.match(lessonPage, /const progressKey = "clp-learning-progress-v1";/,
+  "lesson page must retain the established local progress storage key");
+
 
 const courseDetail = fs.readFileSync(path.join(root, "app/academy/[courseSlug]/page.tsx"), "utf8");
 assert.match(courseDetail, /readLearningProgress\(raw\)\[params\.courseSlug\]/,
