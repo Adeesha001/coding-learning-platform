@@ -53,4 +53,9 @@ assert.match(dashboard, /const \[storageError, setStorageError\] = useState\(fal
 assert.match(dashboard, /setStorageError\(true\)/, "dashboard must record local storage read failures");
 assert.ok(dashboard.includes("role=\"alert\"") && dashboard.includes("Saved browser data could not be read") && dashboard.includes("දත්ත කියවිය නොහැක"), "dashboard must announce storage failure in English and Sinhala");
 
+assert.ok(dashboard.includes("Progress unavailable") && dashboard.includes("Assessment results are unavailable."),
+  "dashboard must not present storage failures as genuine empty progress or assessment history");
+assert.ok(dashboard.includes("loaded && !storageError"),
+  "dashboard totals must remain unavailable when browser storage cannot be read");
+
 console.log("Dashboard accessibility tests passed: localized lists, progressbar, status announcements and touch targets.");
