@@ -30,6 +30,26 @@ assert.match(source, /fallback=\{<main className="academy-page" aria-busy="true"
 assert.match(source, /<h1 role="status" aria-live="polite">Loading result…<\/h1>/,
   "the suspense fallback loading message must be announced");
 
+assert.match(source, /const attemptId = searchParams\.get\("attempt"\)/,
+  "the result page must read the requested attempt identifier from the URL");
+assert.match(source, /findAssessmentAttempt\(attempts, attemptId\)/,
+  "the result page must load the exact requested attempt instead of silently switching to the latest one");
+
+assert.match(source, /const \[storageError, setStorageError\] = useState\(false\)/,
+  "the result page must track browser storage read failures separately from missing results");
+assert.match(source, /setStorageError\(true\)/,
+  "a browser storage exception must be recorded as a storage failure");
+assert.match(source, /Unable to read saved results/,
+  "English users must receive a clear message when result storage is unavailable");
+assert.match(source, /ප්‍රතිඵල කියවීමට නොහැකි වුණා/,
+  "Sinhala users must receive a clear message when result storage is unavailable");
+assert.match(source, /Browser storage is unavailable/,
+  "the storage failure must explain the cause rather than claim the result does not exist");
+assert.match(source, /Browser Storage වෙත පිවිසීමට නොහැකි වුණා/,
+  "the storage failure explanation must also be available in Sinhala");
+assert.match(source, /storageError && <p role="alert" className="practice-code-note">/,
+  "storage failures must be announced accessibly as an alert");
+
 assert.match(source, /<section className="academy-container dashboard-content assessment-answer-review" aria-labelledby="assessment-answer-review-title">/,
   "the answer review section must use its responsive class and be programmatically associated with its heading");
 assert.match(source, /<h2 id="assessment-answer-review-title">\{si \? "පිළිතුරු සමාලෝචනය" : "Answer review"\}<\/h2>/,
@@ -56,4 +76,4 @@ assert.match(styles, /\.assessment-answer-review \.quiz-result-status\.is-correc
 assert.match(styles, /\.assessment-answer-review \.quiz-result-status\.is-incorrect/,
   "incorrect answers must have a distinct visual status");
 
-console.log("Assessment result accessibility tests passed: score, answer review and announced loading states.");
+console.log("Assessment result accessibility and storage-error tests passed: exact attempt selection, localized storage failures, score and answer review.");
