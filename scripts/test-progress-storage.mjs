@@ -52,6 +52,12 @@ assert.deepEqual(parsed[premiumCourse.slug], [],
 assert.equal(Object.hasOwn(parsed, "not-a-course"), false,
   "unknown course keys must be discarded");
 
+const courseDetail = fs.readFileSync(path.join(root, "app/academy/[courseSlug]/page.tsx"), "utf8");
+assert.match(courseDetail, /readLearningProgress\(raw\)\[params\.courseSlug\]/,
+  "course detail must use the shared validated progress reader");
+assert.match(courseDetail, /try\s*\{[\s\S]*?readLearningProgress\(raw\)[\s\S]*?\}\s*catch\s*\{[\s\S]*?setCompletedLessons\(\[\]\)/,
+  "course detail must recover safely when browser storage is unavailable");
+
 for (const page of ["app/dashboard/page.tsx", "app/profile/page.tsx"]) {
   const source = fs.readFileSync(path.join(root, page), "utf8");
   assert.match(source, /readLearningProgress/,
