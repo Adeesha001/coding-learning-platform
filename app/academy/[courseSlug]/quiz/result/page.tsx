@@ -17,6 +17,7 @@ function AssessmentResultContent() {
   const si = language === "si";
   const [result, setResult] = useState<SavedResult | null>(null);
   const [loaded, setLoaded] = useState(false);
+  const [storageError, setStorageError] = useState(false);
   const course = courses.find((item) => item.slug === params.courseSlug);
 
   useEffect(() => {
@@ -29,14 +30,24 @@ function AssessmentResultContent() {
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setResult(selectedAttempt ?? null);
     } catch {
-      // Keep the empty state if browser storage is unavailable or invalid.
+      // Distinguish unavailable browser storage from a genuinely missing attempt.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setStorageError(true);
     }
-      setLoaded(true);
+    setLoaded(true);
   }, [params.courseSlug, attemptId]);
 
   if (!course) return <main className="academy-page"><div className="academy-container academy-not-found"><h1>{si ? "පාඨමාලාව හමු වුණේ නැහැ" : "Course not found"}</h1><Link className="academy-primary-button" href="/academy">Academy</Link></div></main>;
   if (!loaded) return <main className="academy-page" aria-busy="true"><div className="academy-container academy-not-found"><h1 role="status" aria-live="polite">{si ? "ප්‍රතිඵල ලබාගනිමින්..." : "Loading result..."}</h1></div></main>;
-  if (!result) return <main className="academy-page"><div className="academy-container academy-not-found"><h1>{si ? "මෙම ඇගයීමේ ප්‍රතිඵලයක් හමු වුණේ නැහැ" : "No saved result found"}</h1><Link className="academy-primary-button" href={"/academy/" + course.slug + "/quiz"}>{si ? "ඇගයීමට යන්න" : "Open assessment"}</Link></div></main>;
+  if (!result) return <main className="academy-page"><div className="academy-container academy-not-found">
+    <h1>{storageError
+      ? (si ? "ප්‍රතිඵල කියවීමට නොහැකි වුණා" : "Unable to read saved results")
+      : (si ? "මෙම ඇගයීමේ ප්‍රතිඵලයක් හමු වුණේ නැහැ" : "No saved result found")}</h1>
+    {storageError && <p role="alert" className="practice-code-note">{si
+      ? "Browser Storage වෙත පිවිසීමට නොහැකි වුණා. Browser සැකසුම් පරීක්ෂා කර නැවත උත්සාහ කරන්න."
+      : "Browser storage is unavailable. Check your browser settings and try again."}</p>}
+    <Link className="academy-primary-button" href={"/academy/" + course.slug + "/quiz"}>{si ? "ඇගයීමට යන්න" : "Open assessment"}</Link>
+  </div></main>;
 
   return <main className="academy-page">
     <section className="academy-detail-hero"><div className="academy-container">
