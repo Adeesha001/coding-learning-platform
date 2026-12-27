@@ -468,6 +468,84 @@ for (const course of courses) {
 }
 check(true, "Bilingual final assessments cover all 15 courses with substantive, distinct criteria and instructions");
 
+
+// Add topic-specific coverage for the four remaining generated technical courses.
+// These checks ensure a lesson cannot pass merely because generic bilingual text
+// and a generic code block exist: its example must reflect its curriculum topic.
+const additionalCourseExampleRequirements = {
+  "ai-app-development": [
+    ["outputtype", "short_summary", "model"],
+    ["summarize", "bullet points", "constraints"],
+    ["fetch(", "/api/ai-summary", "response.json"],
+    ["ai_provider_api_key", "server-only", "never expose"],
+    ["required:", "summary", "tags", "validate"],
+    ["relevance", "factuality", "formatvalid", "test set"],
+    ["privacy", "minimize", "human review"],
+    ["consent", "validate", "server", "limitations"]
+  ],
+  "app-development": [
+    ["target devices", "accessibility", "sdk"],
+    ["settingsscreen", "settings", "notifications"],
+    ["selectedtab", "usestate", "back action"],
+    ["loadsaveditems", "fetch(", "response.ok"],
+    ["permissions", "denial", "feature"],
+    ["small screens", "keyboard", "offline"],
+    ["release build", "privacy", "store listing"],
+    ["navigation", "restart", "accessible"]
+  ],
+  "game-development": [
+    ["gameconfig", "star collector", "controls"],
+    ["mainscene", "player", "collectibles", "hud"],
+    ["moveplayer", "speed", "direction"],
+    ["overlaps", "left", "right", "top", "bottom"],
+    ["score", "pause", "volume"],
+    ["gamestate", "json.stringify", "validate"],
+    ["collision", "restart", "screen sizes"],
+    ["objective", "responsive controls", "restart"]
+  ],
+  "cybersecurity": [
+    ["assets", "learner accounts", "backups"],
+    ["threat", "likelihood", "impact", "control"],
+    ["unique accounts", "least privilege", "access removal"],
+    ["https", "secure configuration", "permission"],
+    ["validate input", "encode output", "protect secrets"],
+    ["prepare", "detect", "contain", "recover"],
+    ["necessary data", "explain", "retention"],
+    ["inventory assets", "updates", "backups"]
+  ]
+};
+for (const [courseSlug, requirements] of Object.entries(additionalCourseExampleRequirements)) {
+  const lessons = lessonModule.getCourseLessons(courseSlug);
+  const course = courses.find((item) => item.slug === courseSlug);
+  assert(course && lessons.length === requirements.length, `${courseSlug} must retain its expected lesson sequence`);
+  for (const [index, lesson] of lessons.entries()) {
+    const example = lesson.blocks.find((item) => typeof item.code === "string" && item.code.trim())?.code ?? "";
+    const normalizedExample = example.toLowerCase();
+    for (const concept of requirements[index] ?? []) {
+      assert(
+        normalizedExample.includes(concept.toLowerCase()),
+        `${courseSlug} lesson ${index + 1} is missing its topic-specific example concept: ${concept}`
+      );
+    }
+    const english = lesson.blocks.flatMap((item) => item.paragraphs.en);
+    const sinhala = lesson.blocks.flatMap((item) => item.paragraphs.si);
+    assert(
+      english.some((paragraph) => paragraph.length >= 70),
+      `${courseSlug} lesson ${index + 1} needs a substantive English explanation`
+    );
+    assert(
+      sinhala.some((paragraph) => paragraph.length >= 60),
+      `${courseSlug} lesson ${index + 1} needs a substantive Sinhala explanation`
+    );
+    assert(
+      lesson.practice?.question?.en && lesson.practice?.question?.si &&
+      lesson.practice?.explanation?.en && lesson.practice?.explanation?.si,
+      `${courseSlug} lesson ${index + 1} needs a bilingual topic knowledge check`
+    );
+  }
+}
+check(true, "AI App, App Development, Game Development and Cybersecurity lessons have topic-specific examples and bilingual knowledge checks");
+
 if (failures.length) {
   console.error(`Academy data validation failed with ${failures.length} issue(s):`);
   for (const failure of failures) console.error(`- ${failure}`);
