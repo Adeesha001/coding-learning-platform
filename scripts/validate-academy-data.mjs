@@ -457,8 +457,16 @@ for (const course of courses) {
   assert(Array.isArray(task?.criteria?.si) && task.criteria.si.length === task.criteria.en.length, `Assessment criteria translations differ for ${course.slug}`);
   assert(task.criteria.en.every((item) => typeof item === "string" && item.trim()), `Invalid English assessment criterion for ${course.slug}`);
   assert(task.criteria.si.every((item) => typeof item === "string" && item.trim()), `Invalid Sinhala assessment criterion for ${course.slug}`);
+  for (const language of ["en", "si"]) {
+    const criteria = task.criteria[language];
+    assert(new Set(criteria).size === criteria.length, `Duplicate ${language} assessment criteria for ${course.slug}`);
+    assert(criteria.every((item) => item.trim().length >= 12), `Assessment criteria need meaningful detail in ${language} for ${course.slug}`);
+    assert(task.brief[language].trim().length >= 80, `Assessment brief needs substantive ${language} detail for ${course.slug}`);
+    assert(task.deliverable[language].trim().length >= 60, `Assessment deliverable needs substantive ${language} detail for ${course.slug}`);
+  }
+  assert(task.criteria.en.every((item, index) => item !== task.criteria.si[index]), `Assessment criteria must be independently localized for ${course.slug}`);
 }
-check(true, "Bilingual final assessments cover all 15 courses");
+check(true, "Bilingual final assessments cover all 15 courses with substantive, distinct criteria and instructions");
 
 if (failures.length) {
   console.error(`Academy data validation failed with ${failures.length} issue(s):`);
