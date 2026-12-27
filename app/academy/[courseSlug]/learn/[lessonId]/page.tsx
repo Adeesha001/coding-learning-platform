@@ -7,28 +7,7 @@ import { useLanguage } from "@/app/components/language-provider";
 import { courses } from "../../../course-data";
 import { getCourseLessons, getLesson } from "../../../lesson-data";
 import { canAccessLesson, canCompleteLesson } from "../../../access-policy";
-
-const progressKey = "clp-learning-progress-v1";
-
-type Progress = Record<string, string[]>;
-
-function readProgress(raw: string | null): Progress {
-  if (!raw) return {};
-  let parsed: unknown;
-  try {
-    parsed = JSON.parse(raw);
-  } catch {
-    return {};
-  }
-  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return {};
-  const source = parsed as Record<string, unknown>;
-  return Object.fromEntries(courses.map((course) => {
-    const validIds = new Set(getCourseLessons(course.slug).map((item) => item.id));
-    const value = source[course.slug];
-    const ids = Array.isArray(value) ? value.filter((id): id is string => typeof id === "string" && validIds.has(id) && canCompleteLesson(course.access, getCourseLessons(course.slug).findIndex((item) => item.id === id))) : [];
-    return [course.slug, [...new Set(ids)]];
-  }));
-}
+import { readLearningProgress } from "../../../progress-storage";
 
 function LessonContent() {
   const params = useParams<{ courseSlug: string; lessonId: string }>();
@@ -57,7 +36,7 @@ function LessonContent() {
     setProgressLoaded(false);
     try {
       const stored = window.localStorage.getItem(progressKey);
-      const progress = readProgress(stored);
+      const progress = readLearningProgress(stored);
       // Restore the saved lesson state from browser storage after the page mounts.
             // eslint-disable-next-line react-hooks/set-state-in-effect
       setCompleted(Boolean(progress[params.courseSlug]?.includes(params.lessonId)));
