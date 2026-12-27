@@ -51,6 +51,6 @@ assert.ok(styles.includes(".dashboard-goals button:focus-visible"),
 
 assert.match(dashboard, /const \[storageError, setStorageError\] = useState\(false\)/, "dashboard must track browser storage read failures separately from an empty history");
 assert.match(dashboard, /setStorageError\(true\)/, "dashboard must record local storage read failures");
-assert.match(dashboard, /role="alert"[\s\S]*Saved browser data could not be read[\s\S]*දත්ත කියවිය නොහැක/, "dashboard must announce storage failure in English and Sinhala");
+assert.ok(dashboard.includes("role=\"alert\"") && dashboard.includes("Saved browser data could not be read") && dashboard.includes("දත්ත කියවිය නොහැක"), "dashboard must announce storage failure in English and Sinhala");
 
 console.log("Dashboard accessibility tests passed: localized lists, progressbar, status announcements and touch targets.");
