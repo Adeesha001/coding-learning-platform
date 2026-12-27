@@ -52,6 +52,14 @@ assert.deepEqual(parsed[premiumCourse.slug], [],
 assert.equal(Object.hasOwn(parsed, "not-a-course"), false,
   "unknown course keys must be discarded");
 
+const lessonPage = fs.readFileSync(path.join(root, "app/academy/[courseSlug]/learn/[lessonId]/page.tsx"), "utf8");
+assert.match(lessonPage, /readLearningProgress\(stored\)/,
+  "lesson page must use the shared validated progress reader");
+assert.match(lessonPage, /from "\.\.\/\.\.\/\.\.\/progress-storage"/,
+  "lesson page must import the shared progress reader");
+assert.doesNotMatch(lessonPage, /function readProgress\(/,
+  "lesson page must not maintain a duplicate progress validator");
+
 const courseDetail = fs.readFileSync(path.join(root, "app/academy/[courseSlug]/page.tsx"), "utf8");
 assert.match(courseDetail, /readLearningProgress\(raw\)\[params\.courseSlug\]/,
   "course detail must use the shared validated progress reader");
