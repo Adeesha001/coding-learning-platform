@@ -14,6 +14,7 @@ export default function ProfilePage() {
   const [progress, setProgress] = useState<LearningProgress>({});
   const [assessments, setAssessments] = useState<AssessmentAttemptSummary[]>([]);
   const [loaded, setLoaded] = useState(false);
+  const [storageError, setStorageError] = useState(false);
 
   useEffect(() => {
     try {
@@ -25,7 +26,7 @@ export default function ProfilePage() {
       const rawAttempts = window.localStorage.getItem("clp-assessment-attempts-v1");
       setAssessments(readAssessmentAttempts(rawAttempts, rawHistory));
     } catch {
-      // Keep the profile available with empty local data.
+      setStorageError(true);
     }
       setLoaded(true);
   }, []);
@@ -52,6 +53,7 @@ export default function ProfilePage() {
         <h1>{si ? "ඉගෙනුම් පැතිකඩ" : "Learning Profile"}</h1>
         <p className="academy-intro">{si ? "මෙම Browser එකේ සුරැකි ඔබේ පාඩම් සහ ඇගයීම් ප්‍රගතිය මෙතැනින් බලන්න." : "Review the lesson progress and assessment results saved in this browser."}</p>
       </div></section>
+      {storageError && <section className="academy-container" role="alert"><p className="practice-code-note">{si ? "මෙම Browser එකේ සුරැකි දත්ත කියවිය නොහැක. ඔබේ ඉගෙනුම් ප්‍රගතිය සහ ඇගයීම් තාවකාලිකව පෙන්විය නොහැක." : "Saved browser data could not be read. Your learning progress and assessments are temporarily unavailable."}</p></section>}
       <section className="academy-container dashboard-grid">
         <article className="academy-detail-panel dashboard-stat"><p className="academy-eyebrow">{si ? "සම්පූර්ණ කළ පාඩම්" : "LESSONS COMPLETED"}</p><strong>{loaded ? activities.length : "—"}</strong><p className="academy-detail-copy">{si ? "නොමිලේ පාඨමාලාවේ පාඩම් " + totalFreeLessons + " න්" : "Out of " + totalFreeLessons + " free-course lessons"}</p></article>
         <article className="academy-detail-panel dashboard-stat"><p className="academy-eyebrow">{si ? "සම්පූර්ණ කළ ඇගයීම්" : "ASSESSMENTS"}</p><strong>{loaded ? assessments.length : "—"}</strong><p className="academy-detail-copy">{si ? "සුරැකි පාඨමාලා ප්‍රතිඵල" : "Saved course results"}</p></article>
