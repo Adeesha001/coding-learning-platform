@@ -9,6 +9,8 @@ import { getCourseLessons, getLesson } from "../../../lesson-data";
 import { canAccessLesson, canCompleteLesson } from "../../../access-policy";
 import { readLearningProgress } from "../../../progress-storage";
 
+const progressKey = "clp-learning-progress-v1";
+
 function LessonContent() {
   const params = useParams<{ courseSlug: string; lessonId: string }>();
   const { language } = useLanguage();
@@ -67,7 +69,7 @@ function LessonContent() {
   function markComplete() {
     try {
       const stored = window.localStorage.getItem(progressKey);
-      const progress = readProgress(stored);
+      const progress = readLearningProgress(stored);
       const current = progress[params.courseSlug] ?? [];
       if (!current.includes(params.lessonId)) {
         progress[params.courseSlug] = [...current, params.lessonId];
