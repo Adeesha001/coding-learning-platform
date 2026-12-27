@@ -33,4 +33,17 @@ assert.match(source, /disabled=\{submitted\}/,
 assert.match(source, /disabled=\{Object\.keys\(answers\)\.length!==assessmentQuestions\.length\}/,
   "submission must remain unavailable until every question is answered");
 
-console.log("Quiz accessibility tests passed: named question groups, native radio labels, selection and submission state.");
+// Keep the Premium guard ahead of the learner-facing assessment UI. This is
+// a UI regression check; real entitlement enforcement must be server-side.
+const premiumGateIndex = source.indexOf('if (course.access === "premium") return');
+const quizUiIndex = source.indexOf('className="academy-container quiz-layout"');
+assert.ok(premiumGateIndex >= 0, "Premium courses must have an explicit assessment gate");
+assert.ok(quizUiIndex >= 0, "the assessment UI must remain identifiable for access-order checks");
+assert.ok(premiumGateIndex < quizUiIndex,
+  "Premium assessment gate must run before the quiz UI is rendered");
+assert.match(source, /Final assessment is part of Premium/,
+  "the Premium assessment gate must explain the access requirement in English");
+assert.match(source, /අවසන් පරීක්ෂණය Premium තුළ ඇත/,
+  "the Premium assessment gate must explain the access requirement in Sinhala");
+
+console.log("Quiz accessibility and access-order tests passed: named question groups, native radio labels, submission state and Premium UI gate.");
