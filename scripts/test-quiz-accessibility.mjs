@@ -8,6 +8,13 @@ assert.match(source, /import \{ readLearningProgress \} from "\.\.\/\.\.\/progre
   "quiz unlock must use the shared validated learning-progress reader");
 assert.match(source, /readLearningProgress\(p\)\[params\.courseSlug\]/,
   "quiz unlock must use the same normalized lesson progress as Dashboard and Profile");
+assert.match(source, /storageError && <p role="alert" className="practice-code-note">/,
+  "a failed progress read must be explained on the locked assessment screen");
+assert.match(source, /Lesson progress could not be read/,
+  "the locked assessment storage error must have an English explanation");
+assert.match(source, /පාඩම් ප්‍රගතිය කියවීමට නොහැකි වුණා/,
+  "the locked assessment storage error must have a Sinhala explanation");
+
 assert.match(source, /setStorageError\(true\)/,
   "a browser storage read failure must be exposed to the learner");
 
