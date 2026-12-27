@@ -29,7 +29,11 @@ for (const [index, question] of questions.entries()) {
   assert.ok(Array.isArray(question.options) && question.options.length === 3, `${label} must have exactly three answer options`);
   assert.ok(question.options.every((option) => typeof option.en === "string" && option.en.trim()), `${label} has an empty English option`);
   assert.ok(question.options.every((option) => typeof option.si === "string" && option.si.trim()), `${label} has an empty Sinhala option`);
-  assert.ok(question.options.some((option) => option.en.trim() !== option.si.trim()), `${label} needs localized answer-option content`);
+  const languageNeutralOption = (value) => /^(\\d+(?:\\.\\d+)?|\\.[a-z0-9]+)$/i.test(value.trim());
+  assert.ok(
+    question.options.every((option) => option.en.trim() !== option.si.trim() || languageNeutralOption(option.en)),
+    `${label} must translate text options while allowing language-neutral numbers and file extensions`
+  );
   assert.ok(Number.isInteger(question.answer) && question.answer >= 0 && question.answer < question.options.length, `${label} has an invalid answer index`);
   assert.ok(question.explain?.en?.trim(), `${label} needs an English explanation`);
   assert.ok(question.explain?.si?.trim(), `${label} needs a Sinhala explanation`);
