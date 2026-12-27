@@ -62,4 +62,8 @@ assert.ok(styles.includes(".dashboard-activity-item > a {\n  min-height: 44px;")
 assert.ok(styles.includes("@media (max-width: 560px) {\n  .dashboard-activity-item {\n    gap: 12px;"),
   "profile activity rows must add spacing on narrow screens");
 
+assert.match(profile, /const \[storageError, setStorageError\] = useState\(false\)/, "profile must track browser storage read failures separately from an empty history");
+assert.match(profile, /setStorageError\(true\)/, "profile must record local storage read failures");
+assert.match(profile, /role="alert"[\s\S]*Saved browser data could not be read[\s\S]*දත්ත කියවිය නොහැක/, "profile must announce storage failure in English and Sinhala");
+
 console.log("Profile accessibility tests passed: validated progress, localized semantics and touch targets.");
