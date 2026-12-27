@@ -546,6 +546,30 @@ for (const [courseSlug, requirements] of Object.entries(additionalCourseExampleR
 }
 check(true, "AI App, App Development, Game Development and Cybersecurity lessons have topic-specific examples and bilingual knowledge checks");
 
+const assessmentTopicRequirements = {
+  "ai-app-development": ["teacher-approved notes", "source-grounding", "privacy", "uncertain answers", "api keys"],
+  "app-development": ["mobile app", "add tasks", "selected day", "loading", "accessibility"],
+  "game-development": ["2d game", "collects items", "obstacles", "collision", "win/lose"],
+  "cybersecurity": ["defensive", "assets", "risks", "protective controls", "do not test or access real systems"]
+};
+for (const [courseSlug, concepts] of Object.entries(assessmentTopicRequirements)) {
+  const task = assessments[courseSlug];
+  const assessmentText = [task.title.en, task.brief.en, task.deliverable.en, ...task.criteria.en].join(" ").toLowerCase();
+  for (const concept of concepts) {
+    assert(
+      assessmentText.includes(concept.toLowerCase()),
+      `${courseSlug} final assessment is missing its course-specific objective: ${concept}`
+    );
+  }
+  const sinhalaAssessmentText = [task.title.si, task.brief.si, task.deliverable.si, ...task.criteria.si].join(" ").toLowerCase();
+  assert(
+    sinhalaAssessmentText.length >= 180,
+    `${courseSlug} final assessment needs substantive Sinhala instructions and criteria`
+  );
+}
+check(true, "AI App, App Development, Game Development and Cybersecurity final assessments match their course outcomes in both languages");
+
+
 if (failures.length) {
   console.error(`Academy data validation failed with ${failures.length} issue(s):`);
   for (const failure of failures) console.error(`- ${failure}`);
