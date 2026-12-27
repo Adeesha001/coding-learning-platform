@@ -26,6 +26,7 @@ export default function DashboardPage() {
   const [progress, setProgress] = useState<LearningProgress>({});
   const [goal, setGoal] = useState(30);
   const [loaded, setLoaded] = useState(false);
+  const [storageError, setStorageError] = useState(false);
   const [assessmentHistory, setAssessmentHistory] = useState<AssessmentHistory>([]);
 
   useEffect(() => {
@@ -41,7 +42,7 @@ export default function DashboardPage() {
         setGoal(readDailyGoal(savedGoal));
       }
     } catch {
-      // Ignore invalid local browser data and keep safe defaults.
+      setStorageError(true);
     }
     setLoaded(true);
   }, []);
@@ -102,6 +103,7 @@ export default function DashboardPage() {
           <div className="dashboard-links" role="list" aria-label={si ? "ඔබේ ජයග්‍රහණ ලැයිස්තුව" : "Your achievements list"} aria-busy={!loaded}>{earnedBadges.map((badge) => <div key={badge.title} className="dashboard-badge" role="listitem"><strong>{!loaded ? "—" : badge.earned ? "★" : "☆"} {badge.title}</strong><p className="academy-detail-copy">{badge.detail}</p><span>{!loaded ? (si ? "දත්ත ලබාගනිමින්..." : "Loading...") : badge.earned ? (si ? "ලබාගෙන ඇත" : "Earned") : (si ? "තවම ලබාගෙන නැහැ" : "Not earned yet")}</span></div>)}</div>
         </article>
       </section>
+      {storageError && <section className="academy-container" role="alert"><p className="practice-code-note">{si ? "මෙම Browser එකේ සුරැකි දත්ත කියවිය නොහැක. ඔබේ ප්‍රගතිය සහ ප්‍රතිඵල තාවකාලිකව පෙන්විය නොහැක." : "Saved browser data could not be read. Your progress and results are temporarily unavailable."}</p></section>}
       <section className="academy-container dashboard-grid">
         <article className="academy-detail-panel dashboard-stat"><p className="academy-eyebrow">{si ? "සම්පූර්ණ කළ ඇගයීම්" : "ASSESSMENTS COMPLETED"}</p><strong>{loaded ? assessmentEntries.length : "—"}</strong><p className="academy-detail-copy">{si ? "සුරැකි පාඨමාලා ප්‍රතිඵල" : "Saved course results"}</p></article>
         <article className="academy-detail-panel dashboard-stat"><p className="academy-eyebrow">{si ? "සාමාන්‍ය ප්‍රතිශතය" : "AVERAGE SCORE"}</p><strong>{loaded && assessmentEntries.length ? averageAssessmentPercent + "%" : "—"}</strong><p className="academy-detail-copy">{si ? "සුරැකි අවසන් ඇගයීම්වල සාමාන්‍යය" : "Average across saved final assessments"}</p></article>
