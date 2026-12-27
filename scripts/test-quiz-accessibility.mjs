@@ -15,6 +15,9 @@ assert.match(source, /Lesson progress could not be read/,
 assert.match(source, /පාඩම් ප්‍රගතිය කියවීමට නොහැකි වුණා/,
   "the locked assessment storage error must have a Sinhala explanation");
 
+assert.match(source, /catch\{setStorageError\(true\);setSubmitted\(true\);\}/,
+  "learners must still see their locally calculated answer review when saving the result fails");
+
 assert.match(source, /setStorageError\(true\)/,
   "a browser storage read failure must be exposed to the learner");
 
