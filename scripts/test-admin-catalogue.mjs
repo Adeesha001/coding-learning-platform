@@ -52,4 +52,18 @@ assert.equal(countCurriculumMismatches([course()], () => [lesson({ practice: { .
 assert.equal(countCurriculumMismatches([course()], () => [lesson({ practice: { ...lesson().practice, options: { en: ["A", "B"], si: ["එක", " එක "] } } })]), 1);
 assert.equal(countCurriculumMismatches([course()], () => [lesson({ practice: { ...lesson().practice, options: { en: ["A", 7], si: ["අ", "ආ"] } } })]), 1);
 assert.equal(countCurriculumMismatches([course()], () => [lesson({ practice: { ...lesson().practice, question: { en: 7, si: "භාවිත වන අගය කුමක්ද?" } } })]), 1);
-console.log("Admin catalogue validation tests passed: bilingual lesson content, worked examples, and substantive knowledge-check text.");
+// Malformed nested data should be reported, never crash validation.
+
+assert.equal(countCurriculumMismatches([course({ curriculum: null })], () => [lesson()]), 1);
+assert.equal(countCurriculumMismatches([course({ curriculum: { en: null, si: ["පාඩම"] } })], () => [lesson()]), 1);
+assert.equal(countCurriculumMismatches([course()], () => null), 1);
+assert.equal(countCurriculumMismatches([course()], () => [lesson({ title: null })]), 1);
+assert.equal(countCurriculumMismatches([course()], () => [lesson({ blocks: null })]), 1);
+assert.equal(countCurriculumMismatches([course()], () => [lesson({ blocks: [null] })]), 1);
+assert.equal(countCurriculumMismatches([course()], () => [lesson({ blocks: [{ ...lesson().blocks[0], heading: null }] })]), 1);
+assert.equal(countCurriculumMismatches([course()], () => [lesson({ blocks: [{ ...lesson().blocks[0], paragraphs: null }] })]), 1);
+assert.equal(countCurriculumMismatches([course()], () => [lesson({ practice: null })]), 1);
+assert.equal(countCurriculumMismatches([course()], () => [lesson({ practice: { ...lesson().practice, options: null } })]), 1);
+assert.equal(countCurriculumMismatches([course()], () => [lesson({ practice: { ...lesson().practice, options: { en: null, si: ["අ", "ආ"] } } })]), 1);
+
+console.log("Admin catalogue validation tests passed: bilingual content, worked examples, knowledge checks, and malformed nested data.");
