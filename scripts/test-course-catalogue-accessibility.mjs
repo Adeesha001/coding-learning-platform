@@ -15,7 +15,7 @@ assert.match(page, /<h2 role="status" aria-live="polite" aria-atomic="true">\{vi
 assert.match(page, /No courses match your search\./, "English empty-search message must be present");
 assert.match(page, /<div className="academy-empty" role="status" aria-live="polite" aria-atomic="true">/, "empty course search results must be announced politely as one atomic status");
 assert.match(page, /ගැළපෙන පාඨමාලා හමු වුණේ නැහැ\./, "Sinhala empty-search message must be present");
-assert.match(page, /setQuery\("" .*setFilter\("all"\).*setCategory\("all"\)/, "clear filters must reset search, access and category filters");
+assert.match(page, /setQuery\("".*setFilter\("all"\).*setCategory\("all"\)/, "clear filters must reset search, access and category filters");
 assert.match(page, /Only Computer & Coding Fundamentals is fully free\./, "catalogue must explain the approved free-course rule");
 assert.match(page, /අනෙකුත් සියලු පාඨමාලා Premium වේ\./, "Sinhala catalogue must explain that other courses are Premium");
 
