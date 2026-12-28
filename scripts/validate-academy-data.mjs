@@ -721,6 +721,11 @@ const assessmentTopicRequirements = {
   "game-development": ["2d game", "collects items", "obstacles", "collision", "win/lose"],
   "cybersecurity": ["defensive", "assets", "risks", "protective controls", "do not test or access real systems"]
 };
+const assessmentTopicSlugs = Object.keys(assessmentTopicRequirements).sort();
+assert(
+  JSON.stringify(assessmentTopicSlugs) === JSON.stringify(courseSlugs),
+  "Every course must have explicit topic-specific final assessment validation"
+);
 for (const [courseSlug, concepts] of Object.entries(assessmentTopicRequirements)) {
   const task = assessments[courseSlug];
   const assessmentText = [task.title.en, task.brief.en, task.deliverable.en, ...task.criteria.en].join(" ").toLowerCase();
