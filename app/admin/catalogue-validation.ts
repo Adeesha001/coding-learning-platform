@@ -1,6 +1,20 @@
 type BilingualText = { en: string; si: string };
 type CatalogueCourse = { slug: string; lessons: number; curriculum: { en: string[]; si: string[] } };
-type CatalogueLesson = { title: BilingualText; blocks: Array<{ heading: BilingualText; paragraphs: { en: string[]; si: string[] } }> };
+type CataloguePractice = {
+  question: BilingualText;
+  options: { en: string[]; si: string[] };
+  answerIndex: number;
+  explanation: BilingualText;
+};
+type CatalogueLesson = {
+  title: BilingualText;
+  blocks: Array<{
+    heading: BilingualText;
+    paragraphs: { en: string[]; si: string[] };
+    code?: string;
+  }>;
+  practice?: CataloguePractice;
+};
 
 export function countCurriculumMismatches(courses: CatalogueCourse[], getLessons: (slug: string) => CatalogueLesson[]): number {
   return courses.filter((course) => {
@@ -11,12 +25,25 @@ export function countCurriculumMismatches(courses: CatalogueCourse[], getLessons
       lessons.some((lesson) =>
         !lesson.title.en.trim() || !lesson.title.si.trim() ||
         lesson.blocks.length === 0 ||
+        !lesson.blocks.some((block) => typeof block.code === "string" && block.code.trim().length >= 25) ||
+        !lesson.practice ||
         lesson.blocks.some((block) =>
           !block.heading.en.trim() || !block.heading.si.trim() ||
           block.paragraphs.en.length === 0 || block.paragraphs.si.length === 0 ||
           block.paragraphs.en.some((paragraph) => !paragraph.trim()) ||
           block.paragraphs.si.some((paragraph) => !paragraph.trim())
-        )
+        ) ||
+        (lesson.practice !== undefined && (
+          !lesson.practice.question.en.trim() || !lesson.practice.question.si.trim() ||
+          !lesson.practice.explanation.en.trim() || !lesson.practice.explanation.si.trim() ||
+          lesson.practice.options.en.length < 2 ||
+          lesson.practice.options.en.length !== lesson.practice.options.si.length ||
+          lesson.practice.options.en.some((option) => !option.trim()) ||
+          lesson.practice.options.si.some((option) => !option.trim()) ||
+          !Number.isInteger(lesson.practice.answerIndex) ||
+          lesson.practice.answerIndex < 0 ||
+          lesson.practice.answerIndex >= lesson.practice.options.en.length
+        ))
       );
   }).length;
 }
