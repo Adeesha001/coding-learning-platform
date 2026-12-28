@@ -1069,16 +1069,16 @@ function buildCurriculumLessons(courseSlug: string): Lesson[] {
     const example = courseSlug === "javascript-basics"
       ? javascriptExamples[index]
       : authoredCourseExamples[courseSlug]?.[index] ?? (isData
-        ? "SELECT name, created_at\\nFROM learners\\nWHERE active = TRUE\\nORDER BY name;"
+        ? "SELECT name, created_at\nFROM learners\nWHERE active = TRUE\nORDER BY name;"
         : isWeb
-          ? "/* Keep structure, presentation and behavior understandable */\\n.card {\\n  padding: 1rem;\\n  border-radius: 0.75rem;\\n}"
+          ? "/* Keep structure, presentation and behavior understandable */\n.card {\n  padding: 1rem;\n  border-radius: 0.75rem;\n}"
           : isProgramming
-            ? "function describeTopic(value) {\\n  if (value == null) return \"No value supplied\";\\n  return String(value);\\n}\\n\\nconsole.log(describeTopic(\"learning\"));"
+            ? "function describeTopic(value) {\n  if (value == null) return \"No value supplied\";\n  return String(value);\n}\n\nconsole.log(describeTopic(\"learning\"));"
             : isAi
-              ? "const request = {\\n  task: \"summarize_public_text\",\\n  input: \"A short sample paragraph\"\\n};\\n\\n// Send requests from a protected server route.\\n// Keep API credentials on the server."
+              ? "const request = {\n  task: \"summarize_public_text\",\n  input: \"A short sample paragraph\"\n};\n\n// Send requests from a protected server route.\n// Keep API credentials on the server."
               : isSecurity
-                ? "const securityReview = {\\n  assets: [\"accounts\", \"learning data\"],\\n  controls: [\"least privilege\", \"updates\", \"backups\"],\\n  reviewed: true\\n};"
-                : "1. Define the goal\\n2. Break it into smaller steps\\n3. Test one step at a time\\n4. Review the result");
+                ? "const securityReview = {\n  assets: [\"accounts\", \"learning data\"],\n  controls: [\"least privilege\", \"updates\", \"backups\"],\n  reviewed: true\n};"
+                : "1. Define the goal\n2. Break it into smaller steps\n3. Test one step at a time\n4. Review the result");
     const exampleTitle = isSecurity
       ? { en: "Defensive example", si: "ආරක්ෂක උදාහරණය" }
       : isData
