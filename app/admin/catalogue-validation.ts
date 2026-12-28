@@ -44,8 +44,8 @@ export function countCurriculumMismatches(courses: CatalogueCourse[], getLessons
           lesson.practice.options.en.length !== lesson.practice.options.si.length ||
           lesson.practice.options.en.some((option) => !option.trim()) ||
           lesson.practice.options.si.some((option) => !option.trim()) ||
-          new Set(lesson.practice.options.en.map((option) => option.trim().replace(/\\s+/g, " ").toLocaleLowerCase())).size !== lesson.practice.options.en.length ||
-          new Set(lesson.practice.options.si.map((option) => option.trim().replace(/\\s+/g, " ").toLocaleLowerCase())).size !== lesson.practice.options.si.length ||
+          new Set(lesson.practice.options.en.map((option) => option.trim().replace(/\s+/g, " ").toLocaleLowerCase())).size !== lesson.practice.options.en.length ||
+          new Set(lesson.practice.options.si.map((option) => option.trim().replace(/\s+/g, " ").toLocaleLowerCase())).size !== lesson.practice.options.si.length ||
           !Number.isInteger(lesson.practice.answerIndex) ||
           lesson.practice.answerIndex < 0 ||
           lesson.practice.answerIndex >= lesson.practice.options.en.length
