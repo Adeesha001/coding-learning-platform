@@ -29,6 +29,11 @@ function QuizContent() {
   const { language } = useLanguage();
   const si = language === "si";
   const course = courses.find((item) => item.slug === params.courseSlug);
+  const assessmentQuestionCount = course
+    ? course.slug === "computer-coding-fundamentals"
+      ? questions.length
+      : getCourseLessons(course.slug).filter((lesson) => Boolean(lesson.practice)).length
+    : 0;
   const [answers, setAnswers] = useState<Record<number,number>>({});
   const [submitted, setSubmitted] = useState(false);
   const [completedLessons, setCompletedLessons] = useState<string[]>([]);
@@ -47,13 +52,13 @@ function QuizContent() {
       // Restore only known lesson IDs and a valid score.
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setCompletedLessons(completed);
-      setBestScore(typeof results === "number" && Number.isInteger(results) && results >= 0 && results <= questions.length ? results : null);
+      setBestScore(typeof results === "number" && Number.isInteger(results) && results >= 0 && results <= assessmentQuestionCount ? results : null);
     } catch {
       setCompletedLessons([]);
       setBestScore(null);
       setStorageError(true);
     }
-  }, [params.courseSlug]);
+  }, [params.courseSlug, assessmentQuestionCount]);
   if (!course) return <main className="academy-page"><div className="academy-container academy-not-found"><h1>{si ? "පාඨමාලාව හමු වුණේ නැහැ" : "Course not found"}</h1><Link className="academy-primary-button" href="/academy">Academy</Link></div></main>;
   const courseLessons = getCourseLessons(course.slug);
   // Build each course assessment from its own lesson knowledge checks.
