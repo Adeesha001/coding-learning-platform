@@ -63,7 +63,7 @@ export default function AdminDashboardPage() {
           <article className="academy-detail-panel admin-stat"><span>{si ? "මුළු පාඨමාලා" : "TOTAL COURSES"}</span><strong>{courses.length}</strong><small>{si ? "පාඨමාලා දත්ත ගොනුවෙන්" : "From the course catalogue"}</small></article>
           <article className="academy-detail-panel admin-stat"><span>{si ? "නොමිලේ" : "FREE COURSES"}</span><strong>{freeCourses}</strong><small>{si ? "නොමිලේ ප්‍රවේශය" : "Free access"}</small></article>
           <article className="academy-detail-panel admin-stat"><span>{si ? "Premium" : "PREMIUM COURSES"}</span><strong>{premiumCourses}</strong><small>{si ? "Premium ප්‍රවේශය" : "Premium access"}</small></article>
-          <article className="academy-detail-panel admin-stat"><span>{si ? "දත්ත පරීක්ෂාව" : "CURRICULUM CHECK"}</span><strong>{curriculumMismatches === 0 ? (si ? "හරි" : "OK") : curriculumMismatches}</strong><small>{si ? "පාඩම් ගණන හා විෂයමාලාව" : "Lesson count vs curriculum"}</small></article>
+          <article className="academy-detail-panel admin-stat"><span>{si ? "පාඩම් ගුණාත්මකභාවය" : "LESSON QUALITY CHECK"}</span><strong>{curriculumMismatches === 0 ? (si ? "හරි" : "OK") : curriculumMismatches}</strong><small>{si ? "විෂයමාලාව, උදාහරණ සහ දැනුම් පරීක්ෂණ" : "Curriculum, code examples and knowledge checks"}</small></article>
         </div>
 
         <section className="academy-detail-panel admin-course-library" aria-labelledby="admin-course-library-heading">
