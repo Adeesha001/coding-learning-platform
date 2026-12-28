@@ -66,7 +66,7 @@ assert.match(profile, /const \[storageError, setStorageError\] = useState\(false
 assert.match(profile, /setStorageError\(true\)/, "profile must record local storage read failures");
 assert.ok(profile.includes("role=\"alert\"") && profile.includes("Saved browser data could not be read") && profile.includes("දත්ත කියවිය නොහැක"), "profile must announce storage failure in English and Sinhala");
 
-assert.ok(profile.includes("Progress unavailable") && profile.includes("Completed lessons are unavailable.") && profile.includes("Assessment results are unavailable."),
+assert.ok(profile.includes("Progress unavailable") && profile.includes("Completed lessons are unavailable.") && profile.includes("Assessment results are unavailable.") && profile.includes("{!storageError && <div className=\"dashboard-progress\""),
   "profile must not present storage failures as genuine empty learning or assessment history");
 assert.ok(profile.includes("loaded && !storageError"),
   "profile totals must remain unavailable when browser storage cannot be read");
