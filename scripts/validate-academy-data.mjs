@@ -126,7 +126,7 @@ for (const course of courses) {
     const exampleCode = (lesson.blocks ?? []).map((block) => block.code ?? "").join("\n");
     assert(
       !exampleCode.includes("function describeTopic(value)") &&
-      !exampleCode.includes("SELECT name, created_at\\nFROM learners") &&
+      !exampleCode.includes("SELECT name, created_at\nFROM learners") &&
       !exampleCode.includes("/* Keep structure, presentation and behavior understandable */"),
       `Generic fallback code example found in ${course.slug}/lesson-${index + 1}`
     );
