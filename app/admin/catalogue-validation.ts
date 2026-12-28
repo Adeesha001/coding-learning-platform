@@ -16,44 +16,79 @@ type CatalogueLesson = {
   practice?: CataloguePractice;
 };
 
+function isNonEmptyText(value: unknown): value is string {
+  return typeof value === "string" && value.trim().length > 0;
+}
+
+function hasBilingualText(value: unknown, minimumEn: number, minimumSi: number): value is BilingualText {
+  if (!value || typeof value !== "object") return false;
+  const text = value as Partial<BilingualText>;
+  return typeof text.en === "string" && text.en.trim().length >= minimumEn &&
+    typeof text.si === "string" && text.si.trim().length >= minimumSi;
+}
+
+function hasValidParagraphs(value: unknown): value is { en: string[]; si: string[] } {
+  if (!value || typeof value !== "object") return false;
+  const paragraphs = value as { en?: unknown; si?: unknown };
+  return Array.isArray(paragraphs.en) && Array.isArray(paragraphs.si) &&
+    paragraphs.en.length > 0 && paragraphs.si.length > 0 &&
+    paragraphs.en.every(isNonEmptyText) && paragraphs.si.every(isNonEmptyText);
+}
+
+function hasValidPractice(value: unknown): value is CataloguePractice {
+  if (!value || typeof value !== "object") return false;
+  const practice = value as Partial<CataloguePractice>;
+  if (!hasBilingualText(practice.question, 12, 8) ||
+      !hasBilingualText(practice.explanation, 20, 12) ||
+      !practice.options || typeof practice.options !== "object") return false;
+
+  const options = practice.options as { en?: unknown; si?: unknown };
+  if (!Array.isArray(options.en) || !Array.isArray(options.si) ||
+      options.en.length < 2 || options.en.length !== options.si.length ||
+      !options.en.every(isNonEmptyText) || !options.si.every(isNonEmptyText)) return false;
+
+  const normalizedEn = options.en.map((option) => option.trim().replace(/\\s+/g, " ").toLocaleLowerCase());
+  const normalizedSi = options.si.map((option) => option.trim().replace(/\\s+/g, " ").toLocaleLowerCase());
+  return new Set(normalizedEn).size === normalizedEn.length &&
+    new Set(normalizedSi).size === normalizedSi.length &&
+    Number.isInteger(practice.answerIndex) &&
+    (practice.answerIndex as number) >= 0 &&
+    (practice.answerIndex as number) < options.en.length;
+}
+
 export function countCurriculumMismatches(courses: CatalogueCourse[], getLessons: (slug: string) => CatalogueLesson[]): number {
   return courses.filter((course) => {
+    if (!course || !course.curriculum ||
+        !Array.isArray(course.curriculum.en) || !Array.isArray(course.curriculum.si) ||
+        !Number.isInteger(course.lessons) || course.lessons < 1) return true;
+
     const lessons = getLessons(course.slug);
-    return course.curriculum.en.length !== course.lessons ||
-      course.curriculum.si.length !== course.lessons ||
-      lessons.length !== course.lessons ||
-      lessons.some((lesson) =>
-        !lesson.title.en.trim() || !lesson.title.si.trim() ||
-        lesson.blocks.length === 0 ||
-        !lesson.blocks.some((block) => typeof block.code === "string" && block.code.trim().length >= 25) ||
-        !lesson.practice ||
-        !lesson.blocks.some((block) => block.paragraphs.en.some((paragraph) => paragraph.trim().length >= 70)) ||
-        !lesson.blocks.some((block) => block.paragraphs.si.some((paragraph) => paragraph.trim().length >= 60)) ||
-        lesson.blocks.some((block) =>
-          !block.heading.en.trim() || !block.heading.si.trim() ||
-          block.paragraphs.en.length === 0 || block.paragraphs.si.length === 0 ||
-          block.paragraphs.en.some((paragraph) => !paragraph.trim()) ||
-          block.paragraphs.si.some((paragraph) => !paragraph.trim())
-        ) ||
-        (lesson.practice !== undefined && (
-          typeof lesson.practice.question?.en !== "string" ||
-          lesson.practice.question.en.trim().length < 12 ||
-          typeof lesson.practice.question?.si !== "string" ||
-          lesson.practice.question.si.trim().length < 8 ||
-          typeof lesson.practice.explanation?.en !== "string" ||
-          lesson.practice.explanation.en.trim().length < 20 ||
-          typeof lesson.practice.explanation?.si !== "string" ||
-          lesson.practice.explanation.si.trim().length < 12 ||
-          lesson.practice.options.en.length < 2 ||
-          lesson.practice.options.en.length !== lesson.practice.options.si.length ||
-          lesson.practice.options.en.some((option) => typeof option !== "string" || !option.trim()) ||
-          lesson.practice.options.si.some((option) => typeof option !== "string" || !option.trim()) ||
-          new Set(lesson.practice.options.en.map((option) => option.trim().replace(/\s+/g, " ").toLocaleLowerCase())).size !== lesson.practice.options.en.length ||
-          new Set(lesson.practice.options.si.map((option) => option.trim().replace(/\s+/g, " ").toLocaleLowerCase())).size !== lesson.practice.options.si.length ||
-          !Number.isInteger(lesson.practice.answerIndex) ||
-          lesson.practice.answerIndex < 0 ||
-          lesson.practice.answerIndex >= lesson.practice.options.en.length
-        ))
-      );
+    if (!Array.isArray(lessons) ||
+        course.curriculum.en.length !== course.lessons ||
+        course.curriculum.si.length !== course.lessons ||
+        lessons.length !== course.lessons) return true;
+
+    return lessons.some((lesson) => {
+      if (!lesson || typeof lesson !== "object" ||
+          !hasBilingualText(lesson.title, 1, 1) ||
+          !Array.isArray(lesson.blocks) || lesson.blocks.length === 0 ||
+          !hasValidPractice(lesson.practice)) return true;
+
+      let hasWorkedExample = false;
+      let hasSubstantiveEnglish = false;
+      let hasSubstantiveSinhala = false;
+
+      for (const block of lesson.blocks) {
+        if (!block || typeof block !== "object" ||
+            !hasBilingualText(block.heading, 1, 1) ||
+            !hasValidParagraphs(block.paragraphs)) return true;
+
+        if (typeof block.code === "string" && block.code.trim().length >= 25) hasWorkedExample = true;
+        if (block.paragraphs.en.some((paragraph) => paragraph.trim().length >= 70)) hasSubstantiveEnglish = true;
+        if (block.paragraphs.si.some((paragraph) => paragraph.trim().length >= 60)) hasSubstantiveSinhala = true;
+      }
+
+      return !hasWorkedExample || !hasSubstantiveEnglish || !hasSubstantiveSinhala;
+    });
   }).length;
 }
