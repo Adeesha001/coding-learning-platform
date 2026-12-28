@@ -24,9 +24,9 @@ assert.ok(course.includes("Saved progress is unavailable"), "course detail must 
 assert.ok(course.includes("සුරැකි ප්‍රගතිය ලබාගත නොහැකියි"), "course detail must explain unavailable progress in Sinhala");
 assert.ok(course.includes("{!progressError && <div className=\"dashboard-progress\""), "course detail must not display a false zero progress bar after a storage failure");
 assert.ok(course.includes("{progressLoaded && !progressError && <Link href={\"/academy/\" + course.slug + \"/quiz\"}"), "final assessment navigation must remain hidden when saved progress cannot be verified");
-assert.ok(course.includes('role={!progressLoaded ? "status" : undefined}'), "course progress loading text must be announced");
-assert.ok(course.includes('{progressLoaded && <Link href={"/academy/" + course.slug + "/learn/'), "continue learning must wait until saved progress is read");
-assert.ok(course.includes('{progressLoaded && <Link href={"/academy/" + course.slug + "/quiz"}'), "assessment navigation must wait until saved progress is read");
+assert.ok(course.includes('role={!progressLoaded ? "status" : progressError ? "alert" : undefined}'), "course progress loading and storage-error messages must be announced");
+assert.ok(course.includes('{progressLoaded && !progressError && <Link href={"/academy/" + course.slug + "/learn/'), "continue learning must wait until saved progress is successfully read");
+assert.ok(course.includes('{progressLoaded && !progressError && <Link href={"/academy/" + course.slug + "/quiz"}'), "assessment navigation must wait until saved progress is successfully read");
 assert.ok(lesson.includes('role="progressbar" aria-label={si ? "පාඩම් ප්‍රගතිය" : "Lesson progress"}'), "lesson progress must expose a localized progressbar name");
 assert.ok(lesson.includes("aria-valuemin={0} aria-valuemax={100}"), "lesson progress must expose its valid range");
 assert.ok(lesson.includes("aria-valuenow={Math.round(((currentIndex + 1) / lessons.length) * 100)}"), "lesson progress must expose its current percentage");
