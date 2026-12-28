@@ -476,7 +476,7 @@ const coreCourseExampleRequirements = {
   ],
   "advanced-javascript": [
     ["calculateinvoice", "taxrate", "subtotal + tax"],
-    ["createprogresstracker", "closure", "getcount"],
+    ["createprogresstracker", "getcount", "completed += 1"],
     ["detachedgreet.call", "this.name", "greet()"],
     ["export function", "import {", "formatname"],
     ["promise.all", "response.ok", "catch"],
