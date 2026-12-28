@@ -38,6 +38,8 @@ function LessonContent() {
     // This effect hydrates state from browser storage after mount.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setProgressLoaded(false);
+    setCompleted(false);
+    setSavedProgress(false);
     try {
       const stored = window.localStorage.getItem(progressKey);
       const progress = readLearningProgress(stored);
