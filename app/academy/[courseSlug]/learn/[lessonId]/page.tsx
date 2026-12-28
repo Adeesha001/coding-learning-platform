@@ -21,7 +21,10 @@ function LessonContent() {
   const lessonIndex = lessons.findIndex((item) => item.id === params.lessonId);
   const [completed, setCompleted] = useState(false);
   const [savedProgress, setSavedProgress] = useState(false);
-  const [progressLoaded, setProgressLoaded] = useState(false);
+  const [progressLoadedFor, setProgressLoadedFor] = useState<string | null>(null);
+  const lessonRouteKey = `${params.courseSlug}/${params.lessonId}`;
+  const progressLoaded = progressLoadedFor === lessonRouteKey;
+  const lessonCompleted = progressLoaded && completed;
   const [practiceAnswer, setPracticeAnswer] = useState<number | null>(null);
   const [practiceChecked, setPracticeChecked] = useState(false);
 
@@ -37,7 +40,6 @@ function LessonContent() {
     // Avoid showing a storage warning before the initial read has finished.
     // This effect hydrates state from browser storage after mount.
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    setProgressLoaded(false);
     setCompleted(false);
     setSavedProgress(false);
     try {
@@ -46,10 +48,10 @@ function LessonContent() {
       // Restore the saved lesson state from browser storage after the page mounts.
           setCompleted(Boolean(progress[params.courseSlug]?.includes(params.lessonId)));
       setSavedProgress(true);
-      setProgressLoaded(true);
+      setProgressLoadedFor(`${params.courseSlug}/${params.lessonId}`);
     } catch {
       setSavedProgress(false);
-      setProgressLoaded(true);
+      setProgressLoadedFor(`${params.courseSlug}/${params.lessonId}`);
     }
   }, [params.courseSlug, params.lessonId]);
 
@@ -147,11 +149,11 @@ function LessonContent() {
           )}
           {canCompleteLesson(course.access, currentIndex) && <div className="lesson-completion">
             <div>
-              <h2>{completed ? (si ? "පාඩම සම්පූර්ණයි" : "Lesson completed") : (si ? "පාඩම අවසන් කළාද?" : "Finished this lesson?")}</h2>
+              <h2>{lessonCompleted ? (si ? "පාඩම සම්පූර්ණයි" : "Lesson completed") : (si ? "පාඩම අවසන් කළාද?" : "Finished this lesson?")}</h2>
               <p>{si ? "ඔබේ ඉගෙනුම් ප්‍රගතිය මෙම උපාංගයේ සුරැකේ." : "Your learning progress is saved on this device."}</p>
             </div>
-            <button type="button" className="academy-primary-button" onClick={markComplete} disabled={completed || Boolean(lesson.practice && (!practiceChecked || practiceAnswer !== lesson.practice.answerIndex))}>
-              {completed ? (si ? "සම්පූර්ණයි ✓" : "Completed ✓") : lesson.practice && (!practiceChecked || practiceAnswer !== lesson.practice.answerIndex) ? (si ? "දැනුම පරීක්ෂාව නිවැරදිව සම්පූර්ණ කරන්න" : "Pass the knowledge check to continue") : (si ? "සම්පූර්ණ කළ ලෙස සලකුණු කරන්න" : "Mark as complete")}
+            <button type="button" className="academy-primary-button" onClick={markComplete} disabled={lessonCompleted || Boolean(lesson.practice && (!practiceChecked || practiceAnswer !== lesson.practice.answerIndex))}>
+              {lessonCompleted ? (si ? "සම්පූර්ණයි ✓" : "Completed ✓") : lesson.practice && (!practiceChecked || practiceAnswer !== lesson.practice.answerIndex) ? (si ? "දැනුම පරීක්ෂාව නිවැරදිව සම්පූර්ණ කරන්න" : "Pass the knowledge check to continue") : (si ? "සම්පූර්ණ කළ ලෙස සලකුණු කරන්න" : "Mark as complete")}
             </button>
           </div>}
           {progressLoaded && !savedProgress && <p className="lesson-storage-warning">{si ? "මෙම Browser එකේ ප්‍රගතිය සුරැකීමට නොහැකි විය." : "Progress could not be saved in this browser."}</p>}
