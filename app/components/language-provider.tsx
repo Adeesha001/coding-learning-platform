@@ -39,11 +39,9 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     }
 
     function syncLanguage(event: StorageEvent) {
-      if (
-        event.key === LANGUAGE_STORAGE_KEY &&
-        isLanguage(event.newValue)
-      ) {
-        updateLanguage(event.newValue);
+      if (event.key === LANGUAGE_STORAGE_KEY || event.key === null) {
+        // Removing this preference in another tab restores the default language.
+        updateLanguage(isLanguage(event.newValue) ? event.newValue : "en");
       }
     }
 
