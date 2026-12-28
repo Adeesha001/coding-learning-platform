@@ -156,6 +156,13 @@ for (const course of courses) {
     );
     lessonExamples.push(codeExample.trim());
     assert(lesson.practice, `Missing knowledge-check practice in ${course.slug}/${lesson.id}`);
+    if (lesson.practice) {
+      assert(
+        !lesson.practice.question?.en?.includes("What is the best way to consolidate your understanding of") &&
+        !lesson.practice.question?.si?.includes("පිළිබඳ අවබෝධය තහවුරු කරගැනීමට වඩාත් සුදුසු ක්‍රමය"),
+        `Generic fallback knowledge-check question found in ${course.slug}/${lesson.id}; add a topic-specific bilingual question`
+      );
+    }
     for (const block of lesson.blocks) {
       for (const language of ["en", "si"]) {
         assert(typeof block.heading?.[language] === "string" && block.heading[language].trim(), `Missing ${language} block heading in ${course.slug}/${lesson.id}`);
