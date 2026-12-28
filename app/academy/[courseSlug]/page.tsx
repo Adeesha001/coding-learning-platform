@@ -16,6 +16,8 @@ function CourseDetailContent() {
   const [completedLessons, setCompletedLessons] = useState<string[]>([]);
   const [progressLoaded, setProgressLoaded] = useState(false);
   const [progressError, setProgressError] = useState(false);
+  // Browser-storage hydration intentionally initializes client state after mount.
+  /* eslint-disable react-hooks/set-state-in-effect */
   useEffect(() => {
     try {
       const raw = window.localStorage.getItem("clp-learning-progress-v1");
@@ -25,13 +27,13 @@ function CourseDetailContent() {
       setProgressError(false);
     } catch {
       // Keep a safe empty state when browser storage is unavailable.
-      // eslint-disable-next-line react-hooks/set-state-in-effect
       setCompletedLessons([]);
       setProgressError(true);
     }
     // The saved progress has now been read, including the safe empty fallback.
     setProgressLoaded(true);
   }, [params.courseSlug, course?.access]);
+  /* eslint-enable react-hooks/set-state-in-effect */
 
   if (!course) {
     return (
