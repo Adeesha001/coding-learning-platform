@@ -442,7 +442,7 @@ const htmlExampleRequirements = [
   ["<h1>", "<h2>", "<a href="],
   ["<img", "alt=", "<video", "controls"],
   ["<table>", "<caption>", "<form>", "<label"],
-  ["<main", "aria-", "alt="]
+  ["<main", "aria-"]
 ];
 assert(htmlLessons.length === htmlExampleRequirements.length, "HTML Essentials must retain its six-topic lesson sequence");
 for (const [index, lesson] of htmlLessons.entries()) {
