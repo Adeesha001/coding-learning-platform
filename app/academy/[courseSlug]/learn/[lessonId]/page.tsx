@@ -27,12 +27,16 @@ function LessonContent() {
 
   useEffect(() => {
     // Reset the lesson knowledge check when navigating to another lesson.
+    // This effect synchronizes state with the route after navigation.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setPracticeAnswer(null);
         setPracticeChecked(false);
   }, [params.courseSlug, params.lessonId]);
 
   useEffect(() => {
     // Avoid showing a storage warning before the initial read has finished.
+    // This effect hydrates state from browser storage after mount.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setProgressLoaded(false);
     try {
       const stored = window.localStorage.getItem(progressKey);
