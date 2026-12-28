@@ -1147,7 +1147,7 @@ function buildCurriculumLessons(courseSlug: string): Lesson[] {
       },
       nextStep: index < course.curriculum.en.length - 1
         ? { en: `Continue to the next topic: ${course.curriculum.en[index + 1]}.`, si: `ඊළඟ මාතෘකාව වන ${course.curriculum.si[index + 1] ?? course.curriculum.en[index + 1]} වෙත යන්න.` }
-        : { en: `You have reached the end of the ${course.title.en} curriculum. Review your notes and complete the course assessment when it is available.`, si: `${course.title.si} පාඨමාලාවේ අවසානයට පැමිණ ඇත. සටහන් නැවත බලා පාඨමාලා ඇගයීම ලබාගත හැකි විට එය සම්පූර්ණ කරන්න.` }
+        : { en: `You have reached the end of the ${course.title.en} curriculum. Review your notes, then complete the final course assessment.`, si: `${course.title.si} පාඨමාලාවේ අවසානයට පැමිණ ඇත. සටහන් නැවත බලා අවසන් පාඨමාලා ඇගයීම සම්පූර්ණ කරන්න.` }
     };
   });
 }
