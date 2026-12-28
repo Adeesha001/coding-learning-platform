@@ -126,7 +126,7 @@ for (const course of courses) {
       `Generic fallback lesson introduction found in ${course.slug}/${lesson.id}; add topic-specific authored content`
     );
     // Shared practice guidance is intentional; topic-specific introductions are checked above.
-    const codeExample = lesson.blocks.find((block) => typeof block.code === "string" && block.code.trim())?.code ?? "";
+    const codeExample = lesson.blocks.map((block) => block.code ?? "").filter(Boolean).join("\n");
     assert(codeExample.length >= 25, `Worked example is too short in ${course.slug}/${lesson.id}`);
     assert(
       ![
@@ -185,7 +185,7 @@ const pythonExampleRequirements = [
 ];
 assert(pythonLessons.length === pythonExampleRequirements.length, "Python Basics must retain its eight-topic lesson sequence");
 for (const [index, lesson] of pythonLessons.entries()) {
-  const example = lesson.blocks.find((block) => typeof block.code === "string" && block.code.trim())?.code ?? "";
+  const example = lesson.blocks.map((block) => block.code ?? "").filter(Boolean).join("\n");
   const required = pythonExampleRequirements[index] ?? [];
   for (const concept of required) {
     const normalizedExample = example.toLowerCase();
@@ -215,7 +215,7 @@ const sqlExampleRequirements = [
 ];
 assert(sqlLessons.length === sqlExampleRequirements.length, "SQL Basics must retain its seven-topic lesson sequence");
 for (const [index, lesson] of sqlLessons.entries()) {
-  const example = lesson.blocks.find((block) => typeof block.code === "string" && block.code.trim())?.code ?? "";
+  const example = lesson.blocks.map((block) => block.code ?? "").filter(Boolean).join("\n");
   const normalizedExample = example.toLowerCase();
   for (const concept of sqlExampleRequirements[index] ?? []) {
     assert(
@@ -249,7 +249,7 @@ const gitExampleRequirements = [
 ];
 assert(gitLessons.length === gitExampleRequirements.length, "Git & GitHub must retain its six-topic lesson sequence");
 for (const [index, lesson] of gitLessons.entries()) {
-  const example = lesson.blocks.find((block) => typeof block.code === "string" && block.code.trim())?.code ?? "";
+  const example = lesson.blocks.map((block) => block.code ?? "").filter(Boolean).join("\n");
   const normalizedExample = example.toLowerCase();
   for (const concept of gitExampleRequirements[index] ?? []) {
     assert(
@@ -287,7 +287,7 @@ const advancedJsExampleRequirements = [
 ];
 assert(advancedJsLessons.length === advancedJsExampleRequirements.length, "Advanced JavaScript must retain its nine-topic lesson sequence");
 for (const [index, lesson] of advancedJsLessons.entries()) {
-  const example = lesson.blocks.find((block) => typeof block.code === "string" && block.code.trim())?.code ?? "";
+  const example = lesson.blocks.map((block) => block.code ?? "").filter(Boolean).join("\n");
   const normalizedExample = example.toLowerCase();
   for (const concept of advancedJsExampleRequirements[index] ?? []) {
     assert(
@@ -325,7 +325,7 @@ const reactExampleRequirements = [
 ];
 assert(reactLessons.length === reactExampleRequirements.length, "React must retain its nine-topic lesson sequence");
 for (const [index, lesson] of reactLessons.entries()) {
-  const example = lesson.blocks.find((block) => typeof block.code === "string" && block.code.trim())?.code ?? "";
+  const example = lesson.blocks.map((block) => block.code ?? "").filter(Boolean).join("\n");
   const normalizedExample = example.toLowerCase();
   for (const concept of reactExampleRequirements[index] ?? []) {
     assert(
@@ -364,7 +364,7 @@ const nodeBackendExampleRequirements = [
 ];
 assert(nodeBackendLessons.length === nodeBackendExampleRequirements.length, "Node.js Backend Development must retain its eight-topic lesson sequence");
 for (const [index, lesson] of nodeBackendLessons.entries()) {
-  const example = lesson.blocks.find((block) => typeof block.code === "string" && block.code.trim())?.code ?? "";
+  const example = lesson.blocks.map((block) => block.code ?? "").filter(Boolean).join("\n");
   const normalizedExample = example.toLowerCase();
   for (const concept of nodeBackendExampleRequirements[index] ?? []) {
     assert(
@@ -413,7 +413,7 @@ assert(fullStackLessons.length === 8, "Full-Stack Development must contain eight
 for (const [index, lesson] of fullStackLessons.entries()) {
   const paragraphs = lesson.blocks.flatMap((block) => block.paragraphs.en);
   const sinhalaParagraphs = lesson.blocks.flatMap((block) => block.paragraphs.si);
-  const example = lesson.blocks.find((block) => typeof block.code === "string" && block.code.trim())?.code ?? "";
+  const example = lesson.blocks.map((block) => block.code ?? "").filter(Boolean).join("\n");
   const normalized = example.toLowerCase();
   for (const concept of fullStackExampleRequirements[index]) {
     assert(normalized.includes(concept.toLowerCase()), `Full-Stack lesson ${index + 1} is missing example concept: ${concept}`);
@@ -446,7 +446,7 @@ const htmlExampleRequirements = [
 ];
 assert(htmlLessons.length === htmlExampleRequirements.length, "HTML Essentials must retain its six-topic lesson sequence");
 for (const [index, lesson] of htmlLessons.entries()) {
-  const example = lesson.blocks.find((block) => typeof block.code === "string" && block.code.trim())?.code ?? "";
+  const example = lesson.blocks.map((block) => block.code ?? "").filter(Boolean).join("\n");
   for (const concept of htmlExampleRequirements[index] ?? []) {
     assert(example.toLowerCase().includes(concept.toLowerCase()), `HTML lesson ${index + 1} is missing its expected example concept: ${concept}`);
   }
@@ -472,7 +472,7 @@ const cssExampleRequirements = [
 ];
 assert(cssLessons.length === cssExampleRequirements.length, "CSS Essentials must retain its six-topic lesson sequence");
 for (const [index, lesson] of cssLessons.entries()) {
-  const example = lesson.blocks.find((block) => typeof block.code === "string" && block.code.trim())?.code ?? "";
+  const example = lesson.blocks.map((block) => block.code ?? "").filter(Boolean).join("\n");
   const normalized = example.toLowerCase();
   for (const concept of cssExampleRequirements[index] ?? []) {
     assert(normalized.includes(concept.toLowerCase()), `CSS lesson ${index + 1} is missing its expected example concept: ${concept}`);
@@ -497,7 +497,7 @@ const fundamentalsExampleRequirements = [
 ];
 assert(fundamentalsLessons.length === fundamentalsExampleRequirements.length, "Computer & Coding Fundamentals must retain its four-topic lesson sequence");
 for (const [index, lesson] of fundamentalsLessons.entries()) {
-  const example = lesson.blocks.find((block) => typeof block.code === "string" && block.code.trim())?.code ?? "";
+  const example = lesson.blocks.map((block) => block.code ?? "").filter(Boolean).join("\n");
   const normalized = example.toLowerCase();
   for (const concept of fundamentalsExampleRequirements[index] ?? []) {
     assert(normalized.includes(concept.toLowerCase()), `Fundamentals lesson ${index + 1} is missing its expected example concept: ${concept}`);
