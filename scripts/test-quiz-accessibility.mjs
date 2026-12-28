@@ -8,6 +8,11 @@ assert.match(source, /import \{ readLearningProgress \} from "\.\.\/\.\.\/progre
   "quiz unlock must use the shared validated learning-progress reader");
 assert.match(source, /readLearningProgress\(p\)\[params\.courseSlug\]/,
   "quiz unlock must use the same normalized lesson progress as Dashboard and Profile");
+
+assert.match(source, /assessmentQuestionCount[\s\S]*?filter\(\(lesson\) => Boolean\(lesson\.practice\)\)/,
+  "saved best-score validation must use the number of questions for the selected course");
+assert.match(source, /results <= assessmentQuestionCount/,
+  "a saved score above the selected course assessment total must be rejected");
 assert.match(source, /storageError && <p role="alert" className="practice-code-note">/,
   "a failed progress read must be explained on the locked assessment screen");
 assert.match(source, /Lesson progress could not be read/,
