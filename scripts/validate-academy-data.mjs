@@ -101,6 +101,8 @@ for (const course of courses) {
     );
   }
   for (const [index, lesson] of lessons.entries()) {
+    assert(lesson.title?.en === course.curriculum.en[index], `English lesson title does not match curriculum topic in ${course.slug}/lesson-${index + 1}`);
+    assert(lesson.title?.si === course.curriculum.si[index], `Sinhala lesson title does not match curriculum topic in ${course.slug}/lesson-${index + 1}`);
     const initialPractice = lesson.practice;
     assert(initialPractice && Array.isArray(initialPractice.options?.en) && Array.isArray(initialPractice.options?.si), `Missing bilingual practice options in ${course.slug}/lesson-${index + 1}`);
     if (initialPractice && Array.isArray(initialPractice.options?.en) && Array.isArray(initialPractice.options?.si)) {
