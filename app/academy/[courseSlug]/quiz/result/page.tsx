@@ -27,11 +27,9 @@ function AssessmentResultContent() {
       const attempts = readAssessmentResultDetails(attemptsRaw, historyRaw)
         .filter((item) => item.courseSlug === params.courseSlug);
       const selectedAttempt = findAssessmentAttempt(attempts, attemptId);
-      // eslint-disable-next-line react-hooks/set-state-in-effect
       setResult(selectedAttempt ?? null);
     } catch {
       // Distinguish unavailable browser storage from a genuinely missing attempt.
-      // eslint-disable-next-line react-hooks/set-state-in-effect
       setStorageError(true);
     }
     setLoaded(true);
