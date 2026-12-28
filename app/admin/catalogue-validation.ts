@@ -47,8 +47,8 @@ function hasValidPractice(value: unknown): value is CataloguePractice {
       options.en.length < 2 || options.en.length !== options.si.length ||
       !options.en.every(isNonEmptyText) || !options.si.every(isNonEmptyText)) return false;
 
-  const normalizedEn = options.en.map((option) => option.trim().replace(/\\s+/g, " ").toLocaleLowerCase());
-  const normalizedSi = options.si.map((option) => option.trim().replace(/\\s+/g, " ").toLocaleLowerCase());
+  const normalizedEn = options.en.map((option) => option.trim().replace(/\s+/g, " ").toLocaleLowerCase());
+  const normalizedSi = options.si.map((option) => option.trim().replace(/\s+/g, " ").toLocaleLowerCase());
   return new Set(normalizedEn).size === normalizedEn.length &&
     new Set(normalizedSi).size === normalizedSi.length &&
     Number.isInteger(practice.answerIndex) &&
