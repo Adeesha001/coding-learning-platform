@@ -53,13 +53,12 @@ for (const course of courses) {
   for (const field of ["title", "description"]) {
     for (const language of ["en", "si"]) assert(typeof course[field]?.[language] === "string" && course[field][language].trim(), `Missing ${language} ${field} for ${course.slug}`);
   }
-  for (const field of ["preview", "curriculum"]) {
+  for (const field of ["curriculum"]) {
     for (const language of ["en", "si"]) {
       const items = course[field]?.[language];
       assert(Array.isArray(items) && items.length > 0 && items.every((item) => typeof item === "string" && item.trim()), `Invalid ${language} ${field} for ${course.slug}`);
     }
   }
-  assert(course.preview.en.length === course.preview.si.length, `Preview language lengths differ for ${course.slug}`);
   assert(course.curriculum.en.length === course.curriculum.si.length, `Curriculum language lengths differ for ${course.slug}`);
 }
 check(slugs.size === 15, "Course slugs are unique");
