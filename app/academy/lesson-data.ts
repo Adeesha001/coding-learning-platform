@@ -216,7 +216,7 @@ const htmlLessons: Lesson[] = [
       answerIndex: 0,
       explanation: { en: "The main element identifies the primary content of the page.", si: "main Element එක මඟින් පිටුවේ ප්‍රධාන අන්තර්ගතය හඳුන්වයි." }
     },
-    nextStep: { en: "You have completed the HTML Essentials course. Review all six lessons and complete the course assessment when it is available.", si: "ඔබ HTML මූලික පාඨමාලාව සම්පූර්ණ කළා. පාඩම් හයම නැවත බලා පාඨමාලා ඇගයීම ලබාගත හැකි විට එය සම්පූර්ණ කරන්න." }
+    nextStep: { en: "You have completed the HTML Essentials course. Review all six lessons and complete the final course assessment.", si: "ඔබ HTML මූලික පාඨමාලාව සම්පූර්ණ කළා. පාඩම් හයම නැවත බලා අවසන් පාඨමාලා ඇගයීම සම්පූර්ණ කරන්න." }
   },
 ];
 
@@ -274,7 +274,7 @@ const cssLessons: Lesson[] = [
       { heading: { en: "Project: responsive information page", si: "ව්‍යාපෘතිය: Responsive තොරතුරු පිටුව" }, paragraphs: { en: ["Build a page with a header, navigation, main section and three information cards. Use Flexbox for the navigation, Grid for the cards and a media query to stack the cards on narrow screens.", "Check text contrast, readable spacing, visible focus styles and that no content overflows horizontally."], si: ["Header, Navigation, Main Section සහ Information Cards තුනක් සහිත පිටුවක් සාදන්න. Navigation සඳහා Flexbox ද Cards සඳහා Grid ද භාවිත කර කුඩා තිරවල Cards එක යට එක පෙන්වීමට Media Query එකක් යොදන්න.", "Text Contrast, Spacing, Focus Styles සහ තිරය හරහා අනවශ්‍ය ලෙස Content පිටතට යනවාදැයි පරීක්ෂා කරන්න."] }, code: ".card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }\n@media (max-width: 40rem) { .card-grid { grid-template-columns: 1fr; } }" }
     ],
     practice: { question: { en: "What is a media query commonly used for?", si: "Media Query එකක් සාමාන්‍යයෙන් භාවිත කරන්නේ කුමකටද?" }, options: { en: ["Changing styles at matching conditions such as viewport width", "Storing database records", "Creating HTML tags"], si: ["Viewport Width වැනි කොන්දේසි අනුව Styles වෙනස් කිරීමට", "Database Records ගබඩා කිරීමට", "HTML Tags සෑදීමට"] }, answerIndex: 0, explanation: { en: "Media queries apply CSS when specified media conditions match.", si: "Media Conditions ගැළපෙන විට Media Queries මඟින් CSS Rules ක්‍රියාත්මක කරයි." } },
-    nextStep: { en: "You have completed the CSS Essentials learning path. Review the six lessons and practice adapting layouts.", si: "ඔබ CSS මූලික පාඨමාලාව සම්පූර්ණ කළා. පාඩම් හය නැවත බලා Layouts Responsive කිරීමට පුහුණු වන්න." }
+    nextStep: { en: "You have completed the CSS Essentials learning path. Review the six lessons and complete the final course assessment.", si: "ඔබ CSS මූලික පාඨමාලාව සම්පූර්ණ කළා. පාඩම් හය නැවත බලා අවසන් පාඨමාලා ඇගයීම සම්පූර්ණ කරන්න." }
   }
 ];
 
@@ -381,7 +381,7 @@ const fundamentalsLessons: Lesson[] = [
       answerIndex: 2,
       explanation: { en: "Repetition runs steps again for a set number of times or while a condition holds.", si: "Repetition මඟින් නියමිත වාර ගණනක් හෝ කොන්දේසියක් සත්‍ය වන තුරු පියවර නැවත සිදු කරයි." }
     },
-    nextStep: { en: "You have completed the first fundamentals learning path. Review the ideas and try the course quiz.", si: "ඔබ මූලික ඉගෙනුම් මඟේ පළමු කොටස අවසන් කළා. සංකල්ප නැවත බලලා පාඨමාලා Quiz එක කරන්න." }
+    nextStep: { en: "You have completed the first fundamentals learning path. Review the ideas and complete the final course assessment.", si: "ඔබ මූලික ඉගෙනුම් මඟේ පළමු කොටස අවසන් කළා. සංකල්ප නැවත බලා අවසන් පාඨමාලා ඇගයීම සම්පූර්ණ කරන්න." }
   }
 ];
 
