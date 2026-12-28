@@ -187,7 +187,7 @@ for (const course of courses) {
         assert(Number.isInteger(practice.answerIndex) && practice.answerIndex >= 0 && practice.answerIndex < practice.options.en.length, `Invalid answer index in ${course.slug}/${lesson.id}`);
         assert(practice.options.en.every((option) => typeof option === "string" && option.trim()), `Invalid English practice option in ${course.slug}/${lesson.id}`);
         assert(practice.options.si.every((option) => typeof option === "string" && option.trim()), `Invalid Sinhala practice option in ${course.slug}/${lesson.id}`);
-        const normalizeOption = (option) => option.trim().replace(/\\s+/g, " ").toLocaleLowerCase();
+        const normalizeOption = (option) => option.trim().replace(/\s+/g, " ").toLocaleLowerCase();
         const uniqueEnglishOptions = new Set(practice.options.en.map(normalizeOption));
         const uniqueSinhalaOptions = new Set(practice.options.si.map(normalizeOption));
         assert(uniqueEnglishOptions.size === practice.options.en.length, `Repeated English practice option in ${course.slug}/${lesson.id}`);
