@@ -26,7 +26,7 @@ const lesson = (overrides = {}) => ({
     question: { en: "Which value is used?", si: "භාවිත වන අගය කුමක්ද?" },
     options: { en: ["A", "B"], si: ["අ", "ආ"] },
     answerIndex: 0,
-    explanation: { en: "A is correct.", si: "අ නිවැරදියි." }
+    explanation: { en: "A is correct because it matches the example.", si: "උදාහරණයට ගැළපෙන නිසා අ නිවැරදියි." }
   },
   ...overrides
 });
@@ -42,5 +42,9 @@ assert.equal(countCurriculumMismatches([course()], () => [lesson({ practice: { .
 assert.equal(countCurriculumMismatches([course()], () => [lesson({ blocks: [{ ...lesson().blocks[0], code: "x" }] })]), 1);
 assert.equal(countCurriculumMismatches([course()], () => [lesson({ blocks: [{ ...lesson().blocks[0], paragraphs: { en: ["Text"], si: [] } }] })]), 1);
 assert.equal(countCurriculumMismatches([course()], () => [lesson({ blocks: [{ ...lesson().blocks[0], paragraphs: { en: ["Short."], si: ["ප්‍රමාණවත් දිගු සිංහල පැහැදිලි කිරීමක් මෙහි ඇත."] } }] })]), 1);
-assert.equal(countCurriculumMismatches([course()], () => [lesson({ blocks: [{ ...lesson().blocks[0], paragraphs: { en: ["This English explanation is long enough to describe the topic and its example in a meaningful way for learners."], si: ["කෙටි." ] } }] })]), 1);
-console.log("Admin catalogue validation tests passed: bilingual lesson content, worked examples, and knowledge-check structure.");
+assert.equal(countCurriculumMismatches([course()], () => [lesson({ blocks: [{ ...lesson().blocks[0], paragraphs: { en: ["This English explanation is long enough to describe the topic and its example in a meaningful way for learners."], si: ["කෙටි."] } }] })]), 1);
+assert.equal(countCurriculumMismatches([course()], () => [lesson({ practice: { ...lesson().practice, question: { en: "Too short", si: "භාවිත වන අගය කුමක්ද?" } } })]), 1);
+assert.equal(countCurriculumMismatches([course()], () => [lesson({ practice: { ...lesson().practice, question: { en: "Which value is used?", si: "කෙටි" } } })]), 1);
+assert.equal(countCurriculumMismatches([course()], () => [lesson({ practice: { ...lesson().practice, explanation: { en: "Not enough.", si: "උදාහරණයට ගැළපෙන නිසා අ නිවැරදියි." } } })]), 1);
+assert.equal(countCurriculumMismatches([course()], () => [lesson({ practice: { ...lesson().practice, explanation: { en: "A is correct because it matches the example.", si: "කෙටි." } } })]), 1);
+console.log("Admin catalogue validation tests passed: bilingual lesson content, worked examples, and substantive knowledge-check text.");
