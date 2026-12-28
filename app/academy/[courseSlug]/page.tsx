@@ -92,19 +92,11 @@ function CourseDetailContent() {
               <p className="academy-eyebrow">{si ? "පාඨමාලා අන්තර්ගතය" : "COURSE CONTENT"}</p>
               <h2>{si ? "ඔබ ඉගෙනගන්නා දේ" : "What you’ll learn"}</h2>
               <p className="academy-detail-copy">{si ? "මෙම නොමිලේ පාඨමාලාවේ සම්පූර්ණ විෂය අන්තර්ගතය මෙහි දැක්වේ." : "This is the complete curriculum for the free course."}</p>
-              <ul className="academy-topic-list">
-                {course.curriculum[language].map((topic) => <li key={topic}><span>✓</span>{topic}</li>)}
-              </ul>
+              <ol className="academy-curriculum-list">
+                {course.curriculum[language].map((topic, index) => <li key={topic}><span>{String(index + 1).padStart(2, "0")}</span>{topic}</li>)}
+              </ol>
             </section>
           )}
-          <section className="academy-detail-panel">
-            <p className="academy-eyebrow">{si ? "විෂය නිර්දේශය" : "CURRICULUM"}</p>
-            <h2>{si ? "සම්පූර්ණ පාඨමාලා මාර්ගය" : "Full learning path"}</h2>
-            <p className="academy-detail-copy">{free ? (si ? "මෙම පාඨමාලාවේ සියලුම මාතෘකා නොමිලේ ලබාදේ." : "All topics in this course are available for free.") : (si ? "පහත දැක්වෙන්නේ Premium පාඨමාලාවේ ප්‍රධාන මාතෘකා ලැයිස්තුවයි." : "The following is an overview of the Premium course topics.")}</p>
-            <ol className="academy-curriculum-list">
-              {course.curriculum[language].map((topic, index) => <li key={topic}><span>{String(index + 1).padStart(2, "0")}</span>{topic}{premium && <b role="img" aria-label={si ? "අගුළු දැමූ Premium පාඩම් මාතෘකාව" : "Locked Premium lesson topic"}>🔒</b>}</li>)}
-            </ol>
-          </section>
         </div>
 
         {premium ? <aside className="academy-enrol-card">
