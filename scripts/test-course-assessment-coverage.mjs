@@ -19,10 +19,10 @@ function loadTypeScript(relativePath, dependencies = {}) {
   const loadedModule = { exports: {} };
   const localRequire = (request) => {
     if (Object.hasOwn(dependencies, request)) return dependencies[request];
-    throw new Error(\`Unsupported import "\${request}" in \${relativePath}\`);
+    throw new Error("Unsupported import " + request + " in " + relativePath);
   };
   const execute = vm.runInThisContext(
-    \`(function(exports, require, module, __filename, __dirname) { \${output}\n})\`,
+    "(function(exports, require, module, __filename, __dirname) { " + output + "\n})",
     { filename }
   );
   execute(loadedModule.exports, localRequire, loadedModule, filename, path.dirname(filename));
@@ -51,11 +51,11 @@ for (const course of courses) {
     ? fundamentalsQuestions.length
     : lessons.filter((lesson) => Boolean(lesson.practice)).length;
 
-  assert.ok(expectedQuestionCount > 0, \`\${course.slug} must have at least one final assessment question\`);
+  assert.ok(expectedQuestionCount > 0, course.slug + " must have at least one final assessment question");
   assert.equal(
     expectedQuestionCount,
     course.slug === "computer-coding-fundamentals" ? 10 : lessons.length,
-    \`\${course.slug} final assessment must include its dedicated Fundamentals bank or one question per lesson\`
+    course.slug + " final assessment must include its dedicated Fundamentals bank or one question per lesson"
   );
 }
 
