@@ -39,6 +39,7 @@ assert.ok(lesson.includes('role="status"'), "lesson knowledge-check feedback mus
 assert.ok(lesson.includes('disabled={completed || Boolean(lesson.practice && (!practiceChecked || practiceAnswer !== lesson.practice.answerIndex))}'), "lesson completion must remain gated by a passed knowledge check");
 assert.ok(lesson.includes("if (!course || !lesson || !canAccessLesson(course.access, lessonIndex))"), "lesson route must reject missing and inaccessible lessons");
 assert.ok(lesson.includes("const [progressLoaded, setProgressLoaded] = useState(false);"), "lesson storage status must distinguish initial loading from a storage failure");
+assert.ok(/setProgressLoaded\(false\);\s*setCompleted\(false\);\s*setSavedProgress\(false\);\s*try\s*\{/.test(lesson), "lesson state must reset before loading another route so stale completion is never shown after a storage failure");
 assert.ok(lesson.includes("{progressLoaded && !savedProgress && <p className=\"lesson-storage-warning\""), "lesson storage warning must only appear after the initial storage read fails");
 assert.ok(lesson.includes("setProgressLoaded(true);\n    } catch {\n      setSavedProgress(false);\n      setProgressLoaded(true);"), "lesson progress loading must finish on both successful and failed storage reads");
 assert.ok(policy.includes("function isValidLessonIndex(lessonIndex: number): boolean"), "lesson policy must centralize strict integer index validation");
