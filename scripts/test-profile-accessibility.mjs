@@ -16,8 +16,8 @@ assert.match(profile, /role="list" aria-label=\{si \? "සම්පූර්ණ 
 assert.match(profile, /className="dashboard-activity-item" role="listitem" key=\{item\.id\}/,
   "each completed lesson activity must expose list item semantics");
 
-assert.equal((profile.match(/role="status" aria-live="polite"/g) ?? []).length, 4,
-  "profile progress and assessment loading/empty states must be announced politely without duplicate activity loading announcements");
+assert.equal((profile.match(/role="status" aria-live="polite"/g) ?? []).length, 6,
+  "profile progress and assessment loading, unavailable and empty states must each have polite status semantics");
 
 assert.match(profile, /aria-label=\{si \? item\.lessonTitle \+ " - නැවත බලන්න" : "Review " \+ item\.lessonTitle\}/,
   "completed lesson review links must have descriptive localized accessible names");
