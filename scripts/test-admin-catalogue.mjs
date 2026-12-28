@@ -16,7 +16,10 @@ const lesson = (overrides = {}) => ({
   title: { en: "Lesson", si: "පාඩම" },
   blocks: [{
     heading: { en: "Topic", si: "මාතෘකාව" },
-    paragraphs: { en: ["A useful explanation."], si: ["ප්‍රයෝජනවත් පැහැදිලි කිරීමක්."] },
+    paragraphs: {
+      en: ["This explanation describes the lesson topic and gives learners enough context to understand how the example works."],
+      si: ["මෙම පැහැදිලි කිරීම පාඩමේ මාතෘකාව විස්තර කර උදාහරණය ක්‍රියා කරන ආකාරය තේරුම් ගැනීමට අවශ්‍ය පසුබිම ඉගෙනුම්කරුවන්ට ලබාදෙයි."]
+    },
     code: "const learner = { name: \"Asha\" };"
   }],
   practice: {
@@ -38,4 +41,6 @@ assert.equal(countCurriculumMismatches([course()], () => [lesson({ practice: { .
 assert.equal(countCurriculumMismatches([course()], () => [lesson({ practice: { ...lesson().practice, answerIndex: 4 } })]), 1);
 assert.equal(countCurriculumMismatches([course()], () => [lesson({ blocks: [{ ...lesson().blocks[0], code: "x" }] })]), 1);
 assert.equal(countCurriculumMismatches([course()], () => [lesson({ blocks: [{ ...lesson().blocks[0], paragraphs: { en: ["Text"], si: [] } }] })]), 1);
+assert.equal(countCurriculumMismatches([course()], () => [lesson({ blocks: [{ ...lesson().blocks[0], paragraphs: { en: ["Short."], si: ["ප්‍රමාණවත් දිගු සිංහල පැහැදිලි කිරීමක් මෙහි ඇත."] } }] })]), 1);
+assert.equal(countCurriculumMismatches([course()], () => [lesson({ blocks: [{ ...lesson().blocks[0], paragraphs: { en: ["This English explanation is long enough to describe the topic and its example in a meaningful way for learners."], si: ["කෙටි." ] } }] })]), 1);
 console.log("Admin catalogue validation tests passed: bilingual lesson content, worked examples, and knowledge-check structure.");
