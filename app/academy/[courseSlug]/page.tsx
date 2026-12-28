@@ -21,7 +21,6 @@ function CourseDetailContent() {
       const raw = window.localStorage.getItem("clp-learning-progress-v1");
       const completed = readLearningProgress(raw)[params.courseSlug] ?? [];
       // Restore only known lesson IDs for this course.
-      // eslint-disable-next-line react-hooks/set-state-in-effect
       setCompletedLessons(completed);
       setProgressError(false);
     } catch {
