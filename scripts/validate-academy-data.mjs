@@ -111,7 +111,25 @@ for (const course of courses) {
       assert(initialPractice.options.en.length >= 2 && initialPractice.options.en.length === initialPractice.options.si.length, `Invalid practice option count in ${course.slug}/lesson-${index + 1}`);
       assert(Number.isInteger(initialPractice.answerIndex) && initialPractice.answerIndex >= 0 && initialPractice.answerIndex < initialPractice.options.en.length, `Invalid practice answer index in ${course.slug}/lesson-${index + 1}`);
       assert(initialPractice.question?.en && initialPractice.question?.si && initialPractice.explanation?.en && initialPractice.explanation?.si, `Incomplete bilingual practice text in ${course.slug}/lesson-${index + 1}`);
+      assert(!initialPractice.question.en.startsWith("What is the best way to consolidate your understanding of "), `Generic fallback knowledge check found in ${course.slug}/lesson-${index + 1}`);
     }
+    const firstBlockEnglish = lesson.blocks?.[0]?.paragraphs?.en ?? [];
+    const firstBlockSinhala = lesson.blocks?.[0]?.paragraphs?.si ?? [];
+    assert(
+      !firstBlockEnglish.some((paragraph) => paragraph.startsWith(`${lesson.title.en} is one part of the ${course.title.en} learning path.`)),
+      `Generic fallback lesson explanation found in ${course.slug}/lesson-${index + 1}`
+    );
+    assert(
+      !firstBlockSinhala.some((paragraph) => paragraph.startsWith(`${lesson.title.si} යනු ${course.title.si} ඉගෙනුම් මාර්ගයේ එක් කොටසකි.`)),
+      `Generic fallback Sinhala lesson explanation found in ${course.slug}/lesson-${index + 1}`
+    );
+    const exampleCode = (lesson.blocks ?? []).map((block) => block.code ?? "").join("\n");
+    assert(
+      !exampleCode.includes("function describeTopic(value)") &&
+      !exampleCode.includes("SELECT name, created_at\\nFROM learners") &&
+      !exampleCode.includes("/* Keep structure, presentation and behavior understandable */"),
+      `Generic fallback code example found in ${course.slug}/lesson-${index + 1}`
+    );
   }
   const lessonIds = new Set();
   const lessonTitles = { en: new Set(), si: new Set() };
