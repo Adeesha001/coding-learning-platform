@@ -201,6 +201,12 @@ for (const course of courses) {
       assert(typeof practice.explanation?.si === "string" && practice.explanation.si.trim(), `Missing Sinhala explanation in ${course.slug}/${lesson.id}`);
     }
   }
+  const finalNextStep = lessons.at(-1)?.nextStep;
+  assert(
+    typeof finalNextStep?.en === "string" && finalNextStep.en.toLowerCase().includes("final course assessment") &&
+    typeof finalNextStep?.si === "string" && finalNextStep.si.includes("අවසන් පාඨමාලා ඇගයීම"),
+    `Final lesson must direct learners to the final assessment in both languages for ${course.slug}`
+  );
   assert(new Set(lessonExamples).size === lessons.length, `Worked code examples must be unique across lessons in ${course.slug}`);
   const courseMinutes = typeof course.duration === "string" ? course.duration.match(/^([0-9]+) min$/) : null;
   assert(courseMinutes, `Invalid course duration for ${course.slug}`);
