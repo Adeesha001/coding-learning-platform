@@ -608,7 +608,7 @@ for (const [courseSlug, requirements] of Object.entries(additionalCourseExampleR
   const course = courses.find((item) => item.slug === courseSlug);
   assert(course && lessons.length === requirements.length, `${courseSlug} must retain its expected lesson sequence`);
   for (const [index, lesson] of lessons.entries()) {
-    const example = lesson.blocks.find((item) => typeof item.code === "string" && item.code.trim())?.code ?? "";
+    const example = lesson.blocks.map((item) => item.code ?? "").filter(Boolean).join("\n");
     const normalizedExample = example.toLowerCase();
     for (const concept of requirements[index] ?? []) {
       assert(
