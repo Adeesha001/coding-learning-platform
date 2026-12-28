@@ -36,14 +36,18 @@ export function countCurriculumMismatches(courses: CatalogueCourse[], getLessons
           block.paragraphs.si.some((paragraph) => !paragraph.trim())
         ) ||
         (lesson.practice !== undefined && (
+          typeof lesson.practice.question?.en !== "string" ||
           lesson.practice.question.en.trim().length < 12 ||
+          typeof lesson.practice.question?.si !== "string" ||
           lesson.practice.question.si.trim().length < 8 ||
+          typeof lesson.practice.explanation?.en !== "string" ||
           lesson.practice.explanation.en.trim().length < 20 ||
+          typeof lesson.practice.explanation?.si !== "string" ||
           lesson.practice.explanation.si.trim().length < 12 ||
           lesson.practice.options.en.length < 2 ||
           lesson.practice.options.en.length !== lesson.practice.options.si.length ||
-          lesson.practice.options.en.some((option) => !option.trim()) ||
-          lesson.practice.options.si.some((option) => !option.trim()) ||
+          lesson.practice.options.en.some((option) => typeof option !== "string" || !option.trim()) ||
+          lesson.practice.options.si.some((option) => typeof option !== "string" || !option.trim()) ||
           new Set(lesson.practice.options.en.map((option) => option.trim().replace(/\s+/g, " ").toLocaleLowerCase())).size !== lesson.practice.options.en.length ||
           new Set(lesson.practice.options.si.map((option) => option.trim().replace(/\s+/g, " ").toLocaleLowerCase())).size !== lesson.practice.options.si.length ||
           !Number.isInteger(lesson.practice.answerIndex) ||
