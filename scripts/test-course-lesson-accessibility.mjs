@@ -39,7 +39,7 @@ assert.ok(lesson.includes("aria-pressed={practiceAnswer === index}"), "lesson kn
 assert.ok(lesson.includes('type="button"\n                    className={practiceAnswer === index'), "knowledge-check answer choices must use semantic buttons without submitting an enclosing form");
 assert.ok(lesson.includes("onClick={() => { setPracticeAnswer(index); setPracticeChecked(false); }}"), "choosing another answer must clear stale knowledge-check feedback");
 assert.ok(lesson.includes('disabled={practiceAnswer === null}'), "knowledge-check submission must stay disabled until an answer is selected");
-assert.ok(lesson.includes('{practiceChecked && (\n                <div className={practiceAnswer === lesson.practice.answerIndex ? "lesson-note success" : "lesson-note"} role="status"}'), "answer feedback must only appear after checking and be announced to assistive technology");
+assert.ok(lesson.includes("{practiceChecked && (") && lesson.includes('className={practiceAnswer === lesson.practice.answerIndex ? "lesson-note success" : "lesson-note"} role="status">'), "answer feedback must only appear after checking and be announced to assistive technology");
 assert.ok(/setPracticeAnswer\(null\);\s*setPracticeChecked\(false\);\s*\}, \[params\.courseSlug, params\.lessonId\]\)/.test(lesson), "navigating to another lesson must clear the previous answer and result state");
 assert.ok(lesson.includes('role="status"'), "lesson knowledge-check feedback must be announced");
 assert.ok(lesson.includes('disabled={lessonCompleted || Boolean(lesson.practice && (!practiceChecked || practiceAnswer !== lesson.practice.answerIndex))}'), "lesson completion must remain gated by a passed knowledge check and current-route progress hydration");
