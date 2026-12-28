@@ -705,6 +705,11 @@ for (const [courseSlug, requirements] of Object.entries(additionalCourseExampleR
 check(true, "AI App, App Development, Game Development and Cybersecurity lessons have topic-specific examples and bilingual knowledge checks");
 
 const assessmentTopicRequirements = {
+  "javascript-basics": ["marks calculator", "three marks", "average", "validates input", "edge cases"],
+  "python-basics": ["expense summary", "list", "total", "average", "largest expense"],
+  "sql-basics": ["library database", "books", "members", "primary keys", "select queries"],
+  "git-github": ["repository", "commit history", "separate branch", "readme", "no secrets"],
+  "advanced-javascript": ["asynchronous data dashboard", "async/await", "modules", "error handling"],
   "ai-app-development": ["teacher-approved notes", "source-grounding", "privacy", "uncertain answers", "api keys"],
   "app-development": ["mobile app", "add tasks", "selected day", "loading", "accessibility"],
   "game-development": ["2d game", "collects items", "obstacles", "collision", "win/lose"],
@@ -725,7 +730,7 @@ for (const [courseSlug, concepts] of Object.entries(assessmentTopicRequirements)
     `${courseSlug} final assessment needs substantive Sinhala instructions and criteria`
   );
 }
-check(true, "AI App, App Development, Game Development and Cybersecurity final assessments match their course outcomes in both languages");
+check(true, "Core programming, developer workflow, AI App, App Development, Game Development and Cybersecurity final assessments match their course outcomes in both languages");
 
 
 if (failures.length) {
