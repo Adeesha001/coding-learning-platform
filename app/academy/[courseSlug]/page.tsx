@@ -24,6 +24,8 @@ function CourseDetailContent() {
       setCompletedLessons(completed);
       setProgressError(false);
     } catch {
+      // Keep a safe empty state when browser storage is unavailable.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setCompletedLessons([]);
       setProgressError(true);
     }
