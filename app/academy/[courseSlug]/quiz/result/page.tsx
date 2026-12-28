@@ -20,6 +20,8 @@ function AssessmentResultContent() {
   const [storageError, setStorageError] = useState(false);
   const course = courses.find((item) => item.slug === params.courseSlug);
 
+  // Browser-storage hydration intentionally initializes client state after mount.
+  /* eslint-disable react-hooks/set-state-in-effect */
   useEffect(() => {
     try {
       const attemptsRaw = window.localStorage.getItem("clp-assessment-attempts-v1");
@@ -34,6 +36,7 @@ function AssessmentResultContent() {
     }
     setLoaded(true);
   }, [params.courseSlug, attemptId]);
+  /* eslint-enable react-hooks/set-state-in-effect */
 
   if (!course) return <main className="academy-page"><div className="academy-container academy-not-found"><h1>{si ? "පාඨමාලාව හමු වුණේ නැහැ" : "Course not found"}</h1><Link className="academy-primary-button" href="/academy">Academy</Link></div></main>;
   if (!loaded) return <main className="academy-page" aria-busy="true"><div className="academy-container academy-not-found"><h1 role="status" aria-live="polite">{si ? "ප්‍රතිඵල ලබාගනිමින්..." : "Loading result..."}</h1></div></main>;
