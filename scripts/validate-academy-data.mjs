@@ -434,6 +434,81 @@ check(true, "Full-Stack examples, bilingual teaching notes and topic-specific qu
 
 
 
+// HTML and CSS retain practical examples aligned with their published lesson topics.
+const htmlLessons = lessonModule.getCourseLessons("html");
+const htmlExampleRequirements = [
+  ["<p>", "<h1>", "<!doctype html>", "<body>"],
+  ["<meta charset=", "<title>", "<h1>"],
+  ["<h1>", "<h2>", "<a href="],
+  ["<img", "alt=", "<video", "controls"],
+  ["<table>", "<caption>", "<form>", "<label"],
+  ["<main", "aria-", "alt=", "keyboard"]
+];
+assert(htmlLessons.length === htmlExampleRequirements.length, "HTML Essentials must retain its six-topic lesson sequence");
+for (const [index, lesson] of htmlLessons.entries()) {
+  const example = lesson.blocks.find((block) => typeof block.code === "string" && block.code.trim())?.code ?? "";
+  for (const concept of htmlExampleRequirements[index] ?? []) {
+    assert(example.toLowerCase().includes(concept.toLowerCase()), `HTML lesson ${index + 1} is missing its expected example concept: ${concept}`);
+  }
+  const english = lesson.blocks.flatMap((block) => block.paragraphs.en);
+  const sinhala = lesson.blocks.flatMap((block) => block.paragraphs.si);
+  assert(english.some((paragraph) => paragraph.length >= 70), `HTML lesson ${index + 1} needs a substantive English explanation`);
+  assert(sinhala.some((paragraph) => paragraph.length >= 60), `HTML lesson ${index + 1} needs a substantive Sinhala explanation`);
+}
+const htmlMediaText = htmlLessons[3].blocks.flatMap((block) => block.paragraphs.en).join(" ").toLowerCase();
+assert(htmlMediaText.includes("alt attribute") && htmlMediaText.includes("captions"), "HTML media lesson must teach alternative text and accessible media");
+const htmlFormsText = htmlLessons[4].blocks.flatMap((block) => block.paragraphs.en).join(" ").toLowerCase();
+assert(htmlFormsText.includes("server-side validation") && htmlFormsText.includes("label"), "HTML forms lesson must teach labels and server-side validation");
+check(true, "HTML Essentials examples and bilingual explanations match all six curriculum topics");
+
+const cssLessons = lessonModule.getCourseLessons("css");
+const cssExampleRequirements = [
+  ["h1", "color:", "font-size:"],
+  ["p", ".card", "#site-title"],
+  ["#202638", "background:", "font-size:", "width:"],
+  ["box-sizing: border-box", "padding:", "border:", "margin:"],
+  ["display: flex", "justify-content:", "display: grid", "grid-template-columns:"],
+  ["@media", "max-width:", "grid-template-columns: 1fr"]
+];
+assert(cssLessons.length === cssExampleRequirements.length, "CSS Essentials must retain its six-topic lesson sequence");
+for (const [index, lesson] of cssLessons.entries()) {
+  const example = lesson.blocks.find((block) => typeof block.code === "string" && block.code.trim())?.code ?? "";
+  const normalized = example.toLowerCase();
+  for (const concept of cssExampleRequirements[index] ?? []) {
+    assert(normalized.includes(concept.toLowerCase()), `CSS lesson ${index + 1} is missing its expected example concept: ${concept}`);
+  }
+  const english = lesson.blocks.flatMap((block) => block.paragraphs.en);
+  const sinhala = lesson.blocks.flatMap((block) => block.paragraphs.si);
+  assert(english.some((paragraph) => paragraph.length >= 70), `CSS lesson ${index + 1} needs a substantive English explanation`);
+  assert(sinhala.some((paragraph) => paragraph.length >= 60), `CSS lesson ${index + 1} needs a substantive Sinhala explanation`);
+}
+const cssContrastText = cssLessons[2].blocks.flatMap((block) => block.paragraphs.en).join(" ").toLowerCase();
+assert(cssContrastText.includes("contrast") && cssContrastText.includes("relative units"), "CSS typography lesson must explain contrast and relative units");
+const cssResponsiveText = cssLessons[5].blocks.flatMap((block) => block.paragraphs.en).join(" ").toLowerCase();
+assert(cssResponsiveText.includes("keyboard navigation") && cssResponsiveText.includes("zoom"), "CSS responsive lesson must include keyboard and zoom checks");
+check(true, "CSS Essentials examples and bilingual explanations match all six curriculum topics");
+
+const fundamentalsLessons = lessonModule.getCourseLessons("computer-coding-fundamentals");
+const fundamentalsExampleRequirements = [
+  ["input:", "process:", "output:"],
+  ["documents/", "notes.txt", "project/", "pictures/"],
+  ["binary:", "bits:", "storage:", "1 byte"],
+  ["read number a", "read number b", "calculate a + b", "display the answer"]
+];
+assert(fundamentalsLessons.length === fundamentalsExampleRequirements.length, "Computer & Coding Fundamentals must retain its four-topic lesson sequence");
+for (const [index, lesson] of fundamentalsLessons.entries()) {
+  const example = lesson.blocks.find((block) => typeof block.code === "string" && block.code.trim())?.code ?? "";
+  const normalized = example.toLowerCase();
+  for (const concept of fundamentalsExampleRequirements[index] ?? []) {
+    assert(normalized.includes(concept.toLowerCase()), `Fundamentals lesson ${index + 1} is missing its expected example concept: ${concept}`);
+  }
+  const english = lesson.blocks.flatMap((block) => block.paragraphs.en);
+  const sinhala = lesson.blocks.flatMap((block) => block.paragraphs.si);
+  assert(english.some((paragraph) => paragraph.length >= 70), `Fundamentals lesson ${index + 1} needs a substantive English explanation`);
+  assert(sinhala.some((paragraph) => paragraph.length >= 60), `Fundamentals lesson ${index + 1} needs a substantive Sinhala explanation`);
+}
+check(true, "Computer & Coding Fundamentals examples and bilingual explanations match all four curriculum topics");
+
 check(true, "Lesson content, bilingual fields, worked examples, knowledge checks and duration totals inspected");
 
 // Every lesson contributes one course-specific assessment question. This guards
