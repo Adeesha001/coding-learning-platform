@@ -36,7 +36,7 @@ assert.ok(lesson.includes('role="group" aria-labelledby="lesson-practice-questio
 assert.ok(lesson.includes("aria-pressed={practiceAnswer === index}"), "lesson knowledge-check options must expose their pressed state");
 assert.ok(/setPracticeAnswer\(null\);\s*setPracticeChecked\(false\);\s*\}, \[params\.courseSlug, params\.lessonId\]\)/.test(lesson), "navigating to another lesson must clear the previous answer and result state");
 assert.ok(lesson.includes('role="status"'), "lesson knowledge-check feedback must be announced");
-assert.ok(lesson.includes('disabled={completed || Boolean(lesson.practice && (!practiceChecked || practiceAnswer !== lesson.practice.answerIndex))}'), "lesson completion must remain gated by a passed knowledge check");
+assert.ok(lesson.includes('disabled={lessonCompleted || Boolean(lesson.practice && (!practiceChecked || practiceAnswer !== lesson.practice.answerIndex))}'), "lesson completion must remain gated by a passed knowledge check and current-route progress hydration");
 assert.ok(lesson.includes("if (!course || !lesson || !canAccessLesson(course.access, lessonIndex))"), "lesson route must reject missing and inaccessible lessons");
 assert.ok(lesson.includes("const [progressLoaded, setProgressLoaded] = useState(false);"), "lesson storage status must distinguish initial loading from a storage failure");
 assert.ok(lesson.includes("const progressLoaded = progressLoadedFor === lessonRouteKey;"), "lesson progress must only be considered loaded for the currently rendered route");
