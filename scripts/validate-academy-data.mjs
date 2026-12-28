@@ -192,6 +192,16 @@ for (const course of courses) {
       }
       assert(block.paragraphs.en.length === block.paragraphs.si.length, `Paragraph translation counts differ in ${course.slug}/${lesson.id}`);
     }
+    const allEnglishLessonParagraphs = lesson.blocks.flatMap((block) => block.paragraphs.en);
+    const allSinhalaLessonParagraphs = lesson.blocks.flatMap((block) => block.paragraphs.si);
+    assert(
+      allEnglishLessonParagraphs.some((paragraph) => paragraph.trim().length >= 70),
+      `Lesson needs at least one substantive English explanation in ${course.slug}/${lesson.id}`
+    );
+    assert(
+      allSinhalaLessonParagraphs.some((paragraph) => paragraph.trim().length >= 60),
+      `Lesson needs at least one substantive Sinhala explanation in ${course.slug}/${lesson.id}`
+    );
     if (lesson.practice) {
       const practice = lesson.practice;
       assert(typeof practice.question?.en === "string" && practice.question.en.trim(), `Missing English practice question in ${course.slug}/${lesson.id}`);
