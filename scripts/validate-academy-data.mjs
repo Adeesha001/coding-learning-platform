@@ -442,7 +442,7 @@ const htmlExampleRequirements = [
   ["<h1>", "<h2>", "<a href="],
   ["<img", "alt=", "<video", "controls"],
   ["<table>", "<caption>", "<form>", "<label"],
-  ["<main", "aria-", "alt=", "keyboard"]
+  ["<main", "aria-", "alt="]
 ];
 assert(htmlLessons.length === htmlExampleRequirements.length, "HTML Essentials must retain its six-topic lesson sequence");
 for (const [index, lesson] of htmlLessons.entries()) {
@@ -457,6 +457,8 @@ for (const [index, lesson] of htmlLessons.entries()) {
 }
 const htmlMediaText = htmlLessons[3].blocks.flatMap((block) => block.paragraphs.en).join(" ").toLowerCase();
 assert(htmlMediaText.includes("alt attribute") && htmlMediaText.includes("captions"), "HTML media lesson must teach alternative text and accessible media");
+const htmlAccessibilityText = htmlLessons[5].blocks.flatMap((block) => block.paragraphs.en).join(" ").toLowerCase();
+assert(htmlAccessibilityText.includes("keyboard") && htmlAccessibilityText.includes("text alternatives"), "HTML accessibility lesson must explain keyboard navigation and image text alternatives");
 const htmlFormsText = htmlLessons[4].blocks.flatMap((block) => block.paragraphs.en).join(" ").toLowerCase();
 assert(htmlFormsText.includes("server-side validation") && htmlFormsText.includes("label"), "HTML forms lesson must teach labels and server-side validation");
 check(true, "HTML Essentials examples and bilingual explanations match all six curriculum topics");
