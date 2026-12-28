@@ -18,6 +18,12 @@ assert.ok(course.includes('{topic}{premium && <b role="img"'), "curriculum lock 
 assert.ok(course.includes('aria-busy={!progressLoaded}'), "course progress must expose when saved progress is loading");
 assert.ok(course.includes('aria-valuenow={progressLoaded ? progressPercent : 0}'), "course progress must expose a safe value while loading");
 assert.ok(course.includes('aria-valuetext={progressLoaded ?'), "course progress must announce loading or its localized percentage");
+assert.ok(course.includes("const [progressError, setProgressError] = useState(false);"), "course detail must track saved-progress read failures separately from zero progress");
+assert.ok(course.includes("setProgressError(true);"), "course detail must record a failed browser-storage read");
+assert.ok(course.includes("Saved progress is unavailable"), "course detail must explain unavailable progress in English");
+assert.ok(course.includes("සුරැකි ප්‍රගතිය ලබාගත නොහැකියි"), "course detail must explain unavailable progress in Sinhala");
+assert.ok(course.includes("{!progressError && <div className=\"dashboard-progress\""), "course detail must not display a false zero progress bar after a storage failure");
+assert.ok(course.includes("{progressLoaded && !progressError && <Link href={\"/academy/\" + course.slug + \"/quiz\"}"), "final assessment navigation must remain hidden when saved progress cannot be verified");
 assert.ok(course.includes('role={!progressLoaded ? "status" : undefined}'), "course progress loading text must be announced");
 assert.ok(course.includes('{progressLoaded && <Link href={"/academy/" + course.slug + "/learn/'), "continue learning must wait until saved progress is read");
 assert.ok(course.includes('{progressLoaded && <Link href={"/academy/" + course.slug + "/quiz"}'), "assessment navigation must wait until saved progress is read");
