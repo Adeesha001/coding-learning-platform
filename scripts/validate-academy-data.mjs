@@ -147,6 +147,7 @@ for (const course of courses) {
     );
     // Shared practice guidance is intentional; topic-specific introductions are checked above.
     const codeExample = lesson.blocks.map((block) => block.code ?? "").filter(Boolean).join("\n");
+    assert(!codeExample.includes("\\n"), `Code example contains a literal \\n sequence instead of line breaks in ${course.slug}/${lesson.id}`);
     assert(codeExample.length >= 25, `Worked example is too short in ${course.slug}/${lesson.id}`);
     assert(
       ![
