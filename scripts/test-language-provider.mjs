@@ -19,6 +19,10 @@ assert.match(provider, /window\.localStorage\.getItem\(LANGUAGE_STORAGE_KEY\)/,
   "language preference must be restored from browser storage");
 assert.match(provider, /window\.addEventListener\("storage", syncLanguage\)/,
   "language changes in another browser tab must be observed");
+assert.match(provider, /event\.key === LANGUAGE_STORAGE_KEY \|\| event\.key === null/,
+  "removing the saved preference or clearing storage in another tab must be observed");
+assert.match(provider, /updateLanguage\(isLanguage\(event\.newValue\) \? event\.newValue : "en"\)/,
+  "removing the saved language preference must restore the valid English default");
 assert.match(provider, /window\.localStorage\.setItem\(LANGUAGE_STORAGE_KEY, nextLanguage\)/,
   "language changes must be persisted for the next visit");
 assert.match(provider, /document\.documentElement\.lang = language/,
