@@ -102,10 +102,10 @@ for (const course of courses) {
     assert(lesson.id && !lessonIds.has(lesson.id), `Missing or duplicate lesson id in ${course.slug}: ${lesson.id}`);
     lessonIds.add(lesson.id);
     for (const language of ["en", "si"]) {
-      const normalizedTitle = lesson.title?.[language]?.trim().replace(/\\s+/g, " ").toLocaleLowerCase() ?? "";
+      const normalizedTitle = lesson.title?.[language]?.trim().replace(/\s+/g, " ").toLocaleLowerCase() ?? "";
       assert(normalizedTitle && !lessonTitles[language].has(normalizedTitle), `Missing or repeated ${language} lesson title in ${course.slug}/${lesson.id}`);
       lessonTitles[language].add(normalizedTitle);
-      const normalizedQuestion = lesson.practice?.question?.[language]?.trim().replace(/\\s+/g, " ").toLocaleLowerCase() ?? "";
+      const normalizedQuestion = lesson.practice?.question?.[language]?.trim().replace(/\s+/g, " ").toLocaleLowerCase() ?? "";
       if (normalizedQuestion) {
         assert(!practiceQuestions[language].has(normalizedQuestion), `Repeated ${language} knowledge-check question in ${course.slug}/${lesson.id}`);
         practiceQuestions[language].add(normalizedQuestion);
