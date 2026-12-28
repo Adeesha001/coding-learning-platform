@@ -27,6 +27,8 @@ export function countCurriculumMismatches(courses: CatalogueCourse[], getLessons
         lesson.blocks.length === 0 ||
         !lesson.blocks.some((block) => typeof block.code === "string" && block.code.trim().length >= 25) ||
         !lesson.practice ||
+        !lesson.blocks.some((block) => block.paragraphs.en.some((paragraph) => paragraph.trim().length >= 70)) ||
+        !lesson.blocks.some((block) => block.paragraphs.si.some((paragraph) => paragraph.trim().length >= 60)) ||
         lesson.blocks.some((block) =>
           !block.heading.en.trim() || !block.heading.si.trim() ||
           block.paragraphs.en.length === 0 || block.paragraphs.si.length === 0 ||
