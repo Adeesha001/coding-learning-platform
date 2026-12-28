@@ -47,4 +47,6 @@ assert.equal(countCurriculumMismatches([course()], () => [lesson({ practice: { .
 assert.equal(countCurriculumMismatches([course()], () => [lesson({ practice: { ...lesson().practice, question: { en: "Which value is used?", si: "කෙටි" } } })]), 1);
 assert.equal(countCurriculumMismatches([course()], () => [lesson({ practice: { ...lesson().practice, explanation: { en: "Not enough.", si: "උදාහරණයට ගැළපෙන නිසා අ නිවැරදියි." } } })]), 1);
 assert.equal(countCurriculumMismatches([course()], () => [lesson({ practice: { ...lesson().practice, explanation: { en: "A is correct because it matches the example.", si: "කෙටි." } } })]), 1);
+assert.equal(countCurriculumMismatches([course()], () => [lesson({ practice: { ...lesson().practice, options: { en: ["Same", " same "], si: ["අ", "ආ"] } } })]), 1);
+assert.equal(countCurriculumMismatches([course()], () => [lesson({ practice: { ...lesson().practice, options: { en: ["A", "B"], si: ["එක", " එක "] } } })]), 1);
 console.log("Admin catalogue validation tests passed: bilingual lesson content, worked examples, and substantive knowledge-check text.");
