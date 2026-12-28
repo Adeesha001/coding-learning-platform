@@ -84,6 +84,22 @@ for (const course of courses) {
   assert(lessons.length === course.lessons, `Lesson count mismatch for ${course.slug}: expected ${course.lessons}, received ${lessons.length}`);
   assert(course.curriculum.en.length === lessons.length, `English curriculum count mismatch for ${course.slug}`);
   assert(course.curriculum.si.length === lessons.length, `Sinhala curriculum count mismatch for ${course.slug}`);
+  const answerPositionGroups = new Map();
+  for (const lesson of lessons) {
+    const practice = lesson.practice;
+    if (!practice || !Array.isArray(practice.options?.en) || !Number.isInteger(practice.answerIndex)) continue;
+    const optionCount = practice.options.en.length;
+    if (optionCount < 2 || practice.answerIndex < 0 || practice.answerIndex >= optionCount) continue;
+    const counts = answerPositionGroups.get(optionCount) ?? Array(optionCount).fill(0);
+    counts[practice.answerIndex] += 1;
+    answerPositionGroups.set(optionCount, counts);
+  }
+  for (const [optionCount, counts] of answerPositionGroups) {
+    assert(
+      Math.max(...counts) - Math.min(...counts) <= 1,
+      `Correct-answer positions should be balanced for ${course.slug} with ${optionCount} options`
+    );
+  }
   for (const [index, lesson] of lessons.entries()) {
     const initialPractice = lesson.practice;
     assert(initialPractice && Array.isArray(initialPractice.options?.en) && Array.isArray(initialPractice.options?.si), `Missing bilingual practice options in ${course.slug}/lesson-${index + 1}`);
