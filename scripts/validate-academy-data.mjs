@@ -434,6 +434,75 @@ check(true, "Full-Stack examples, bilingual teaching notes and topic-specific qu
 
 
 
+// Core programming and developer-workflow courses also require examples that
+// match each lesson topic, rather than relying only on generic generated snippets.
+const coreCourseExampleRequirements = {
+  "javascript-basics": [
+    ["const learnerName", "let completedLessons", "typeof"],
+    ["price", "quantity", "hasDiscount", "&&"],
+    ["if (marks", "else", "for (let count"],
+    ["function calculateTotal", "return price * quantity"],
+    ["learners.map", "learner.name"],
+    ["querySelector", "addEventListener", "textContent"],
+    ["async function", "await fetch", "response.ok", "catch"],
+    ["filter(", "toLowerCase", "includes("]
+  ],
+  "python-basics": [
+    ["learner_name", "completed_lessons", "print(type("],
+    ["price", "quantity", "//", "%", "**"],
+    ["if marks", "elif", "for number in range"],
+    ["def calculate_total", "return price * quantity"],
+    ["scores", "passed = [score", "learner = {"],
+    ["from pathlib import path", "write_text", "read_text"],
+    ["class learner", "__init__", "introduce"],
+    ["raise valueerror", "sum(values)", "len(values)"]
+  ],
+  "sql-basics": [
+    ["create table learners", "primary key", "not null"],
+    ["select name", "where active", "order by"],
+    ["group by", "count(*)", "having"],
+    ["references learners", "inner join", "insert into"],
+    ["begin;", "rollback;", "delete from"],
+    ["foreign key", "create index", "primary key"],
+    ["left join", "count(enrolments", "group by"]
+  ],
+  "git-github": [
+    ["git init", "git status", "git commit"],
+    ["git switch -c", "git merge"],
+    ["git remote add origin", "git fetch", "git push"],
+    ["git push", "pull request", "feature/update-readme"],
+    ["git diff --staged", "git add", "git commit"],
+    ["git switch -c", "git push", "review checks"]
+  ],
+  "advanced-javascript": [
+    ["calculateinvoice", "taxrate", "subtotal + tax"],
+    ["createprogresstracker", "closure", "getcount"],
+    ["detachedgreet.call", "this.name", "greet()"],
+    ["export function", "import {", "formatname"],
+    ["promise.all", "response.ok", "catch"],
+    ["settimeout", "promise.resolve", "microtask"],
+    ["array.from", "filter(", "activelearners"],
+    ["array.isarray", "typeerror", "console.assert"],
+    ["domain logic", "services", "unit tests"]
+  ]
+};
+for (const [courseSlug, requirements] of Object.entries(coreCourseExampleRequirements)) {
+  const lessons = lessonModule.getCourseLessons(courseSlug);
+  assert(lessons.length === requirements.length, `${courseSlug} must retain its expected lesson sequence`);
+  for (const [index, lesson] of lessons.entries()) {
+    const example = lesson.blocks.map((block) => block.code ?? "").filter(Boolean).join("\\n").toLowerCase();
+    for (const concept of requirements[index] ?? []) {
+      assert(example.includes(concept.toLowerCase()), `${courseSlug} lesson ${index + 1} is missing its topic-specific example concept: ${concept}`);
+    }
+    const english = lesson.blocks.flatMap((block) => block.paragraphs.en);
+    const sinhala = lesson.blocks.flatMap((block) => block.paragraphs.si);
+    assert(english.some((paragraph) => paragraph.length >= 70), `${courseSlug} lesson ${index + 1} needs a substantive English explanation`);
+    assert(sinhala.some((paragraph) => paragraph.length >= 60), `${courseSlug} lesson ${index + 1} needs a substantive Sinhala explanation`);
+    assert(lesson.practice?.question?.en && lesson.practice?.question?.si && lesson.practice?.explanation?.en && lesson.practice?.explanation?.si, `${courseSlug} lesson ${index + 1} needs a bilingual knowledge check`);
+  }
+}
+check(true, "JavaScript, Python, SQL, Git/GitHub and Advanced JavaScript lessons have topic-specific worked examples and bilingual checks");
+
 // HTML and CSS retain practical examples aligned with their published lesson topics.
 const htmlLessons = lessonModule.getCourseLessons("html");
 const htmlExampleRequirements = [
