@@ -13,8 +13,10 @@ assert.ok(styles.includes(".academy-detail-content .academy-secondary-link { dis
 
 
 assert.ok(course.includes('role="progressbar" aria-label={si ? "පාඨමාලා ප්‍රගතිය" : "Course progress"}'), "course progress must expose a localized progressbar name");
-assert.ok(course.includes('{premium && <b role="img" aria-label={si ? "අගුළු දැමූ Premium පාඩම් මාතෘකාව" : "Locked Premium lesson topic"}>🔒</b>}'), "Premium curriculum lock icons must have localized accessible names");
-assert.ok(course.includes('{topic}{premium && <b role="img"'), "curriculum lock indicators must only render for Premium courses");
+assert.ok(course.includes('{free && (\n            <section className="academy-detail-panel">'), "the detailed curriculum must only render inside the free-course branch");
+assert.ok(course.includes('course.curriculum[language].map((topic, index) => <li key={topic}>'), "the free course must retain its complete curriculum list");
+assert.ok(!course.includes("overview of the Premium course topics"), "Premium course topic previews must not be exposed");
+assert.ok(!course.includes("Locked Premium lesson topic"), "Premium course curriculum preview labels must not be rendered");
 assert.ok(course.includes('aria-busy={!progressLoaded}'), "course progress must expose when saved progress is loading");
 assert.ok(course.includes('aria-valuenow={progressLoaded ? progressPercent : 0}'), "course progress must expose a safe value while loading");
 assert.ok(course.includes('aria-valuetext={progressLoaded ?'), "course progress must announce loading or its localized percentage");
