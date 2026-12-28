@@ -21,18 +21,13 @@ function CourseDetailContent() {
       const raw = window.localStorage.getItem("clp-learning-progress-v1");
       const completed = readLearningProgress(raw)[params.courseSlug] ?? [];
       // Restore only known lesson IDs for this course.
-      // This effect synchronizes browser storage after hydration.
-      // eslint-disable-next-line react-hooks/set-state-in-effect
       setCompletedLessons(completed);
       setProgressError(false);
     } catch {
-      // Keep the UI in a safe empty state when browser storage is unavailable.
-      // eslint-disable-next-line react-hooks/set-state-in-effect
       setCompletedLessons([]);
       setProgressError(true);
     }
     // The saved progress has now been read, including the safe empty fallback.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     setProgressLoaded(true);
   }, [params.courseSlug, course?.access]);
 
