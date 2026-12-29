@@ -673,9 +673,10 @@ assert(cssResponsiveText.includes("keyboard navigation") && cssResponsiveText.in
 const cssResponsiveExample = cssLessons[5].blocks.map((block) => block.code ?? "").join("\n");
 assert(
   /\.card-grid\s*\{[^}]*grid-template-columns:\s*repeat\(3,\s*minmax\(0,\s*1fr\)\)/i.test(cssResponsiveExample) &&
+  /\.card-grid\s*>\s*\*\s*\{[^}]*min-width:\s*0/i.test(cssResponsiveExample) &&
   /@media\s*\(max-width:\s*40rem\)\s*\{[\s\S]*?\.card-grid\s*\{[^}]*grid-template-columns:\s*1fr;/i.test(cssResponsiveExample),
-  /\.card-grid\s*>\s*\*\s*\{[^}]*min-width:\s*0/i.test(cssResponsiveExample) &&\n  "CSS responsive examples must use the same card-grid selector before and inside the media query"
-);
+  "CSS responsive examples must use a shrink-safe grid, prevent child overflow and keep the same selector inside the media query"
+
 check(true, "CSS Essentials examples and bilingual explanations match all six curriculum topics");
 
 const fundamentalsLessons = lessonModule.getCourseLessons("computer-coding-fundamentals");
