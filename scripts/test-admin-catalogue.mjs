@@ -34,6 +34,8 @@ const course = (overrides = {}) => ({ slug: "sample", lessons: 1, curriculum: { 
 assert.equal(countCurriculumMismatches([course()], () => [lesson()]), 0);
 assert.equal(countCurriculumMismatches([course()], () => []), 1);
 assert.equal(countCurriculumMismatches([course({ curriculum: { en: [], si: ["පාඩම"] } })], () => [lesson()]), 1);
+assert.equal(countCurriculumMismatches([course({ curriculum: { en: [""], si: ["පාඩම"] } })], () => [lesson()]), 1);
+assert.equal(countCurriculumMismatches([course({ curriculum: { en: ["Lesson"], si: ["   "] } })], () => [lesson()]), 1);
 assert.equal(countCurriculumMismatches([course()], () => [lesson({ title: { en: "", si: "පාඩම" } })]), 1);
 assert.equal(countCurriculumMismatches([course()], () => [lesson({ blocks: [] })]), 1);
 assert.equal(countCurriculumMismatches([course()], () => [lesson({ practice: undefined })]), 1);
