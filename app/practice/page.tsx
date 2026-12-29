@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { useLanguage } from "@/app/components/language-provider";
-import { parsePracticeDrafts, parsePracticeProgress, serializePracticeDrafts, serializePracticeProgress } from "./draft-storage";
+import { parsePracticeDrafts, parsePracticeProgress, serializePracticeDrafts, serializePracticeProgress, PRACTICE_DRAFT_MAX_LENGTH } from "./draft-storage";
 import { validatePracticeCode } from "./challenge-validation";
 
 const practiceProgressKey = "clp-practice-completed-v1";
@@ -186,7 +186,7 @@ export default function PracticePage() {
             {(["html", "css", "js"] as const).map((file) => <button key={file} type="button" role="tab" aria-selected={activeFile === file} className={activeFile === file ? "active" : ""} onClick={() => setActiveFile(file)}>{file.toUpperCase()}</button>)}
           </div>
           <label className="practice-muted" htmlFor="practice-code">{si ? `${activeFile.toUpperCase()} කේතය` : `Your ${activeFile.toUpperCase()} code`}</label>
-          <textarea id="practice-code" className="practice-editor" spellCheck={false} value={code} onChange={(event) => { if (activeFile === selected.file) { setChallengeDrafts((previous) => { const next = { ...previous, [selected.id]: event.target.value }; try { window.localStorage.setItem(practiceDraftsKey, serializePracticeDrafts(next, challenges.map((challenge) => challenge.id))); } catch { /* Keep editing available when storage is unavailable. */ } return next; }); } else { setFiles((previous) => ({ ...previous, [activeFile]: event.target.value })); } setFeedback(null); }} />
+          <textarea id="practice-code" className="practice-editor" maxLength={PRACTICE_DRAFT_MAX_LENGTH} spellCheck={false} value={code} onChange={(event) => { if (activeFile === selected.file) { setChallengeDrafts((previous) => { const next = { ...previous, [selected.id]: event.target.value }; try { window.localStorage.setItem(practiceDraftsKey, serializePracticeDrafts(next, challenges.map((challenge) => challenge.id))); } catch { /* Keep editing available when storage is unavailable. */ } return next; }); } else { setFiles((previous) => ({ ...previous, [activeFile]: event.target.value })); } setFeedback(null); }} />
           <section className="practice-preview">
             <div className="practice-toolbar">
               <div><p className="academy-eyebrow">{si ? "සජීවී ප්‍රතිඵලය" : "LIVE PREVIEW"}</p><h2>{si ? "ඔබේ වෙබ් පිටුව" : "Your web page"}</h2></div>
