@@ -320,12 +320,12 @@ const sqlJoinExample = sqlLessons[3].blocks.map((block) => block.code ?? "").joi
 const sqlTransactionExample = sqlLessons[4].blocks.map((block) => block.code ?? "").join("\\n");
 const sqlIndexExample = sqlLessons[5].blocks.map((block) => block.code ?? "").join("\\n");
 assert(
-  /INSERT INTO learners \\(learner_id, name\\) VALUES \\(1,/.test(sqlJoinExample) &&
-  /INSERT INTO enrolments \\(learner_id, course_id\\) VALUES \\(1,/.test(sqlJoinExample),
+  /INSERT INTO learners \(learner_id, name\) VALUES \(1,/.test(sqlJoinExample) &&
+  /INSERT INTO enrolments \(learner_id, course_id\) VALUES \(1,/.test(sqlJoinExample),
   "SQL JOIN lesson must create the learner referenced by its enrolment example"
 );
 assert(
-  /INSERT INTO learners \\(learner_id, name\\) VALUES \\(2,/.test(sqlTransactionExample) &&
+  /INSERT INTO learners \(learner_id, name\) VALUES \(2,/.test(sqlTransactionExample) &&
   /WHERE learner_id = 2/.test(sqlTransactionExample),
   "SQL transaction lesson must use a different learner ID from the JOIN example"
 );
