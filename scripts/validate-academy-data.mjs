@@ -425,7 +425,7 @@ const reactExampleRequirements = [
   ["htmlFor=", "onSubmit", "event.preventDefault"],
   ["useEffect", "document.title", "return () =>"],
   ["React Router", "courseId", "NotFoundPage"],
-  ["AbortController", "response.ok", "Array.isArray"],
+  ["AbortController", "controller.signal", "controller.abort()", "AbortError", "useEffect", "response.ok", "Array.isArray"],
   ["filter(", "map(", "key={course.id}"],
   ["empty state", "loading indicator", "keyboard users"]
 ];
