@@ -929,6 +929,17 @@ assert(
 );
 check(true, "AI app API example checks HTTP status and validates the response shape");
 
+ 
+// The mobile app example must stop on a failed HTTP response before parsing it.
+const mobileApiLesson = lessonModule.getCourseLessons("app-development").find((lesson) => lesson.id === "lesson-4");
+const mobileApiExample = mobileApiLesson?.blocks.map((block) => block.code ?? "").join("\\n") ?? "";
+assert(
+  /if\s*\(!response\.ok\)/.test(mobileApiExample) &&
+  /return\s+response\.json\(\)/.test(mobileApiExample),
+  "Mobile app API lesson must check HTTP status before parsing the response"
+);
+check(true, "Mobile app API example checks HTTP status before parsing response data");
+
 
 if (failures.length) {
   console.error(`Academy data validation failed with ${failures.length} issue(s):`);
