@@ -886,6 +886,15 @@ assert(
   "Git branch lesson must stage a specific file and demonstrate integration on a separate review branch"
 );
 check(true, "Git branch example avoids direct integration into the protected main branch");
+const gitTeamWorkflowLesson = lessonModule.getCourseLessons("git-github").find((lesson) => lesson.id === "lesson-6");
+const gitTeamWorkflowExample = gitTeamWorkflowLesson?.blocks.map((block) => block.code ?? "").join("\\n") ?? "";
+assert(
+  /git\\s+add\\s+new-page\\.html/.test(gitTeamWorkflowExample) &&
+  /git\\s+diff\\s+--staged/.test(gitTeamWorkflowExample) &&
+  !/git\\s+add\\s+\\./.test(gitTeamWorkflowExample),
+  "Git team workflow lesson must stage the intended file explicitly and review the staged diff"
+);
+check(true, "Git team workflow example uses explicit staging and a staged-diff review");
 
 
 if (failures.length) {
