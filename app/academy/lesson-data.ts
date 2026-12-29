@@ -664,7 +664,7 @@ const authoredCourseExamples: Record<string, string[]> = {
     "scores = [72, 85, 64]\npassed = [score for score in scores if score >= 50]\nlearner = {\"name\": \"Nimal\", \"scores\": scores}\nprint(passed, learner[\"name\"])",
     "from pathlib import Path\npath = Path(\"python-practice-notes.txt\")\ntry:\n    with path.open(\"x\", encoding=\"utf-8\") as file:\n        file.write(\"Python practice\\n\")\nexcept FileExistsError:\n    print(\"File already exists; keeping its current content.\")\ntext = path.read_text(encoding=\"utf-8\")\nprint(text)\n# Exclusive mode (\"x\") prevents accidental overwrites; handle an existing file.",
     "class Learner:\n    def __init__(self, name):\n        self.name = name\n\n    def introduce(self):\n        return f\"I am {self.name}\"\n\nprint(Learner(\"Nimal\").introduce())",
-    "def average(values):\n    if not values:\n        raise ValueError(\"At least one score is required\")\n    return sum(values) / len(values)\n\nprint(average([70, 80, 90]))"
+    "import math\n\ndef average(values):\n    if not isinstance(values, list) or not values:\n        raise ValueError(\"Provide a non-empty list of scores\")\n    if any(\n        isinstance(value, bool) or\n        not isinstance(value, (int, float)) or\n        not math.isfinite(value)\n        for value in values\n    ):\n        raise TypeError(\"Scores must be finite numbers\")\n    return sum(values) / len(values)\n\nprint(average([70, 80, 90]))"
   ],
   "sql-basics": [
     "CREATE TABLE learners (\n  learner_id INTEGER PRIMARY KEY,\n  name TEXT NOT NULL,\n  active BOOLEAN NOT NULL DEFAULT TRUE\n);",
