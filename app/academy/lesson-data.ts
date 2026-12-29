@@ -728,7 +728,7 @@ const authoredCourseExamples: Record<string, string[]> = {
   "ai-app-development": [
     "const task = { input: \"A public sample paragraph\", outputType: \"short_summary\" };\n// A model produces a response based on the task and input.",
     "const prompt = `Summarize the following public text in three bullet points.\\nText: ${publicText}`;\n// State the task, constraints and expected output clearly.",
-    "const response = await fetch(\"/api/ai-summary\", { method: \"POST\", headers: { \"content-type\": \"application/json\" }, body: JSON.stringify({ text: publicText }) });\nconst result = await response.json();",
+    "const response = await fetch(\"/api/ai-summary\", { method: \"POST\", headers: { \"content-type\": \"application/json\" }, body: JSON.stringify({ text: publicText }) });\nif (!response.ok) throw new Error(`AI request failed: ${response.status}`);\nconst result = await response.json();\nif (!result || typeof result.summary !== \"string\" || !Array.isArray(result.tags)) {\n  throw new TypeError(\"Expected a summary and tag list from the API\");\n}\nconsole.log(result.summary, result.tags);",
     "// Server-only configuration:\n// const apiKey = process.env.AI_PROVIDER_API_KEY;\n// Never expose private keys in NEXT_PUBLIC_ variables or browser bundles.",
     "const schema = { type: \"object\", required: [\"summary\", \"tags\"], properties: { summary: { type: \"string\" }, tags: { type: \"array\", items: { type: \"string\" } } } };\n// Validate model output against the expected shape.",
     "const evaluation = { relevance: 0, factuality: 0, formatValid: false };\n// Review a representative test set, not just one successful example.",
