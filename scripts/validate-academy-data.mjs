@@ -822,6 +822,29 @@ for (const [courseSlug, requirements] of Object.entries(additionalCourseExampleR
   }
 }
 check(true, "AI App, App Development, Game Development and Cybersecurity lessons have topic-specific examples and bilingual knowledge checks");
+
+const gameLessons = lessonModule.getCourseLessons("game-development");
+const movementExample = gameLessons[2].blocks.map((block) => block.code ?? "").join("\\n");
+assert(
+  movementExample.includes("if (!Number.isFinite(direction)) return;") &&
+  movementExample.includes("Math.max(-1, Math.min(1, direction))") &&
+  movementExample.includes("Math.max(player.minX, Math.min(player.maxX"),
+  "Game movement lesson must reject non-finite input, clamp direction and keep the player inside bounds"
+);
+const gameRestoreExample = gameLessons[5].blocks.map((block) => block.code ?? "").join("\\n");
+assert(
+  gameRestoreExample.includes("try {") &&
+  gameRestoreExample.includes("JSON.parse(serialized)") &&
+  gameRestoreExample.includes("Array.isArray(value)") &&
+  gameRestoreExample.includes("Number.isInteger(value.score)") &&
+  gameRestoreExample.includes("Number.isInteger(value.level)") &&
+  gameRestoreExample.includes('typeof value.paused !== "boolean"') &&
+  gameRestoreExample.includes("catch {") &&
+  gameRestoreExample.includes("return null;"),
+  "Game save-state lesson must safely parse and validate restored state before use"
+);
+check(true, "Game movement and saved-state examples validate untrusted values and boundary conditions");
+
 const cybersecurityLessons = lessonModule.getCourseLessons("cybersecurity");
 const accessControlExample = cybersecurityLessons[2].blocks.map((block) => block.code ?? "").join("\\n");
 assert(
