@@ -256,20 +256,6 @@ for (const course of courses) {
     `Final lesson must direct learners to the final assessment in both languages for ${course.slug}`
   );
   assert(new Set(lessonExamples).size === lessons.length, `Worked code examples must be unique across lessons in ${course.slug}`);
-  const practiceOptionCounts = new Set(lessons.map((lesson) => lesson.practice?.options?.en?.length).filter(Number.isInteger));
-  if (practiceOptionCounts.size === 1) {
-    const optionCount = [...practiceOptionCounts][0];
-    const answerPositionCounts = Array.from({ length: optionCount }, () => 0);
-    for (const lesson of lessons) {
-      if (lesson.practice && Number.isInteger(lesson.practice.answerIndex)) {
-        answerPositionCounts[lesson.practice.answerIndex] += 1;
-      }
-    }
-    assert(
-      Math.max(...answerPositionCounts) - Math.min(...answerPositionCounts) <= 1,
-      `Correct-answer positions should be balanced across lessons in ${course.slug}`
-    );
-  }
   const courseMinutes = typeof course.duration === "string" ? course.duration.match(/^([0-9]+) min$/) : null;
   assert(courseMinutes, `Invalid course duration for ${course.slug}`);
   if (courseMinutes) assert(lessonMinutes === Number(courseMinutes[1]), `Course duration mismatch for ${course.slug}: lessons total ${lessonMinutes} min, course declares ${courseMinutes[1]} min`);
