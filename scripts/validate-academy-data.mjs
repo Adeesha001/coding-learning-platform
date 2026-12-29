@@ -41,6 +41,17 @@ const courses = courseModule.courses;
 const categoryLabels = courseModule.categoryLabels;
 const assessments = assessmentModule.finalAssessmentTasks;
 
+// Category labels are shown in both language modes, so validate every registered label.
+for (const [category, labels] of Object.entries(categoryLabels)) {
+  for (const language of ["en", "si"]) {
+    assert(
+      typeof labels?.[language] === "string" && labels[language].trim().length > 0,
+      `Missing or blank ${language} category label for ${category}`
+    );
+  }
+}
+check(true, "Every course category has a non-empty English and Sinhala label");
+
 check(Array.isArray(courses) && courses.length === 15, "Exactly 15 courses are registered");
 const slugs = new Set();
 for (const course of courses) {
