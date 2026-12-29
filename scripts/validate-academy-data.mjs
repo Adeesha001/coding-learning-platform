@@ -831,7 +831,7 @@ check(true, "HTML, CSS, React, Fundamentals, core programming, developer workflo
 const htmlMediaLesson = lessonModule.getCourseLessons("html").find((lesson) => lesson.id === "lesson-4");
 const htmlMediaExample = htmlMediaLesson?.blocks.map((block) => block.code ?? "").join("\\n") ?? "";
 assert(
-  /<track\\s+kind="captions"/i.test(htmlMediaExample) &&
+  /<track\s+kind="captions"/i.test(htmlMediaExample) &&
   /srclang="en"/i.test(htmlMediaExample) &&
   /label="English"/i.test(htmlMediaExample),
   "HTML media lesson must demonstrate a labelled captions track with a language"
