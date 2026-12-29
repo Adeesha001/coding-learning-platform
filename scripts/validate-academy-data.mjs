@@ -819,6 +819,9 @@ for (const [courseSlug, requirements] of Object.entries(additionalCourseExampleR
   }
 }
 check(true, "AI App, App Development, Game Development and Cybersecurity lessons have topic-specific examples and bilingual knowledge checks");
+const reactApiClientExample = lessonModule.getCourseLessons("react")[6].blocks.map((block) => block.code ?? "").join(" ");
+assert(/const payload = await response\.json\(\)/.test(reactApiClientExample) && /Array\.isArray\(payload\.data\)/.test(reactApiClientExample) && /return payload\.data/.test(reactApiClientExample), "React API client must validate and return the data array from the backend response envelope");
+check(true, "React API client follows the shared backend response envelope");
 
 const assessmentTopicRequirements = {
   html: ["semantic profile page", "header", "navigation", "main content", "alt text"],
