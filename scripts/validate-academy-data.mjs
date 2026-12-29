@@ -940,6 +940,19 @@ assert(
 );
 check(true, "Mobile app API example checks HTTP status before parsing response data");
 
+ 
+// The Python file lesson should demonstrate exclusive creation so practice
+// does not silently replace an existing file.
+const pythonFileLesson = lessonModule.getCourseLessons("python-basics").find((lesson) => lesson.id === "lesson-6");
+const pythonFileExample = pythonFileLesson?.blocks.map((block) => block.code ?? "").join("\\n") ?? "";
+assert(
+  pythonFileExample.includes('path.open("x", encoding="utf-8")') &&
+  pythonFileExample.includes("file.write(") &&
+  !pythonFileExample.includes("path.write_text("),
+  "Python file lesson must use exclusive file creation rather than silently overwriting an existing file"
+);
+check(true, "Python file example avoids silently overwriting an existing practice file");
+
 
 if (failures.length) {
   console.error(`Academy data validation failed with ${failures.length} issue(s):`);
