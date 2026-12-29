@@ -528,6 +528,8 @@ for (const [index, lesson] of fullStackLessons.entries()) {
   assert(sinhalaParagraphs.length >= 4 && sinhalaParagraphs.every((paragraph) => paragraph.length >= 70), `Full-Stack lesson ${index + 1} needs substantive Sinhala explanations`);
   assert(lesson.practice, `Full-Stack lesson ${index + 1} needs its bilingual knowledge check`);
 }
+const fullStackAuthorizationExample = fullStackLessons[4].blocks.map((block) => block.code ?? "").filter(Boolean).join("\n").toLowerCase();
+assert(fullStackAuthorizationExample.indexOf("if (!user)") < fullStackAuthorizationExample.indexOf("findbyid("), "Full-Stack authorization example must verify identity before loading a protected course");
 const fullStackSecurity = fullStackLessons[4].blocks.flatMap((block) => block.paragraphs.en).join(" ").toLowerCase();
 assert(fullStackSecurity.includes("least privilege") && fullStackSecurity.includes("browser"), "Full-Stack security lesson must explain least privilege and distrust of browser-supplied identity");
 const fullStackDatabase = fullStackLessons[3].blocks.flatMap((block) => block.paragraphs.en).join(" ").toLowerCase();
