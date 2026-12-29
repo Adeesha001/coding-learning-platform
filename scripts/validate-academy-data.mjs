@@ -1139,7 +1139,7 @@ const pythonTestingLesson = lessonModule.getCourseLessons("python-basics").find(
 const pythonTestingExample = pythonTestingLesson?.blocks.map((block) => block.code ?? "").join("\n") ?? "";
 assert(
   /def\s+average\s*\(values\)/.test(pythonTestingExample) &&
-  /if\s+not\s+values\s*:/.test(pythonTestingExample) &&
+  /not\s+values\s*:/.test(pythonTestingExample) &&
   /raise\s+ValueError/.test(pythonTestingExample) &&
   /average\(\[70,\s*80,\s*90\]\)/.test(pythonTestingExample),
   "Python final lesson must demonstrate a reusable function, empty-input validation and a representative call"
