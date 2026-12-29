@@ -776,7 +776,7 @@ const additionalCourseExampleRequirements = {
     ["moveplayer", "speed", "direction", "number.isfinite", "minx", "maxx", "math.max"],
     ["overlaps", "left", "right", "top", "bottom"],
     ["score", "pause", "volume"],
-    ["gamestate", "json.stringify", "validate"],
+    ["gamestate", "json.stringify", "json.parse", "number.isinteger", "typeof value.paused", "catch"],
     ["collision", "restart", "screen sizes"],
     ["objective", "responsive controls", "restart"]
   ],
