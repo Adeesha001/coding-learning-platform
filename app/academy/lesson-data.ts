@@ -662,7 +662,7 @@ const authoredCourseExamples: Record<string, string[]> = {
     "marks = 72\nif marks >= 75:\n    print(\"Distinction\")\nelif marks >= 50:\n    print(\"Pass\")\nelse:\n    print(\"Try again\")\n\nfor number in range(1, 4):\n    print(number)",
     "def calculate_total(price, quantity):\n    return price * quantity\n\nif __name__ == \"__main__\":\n    print(calculate_total(1200, 3))",
     "scores = [72, 85, 64]\npassed = [score for score in scores if score >= 50]\nlearner = {\"name\": \"Nimal\", \"scores\": scores}\nprint(passed, learner[\"name\"])",
-    "from pathlib import Path\npath = Path(\"notes.txt\")\npath.write_text(\"Python practice\\n\", encoding=\"utf-8\")\ntext = path.read_text(encoding=\"utf-8\")\nprint(text)",
+    "from pathlib import Path\npath = Path(\"python-practice-notes.txt\")\nwith path.open(\"x\", encoding=\"utf-8\") as file:\n    file.write(\"Python practice\\n\")\ntext = path.read_text(encoding=\"utf-8\")\nprint(text)\n# Exclusive mode (\"x\") avoids replacing an existing file.",
     "class Learner:\n    def __init__(self, name):\n        self.name = name\n\n    def introduce(self):\n        return f\"I am {self.name}\"\n\nprint(Learner(\"Nimal\").introduce())",
     "def average(values):\n    if not values:\n        raise ValueError(\"At least one score is required\")\n    return sum(values) / len(values)\n\nprint(average([70, 80, 90]))"
   ],
