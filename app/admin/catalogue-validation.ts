@@ -60,6 +60,7 @@ export function countCurriculumMismatches(courses: CatalogueCourse[], getLessons
   return courses.filter((course) => {
     if (!course || !course.curriculum ||
         !Array.isArray(course.curriculum.en) || !Array.isArray(course.curriculum.si) ||
+        !course.curriculum.en.every(isNonEmptyText) || !course.curriculum.si.every(isNonEmptyText) ||
         !Number.isInteger(course.lessons) || course.lessons < 1) return true;
 
     const lessons = getLessons(course.slug);
