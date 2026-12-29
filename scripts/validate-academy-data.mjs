@@ -916,6 +916,19 @@ assert(
 );
 check(true, "Git team workflow example uses explicit staging and a staged-diff review");
 
+ 
+// The AI app lesson must handle HTTP errors and validate the response shape
+// before reading model-generated summary and tag fields.
+const aiApiLesson = lessonModule.getCourseLessons("ai-app-development").find((lesson) => lesson.id === "lesson-3");
+const aiApiExample = aiApiLesson?.blocks.map((block) => block.code ?? "").join("\\n") ?? "";
+assert(
+  /if\\s*\\(!response\\.ok\\)/.test(aiApiExample) &&
+  /typeof\\s+result\\.summary\\s*!==\\s*"string"/.test(aiApiExample) &&
+  /Array\\.isArray\\(result\\.tags\\)/.test(aiApiExample),
+  "AI app API lesson must check HTTP status and validate summary and tags before use"
+);
+check(true, "AI app API example checks HTTP status and validates the response shape");
+
 
 if (failures.length) {
   console.error(`Academy data validation failed with ${failures.length} issue(s):`);
