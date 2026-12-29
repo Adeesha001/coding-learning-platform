@@ -370,6 +370,8 @@ assert(gitRemoteExample.includes("git push -u origin HEAD"), "Git remote lesson 
 assert(gitRemoteExample.includes("Add origin only if no remote is configured"), "Git remote lesson must explain when to add the origin remote");
 const gitRemoteText = gitLessons[2].blocks.flatMap((block) => block.paragraphs.en).join(" ").toLowerCase();
 assert(gitRemoteText.includes("passwords") && gitRemoteText.includes("tokens"), "Git remote lesson must warn against publishing credentials");
+assert(gitLessons[4].blocks.map((block) => block.code ?? "").join("\n").includes("git add path/to/resolved-file"), "Git conflict lesson must stage the file that was actually resolved");
+assert(gitLessons[5].blocks.map((block) => block.code ?? "").join("\n").toLowerCase().includes("open a pull request"), "Git team workflow lesson must include pull-request review before merging");
 const gitConflictText = gitLessons[4].blocks.flatMap((block) => block.paragraphs.en).join(" ").toLowerCase();
 assert(gitConflictText.includes("conflict") && gitConflictText.includes("tests"), "Git conflict lesson must explain review and testing after resolution");
 check(true, "Git & GitHub commands, workflows and bilingual explanations match all six lessons");
