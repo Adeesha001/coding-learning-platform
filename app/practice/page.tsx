@@ -93,7 +93,7 @@ export default function PracticePage() {
   const { language } = useLanguage();
   const si = language === "si";
   const [selectedId, setSelectedId] = useState(challenges[0].id);
-  const [files, setFiles] = useState({ html: challenges[0].starter, css: "body { font-family: Arial, sans-serif; }", js: "// JavaScript practice area\\n" });
+  const [files, setFiles] = useState({ html: challenges[0].starter, css: "body { font-family: Arial, sans-serif; }", js: "// JavaScript practice area\n" });
   const [activeFile, setActiveFile] = useState<"html" | "css" | "js">("html");
   const [challengeDrafts, setChallengeDrafts] = useState<Record<string, string>>({});
   const [feedback, setFeedback] = useState<"success" | "error" | null>(null);
