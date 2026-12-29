@@ -612,6 +612,8 @@ const htmlAccessibilityText = htmlLessons[5].blocks.flatMap((block) => block.par
 assert(htmlAccessibilityText.includes("keyboard") && htmlAccessibilityText.includes("text alternatives"), "HTML accessibility lesson must explain keyboard navigation and image text alternatives");
 const htmlFormsText = htmlLessons[4].blocks.flatMap((block) => block.paragraphs.en).join(" ").toLowerCase();
 assert(htmlFormsText.includes("server-side validation") && htmlFormsText.includes("label"), "HTML forms lesson must teach labels and server-side validation");
+const htmlFormsExample = htmlLessons[4].blocks.map((block) => block.code ?? "").join("\\n");
+assert(htmlFormsExample.includes('for="name"') && htmlFormsExample.includes('id="name"') && htmlFormsExample.includes('for="email"') && htmlFormsExample.includes('id="email"'), "HTML forms example must demonstrate matching labels for both name and email fields");
 check(true, "HTML Essentials examples and bilingual explanations match all six curriculum topics");
 
 const cssLessons = lessonModule.getCourseLessons("css");
