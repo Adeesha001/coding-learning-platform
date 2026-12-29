@@ -463,7 +463,7 @@ const nodeBackendExampleRequirements = [
   ["app.get", "app.post", "response.status(201)", "status(201).json"],
   ["app.use", "next()", "express.json", "limit"],
   ["pool.query", "where id = $1", "[courseid]"],
-  ["request.user", "ownerid", "403", "401"],
+  ["request.user", "ownerid", "403", "401", "if (!course)", "404"],
   ["typeof input.title", "trim()", "120", "valid: false"],
   ["node:test", "node:assert/strict", "test(", "assert."],
   ["process.env.port", "sigterm", "server.close", "health"]
