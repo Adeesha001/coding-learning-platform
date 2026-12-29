@@ -122,10 +122,10 @@ const htmlLessons: Lesson[] = [
       {
         heading: { en: "Try a small profile page", si: "කුඩා Profile පිටුවක් සාදන්න" },
         paragraphs: {
-          en: ["Combine a main heading, a section heading, two paragraphs, one link and a short list. Save the file as index.html and open it in your browser.", "Use ul for an unordered list or ol for a numbered list, with each item inside an li element. Check that your headings follow a sensible order and that your link has a useful destination." ]
+          en: ["Combine a main heading, a section heading, two paragraphs, one link and a short list. Save the file as index.html and open it in your browser.", "Use ul for an unordered list or ol for a numbered list, with each item inside an li element. Check that your headings follow a sensible order and that your link has a useful destination."],
           si: ["ප්‍රධාන ශීර්ෂයක්, අනු ශීර්ෂයක්, ඡේද දෙකක්, සබැඳියක් සහ කුඩා ලැයිස්තුවක් එකතු කරන්න. index.html ලෙස සුරැක Browser එකෙන් විවෘත කරන්න.", "අනුපිළිවෙළක් නොමැති ලැයිස්තුවකට ul ද අංක සහිත ලැයිස්තුවකට ol ද භාවිත කර සෑම අයිතමයක්ම li Element එකක් තුළ තබන්න. ශීර්ෂ නිවැරදි අනුපිළිවෙළට සහ සබැඳියට සුදුසු ගමනාන්තයක් තිබේදැයි පරීක්ෂා කරන්න."]
         },
-        code: "<h1>My profile</h1>\\n<h2>About me</h2>\\n<p>I am learning web development.</p>\\n<p>This is my first profile page.</p>\\n<a href=\\"https://example.com\\">Learn more</a>\\n<h2>My interests</h2>\\n<ul>\\n  <li>Reading</li>\\n  <li>Building websites</li>\\n</ul>\\n<ol>\\n  <li>Plan the page</li>\\n  <li>Write the HTML</li>\\n</ol>"
+        code: "<h1>My profile</h1>\n<h2>About me</h2>\n<p>I am learning web development.</p>\n<p>This is my first profile page.</p>\n<a href=\"https://example.com\">Learn more</a>\n<h2>My interests</h2>\n<ul>\n  <li>Reading</li>\n  <li>Building websites</li>\n</ul>\n<ol>\n  <li>Plan the page</li>\n  <li>Write the HTML</li>\n</ol>"
       }
     ],
     practice: {
