@@ -641,6 +641,8 @@ const cssContrastText = cssLessons[2].blocks.flatMap((block) => block.paragraphs
 assert(cssContrastText.includes("contrast") && cssContrastText.includes("relative units"), "CSS typography lesson must explain contrast and relative units");
 const cssResponsiveText = cssLessons[5].blocks.flatMap((block) => block.paragraphs.en).join(" ").toLowerCase();
 assert(cssResponsiveText.includes("keyboard navigation") && cssResponsiveText.includes("zoom"), "CSS responsive lesson must include keyboard and zoom checks");
+const cssResponsiveExample = cssLessons[5].blocks.map((block) => block.code ?? "").join("\\n");
+assert(cssResponsiveExample.includes(".card-grid { grid-template-columns: repeat(3, 1fr);") && cssResponsiveExample.includes("@media (max-width: 40rem)") && cssResponsiveExample.includes(".card-grid { grid-template-columns: 1fr;"), "CSS responsive examples must use the same card-grid selector before and inside the media query");
 check(true, "CSS Essentials examples and bilingual explanations match all six curriculum topics");
 
 const fundamentalsLessons = lessonModule.getCourseLessons("computer-coding-fundamentals");
