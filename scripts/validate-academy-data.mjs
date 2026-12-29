@@ -316,6 +316,24 @@ for (const [index, lesson] of sqlLessons.entries()) {
 const sqlSelectLesson = sqlLessons[1];
 const sqlSelectText = sqlSelectLesson.blocks.flatMap((block) => block.paragraphs.en).join(" ").toLowerCase();
 assert(sqlSelectText.includes("parameterized queries") && sqlSelectText.includes("sql injection"), "SQL filtering lesson must teach parameterized queries and SQL injection prevention");
+const sqlJoinExample = sqlLessons[3].blocks.map((block) => block.code ?? "").join("\\n");
+const sqlTransactionExample = sqlLessons[4].blocks.map((block) => block.code ?? "").join("\\n");
+const sqlIndexExample = sqlLessons[5].blocks.map((block) => block.code ?? "").join("\\n");
+assert(
+  /INSERT INTO learners \\(learner_id, name\\) VALUES \\(1,/.test(sqlJoinExample) &&
+  /INSERT INTO enrolments \\(learner_id, course_id\\) VALUES \\(1,/.test(sqlJoinExample),
+  "SQL JOIN lesson must create the learner referenced by its enrolment example"
+);
+assert(
+  /INSERT INTO learners \\(learner_id, name\\) VALUES \\(2,/.test(sqlTransactionExample) &&
+  /WHERE learner_id = 2/.test(sqlTransactionExample),
+  "SQL transaction lesson must use a different learner ID from the JOIN example"
+);
+assert(
+  /CREATE TABLE enrolment_dates/.test(sqlIndexExample) &&
+  /CREATE INDEX idx_enrolment_dates_date ON enrolment_dates/.test(sqlIndexExample),
+  "SQL index lesson must use its own table name and matching index"
+);
 check(true, "SQL Basics queries, topic alignment and bilingual explanations match all seven lessons");
  
 // Git & GitHub examples are checked against the six lesson topics so that
