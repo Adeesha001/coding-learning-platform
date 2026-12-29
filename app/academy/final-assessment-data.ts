@@ -8,7 +8,7 @@ export type FinalAssessmentTask = {
 export const finalAssessmentTasks: Record<string, FinalAssessmentTask> = {
   "computer-coding-fundamentals": {
     title: { en: "Plan a simple student record system", si: "සරල ශිෂ්‍ය වාර්තා පද්ධතියක් සැලසුම් කරන්න" },
-    brief: { en: "Design a small system that records a student's name and three subject marks, calculates the total and average, and decides whether the student has passed.", si: "ශිෂ්‍යයෙකුගේ නම සහ විෂය ලකුණු තුනක් සටහන් කර මුළු ලකුණු හා සාමාන්‍යය ගණනය කර සමත්ද යන්න තීරණය කරන කුඩා පද්ධතියක් සැලසුම් කරන්න." },
+    brief: { en: "Design a small system that records a student's name and three subject marks, calculates the total and average, and decides whether the student has passed. State the pass threshold you choose and apply it consistently.", si: "ශිෂ්‍යයෙකුගේ නම සහ විෂය ලකුණු තුනක් සටහන් කර මුළු ලකුණු හා සාමාන්‍යය ගණනය කර සමත්ද යන්න තීරණය කරන කුඩා පද්ධතියක් සැලසුම් කරන්න. සමත් වීම සඳහා ඔබ තෝරාගන්නා අවම ලකුණු සීමාව සඳහන් කර එය එකසේ භාවිත කරන්න." },
     deliverable: { en: "Submit an algorithm or flowchart, identify the inputs, processing and outputs, and show one sample result.", si: "Algorithm එකක් හෝ Flowchart එකක් ඉදිරිපත් කර Input, Processing, Output හඳුනාගෙන එක් ආදර්ශ ප්‍රතිඵලයක් පෙන්වන්න." },
     criteria: { en: ["Inputs and outputs are clearly identified", "Steps are in a logical order", "The total and average are calculated correctly", "The pass condition is explained", "A sample test is included"], si: ["Input සහ Output පැහැදිලිව හඳුනාගෙන ඇත", "පියවර තාර්කික අනුපිළිවෙළකට ඇත", "මුළු ලකුණු හා සාමාන්‍යය නිවැරදිව ගණනය කරයි", "සමත් වීමේ කොන්දේසිය පැහැදිලි කරයි", "ආදර්ශ පරීක්ෂණයක් ඇතුළත්ය"] }
   },
