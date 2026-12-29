@@ -65,6 +65,23 @@ assert.equal(
   "custom size limits are applied during save"
 );
 
+const exactLimitDraft = "x".repeat(PRACTICE_DRAFT_MAX_LENGTH);
+assert.equal(
+  parsePracticeDrafts(JSON.stringify({ profile: exactLimitDraft }), allowed).profile.length,
+  PRACTICE_DRAFT_MAX_LENGTH,
+  "a draft at the exact supported size is restored"
+);
+assert.equal(
+  JSON.parse(serializePracticeDrafts({ profile: exactLimitDraft }, allowed)).profile.length,
+  PRACTICE_DRAFT_MAX_LENGTH,
+  "a draft at the exact supported size is saved"
+);
+assert.equal(
+  parsePracticeDrafts(JSON.stringify({ profile: `${exactLimitDraft}x` }), allowed).profile,
+  undefined,
+  "a draft one character over the supported size is rejected"
+);
+
 const progress = parsePracticeProgress(JSON.stringify([
   "profile", "profile", "unknown", 7, "list", "__proto__"
 ]), allowed);
