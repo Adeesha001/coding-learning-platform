@@ -1058,7 +1058,7 @@ function buildCurriculumLessons(courseSlug: string): Lesson[] {
       "const learners = [{ name: \"Nimal\", score: 72 }, { name: \"Kamal\", score: 85 }];\nconst names = learners.map((learner) => learner.name);\nconsole.log(names);",
       "const button = document.querySelector(\"#greet\");\nconst message = document.querySelector(\"#message\");\nif (button && message) {\n  button.addEventListener(\"click\", () => {\n    message.textContent = \"Welcome!\";\n  });\n}",
       "async function loadLearners() {\n  try {\n    const response = await fetch(\"/api/learners\");\n    if (!response.ok) throw new Error(\"Request failed\");\n    const learners = await response.json();\n    console.log(learners);\n  } catch (error) { console.error(error); }\n}",
-      "const learners = [\"Nimal\", \"Kamal\", \"Saman\"];\nfunction searchLearners(query) {\n  return learners.filter((name) => name.toLowerCase().includes(query.toLowerCase()));\n}\nconsole.log(searchLearners(\"ka\"));"
+      "const learners = [\"Nimal\", \"Kamal\", \"Saman\"];\nfunction searchLearners(query) {\n  const normalizedQuery = query.trim().toLowerCase();\n  if (!normalizedQuery) return [];\n  return learners.filter((name) => name.toLowerCase().includes(normalizedQuery));\n}\nconsole.log(searchLearners(\"ka\"));"
     ];
     const expandedNote = expandedCourseNotes[courseSlug];
     const courseDetail = courseSlug === "javascript-basics"
