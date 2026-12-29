@@ -831,6 +831,9 @@ assert(
   accessControlExample.includes('user.role === "instructor"') &&
   accessControlExample.includes('user.permissions.includes("read:course-records")') &&
   accessControlExample.includes("user.courseIds.includes(record.courseId)") &&
+  accessControlExample.includes("const instructorDenied = canReadRecord(") &&
+  accessControlExample.includes("const learnerDenied = canReadRecord(") &&
+  accessControlExample.includes("const adminWithoutPermissionDenied = canReadRecord(") &&
   accessControlExample.includes("return false"),
   "Cybersecurity access-control lesson must demonstrate least-privilege checks and deny by default"
 );
