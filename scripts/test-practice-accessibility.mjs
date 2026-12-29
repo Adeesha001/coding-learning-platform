@@ -9,6 +9,7 @@ assert.ok(page.includes('<div className="practice-file-tabs" role="tablist" aria
 assert.ok(page.includes('role="tab" aria-selected={activeFile === file}'), "file tabs must expose selected state");
 assert.ok(page.includes('<label className="practice-muted" htmlFor="practice-code">'), "code editor needs a visible label");
 assert.ok(page.includes('<textarea id="practice-code"'), "code editor must match its label ID");
+assert.ok(page.includes("maxLength={PRACTICE_DRAFT_MAX_LENGTH}"), "code editor must enforce the same size limit as draft storage");
 assert.ok(page.includes('<iframe title={si ? "කේතයේ පෙරදසුන" : "Code preview"} className="practice-preview-frame" sandbox=""'), "preview must have a localized title and restrictive sandbox");
 assert.ok(page.includes('className={feedback === "success" ? "practice-feedback success" : "practice-feedback error"} role="status"'), "challenge feedback must be announced as a status");
 assert.ok(page.includes('onClick={() => setShowHint((value) => !value)}'), "hint control must remain interactive");
