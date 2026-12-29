@@ -773,7 +773,7 @@ const additionalCourseExampleRequirements = {
   "game-development": [
     ["gameconfig", "star collector", "controls"],
     ["mainscene", "player", "collectibles", "hud"],
-    ["moveplayer", "speed", "direction"],
+    ["moveplayer", "speed", "direction", "number.isfinite", "minx", "maxx", "math.max"],
     ["overlaps", "left", "right", "top", "bottom"],
     ["score", "pause", "volume"],
     ["gamestate", "json.stringify", "validate"],
