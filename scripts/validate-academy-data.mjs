@@ -56,6 +56,7 @@ check(Array.isArray(courses) && courses.length === 15, "Exactly 15 courses are r
 const slugs = new Set();
 for (const course of courses) {
   assert(course.slug && !slugs.has(course.slug), `Course slug is missing or duplicated: ${course.slug}`);
+  assert(typeof course.slug === "string" && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(course.slug), `Course slug is not URL-safe: ${course.slug}`);
   slugs.add(course.slug);
   assert(Object.hasOwn(categoryLabels, course.category), `Unknown category for ${course.slug}`);
   assert(["Beginner", "Intermediate", "Advanced"].includes(course.level), `Invalid level for ${course.slug}`);
@@ -148,6 +149,7 @@ for (const course of courses) {
   let lessonMinutes = 0;
   for (const lesson of lessons) {
     assert(lesson.id && !lessonIds.has(lesson.id), `Missing or duplicate lesson id in ${course.slug}: ${lesson.id}`);
+    assert(typeof lesson.id === "string" && /^lesson-[1-9][0-9]*$/.test(lesson.id), `Lesson id is not route-safe in ${course.slug}: ${lesson.id}`);
     lessonIds.add(lesson.id);
     for (const language of ["en", "si"]) {
       const normalizedTitle = lesson.title?.[language]?.trim().replace(/\s+/g, " ").toLocaleLowerCase() ?? "";
