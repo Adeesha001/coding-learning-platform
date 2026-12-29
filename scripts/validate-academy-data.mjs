@@ -951,7 +951,18 @@ assert(
   aiKeyExample.includes("NEXT_PUBLIC_"),
   "AI app key lesson must demonstrate server-only secret retrieval and prevent client exposure"
 );
-check(true, "AI App API and secret-handling examples include bounded input, error handling and server-only credentials");\n\nconst aiStructuredLesson = lessonModule.getCourseLessons("ai-app-development").find((lesson) => lesson.id === "lesson-5");\nconst aiStructuredExample = aiStructuredLesson?.blocks.map((block) => block.code ?? "").join("\\n") ?? "";\nassert(\n  aiStructuredExample.includes("function validateSummaryOutput(value)") &&\n  /typeof\\s+value\\.summary\\s*!==\\s*"string"/.test(aiStructuredExample) &&\n  /Array\\.isArray\\(value\\.tags\\)/.test(aiStructuredExample) &&\n  aiStructuredExample.includes("value.tags.every"),\n  "AI structured-output lesson must demonstrate executable summary and tag validation"\n);\ncheck(true, "AI structured-output example rejects invalid object, summary and tag values");
+check(true, "AI App API and secret-handling examples include bounded input, error handling and server-only credentials");
+
+const aiStructuredLesson = lessonModule.getCourseLessons("ai-app-development").find((lesson) => lesson.id === "lesson-5");
+const aiStructuredExample = aiStructuredLesson?.blocks.map((block) => block.code ?? "").join("\n") ?? "";
+assert(
+  aiStructuredExample.includes("function validateSummaryOutput(value)") &&
+  /typeof\s+value\.summary\s*!==\s*"string"/.test(aiStructuredExample) &&
+  /Array\.isArray\(value\.tags\)/.test(aiStructuredExample) &&
+  aiStructuredExample.includes("value.tags.every"),
+  "AI structured-output lesson must demonstrate executable summary and tag validation"
+);
+check(true, "AI structured-output example rejects invalid object, summary and tag values");
 
 
  
