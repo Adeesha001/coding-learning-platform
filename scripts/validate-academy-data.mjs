@@ -561,7 +561,7 @@ const coreCourseExampleRequirements = {
     ["if marks", "elif", "for number in range"],
     ["def calculate_total", "return price * quantity"],
     ["scores", "passed = [score", "learner = {"],
-    ["from pathlib import path", "write_text", "read_text"],
+    ["from pathlib import path", "path.open", "file.write", "read_text"],
     ["class learner", "__init__", "introduce"],
     ["raise valueerror", "sum(values)", "len(values)"]
   ],
