@@ -577,7 +577,7 @@ const coreCourseExampleRequirements = {
     ["git remote add origin", "git fetch", "git push"],
     ["git push", "pull request", "feature/update-readme"],
     ["git diff --staged", "git add", "git commit"],
-    ["git switch -c", "git push", "review checks"]
+    ["git switch -c", "git push", "pull request", "review", "checks"]
   ],
   "advanced-javascript": [
     ["calculateinvoice", "taxrate", "subtotal + tax"],
