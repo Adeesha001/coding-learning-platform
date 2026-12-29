@@ -751,7 +751,7 @@ const authoredCourseExamples: Record<string, string[]> = {
     "const player = { x: 0, speed: 4, minX: 0, maxX: 320 };\nfunction movePlayer(direction) {\n  if (!Number.isFinite(direction)) return;\n  const input = Math.max(-1, Math.min(1, direction));\n  player.x = Math.max(player.minX, Math.min(player.maxX, player.x + input * player.speed));\n}\nmovePlayer(1);",
     "function overlaps(a, b) {\n  return a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;\n}",
     "// UI should show score, remaining goals and pause state.\n// Audio should have volume controls and respect mute settings.",
-    "const gameState = { score: 0, level: 1, paused: false };\nconst savedState = JSON.stringify(gameState);\n// Validate saved data before restoring it.",
+    "const gameState = { score: 0, level: 1, paused: false };\nconst savedState = JSON.stringify(gameState);\nfunction restoreGameState(serialized) {\n  try {\n    const value = JSON.parse(serialized);\n    if (!value || typeof value !== \"object\" || Array.isArray(value)) return null;\n    if (!Number.isInteger(value.score) || value.score < 0) return null;\n    if (!Number.isInteger(value.level) || value.level < 1) return null;\n    if (typeof value.paused !== \"boolean\") return null;\n    return value;\n  } catch {\n    return null;\n  }\n}\nconst restoredState = restoreGameState(savedState);",
     "// Test collision edges, pause/resume, restart,\n// missing assets, different screen sizes and performance.",
     "// Playable project checklist:\n// clear objective, responsive controls, feedback,\n// restart option and a tested final level"
   ],
