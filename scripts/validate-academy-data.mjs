@@ -976,6 +976,22 @@ assert(
 );
 check(true, "Mobile app API example checks HTTP status before parsing response data");
 
+// The mobile settings lesson must demonstrate a real stateful and accessible
+// switch instead of a decorative pressable or console-only action.
+const mobileSettingsLesson = lessonModule.getCourseLessons("app-development").find((lesson) => lesson.id === "lesson-2");
+const mobileSettingsExample = mobileSettingsLesson?.blocks.map((block) => block.code ?? "").join("\\n") ?? "";
+assert(
+  mobileSettingsExample.includes("useState(true)") &&
+  /accessibilityRole="switch"/.test(mobileSettingsExample) &&
+  /accessibilityState=\\{\\{\\s*checked:\\s*notificationsEnabled\\s*\\}\\}/.test(mobileSettingsExample) &&
+  /setNotificationsEnabled\\(\\(enabled\\) => !enabled\\)/.test(mobileSettingsExample) &&
+  mobileSettingsExample.includes('notificationsEnabled ? "On" : "Off"') &&
+  !mobileSettingsExample.includes("console.log"),
+  "Mobile settings lesson must demonstrate a stateful accessible notifications switch"
+);
+check(true, "Mobile settings example exposes accessible state and a working toggle");
+
+
  
 // The Python file lesson should demonstrate exclusive creation so practice
 // does not silently replace an existing file.
