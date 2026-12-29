@@ -678,7 +678,7 @@ const authoredCourseExamples: Record<string, string[]> = {
   "git-github": [
     "git init\ngit status\ngit add README.md\ngit diff --staged\ngit commit -m \"Add project overview\"",
     "git switch -c feature/course-outline\n# make a focused change\ngit add README.md\ngit diff --staged\ngit commit -m \"Add course outline\"\n# Keep integration separate from the protected main branch\ngit switch -c review/course-outline\ngit merge feature/course-outline",
-    "git remote -v\n# Add origin only when it is not already configured\nif ! git remote get-url origin >/dev/null 2>&1; then\n  git remote add origin https://github.com/OWNER/REPOSITORY.git\nfi\ngit fetch origin\ngit push -u origin HEAD",
+    "git remote -v\n# Add origin only if no remote is configured\nif ! git remote get-url origin >/dev/null 2>&1; then\n  git remote add origin https://github.com/OWNER/REPOSITORY.git\nfi\ngit fetch origin\ngit push -u origin HEAD",
     "git switch -c feature/update-readme\n# edit README.md\ngit status\ngit add README.md\ngit diff --staged\ngit commit -m \"Update project README\"\ngit push -u origin feature/update-readme\n# Open a pull request on GitHub for review",
     "git status\n# Open each conflicted file and choose the intended combined content\ngit add path/to/resolved-file\ngit diff --staged\ngit commit",
     "git switch -c feature/new-page\ngit add new-page.html\ngit diff --staged\ngit commit -m \"Build new page\"\ngit push -u origin feature/new-page\n# Open a pull request, complete review and checks before merging"
