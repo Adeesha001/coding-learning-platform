@@ -826,6 +826,19 @@ for (const [courseSlug, concepts] of Object.entries(assessmentTopicRequirements)
 check(true, "HTML, CSS, React, Fundamentals, core programming, developer workflow, Node.js, Full-Stack, AI App, App Development, Game Development and Cybersecurity final assessments match their course outcomes in both languages");
 
 
+// The HTML media lesson teaches captions, so its worked video example must
+// demonstrate a captions track rather than relying on prose alone.
+const htmlMediaLesson = lessonModule.getCourseLessons("html").find((lesson) => lesson.id === "lesson-4");
+const htmlMediaExample = htmlMediaLesson?.blocks.map((block) => block.code ?? "").join("\\n") ?? "";
+assert(
+  /<track\\s+kind="captions"/i.test(htmlMediaExample) &&
+  /srclang="en"/i.test(htmlMediaExample) &&
+  /label="English"/i.test(htmlMediaExample),
+  "HTML media lesson must demonstrate a labelled captions track with a language"
+);
+check(true, "HTML media example demonstrates a language-labelled captions track");
+
+
 if (failures.length) {
   console.error(`Academy data validation failed with ${failures.length} issue(s):`);
   for (const failure of failures) console.error(`- ${failure}`);
