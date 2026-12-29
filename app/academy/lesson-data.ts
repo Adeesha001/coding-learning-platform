@@ -148,7 +148,7 @@ const htmlLessons: Lesson[] = [
       { heading: { en: "Audio and video", si: "Audio සහ Video" }, paragraphs: {
         en: ["The audio and video elements can embed media in a web page. The controls attribute gives visitors built-in playback controls.", "Provide captions or transcripts when appropriate, and avoid starting sound automatically. Check that media files are optimized and that visitors can understand the content without relying on sound alone."],
         si: ["audio සහ video Elements මඟින් වෙබ් පිටුවකට මාධ්‍ය එක් කළ හැකියි. controls Attribute එක මඟින් භාවිත කරන්නන්ට Play සහ Pause වැනි පාලන ලබාදෙයි.", "අවශ්‍ය විට Captions හෝ Transcripts සපයන්න. ශබ්දය ස්වයංක්‍රීයව ආරම්භ කිරීමෙන් වළකින්න."]
-      }, code: "<video controls width=\"480\">\n  <source src=\"lesson.mp4\" type=\"video/mp4\">\n  Your browser does not support video.\n</video>" },
+      }, code: "<video controls width=\"480\">\n  <source src=\"lesson.mp4\" type=\"video/mp4\">\n  <track kind=\"captions\" src=\"captions-en.vtt\" srclang=\"en\" label=\"English\" default>\n  Your browser does not support video.\n</video>" },
       { heading: { en: "Practice", si: "පුහුණුව" }, paragraphs: {
         en: ["Add one informative image to your profile page and write alt text that explains what the image shows. If you add a video, include controls."],
         si: ["ඔබේ Profile පිටුවට තොරතුරු ලබාදෙන රූපයක් එක් කර එහි පෙන්වන්නේ කුමක්දැයි පැහැදිලි කරන alt පෙළක් ලියන්න. Video එකක් එක් කරන්නේ නම් controls භාවිත කරන්න."]
