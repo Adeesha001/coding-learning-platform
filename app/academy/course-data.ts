@@ -37,7 +37,7 @@ export const courses: Course[] = [
     slug: "html", category: "web", level: "Beginner", access: "premium", lessons: 6, duration: "55 min",
     title: { en: "HTML Essentials", si: "HTML මූලික කරුණු" },
     description: { en: "Explore the structure behind web pages and create a small sample page.", si: "වෙබ් පිටුවක ව්‍යුහය හඳුනාගෙන කුඩා ආදර්ශ පිටුවක් සාදන්න." },
-    curriculum: { en: ["HTML document structure", "Text, links and lists", "Images and media", "Tables and forms", "Semantic HTML", "Accessibility and a complete page project"], si: ["HTML ලේඛන ව්‍යුහය", "පෙළ, සබැඳි හා ලැයිස්තු", "රූප හා මාධ්‍ය", "වගු හා පෝරම", "අර්ථවත් HTML", "ප්‍රවේශතාව සහ සම්පූර්ණ පිටු ව්‍යාපෘතිය"] },
+    curriculum: { en: ["HTML document structure and your first page", "Headings, paragraphs, links and lists", "Images and media", "Tables and forms", "Semantic HTML", "Accessibility and a complete page project"], si: ["HTML ලේඛන ව්‍යුහය සහ ඔබේ පළමු පිටුව", "ශීර්ෂ, ඡේද, සබැඳි සහ ලැයිස්තු", "රූප හා මාධ්‍ය", "වගු හා පෝරම", "අර්ථවත් HTML", "ප්‍රවේශතාව සහ සම්පූර්ණ පිටු ව්‍යාපෘතිය"] },
   },
   {
     slug: "css", category: "web", level: "Beginner", access: "premium", lessons: 6, duration: "60 min",
