@@ -857,6 +857,18 @@ assert(
 );
 check(true, "JavaScript DOM example guards missing elements before use");
 
+// Teach branch integration without using the protected main branch in the example.
+const gitBranchLesson = lessonModule.getCourseLessons("git-github").find((lesson) => lesson.id === "lesson-2");
+const gitBranchExample = gitBranchLesson?.blocks.map((block) => block.code ?? "").join("\n") ?? "";
+assert(
+  /git\s+add\s+README\.md/.test(gitBranchExample) &&
+  /git\s+switch\s+-c\s+review\/course-outline/.test(gitBranchExample) &&
+  /git\s+merge\s+feature\/course-outline/.test(gitBranchExample) &&
+  !/git\s+switch\s+main/.test(gitBranchExample),
+  "Git branch lesson must stage a specific file and demonstrate integration on a separate review branch"
+);
+check(true, "Git branch example avoids direct integration into the protected main branch");
+
 
 if (failures.length) {
   console.error(`Academy data validation failed with ${failures.length} issue(s):`);
