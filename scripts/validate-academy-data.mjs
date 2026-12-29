@@ -764,7 +764,7 @@ const additionalCourseExampleRequirements = {
     ["target devices", "accessibility", "sdk"],
     ["settingsscreen", "settings", "notifications"],
     ["selectedtab", "usestate", "back action"],
-    ["loadsaveditems", "fetch(", "response.ok"],
+    ["loadsaveditems", "fetch(", "response.ok", "array.isarray", "saved items response"],
     ["permissions", "denial", "feature"],
     ["small screens", "keyboard", "offline"],
     ["release build", "privacy", "store listing"],
