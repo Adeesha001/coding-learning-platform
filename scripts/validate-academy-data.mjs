@@ -1145,6 +1145,16 @@ assert(
   "Python final lesson must demonstrate a reusable function, empty-input validation and a representative call"
 );
 check(true, "Python final example validates empty input before calculating an average");
+assert(
+  pythonTestingExample.includes("import math") &&
+  pythonTestingExample.includes("isinstance(values, list)") &&
+  pythonTestingExample.includes("isinstance(value, bool)") &&
+  pythonTestingExample.includes("not isinstance(value, (int, float))") &&
+  pythonTestingExample.includes("math.isfinite(value)") &&
+  /raise TypeError/.test(pythonTestingExample),
+  "Python average example must reject non-numeric, boolean and non-finite values before calculation"
+);
+check(true, "Python average example validates numeric inputs and rejects non-finite values");
 
 
 if (failures.length) {
