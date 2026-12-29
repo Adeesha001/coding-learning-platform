@@ -1059,6 +1059,45 @@ assert(
 );
 check(true, "Mobile settings example exposes accessible state and a working toggle");
 
+const mobilePermissionLesson = lessonModule.getCourseLessons("app-development").find((lesson) => lesson.id === "lesson-5");
+const mobilePermissionExample = mobilePermissionLesson?.blocks.map((block) => block.code ?? "").join("\\n") ?? "";
+assert(
+  mobilePermissionExample.includes("await requestPermission()") &&
+  mobilePermissionExample.includes('permission !== "granted"') &&
+  mobilePermissionExample.includes("return false;") &&
+  mobilePermissionExample.includes("catch {"),
+  "Mobile permissions lesson must request access at feature use and handle denial or failure"
+);
+const mobileTestingLesson = lessonModule.getCourseLessons("app-development").find((lesson) => lesson.id === "lesson-6");
+const mobileTestingExample = mobileTestingLesson?.blocks.map((block) => block.code ?? "").join("\\n") ?? "";
+assert(
+  mobileTestingExample.includes("checkSmallScreen") &&
+  mobileTestingExample.includes("checkLargeText") &&
+  mobileTestingExample.includes("checkEmptyState") &&
+  mobileTestingExample.includes("checkOfflineRecovery"),
+  "Mobile testing lesson must cover screen size, large text, empty states and offline recovery"
+);
+const mobileReleaseLesson = lessonModule.getCourseLessons("app-development").find((lesson) => lesson.id === "lesson-7");
+const mobileReleaseExample = mobileReleaseLesson?.blocks.map((block) => block.code ?? "").join("\\n") ?? "";
+assert(
+  mobileReleaseExample.includes("permissionsReviewed") &&
+  mobileReleaseExample.includes("privacyNoticeReviewed") &&
+  mobileReleaseExample.includes("releaseBuildTested") &&
+  mobileReleaseExample.includes("Object.values(releaseChecklist).every(Boolean)"),
+  "Mobile release lesson must track explicit readiness checks without claiming completion"
+);
+const mobileAcceptanceLesson = lessonModule.getCourseLessons("app-development").find((lesson) => lesson.id === "lesson-8");
+const mobileAcceptanceExample = mobileAcceptanceLesson?.blocks.map((block) => block.code ?? "").join("\\n") ?? "";
+assert(
+  mobileAcceptanceExample.includes("navigationWorks") &&
+  mobileAcceptanceExample.includes("dataRestoresAfterRestart") &&
+  mobileAcceptanceExample.includes("errorsHaveHelpfulMessages") &&
+  mobileAcceptanceExample.includes("controlsHaveAccessibleLabels"),
+  "Mobile app acceptance lesson must verify navigation, persistence, errors and accessibility"
+);
+check(true, "App Development permission, testing, release checklist and acceptance examples are covered");
+
+
 // The Python file lesson should demonstrate exclusive creation so practice
 // does not silently replace an existing file.
 const pythonFileLesson = lessonModule.getCourseLessons("python-basics").find((lesson) => lesson.id === "lesson-6");
