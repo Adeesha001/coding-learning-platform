@@ -846,6 +846,17 @@ assert(
 );
 check(true, "HTML media example demonstrates a language-labelled captions track");
 
+// The JavaScript DOM example should verify both queried elements before use.
+const javascriptDomLesson = lessonModule.getCourseLessons("javascript-basics").find((lesson) => lesson.id === "lesson-6");
+const javascriptDomExample = javascriptDomLesson?.blocks.map((block) => block.code ?? "").join("\n") ?? "";
+assert(
+  /if\s*\(button\s*&&\s*message\)/.test(javascriptDomExample) &&
+  /button\.addEventListener\("click"/.test(javascriptDomExample) &&
+  /message\.textContent\s*=/.test(javascriptDomExample),
+  "JavaScript DOM lesson must guard both queried elements before registering the click handler"
+);
+check(true, "JavaScript DOM example guards missing elements before use");
+
 
 if (failures.length) {
   console.error(`Academy data validation failed with ${failures.length} issue(s):`);
