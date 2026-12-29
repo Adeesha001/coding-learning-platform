@@ -953,6 +953,32 @@ assert(
 );
 check(true, "Python file example avoids silently overwriting an existing practice file");
 
+ 
+// Python's final two lessons should demonstrate object construction and
+// defensive handling of reusable functions, not only generic code snippets.
+const pythonClassLesson = lessonModule.getCourseLessons("python-basics").find((lesson) => lesson.id === "lesson-7");
+const pythonClassExample = pythonClassLesson?.blocks.map((block) => block.code ?? "").join("\\n") ?? "";
+assert(
+  /class\\s+Learner\\s*:/.test(pythonClassExample) &&
+  /def\\s+__init__\\s*\\(/.test(pythonClassExample) &&
+  /self\\.name\\s*=/.test(pythonClassExample) &&
+  /def\\s+introduce\\s*\\(/.test(pythonClassExample) &&
+  /Learner\\(["']Nimal["']\\)\\.introduce\\(\\)/.test(pythonClassExample),
+  "Python class lesson must demonstrate initialization, instance state, a method and object use"
+);
+check(true, "Python class example demonstrates object initialization and method use");
+
+const pythonTestingLesson = lessonModule.getCourseLessons("python-basics").find((lesson) => lesson.id === "lesson-8");
+const pythonTestingExample = pythonTestingLesson?.blocks.map((block) => block.code ?? "").join("\\n") ?? "";
+assert(
+  /def\\s+average\\s*\\(values\\)/.test(pythonTestingExample) &&
+  /if\\s+not\\s+values\\s*:/.test(pythonTestingExample) &&
+  /raise\\s+ValueError/.test(pythonTestingExample) &&
+  /average\\(\\[70,\\s*80,\\s*90\\]\\)/.test(pythonTestingExample),
+  "Python final lesson must demonstrate a reusable function, empty-input validation and a representative call"
+);
+check(true, "Python final example validates empty input before calculating an average");
+
 
 if (failures.length) {
   console.error(`Academy data validation failed with ${failures.length} issue(s):`);
