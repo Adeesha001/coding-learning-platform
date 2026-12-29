@@ -672,9 +672,9 @@ const cssResponsiveText = cssLessons[5].blocks.flatMap((block) => block.paragrap
 assert(cssResponsiveText.includes("keyboard navigation") && cssResponsiveText.includes("zoom"), "CSS responsive lesson must include keyboard and zoom checks");
 const cssResponsiveExample = cssLessons[5].blocks.map((block) => block.code ?? "").join("\n");
 assert(
-  /\.card-grid\s*\{[^}]*grid-template-columns:\s*repeat\(3,\s*1fr\)/i.test(cssResponsiveExample) &&
+  /\.card-grid\s*\{[^}]*grid-template-columns:\s*repeat\(3,\s*minmax\(0,\s*1fr\)\)/i.test(cssResponsiveExample) &&
   /@media\s*\(max-width:\s*40rem\)\s*\{[\s\S]*?\.card-grid\s*\{[^}]*grid-template-columns:\s*1fr;/i.test(cssResponsiveExample),
-  "CSS responsive examples must use the same card-grid selector before and inside the media query"
+  /\.card-grid\s*>\s*\*\s*\{[^}]*min-width:\s*0/i.test(cssResponsiveExample) &&\n  "CSS responsive examples must use the same card-grid selector before and inside the media query"
 );
 check(true, "CSS Essentials examples and bilingual explanations match all six curriculum topics");
 
