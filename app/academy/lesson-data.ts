@@ -174,7 +174,7 @@ const htmlLessons: Lesson[] = [
       { heading: { en: "Collecting information with forms", si: "Forms මඟින් තොරතුරු ලබාගැනීම" }, paragraphs: {
         en: ["A form groups controls that collect information. Common controls include input, textarea, select and button. Give each control a clear label so visitors know what information is expected.", "Choose an appropriate input type, such as email for an email address. The required attribute can indicate that a value must be supplied, but server-side validation is still necessary when data is submitted."],
         si: ["Form එකක් යනු තොරතුරු ලබාගැනීමට භාවිත කරන Controls එකතුවකි. input, textarea, select සහ button පොදු Controls වේ. ලබාදිය යුතු තොරතුරු පැහැදිලි කිරීමට සෑම Control එකකටම Label එකක් යොදන්න.", "Email ලිපිනයක් සඳහා email වැනි සුදුසු Input Type එකක් තෝරන්න. required Attribute එකක් තිබුණත් Server පැත්තේ Validation කිරීමද අවශ්‍ය වේ."]
-      }, code: "<form>\n  <label for=\"email\">Email</label>\n  <input id=\"email\" name=\"email\" type=\"email\" required>\n  <button type=\"submit\">Send</button>\n</form>" },
+      }, code: "<form>\n  <label for=\"name\">Name</label>\n  <input id=\"name\" name=\"name\" type=\"text\" required>\n  <label for=\"email\">Email</label>\n  <input id=\"email\" name=\"email\" type=\"email\" required>\n  <button type=\"submit\">Send</button>\n</form>" },
       { heading: { en: "Practice", si: "පුහුණුව" }, paragraphs: {
         en: ["Create a small timetable with a caption and header cells. Then create a form with a labelled name field and an email field. Do not collect information you do not need."],
         si: ["Caption සහ Header Cells සහිත කුඩා කාලසටහනක් සාදන්න. ඉන්පසු Label කළ Name Field සහ Email Field සහිත Form එකක් සාදන්න. අවශ්‍ය නොවන තොරතුරු එකතු නොකරන්න."]
