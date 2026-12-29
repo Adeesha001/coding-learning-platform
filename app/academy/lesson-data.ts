@@ -748,7 +748,7 @@ const authoredCourseExamples: Record<string, string[]> = {
   "game-development": [
     "const gameConfig = { title: \"Star Collector\", target: \"Collect five stars\", controls: \"Arrow keys\" };\n// Define the player goal and rules before building scenes.",
     "// Scene tree example:\n// MainScene\n//  - Player\n//  - Collectibles\n//  - HUD\n//  - LevelBoundary",
-    "const player = { x: 0, speed: 4 };\nfunction movePlayer(direction) { player.x += direction * player.speed; }\nmovePlayer(1);",
+    "const player = { x: 0, speed: 4, minX: 0, maxX: 320 };\nfunction movePlayer(direction) {\n  if (!Number.isFinite(direction)) return;\n  const input = Math.max(-1, Math.min(1, direction));\n  player.x = Math.max(player.minX, Math.min(player.maxX, player.x + input * player.speed));\n}\nmovePlayer(1);",
     "function overlaps(a, b) {\n  return a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;\n}",
     "// UI should show score, remaining goals and pause state.\n// Audio should have volume controls and respect mute settings.",
     "const gameState = { score: 0, level: 1, paused: false };\nconst savedState = JSON.stringify(gameState);\n// Validate saved data before restoring it.",
