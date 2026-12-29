@@ -381,7 +381,7 @@ check(true, "Git & GitHub commands, workflows and bilingual explanations match a
 // concepts in the curriculum. Verify executable examples and bilingual depth.
 const advancedJsLessons = lessonModule.getCourseLessons("advanced-javascript");
 const advancedJsExampleRequirements = [
-  ["calculateInvoice", "taxRate", "total"],
+  ["calculateInvoice", "taxRate", "total", "Number.isFinite", "RangeError", "subtotal < 0", "taxRate > 1"],
   ["createProgressTracker", "completed", "getCount"],
   ["detachedGreet", ".call(", "this.name"],
   ["export const", "export function", "import {"],
