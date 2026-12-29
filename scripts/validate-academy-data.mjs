@@ -956,6 +956,15 @@ assert(
 );
 check(true, "JavaScript DOM example guards missing elements before use");
 
+const javascriptProjectLesson = lessonModule.getCourseLessons("javascript-basics").find((lesson) => lesson.id === "lesson-8");
+const javascriptProjectExample = javascriptProjectLesson?.blocks.map((block) => block.code ?? "").join("\n") ?? "";
+assert(
+  /const normalizedQuery = query\.trim\(\)\.toLowerCase\(\)/.test(javascriptProjectExample) &&
+  /if\s*\(!normalizedQuery\)\s*return\s*\[\]/.test(javascriptProjectExample) &&
+  /includes\(normalizedQuery\)/.test(javascriptProjectExample),
+  "JavaScript project search must normalize input and handle an empty query"
+);
+
 // Teach branch integration without using the protected main branch in the example.
 const gitBranchLesson = lessonModule.getCourseLessons("git-github").find((lesson) => lesson.id === "lesson-2");
 const gitBranchExample = gitBranchLesson?.blocks.map((block) => block.code ?? "").join("\n") ?? "";
