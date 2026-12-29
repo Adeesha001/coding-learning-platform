@@ -828,6 +828,9 @@ assert(
   accessControlExample.includes("function canReadRecord(user, record)") &&
   accessControlExample.includes('user.role === "admin"') &&
   accessControlExample.includes("user.id === record.learnerId") &&
+  accessControlExample.includes('user.role === "instructor"') &&
+  accessControlExample.includes('user.permissions.includes("read:course-records")') &&
+  accessControlExample.includes("user.courseIds.includes(record.courseId)") &&
   accessControlExample.includes("return false"),
   "Cybersecurity access-control lesson must demonstrate least-privilege checks and deny by default"
 );
