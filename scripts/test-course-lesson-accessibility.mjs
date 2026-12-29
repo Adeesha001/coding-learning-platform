@@ -6,6 +6,14 @@ const course = fs.readFileSync(path.join(process.cwd(), "app/academy/[courseSlug
 const lesson = fs.readFileSync(path.join(process.cwd(), "app/academy/[courseSlug]/learn/[lessonId]/page.tsx"), "utf8");
 const policy = fs.readFileSync(path.join(process.cwd(), "app/academy/access-policy.ts"), "utf8");
 const styles = fs.readFileSync(path.join(process.cwd(), "app/globals.css"), "utf8");
+const home = fs.readFileSync(path.join(process.cwd(), "app/components/home-page.tsx"), "utf8");
+const translations = fs.readFileSync(path.join(process.cwd(), "app/i18n/translations.ts"), "utf8");
+assert.ok(home.includes("t.courses.slice(0, 1)"), "the public free-course section must only display the first, free Fundamentals course");
+assert.ok(home.includes('href="/academy/computer-coding-fundamentals"'), "the public free-course card must link directly to Fundamentals");
+assert.ok(!/FREE PREVIEW|preview lessons|Explore preview|limited preview/i.test(translations), "bilingual homepage copy must not advertise outdated course or lesson previews");
+assert.ok(translations.includes("complete Computer & Coding Fundamentals course, available free"), "English homepage copy must identify the complete free Fundamentals course");
+assert.ok(translations.includes("Computer & Coding Fundamentals සම්පූර්ණ පාඨමාලාව නොමිලේ"), "Sinhala homepage copy must identify the complete free Fundamentals course");
+
 assert.ok(styles.includes(".academy-detail-heading h1 { overflow-wrap: anywhere; }"), "long course titles must wrap within the mobile detail layout");
 assert.ok(styles.includes(".academy-curriculum-list li { grid-template-columns: 28px minmax(0, 1fr) auto; gap: 7px; font-size: 10px; }"), "mobile curriculum rows must allow the topic column to shrink without forcing horizontal overflow");
 assert.ok(styles.includes(".academy-curriculum-list li > :nth-child(2) { min-width: 0; overflow-wrap: anywhere; }"), "long curriculum topics must wrap inside their grid column");
