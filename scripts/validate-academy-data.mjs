@@ -134,6 +134,14 @@ for (const course of courses) {
       !firstBlockSinhala.some((paragraph) => paragraph.startsWith(`${lesson.title.si} යනු ${course.title.si} ඉගෙනුම් මාර්ගයේ එක් කොටසකි.`)),
       `Generic fallback Sinhala lesson explanation found in ${course.slug}/lesson-${index + 1}`
     );
+    assert(
+      firstBlockEnglish.some((paragraph) => paragraph.trim().length >= 70),
+      `Opening lesson section needs substantive English teaching content in ${course.slug}/lesson-${index + 1}`
+    );
+    assert(
+      firstBlockSinhala.some((paragraph) => paragraph.trim().length >= 60),
+      `Opening lesson section needs substantive Sinhala teaching content in ${course.slug}/lesson-${index + 1}`
+    );
     const exampleCode = (lesson.blocks ?? []).map((block) => block.code ?? "").join("\n");
     assert(
       !exampleCode.includes("function describeTopic(value)") &&
