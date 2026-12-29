@@ -353,7 +353,7 @@ const fundamentalsLessons: Lesson[] = [
       question: { en: "How many bits are in one byte?", si: "එක් Byte එකක Bits කීයක් තිබේද?" },
       options: { en: ["2", "8", "16"], si: ["2", "8", "16"] },
       answerIndex: 1,
-      explanation: { en: "One byte contains eight bits. HTTPS also helps protect data in transit.", si: "එක් Byte එකක Bits අටක් ඇත. HTTPS මඟින් ගමන් කරන දත්ත ආරක්ෂා කිරීමටද උපකාරී වේ." }
+      explanation: { en: "One byte contains eight bits.", si: "එක් Byte එකක Bits අටක් ඇත." }
     },
     nextStep: { en: "Next, learn how algorithms describe clear steps for solving problems.", si: "ඊළඟට ගැටලු විසඳීමට පැහැදිලි පියවර විස්තර කරන Algorithms ඉගෙන ගන්න." }
   },
