@@ -532,6 +532,9 @@ assert(fullStackSecurity.includes("least privilege") && fullStackSecurity.includ
 const fullStackDatabase = fullStackLessons[3].blocks.flatMap((block) => block.paragraphs.en).join(" ").toLowerCase();
 assert(fullStackDatabase.includes("parameterized queries") && fullStackDatabase.includes("migrations"), "Full-Stack database lesson must explain safe queries and migrations");
 check(true, "Full-Stack examples, bilingual teaching notes and topic-specific quality checks match all eight lessons");
+const fullStackApiClientExample = fullStackLessons[1].blocks.map((block) => block.code ?? "").join(" ");
+assert(/const payload = await response\.json\(\)/.test(fullStackApiClientExample) && /Array\.isArray\(payload\.data\)/.test(fullStackApiClientExample) && /setCourses\(payload\.data\)/.test(fullStackApiClientExample), "Full-Stack API client must validate and read the data array from the backend response envelope");
+check(true, "Full-Stack API client validates the backend response envelope before updating course state");
 
 
 
