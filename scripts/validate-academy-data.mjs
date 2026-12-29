@@ -888,10 +888,10 @@ assert(
 check(true, "Git branch example avoids direct integration into the protected main branch");
 const gitPullRequestLessonExample = lessonModule.getCourseLessons("git-github").find((lesson) => lesson.id === "lesson-4")?.blocks.map((block) => block.code ?? "").join("\n") ?? "";
 assert(
-  /git\\s+add\\s+README\\.md/.test(gitPullRequestLessonExample) &&
-  /git\\s+diff\\s+--staged/.test(gitPullRequestLessonExample) &&
-  /git\\s+commit\\s+-m/.test(gitPullRequestLessonExample) &&
-  /git\\s+push\\s+-u\\s+origin\\s+feature\\/update-readme/.test(gitPullRequestLessonExample),
+  /git\s+add\s+README\.md/.test(gitPullRequestLessonExample) &&
+  /git\s+diff\s+--staged/.test(gitPullRequestLessonExample) &&
+  /git\s+commit\s+-m/.test(gitPullRequestLessonExample) &&
+  /git\s+push\s+-u\s+origin\s+feature\/update-readme/.test(gitPullRequestLessonExample),
   "Git pull request lesson must demonstrate staging, reviewing, committing and pushing the feature branch"
 );
 check(true, "Git pull request example demonstrates a complete reviewed feature-branch preparation workflow");
