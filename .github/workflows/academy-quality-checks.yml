@@ -76,6 +76,8 @@ jobs:
         run: npm run test:quiz-accessibility
       - name: Test Fundamentals quiz content
         run: npm run test:fundamentals-quiz-content
+      - name: Test bilingual lesson media accessibility
+        run: npm run test:lesson-media-accessibility
       - name: Test home page accessibility
         run: npm run test:home-accessibility
       - name: Test keyboard focus visibility
