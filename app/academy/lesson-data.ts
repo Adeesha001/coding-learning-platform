@@ -1056,7 +1056,7 @@ function buildCurriculumLessons(courseSlug: string): Lesson[] {
       "const marks = 72;\nif (marks >= 50) {\n  console.log(\"Pass\");\n} else {\n  console.log(\"Try again\");\n}\nfor (let count = 1; count <= 3; count++) console.log(count);",
       "function calculateTotal(price, quantity) {\n  return price * quantity;\n}\nconsole.log(calculateTotal(1200, 3));",
       "const learners = [{ name: \"Nimal\", score: 72 }, { name: \"Kamal\", score: 85 }];\nconst names = learners.map((learner) => learner.name);\nconsole.log(names);",
-      "const button = document.querySelector(\"#greet\");\nconst message = document.querySelector(\"#message\");\nbutton?.addEventListener(\"click\", () => {\n  message.textContent = \"Welcome!\";\n});",
+      "const button = document.querySelector(\"#greet\");\nconst message = document.querySelector(\"#message\");\nif (button && message) {\n  button.addEventListener(\"click\", () => {\n    message.textContent = \"Welcome!\";\n  });\n}",
       "async function loadLearners() {\n  try {\n    const response = await fetch(\"/api/learners\");\n    if (!response.ok) throw new Error(\"Request failed\");\n    const learners = await response.json();\n    console.log(learners);\n  } catch (error) { console.error(error); }\n}",
       "const learners = [\"Nimal\", \"Kamal\", \"Saman\"];\nfunction searchLearners(query) {\n  return learners.filter((name) => name.toLowerCase().includes(query.toLowerCase()));\n}\nconsole.log(searchLearners(\"ka\"));"
     ];
