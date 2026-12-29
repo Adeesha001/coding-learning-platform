@@ -1037,10 +1037,12 @@ const mobileApiLesson = lessonModule.getCourseLessons("app-development").find((l
 const mobileApiExample = mobileApiLesson?.blocks.map((block) => block.code ?? "").join("\\n") ?? "";
 assert(
   /if\s*\(!response\.ok\)/.test(mobileApiExample) &&
-  /return\s+response\.json\(\)/.test(mobileApiExample),
-  "Mobile app API lesson must check HTTP status before parsing the response"
+  /const\s+items\s*=\s*await\s+response\.json\(\)/.test(mobileApiExample) &&
+  /Array\.isArray\(items\)/.test(mobileApiExample) &&
+  /return\s+items/.test(mobileApiExample),
+  "Mobile app API lesson must check HTTP status, parse the response and validate the saved-items array"
 );
-check(true, "Mobile app API example checks HTTP status before parsing response data");
+check(true, "Mobile app API example checks HTTP status and validates the response data shape");
 
 // The mobile settings lesson must demonstrate a real stateful and accessible
 // switch instead of a decorative pressable or console-only action.
