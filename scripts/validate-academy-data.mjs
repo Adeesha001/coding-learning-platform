@@ -510,7 +510,7 @@ const fullStackExampleRequirements = [
   ["useEffect", "AbortController", "fetch", "setStatus"],
   ["app.get", "app.post", "response.status(201)", "next(error)"],
   ["CREATE TABLE learners", "CREATE TABLE courses", "REFERENCES learners", "PRIMARY KEY", "CREATE INDEX"],
-  ["request.user", "401", "403", "404"],
+  ["request.user", "401", "403", "404", "next(error)", "catch (error)"],
   ["node:test", "node:assert/strict", "validateCourse", "integration tests"],
   ["process.env.database_url", "process.env.port", "NODE_ENV", "health endpoint"],
   ["acceptance checklist", "authorized staff", "progress persist", "end-to-end tests"]
