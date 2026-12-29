@@ -676,7 +676,7 @@ assert(
   /\.card-grid\s*>\s*\*\s*\{[^}]*min-width:\s*0/i.test(cssResponsiveExample) &&
   /@media\s*\(max-width:\s*40rem\)\s*\{[\s\S]*?\.card-grid\s*\{[^}]*grid-template-columns:\s*1fr;/i.test(cssResponsiveExample),
   "CSS responsive examples must use a shrink-safe grid, prevent child overflow and keep the same selector inside the media query"
-
+);
 check(true, "CSS Essentials examples and bilingual explanations match all six curriculum topics");
 
 const fundamentalsLessons = lessonModule.getCourseLessons("computer-coding-fundamentals");
