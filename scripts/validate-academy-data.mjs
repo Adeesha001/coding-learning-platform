@@ -822,6 +822,26 @@ for (const [courseSlug, requirements] of Object.entries(additionalCourseExampleR
   }
 }
 check(true, "AI App, App Development, Game Development and Cybersecurity lessons have topic-specific examples and bilingual knowledge checks");
+const cybersecurityLessons = lessonModule.getCourseLessons("cybersecurity");
+const accessControlExample = cybersecurityLessons[2].blocks.map((block) => block.code ?? "").join("\\n");
+assert(
+  accessControlExample.includes("function canReadRecord(user, record)") &&
+  accessControlExample.includes('user.role === "admin"') &&
+  accessControlExample.includes("user.id === record.learnerId") &&
+  accessControlExample.includes("return false"),
+  "Cybersecurity access-control lesson must demonstrate least-privilege checks and deny by default"
+);
+const secureDevelopmentExample = cybersecurityLessons[4].blocks.map((block) => block.code ?? "").join("\\n");
+assert(
+  secureDevelopmentExample.includes("function validateCourseId(value)") &&
+  secureDevelopmentExample.includes("WHERE course_id = ?") &&
+  secureDevelopmentExample.includes("[courseId]") &&
+  secureDevelopmentExample.includes("courseTitleElement.textContent") &&
+  !secureDevelopmentExample.includes("innerHTML"),
+  "Cybersecurity secure-development lesson must validate input, parameterize database access and render text safely"
+);
+check(true, "Cybersecurity access control and secure data-handling examples are validated");
+
 const reactApiClientExample = lessonModule.getCourseLessons("react")[6].blocks.map((block) => block.code ?? "").join(" ");
 assert(/const payload = await response\.json\(\)/.test(reactApiClientExample) && /Array\.isArray\(payload\.data\)/.test(reactApiClientExample) && /return payload\.data/.test(reactApiClientExample), "React API client must validate and return the data array from the backend response envelope");
 check(true, "React API client follows the shared backend response envelope");
