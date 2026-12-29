@@ -368,6 +368,7 @@ for (const [index, lesson] of gitLessons.entries()) {
 const gitRemoteExample = gitLessons[2].blocks.map((block) => block.code ?? "").join("\n");
 assert(gitRemoteExample.includes("git push -u origin HEAD"), "Git remote lesson must push the current branch without assuming a branch name");
 assert(gitRemoteExample.includes("Add origin only if no remote is configured"), "Git remote lesson must explain when to add the origin remote");
+assert(gitRemoteExample.includes("git remote get-url origin") && gitRemoteExample.includes("if ! git remote get-url origin") && gitRemoteExample.includes("fi"), "Git remote lesson must check for an existing origin before adding it");
 const gitRemoteText = gitLessons[2].blocks.flatMap((block) => block.paragraphs.en).join(" ").toLowerCase();
 assert(gitRemoteText.includes("passwords") && gitRemoteText.includes("tokens"), "Git remote lesson must warn against publishing credentials");
 assert(gitLessons[4].blocks.map((block) => block.code ?? "").join("\n").includes("git add path/to/resolved-file"), "Git conflict lesson must stage the file that was actually resolved");
