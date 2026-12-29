@@ -931,6 +931,28 @@ assert(
   "AI app API lesson must check HTTP status and validate summary and tags before use"
 );
 check(true, "AI app API example checks HTTP status and validates the response shape");
+const aiApiSafety = aiApiExample.toLowerCase();
+assert(
+  aiApiSafety.includes("text.trim()") &&
+  aiApiSafety.includes("text.length > 4000") &&
+  aiApiSafety.includes("try {") &&
+  aiApiSafety.includes("catch (error)") &&
+  aiApiSafety.includes("result.tags.every") &&
+  aiApiSafety.includes("showmessage"),
+  "AI app API client must bound input, handle request failures and validate every tag"
+);
+const aiKeyLesson = lessonModule.getCourseLessons("ai-app-development").find((lesson) => lesson.id === "lesson-4");
+const aiKeyExample = aiKeyLesson?.blocks.map((block) => block.code ?? "").join("\n") ?? "";
+assert(
+  aiKeyExample.includes('import "server-only"') &&
+  aiKeyExample.includes("process.env.AI_PROVIDER_API_KEY") &&
+  aiKeyExample.includes("if (!apiKey)") &&
+  aiKeyExample.includes("Never return it in an API response") &&
+  aiKeyExample.includes("NEXT_PUBLIC_"),
+  "AI app key lesson must demonstrate server-only secret retrieval and prevent client exposure"
+);
+check(true, "AI App API and secret-handling examples include bounded input, error handling and server-only credentials");
+
 
  
 // The mobile app example must stop on a failed HTTP response before parsing it.
