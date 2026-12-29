@@ -680,7 +680,7 @@ for (const course of courses) {
   for (const field of ["title", "brief", "deliverable"]) {
     for (const language of ["en", "si"]) assert(typeof task?.[field]?.[language] === "string" && task[field][language].trim(), `Missing ${language} assessment ${field} for ${course.slug}`);
   }
-  assert(Array.isArray(task?.criteria?.en) && task.criteria.en.length >= 4, `At least four English assessment criteria are required for ${course.slug}`);
+  assert(Array.isArray(task?.criteria?.en) && task.criteria.en.length === 5, `Exactly five English assessment criteria are required for ${course.slug}`);
   assert(Array.isArray(task?.criteria?.si) && task.criteria.si.length === task.criteria.en.length, `Assessment criteria translations differ for ${course.slug}`);
   assert(task.criteria.en.every((item) => typeof item === "string" && item.trim()), `Invalid English assessment criterion for ${course.slug}`);
   assert(task.criteria.si.every((item) => typeof item === "string" && item.trim()), `Invalid Sinhala assessment criterion for ${course.slug}`);
