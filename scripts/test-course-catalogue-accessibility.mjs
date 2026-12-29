@@ -16,6 +16,12 @@ assert.match(page, /No courses match your search\./, "English empty-search messa
 assert.match(page, /<div className="academy-empty" role="status" aria-live="polite" aria-atomic="true">/, "empty course search results must be announced politely as one atomic status");
 assert.match(page, /ගැළපෙන පාඨමාලා හමු වුණේ නැහැ\./, "Sinhala empty-search message must be present");
 assert.match(page, /setQuery\("".*setFilter\("all"\).*setCategory\("all"\)/, "clear filters must reset search, access and category filters");
+assert.match(page, /import \{ courses, categoryLabels, type CourseCategory \} from "\.\/course-data"/, "catalogue must render the canonical 15-course catalogue data");
+assert.match(page, /courses\.filter\(\(course\) =>/, "search and filters must operate on the canonical course collection");
+assert.match(page, /course\.access === "free" \? copy\.preview : copy\.paid/, "each course card must show its access tier from the canonical access field");
+assert.match(page, /preview: si \? "නොමිලේ" : "FREE"/, "free course access label must be clear in Sinhala and English");
+assert.match(page, /paid: si \? "PREMIUM" : "PREMIUM"/, "Premium course access label must be clear in Sinhala and English");
+assert.match(page, /href=\{`\/academy\/\$\{course\.slug\}`\}/, "each course card must link to its matching course detail page");
 assert.match(page, /Only Computer & Coding Fundamentals is fully free\./, "catalogue must explain the approved free-course rule");
 assert.match(page, /අනෙකුත් සියලු පාඨමාලා Premium වේ\./, "Sinhala catalogue must explain that other courses are Premium");
 
