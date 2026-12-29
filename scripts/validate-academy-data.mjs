@@ -947,7 +947,7 @@ assert(
   aiKeyExample.includes('import "server-only"') &&
   aiKeyExample.includes("process.env.AI_PROVIDER_API_KEY") &&
   aiKeyExample.includes("if (!apiKey)") &&
-  aiKeyExample.includes("Never return it in an API response") &&
+  aiKeyExample.toLowerCase().includes("never expose it in an api response") &&
   aiKeyExample.includes("NEXT_PUBLIC_"),
   "AI app key lesson must demonstrate server-only secret retrieval and prevent client exposure"
 );
