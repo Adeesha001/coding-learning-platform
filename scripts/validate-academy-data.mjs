@@ -823,6 +823,23 @@ for (const [courseSlug, requirements] of Object.entries(additionalCourseExampleR
 }
 check(true, "AI App, App Development, Game Development and Cybersecurity lessons have topic-specific examples and bilingual knowledge checks");
 
+const appDevelopmentLessons = lessonModule.getCourseLessons("app-development");
+const settingsToggleExample = appDevelopmentLessons[1].blocks.map((block) => block.code ?? "").join("\\n");
+assert(
+  settingsToggleExample.includes('accessibilityRole="switch"') &&
+  settingsToggleExample.includes("accessibilityState={{ checked: notificationsEnabled }}") &&
+  settingsToggleExample.includes("setNotificationsEnabled((enabled) => !enabled)"),
+  "App settings toggle must expose its switch state to assistive technology and update predictably"
+);
+const appNavigationExample = appDevelopmentLessons[2].blocks.map((block) => block.code ?? "").join("\\n");
+assert(
+  (appNavigationExample.match(/accessibilityRole="button"/g) ?? []).length >= 3 &&
+  appNavigationExample.includes('setSelectedTab("home")'),
+  "App navigation controls must use accessible button roles and provide a Home return action"
+);
+check(true, "App settings and navigation examples include accessible interaction semantics");
+
+
 const gameLessons = lessonModule.getCourseLessons("game-development");
 const movementExample = gameLessons[2].blocks.map((block) => block.code ?? "").join("\\n");
 assert(
