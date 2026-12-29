@@ -679,7 +679,7 @@ const authoredCourseExamples: Record<string, string[]> = {
     "git init\ngit status\ngit add README.md\ngit diff --staged\ngit commit -m \"Add project overview\"",
     "git switch -c feature/course-outline\n# make a focused change\ngit add README.md\ngit diff --staged\ngit commit -m \"Add course outline\"\n# Keep integration separate from the protected main branch\ngit switch -c review/course-outline\ngit merge feature/course-outline",
     "git remote -v\ngit remote add origin https://github.com/OWNER/REPOSITORY.git\ngit fetch origin\ngit push -u origin feature/course-outline",
-    "git switch -c feature/update-readme\n# edit README.md, then commit\ngit push -u origin feature/update-readme\n# Open a pull request on GitHub for review",
+    "git switch -c feature/update-readme\n# edit README.md\ngit status\ngit add README.md\ngit diff --staged\ngit commit -m \"Update project README\"\ngit push -u origin feature/update-readme\n# Open a pull request on GitHub for review",
     "git status\n# Open the conflicted file and choose the intended combined content\ngit add README.md\ngit diff --staged\ngit commit",
     "git switch -c feature/new-page\ngit add new-page.html\ngit diff --staged\ngit commit -m \"Build new page\"\ngit push -u origin feature/new-page\n# Review checks and feedback before merging"
   ],
