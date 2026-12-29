@@ -387,7 +387,7 @@ const advancedJsExampleRequirements = [
   ["Promise.all", "async function", "catch (error)"],
   ["setTimeout", "Promise.resolve", "microtask"],
   ["filter(", "activeLearners", "Measure"],
-  ["TypeError", "console.assert", "average("],
+  ["TypeError", "Number.isFinite", "rejectedInvalidValue", "console.assert", "average("],
   ["src/domain/", "src/services/", "tests/"]
 ];
 assert(advancedJsLessons.length === advancedJsExampleRequirements.length, "Advanced JavaScript must retain its nine-topic lesson sequence");
