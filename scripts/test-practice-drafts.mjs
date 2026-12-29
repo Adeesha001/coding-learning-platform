@@ -81,6 +81,11 @@ assert.equal(
   undefined,
   "a draft one character over the supported size is rejected"
 );
+assert.equal(
+  JSON.parse(serializePracticeDrafts({ profile: `${exactLimitDraft}x` }, allowed)).profile,
+  undefined,
+  "an oversized draft is excluded before saving"
+);
 
 const progress = parsePracticeProgress(JSON.stringify([
   "profile", "profile", "unknown", 7, "list", "__proto__"
