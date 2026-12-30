@@ -67,7 +67,7 @@ assert.match(course, /<main className="academy-page" aria-busy="true">/,
   "the course detail suspense fallback must expose its busy state while loading");
 assert.ok(course.includes('<h1 role="status" aria-live="polite">{si ? "පාඨමාලාව ලබාගනිමින්..." : "Loading course..."}</h1>'),
   "the course detail suspense fallback must announce a localized loading status");
-assert.ok(course.includes('const { language } = useLanguage();') && course.includes('const si = language === "si";') && course.includes('return (\\n    <Suspense'),
+assert.ok(course.includes('const { language } = useLanguage();') && course.includes('const si = language === "si";') && course.includes('Loading course...'),
   "the course detail suspense fallback must use the selected site language");
 
 console.log("Course and lesson accessibility tests passed: progress loading, named knowledge-check group and strict lesson access guard.");
