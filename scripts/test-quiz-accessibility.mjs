@@ -54,4 +54,11 @@ assert.match(source, /Final assessment is part of Premium/,
 assert.match(source, /අවසන් පරීක්ෂණය Premium තුළ ඇත/,
   "the Premium assessment gate must explain the access requirement in Sinhala");
 
+assert.match(source, /<main className="academy-page" aria-busy="true">/,
+  "the quiz suspense fallback must expose its busy state while loading");
+assert.match(source, /<h1 role="status" aria-live="polite">\\{si \\? "ප්‍රශ්නාවලිය ලබාගනිමින්\\.\\.\\." : "Loading quiz\\.\\.\\."\\}<\\/h1>/,
+  "the quiz suspense fallback must announce a localized loading status");
+assert.match(source, /const \\{ language \\} = useLanguage\\(\\);[\\s\\S]*?const si = language === "si";[\\s\\S]*?return <Suspense fallback=/,
+  "the quiz suspense fallback must use the selected site language");
+
 console.log("Quiz accessibility and access-order tests passed: named question groups, native radio labels, submission state and Premium UI gate.");
