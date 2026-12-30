@@ -10,6 +10,9 @@ assert.match(page, /<main className="academy-page admin-page">/, "admin preview 
 assert.match(page, /This is not an operational admin system yet/, "English must disclose that admin is not operational");
 assert.match(page, /මෙය තවම ක්‍රියාකාරී Admin පද්ධතියක් නොවේ/, "Sinhala must disclose that admin is not operational");
 assert.match(page, /read-only workspace/i, "admin page must remain read-only");
+assert.match(page, /const totalLessons = courses\.reduce/, "admin overview must calculate lesson totals from the live course lesson data");
+assert.match(page, /TOTAL LESSONS/, "English admin overview must display the total lesson count");
+assert.match(page, /මුළු පාඩම්/, "Sinhala admin overview must display the total lesson count");
 assert.match(page, /aria-labelledby="admin-course-library-heading"/, "course library region must be associated with its heading");
 assert.match(page, /id="admin-course-library-heading"/, "course library heading must have a stable label target");
 assert.match(page, /<label className="admin-search-label">[\s\S]*?<span>\{si \? "පාඨමාලා සොයන්න" : "Search courses"\}<\/span>[\s\S]*?<input/, "search input must have an accessible wrapping label");
