@@ -198,6 +198,13 @@ for (const course of courses) {
     const durationMatch = typeof lesson.duration === "string" ? lesson.duration.match(/^([0-9]+) min$/) : null;
     assert(durationMatch, `Invalid lesson duration in ${course.slug}/${lesson.id}`);
     if (durationMatch) lessonMinutes += Number(durationMatch[1]);
+    if (lessonIndex === lessons.length - 1) {
+      const courseDurationMatch = typeof course.duration === "string" ? course.duration.match(/^([0-9]+) min$/) : null;
+      assert(courseDurationMatch, `Invalid course duration in ${course.slug}`);
+      if (courseDurationMatch) {
+        assert(Number(courseDurationMatch[1]) === lessonMinutes, `Course duration mismatch in ${course.slug}: declared ${course.duration}, lesson total ${lessonMinutes} min`);
+      }
+    }
     for (const language of ["en", "si"]) {
       assert(typeof lesson.title?.[language] === "string" && lesson.title[language].trim(), `Missing ${language} lesson title in ${course.slug}/${lesson.id}`);
       assert(typeof lesson.nextStep?.[language] === "string" && lesson.nextStep[language].trim(), `Missing ${language} next step in ${course.slug}/${lesson.id}`);
