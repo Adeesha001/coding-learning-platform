@@ -5,6 +5,13 @@ import path from "node:path";
 const source = fs.readFileSync(path.join(process.cwd(), "app/academy/[courseSlug]/quiz/result/page.tsx"), "utf8");
 const styles = fs.readFileSync(path.join(process.cwd(), "app/globals.css"), "utf8");
 
+assert.match(source, /<h2 className="academy-eyebrow">\\{si \\? "ලකුණු" : "SCORE"\\}<\\/h2>/,
+  "the assessment score summary must use a navigable localized heading");
+assert.match(source, /<h2 className="academy-eyebrow">\\{si \\? "ප්‍රතිශතය" : "PERCENTAGE"\\}<\\/h2>/,
+  "the assessment percentage summary must use a navigable localized heading");
+assert.match(source, /<h2 className="academy-eyebrow">\\{si \\? "සම්පූර්ණ කළ දිනය" : "COMPLETED"\\}<\\/h2>/,
+  "the assessment completion-date summary must use a navigable localized heading");
+
 assert.match(source, /<strong>\{result\.percent\}%<\/strong>/,
   "the assessment result must continue to display the percentage as text");
 assert.match(source, /<time dateTime=\{result\.completedAt\}>/,
