@@ -52,6 +52,7 @@ assert.ok(/setPracticeAnswer\(null\);\s*setPracticeChecked\(false\);\s*\}, \[par
 assert.ok(lesson.includes('role="status"'), "lesson knowledge-check feedback must be announced");
 assert.ok(lesson.includes('disabled={lessonCompleted || Boolean(lesson.practice && (!practiceChecked || practiceAnswer !== lesson.practice.answerIndex))}'), "lesson completion must remain gated by a passed knowledge check and current-route progress hydration");
 assert.ok(lesson.includes("if (!course || !lesson || !canAccessLesson(course.access, lessonIndex))"), "lesson route must reject missing and inaccessible lessons");
+assert.ok(lesson.includes('{si ? "Premium පාඩම" : "Premium lesson"}'), "locked Premium sidebar entries must use a generic label instead of revealing lesson titles");
 assert.ok(lesson.includes("const [progressLoadedFor, setProgressLoadedFor] = useState<string | null>(null);"), "lesson storage status must track which route has finished loading");
 assert.ok(lesson.includes("const progressLoaded = progressLoadedFor === lessonRouteKey;"), "lesson progress must only be considered loaded for the currently rendered route");
 assert.ok(lesson.includes("const lessonCompleted = progressLoaded && completed;"), "a previous lesson completion must not render before the current route progress is loaded");
