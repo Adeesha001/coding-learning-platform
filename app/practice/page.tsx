@@ -167,7 +167,7 @@ export default function PracticePage() {
           <p className="practice-muted">{si ? "ඔබට කැමති අභියෝගයක් තෝරා කේතය ලියන්න." : "Select a task and write your code in the editor."}</p>
           <p className="practice-progress-count">{si ? `සම්පූර්ණ කළ අභියෝග: ${completedIds.length} / ${challenges.length}` : `Completed challenges: ${completedIds.length} / ${challenges.length}`}</p>
           {challenges.map((item, index) => (
-            <button key={item.id} type="button" className={selectedId === item.id ? "practice-challenge active" : "practice-challenge"} onClick={() => chooseChallenge(item.id)}>
+            <button key={item.id} type="button" aria-pressed={selectedId === item.id} className={selectedId === item.id ? "practice-challenge active" : "practice-challenge"} onClick={() => chooseChallenge(item.id)}>
               <strong>{String(index + 1).padStart(2, "0")} · {item.title[language]}</strong>
               <small>{completedIds.includes(item.id) ? (si ? "✓ සම්පූර්ණයි · " : "✓ Completed · ") : ""}{si ? `ආධුනික · ${item.file.toUpperCase()}` : `Beginner · ${item.file.toUpperCase()}`}</small>
             </button>
