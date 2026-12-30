@@ -15,6 +15,7 @@ function CourseDetailContent() {
   const course = courses.find((item) => item.slug === params.courseSlug);
   const [completedLessons, setCompletedLessons] = useState<string[]>([]);
   const [progressLoaded, setProgressLoaded] = useState(false);
+  const [progressCourseSlug, setProgressCourseSlug] = useState<string | null>(null);
   const [progressError, setProgressError] = useState(false);
   const [progressRetry, setProgressRetry] = useState(0);
   // Browser-storage hydration intentionally initializes client state after mount.
@@ -25,10 +26,12 @@ function CourseDetailContent() {
       const completed = readLearningProgress(raw)[params.courseSlug] ?? [];
       // Restore only known lesson IDs for this course.
       setCompletedLessons(completed);
+      setProgressCourseSlug(params.courseSlug);
       setProgressError(false);
     } catch {
       // Keep a safe empty state when browser storage is unavailable.
       setCompletedLessons([]);
+      setProgressCourseSlug(params.courseSlug);
       setProgressError(true);
     }
     // The saved progress has now been read, including the safe empty fallback.
@@ -48,6 +51,7 @@ function CourseDetailContent() {
     );
   }
 
+  const currentProgressLoaded = progressLoaded && progressCourseSlug === params.courseSlug;
   const title = course.title[language];
   const premium = course.access === "premium";
   const free = course.access === "free";
@@ -78,14 +82,14 @@ function CourseDetailContent() {
       <section className="academy-container academy-detail-content">
         <div className="academy-detail-main">
           {course.slug === "computer-coding-fundamentals" && free && (
-            <section className="academy-detail-panel lesson-start-panel" aria-busy={!progressLoaded}>
+            <section className="academy-detail-panel lesson-start-panel" aria-busy={!currentProgressLoaded}>
               <p className="academy-eyebrow">{si ? "ආරම්භ කරන්න" : "START LEARNING"}</p>
-              <h2>{!progressLoaded ? (si ? "ප්‍රගතිය ලබාගනිමින්..." : "Loading your progress...") : progressError ? (si ? "සුරැකි ප්‍රගතිය ලබාගත නොහැකියි" : "Saved progress is unavailable") : validCompleted === courseLessons.length ? (si ? "පාඩම් සියල්ල සම්පූර්ණයි" : "All lessons completed") : (si ? "ඔබේ ඉගෙනීම ඉදිරියට ගෙනයන්න" : "Continue your learning")}</h2>
-              <p className="academy-detail-copy" role={!progressLoaded ? "status" : progressError ? "alert" : undefined} aria-live={!progressLoaded ? "polite" : undefined}>{!progressLoaded ? (si ? "ඔබේ සුරැකි පාඩම් ප්‍රගතිය පරීක්ෂා කරමින්..." : "Checking your saved lesson progress...") : progressError ? (si ? "Browser Storage වෙතින් ප්‍රගතිය කියවීමට නොහැකි වුණා. මෙයින් පාඩම් සම්පූර්ණ කර නැති බව අදහස් නොවේ. නැවත උත්සාහ කරන්න." : "Saved progress could not be read from browser storage. This does not mean your lessons are incomplete. Please try again.") : si ? "සම්පූර්ණ කළ පාඩම් " + validCompleted + " / " + courseLessons.length + " · " + progressPercent + "%" : validCompleted + " of " + courseLessons.length + " lessons completed · " + progressPercent + "%"}</p>
-              {progressLoaded && progressError && <button type="button" className="academy-primary-button" onClick={() => setProgressRetry((attempt) => attempt + 1)}>{si ? "නැවත උත්සාහ කරන්න" : "Retry progress loading"}</button>}
-              {!progressError && <div className="dashboard-progress" role="progressbar" aria-label={si ? "පාඨමාලා ප්‍රගතිය" : "Course progress"} aria-busy={!progressLoaded} aria-valuenow={progressLoaded ? progressPercent : 0} aria-valuemin={0} aria-valuemax={100} aria-valuetext={progressLoaded ? (si ? `${progressPercent}% සම්පූර්ණයි` : `${progressPercent}% complete`) : (si ? "දත්ත ලබාගනිමින්" : "Loading progress")}><span style={{ width: (progressLoaded ? progressPercent : 0) + "%" }} /></div>}
-              {progressLoaded && !progressError && <Link href={"/academy/" + course.slug + "/learn/" + (nextLesson?.id ?? "lesson-1")} className="academy-primary-button">{validCompleted === courseLessons.length ? (si ? "නැවත පාඩම් බලන්න" : "Review lessons") : (si ? "ඊළඟ පාඩමට යන්න" : "Continue learning")} →</Link>}
-              {progressLoaded && !progressError && <Link href={"/academy/" + course.slug + "/quiz"} className="academy-secondary-link">{validCompleted === courseLessons.length ? (si ? "අවසන් පරීක්ෂණය ආරම්භ කරන්න" : "Start final assessment") : (si ? "පාඩම් සම්පූර්ණ කළ පසු අවසන් පරීක්ෂණය විවෘත වේ" : "Final assessment unlocks after all lessons")} →</Link>}
+              <h2>{!currentProgressLoaded ? (si ? "ප්‍රගතිය ලබාගනිමින්..." : "Loading your progress...") : progressError ? (si ? "සුරැකි ප්‍රගතිය ලබාගත නොහැකියි" : "Saved progress is unavailable") : validCompleted === courseLessons.length ? (si ? "පාඩම් සියල්ල සම්පූර්ණයි" : "All lessons completed") : (si ? "ඔබේ ඉගෙනීම ඉදිරියට ගෙනයන්න" : "Continue your learning")}</h2>
+              <p className="academy-detail-copy" role={!currentProgressLoaded ? "status" : progressError ? "alert" : undefined} aria-live={!currentProgressLoaded ? "polite" : undefined}>{!currentProgressLoaded ? (si ? "ඔබේ සුරැකි පාඩම් ප්‍රගතිය පරීක්ෂා කරමින්..." : "Checking your saved lesson progress...") : progressError ? (si ? "Browser Storage වෙතින් ප්‍රගතිය කියවීමට නොහැකි වුණා. මෙයින් පාඩම් සම්පූර්ණ කර නැති බව අදහස් නොවේ. නැවත උත්සාහ කරන්න." : "Saved progress could not be read from browser storage. This does not mean your lessons are incomplete. Please try again.") : si ? "සම්පූර්ණ කළ පාඩම් " + validCompleted + " / " + courseLessons.length + " · " + progressPercent + "%" : validCompleted + " of " + courseLessons.length + " lessons completed · " + progressPercent + "%"}</p>
+              {currentProgressLoaded && progressError && <button type="button" className="academy-primary-button" onClick={() => setProgressRetry((attempt) => attempt + 1)}>{si ? "නැවත උත්සාහ කරන්න" : "Retry progress loading"}</button>}
+              {!progressError && <div className="dashboard-progress" role="progressbar" aria-label={si ? "පාඨමාලා ප්‍රගතිය" : "Course progress"} aria-busy={!currentProgressLoaded} aria-valuenow={currentProgressLoaded ? progressPercent : 0} aria-valuemin={0} aria-valuemax={100} aria-valuetext={currentProgressLoaded ? (si ? `${progressPercent}% සම්පූර්ණයි` : `${progressPercent}% complete`) : (si ? "දත්ත ලබාගනිමින්" : "Loading progress")}><span style={{ width: (currentProgressLoaded ? progressPercent : 0) + "%" }} /></div>}
+              {currentProgressLoaded && !progressError && <Link href={"/academy/" + course.slug + "/learn/" + (nextLesson?.id ?? "lesson-1")} className="academy-primary-button">{validCompleted === courseLessons.length ? (si ? "නැවත පාඩම් බලන්න" : "Review lessons") : (si ? "ඊළඟ පාඩමට යන්න" : "Continue learning")} →</Link>}
+              {currentProgressLoaded && !progressError && <Link href={"/academy/" + course.slug + "/quiz"} className="academy-secondary-link">{validCompleted === courseLessons.length ? (si ? "අවසන් පරීක්ෂණය ආරම්භ කරන්න" : "Start final assessment") : (si ? "පාඩම් සම්පූර්ණ කළ පසු අවසන් පරීක්ෂණය විවෘත වේ" : "Final assessment unlocks after all lessons")} →</Link>}
               <Link href="/practice" className="academy-secondary-link">{si ? "Coding Practice වෙත යන්න" : "Open Coding Practice"} →</Link>
             </section>
           )}
