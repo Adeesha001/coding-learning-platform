@@ -25,10 +25,10 @@ assert.ok(course.includes('{free && (\n            <section className="academy-d
 assert.ok(course.includes('course.curriculum[language].map((topic, index) => <li key={topic}>'), "the free course must retain its complete curriculum list");
 assert.ok(!course.includes("overview of the Premium course topics"), "Premium course topic previews must not be exposed");
 assert.ok(!course.includes("Locked Premium lesson topic"), "Premium course curriculum preview labels must not be rendered");
-assert.ok(course.includes('aria-busy={!progressLoaded}'), "course progress must expose when saved progress is loading");
-assert.ok(course.includes('aria-valuenow={progressLoaded ? progressPercent : 0}'), "course progress must expose a safe value while loading");
-assert.ok(course.includes('aria-valuetext={progressLoaded ?'), "course progress must announce loading or its localized percentage");
-assert.ok(course.includes("const [progressError, setProgressError] = useState(false);"), "course detail must track saved-progress read failures separately from zero progress");
+assert.ok(course.includes('aria-busy={!currentProgressLoaded}'), "course progress must expose when saved progress is loading");
+assert.ok(course.includes('aria-valuenow={currentProgressLoaded ? progressPercent : 0}'), "course progress must expose a safe value while loading");
+assert.ok(course.includes('aria-valuetext={currentProgressLoaded ?'), "course progress must announce loading or its localized percentage");
+assert.ok(course.includes("const [progressCourseSlug, setProgressCourseSlug] = useState<string | null>(null);") && course.includes("const currentProgressLoaded = progressLoaded && progressCourseSlug === params.courseSlug;"), "course detail must track saved-progress read failures separately from zero progress");
 assert.ok(course.includes("setProgressError(true);"), "course detail must record a failed browser-storage read");
 assert.ok(course.includes("const [progressRetry, setProgressRetry] = useState(0);"), "course detail must track explicit progress retry attempts");
 assert.ok(course.includes("params.courseSlug, course?.access, progressRetry"), "retrying progress must rerun the browser-storage read");
