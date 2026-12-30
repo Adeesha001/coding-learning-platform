@@ -119,13 +119,15 @@ function CourseDetailContent() {
 
 
 export default function CourseDetailPage() {
+  const { language } = useLanguage();
+  const si = language === "si";
   return (
     <Suspense
       fallback={
-        <main className="academy-page">
+        <main className="academy-page" aria-busy="true">
           <div className="academy-container academy-not-found">
             <p className="academy-eyebrow">ACADEMY</p>
-            <h1>Loading course…</h1>
+            <h1 role="status" aria-live="polite">{si ? "පාඨමාලාව ලබාගනිමින්..." : "Loading course..."}</h1>
           </div>
         </main>
       }
