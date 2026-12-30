@@ -54,6 +54,7 @@ check(true, "Every course category has a non-empty English and Sinhala label");
 
 check(Array.isArray(courses) && courses.length === 15, "Exactly 15 courses are registered");
 const slugs = new Set();
+const courseDescriptions = { en: new Set(), si: new Set() };
 for (const course of courses) {
   assert(course.slug && !slugs.has(course.slug), `Course slug is missing or duplicated: ${course.slug}`);
   assert(typeof course.slug === "string" && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(course.slug), `Course slug is not URL-safe: ${course.slug}`);
@@ -64,6 +65,12 @@ for (const course of courses) {
   assert(Number.isInteger(course.lessons) && course.lessons > 0, `Invalid lesson count for ${course.slug}`);
   for (const field of ["title", "description"]) {
     for (const language of ["en", "si"]) assert(typeof course[field]?.[language] === "string" && course[field][language].trim(), `Missing ${language} ${field} for ${course.slug}`);
+  }
+  for (const language of ["en", "si"]) {
+    const description = course.description?.[language]?.trim().replace(/\\s+/g, " ").toLocaleLowerCase() ?? "";
+    assert(description.length >= (language === "en" ? 35 : 20), `Course description is too short in ${language} for ${course.slug}`);
+    assert(!courseDescriptions[language].has(description), `Repeated ${language} course description in ${course.slug}`);
+    courseDescriptions[language].add(description);
   }
   for (const field of ["curriculum"]) {
     for (const language of ["en", "si"]) {
