@@ -47,7 +47,10 @@ function AssessmentResultContent() {
     {storageError && <p role="alert" className="practice-code-note">{si
       ? "Browser Storage වෙත පිවිසීමට නොහැකි වුණා. Browser සැකසුම් පරීක්ෂා කර නැවත උත්සාහ කරන්න."
       : "Browser storage is unavailable. Check your browser settings and try again."}</p>}
-    <Link className="academy-primary-button" href={"/academy/" + course.slug + "/quiz"}>{si ? "ඇගයීමට යන්න" : "Open assessment"}</Link>
+    <div className="dashboard-links">
+      <Link className="academy-primary-button" href={"/academy/" + course.slug + "/quiz"}>{si ? "ඇගයීමට යන්න" : "Open assessment"}</Link>
+      <Link href="/dashboard">{si ? "Dashboard වෙත ආපසු" : "Back to dashboard"} →</Link>
+    </div>
   </div></main>;
 
   return <main className="academy-page">
