@@ -41,6 +41,23 @@ const courses = courseModule.courses;
 const categoryLabels = courseModule.categoryLabels;
 const assessments = assessmentModule.finalAssessmentTasks;
 
+// Temporary targeted diagnostics for generated Node, Full-Stack and AI lessons.
+for (const slug of ["node-backend", "full-stack", "ai-app-development"]) {
+  const lessons = lessonModule.getCourseLessons(slug);
+  console.log("[academy-data-debug]", JSON.stringify({
+    slug,
+    lessonCount: lessons.length,
+    firstLessonId: lessons[0]?.id ?? null,
+    firstCode: lessons[0]?.blocks?.map((block) => block.code ?? "").filter(Boolean).join("\\n").slice(0, 180) ?? null,
+    firstPracticeKeys: lessons[0]?.practice ? Object.keys(lessons[0].practice) : null,
+    firstQuestion: lessons[0]?.practice?.question ?? null,
+    firstOptionCounts: {
+      en: lessons[0]?.practice?.options?.en?.length ?? null,
+      si: lessons[0]?.practice?.options?.si?.length ?? null
+    }
+  }));
+}
+
 // Category labels are shown in both language modes, so validate every registered label.
 for (const [category, labels] of Object.entries(categoryLabels)) {
   for (const language of ["en", "si"]) {
