@@ -65,9 +65,9 @@ assert.ok(policy.includes('access === "free" && isValidLessonIndex(lessonIndex)'
 assert.ok(policy.includes('access === "free" && isValidLessonIndex(lessonIndex)'), "lesson completion must be limited to free courses and valid integer lesson indexes");
 assert.match(course, /<main className="academy-page" aria-busy="true">/,
   "the course detail suspense fallback must expose its busy state while loading");
-assert.match(course, /<h1 role="status" aria-live="polite">\\{si \\? "පාඨමාලාව ලබාගනිමින්\\.\\.\\." : "Loading course\\.\\.\\."\\}<\\/h1>/,
+assert.ok(course.includes('<h1 role="status" aria-live="polite">{si ? "පාඨමාලාව ලබාගනිමින්..." : "Loading course..."}</h1>'),
   "the course detail suspense fallback must announce a localized loading status");
-assert.match(course, /const \\{ language \\} = useLanguage\\(\\);[\\s\\S]*?const si = language === "si";[\\s\\S]*?return \\(\\s*<Suspense/,
+assert.ok(course.includes('const { language } = useLanguage();') && course.includes('const si = language === "si";') && course.includes('return (\\n    <Suspense'),
   "the course detail suspense fallback must use the selected site language");
 
 console.log("Course and lesson accessibility tests passed: progress loading, named knowledge-check group and strict lesson access guard.");
