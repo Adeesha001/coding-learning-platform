@@ -79,6 +79,28 @@ check(courses.filter((course) => course.access === "premium").length === 14, "Ex
 check(courses.find((course) => course.slug === "computer-coding-fundamentals")?.lessons === 4, "The complete free Fundamentals course must contain exactly four lessons");
 check(courses.reduce((total, course) => total + course.lessons, 0) === 111, "The 15-course catalogue must contain exactly 111 lessons");
 check(courses.filter((course) => course.access === "premium").reduce((total, course) => total + course.lessons, 0) === 107, "All 107 lessons across the 14 Premium courses must remain Premium");
+const expectedLessonCounts = new Map([
+  ["computer-coding-fundamentals", 4],
+  ["html", 6],
+  ["css", 6],
+  ["javascript-basics", 8],
+  ["python-basics", 8],
+  ["sql-basics", 7],
+  ["git-github", 6],
+  ["advanced-javascript", 9],
+  ["react", 9],
+  ["node-backend", 8],
+  ["full-stack", 8],
+  ["ai-app-development", 8],
+  ["app-development", 8],
+  ["game-development", 8],
+  ["cybersecurity", 8]
+]);
+check(
+  courses.every((course) => expectedLessonCounts.get(course.slug) === course.lessons) &&
+  expectedLessonCounts.size === courses.length,
+  "Every course must retain its individually approved lesson count"
+);
 assert(courses.find((course) => course.slug === "computer-coding-fundamentals")?.access === "free", "Fundamentals course must remain free");
 assert(courses.every((course) => course.slug === "computer-coding-fundamentals" || course.access === "premium"), "All non-fundamentals courses must remain Premium");
 check(
