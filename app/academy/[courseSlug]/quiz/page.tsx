@@ -40,6 +40,7 @@ function QuizContent() {
   const [bestScore, setBestScore] = useState<number | null>(null);
   const [storageError, setStorageError] = useState(false);
   const [progressLoaded, setProgressLoaded] = useState(false);
+  const [progressCourseSlug, setProgressCourseSlug] = useState<string | null>(null);
   const [progressLoadError, setProgressLoadError] = useState(false);
   const [progressRetry, setProgressRetry] = useState(0);
   useEffect(() => {
@@ -55,11 +56,13 @@ function QuizContent() {
       // Restore only known lesson IDs and a valid score.
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setCompletedLessons(completed);
+      setProgressCourseSlug(params.courseSlug);
       setBestScore(typeof results === "number" && Number.isInteger(results) && results >= 0 && results <= assessmentQuestionCount ? results : null);
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setProgressLoadError(false);
     } catch {
       setCompletedLessons([]);
+      setProgressCourseSlug(params.courseSlug);
       setBestScore(null);
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setProgressLoadError(true);
@@ -67,6 +70,7 @@ function QuizContent() {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setProgressLoaded(true);
   }, [params.courseSlug, assessmentQuestionCount, progressRetry]);
+  const progressReady = progressLoaded && progressCourseSlug === params.courseSlug;
   if (!course) return <main className="academy-page"><div className="academy-container academy-not-found"><h1>{si ? "පාඨමාලාව හමු වුණේ නැහැ" : "Course not found"}</h1><Link className="academy-primary-button" href="/academy">Academy</Link></div></main>;
   const courseLessons = getCourseLessons(course.slug);
   // Build each course assessment from its own lesson knowledge checks.
@@ -85,7 +89,7 @@ function QuizContent() {
   const score = assessmentQuestions.reduce((sum,item,index)=>sum+(answers[index]===item.answer?1:0),0);
   if (course.access === "premium") return <main className="academy-page"><section className="academy-detail-hero"><div className="academy-container"><Link href={"/academy/" + course.slug} className="academy-back">← {si ? "පාඨමාලාවට ආපසු" : "Back to course"}</Link><p className="academy-eyebrow">PREMIUM · {si ? "අවසන් ඇගයීම" : "FINAL ASSESSMENT"}</p><h1 className="lesson-page-title">{si ? "අවසන් පරීක්ෂණය Premium තුළ ඇත" : "Final assessment is part of Premium"}</h1><p className="academy-intro">{si ? "මෙම පාඨමාලාව සඳහා පාඩම්වල දැනුම් පරීක්ෂණ මත පදනම් වූ ඇගයීම් ප්‍රශ්න සකස් කර ඇත. ඒවාට පිවිසීමට Premium ප්‍රවේශය අවශ්‍ය වේ." : "A course-specific assessment question set is prepared from this course’s lesson checks. Premium access is required to take it."}</p><Link className="academy-primary-button" href="/#premium">{si ? "Premium විස්තර" : "Explore Premium"} →</Link></div></section></main>;
   if (assessmentQuestions.length === 0) return <main className="academy-page"><div className="academy-container academy-not-found"><h1>{si ? "ඇගයීම් ප්‍රශ්න තවම සූදානම් නැහැ" : "Assessment questions are not available yet"}</h1><Link className="academy-primary-button" href={"/academy/" + course.slug}>{si ? "පාඨමාලාවට ආපසු" : "Back to course"}</Link></div></main>;
-  if (!progressLoaded || progressLoadError) return <main className="academy-page"><section className="academy-detail-hero"><div className="academy-container"><Link href={"/academy/" + course.slug} className="academy-back">← {si ? "පාඨමාලාවට ආපසු" : "Back to course"}</Link><h1 className="lesson-page-title" role="status" aria-live="polite">{!progressLoaded ? (si ? "පාඩම් ප්‍රගතිය පරීක්ෂා කරමින්..." : "Checking lesson progress...") : (si ? "පාඩම් ප්‍රගතිය ලබාගත නොහැකියි" : "Lesson progress is unavailable")}</h1><p className="academy-intro">{!progressLoaded ? (si ? "අවසන් පරීක්ෂණයට පිවිසීමට පෙර සුරැකි ප්‍රගතිය තහවුරු කරමින්..." : "Verifying saved progress before opening the assessment...") : (si ? "ප්‍රගතිය තහවුරු නොකර අවසන් පරීක්ෂණය විවෘත කළ නොහැකියි. නැවත උත්සාහ කරන්න." : "The assessment stays locked until saved progress can be verified. Please retry.")}</p>{progressLoaded && progressLoadError && <button type="button" className="academy-primary-button" onClick={() => { setProgressLoaded(false); setProgressRetry((attempt) => attempt + 1); }}>{si ? "නැවත උත්සාහ කරන්න" : "Retry progress loading"}</button>}</div></section></main>;
+  if (!progressReady || progressLoadError) return <main className="academy-page"><section className="academy-detail-hero"><div className="academy-container"><Link href={"/academy/" + course.slug} className="academy-back">← {si ? "පාඨමාලාවට ආපසු" : "Back to course"}</Link><h1 className="lesson-page-title" role="status" aria-live="polite">{!progressReady ? (si ? "පාඩම් ප්‍රගතිය පරීක්ෂා කරමින්..." : "Checking lesson progress...") : (si ? "පාඩම් ප්‍රගතිය ලබාගත නොහැකියි" : "Lesson progress is unavailable")}</h1><p className="academy-intro">{!progressReady ? (si ? "අවසන් පරීක්ෂණයට පිවිසීමට පෙර සුරැකි ප්‍රගතිය තහවුරු කරමින්..." : "Verifying saved progress before opening the assessment...") : (si ? "ප්‍රගතිය තහවුරු නොකර අවසන් පරීක්ෂණය විවෘත කළ නොහැකියි. නැවත උත්සාහ කරන්න." : "The assessment stays locked until saved progress can be verified. Please retry.")}</p>{progressReady && progressLoadError && <button type="button" className="academy-primary-button" onClick={() => { setProgressLoaded(false); setProgressRetry((attempt) => attempt + 1); }}>{si ? "නැවත උත්සාහ කරන්න" : "Retry progress loading"}</button>}</div></section></main>;
   const validLessonIds = new Set(courseLessons.map((lesson) => lesson.id));
   const completedCount = new Set(completedLessons.filter((lessonId) => validLessonIds.has(lessonId))).size;
   const allLessonsComplete = courseLessons.length > 0 && completedCount === courseLessons.length;
