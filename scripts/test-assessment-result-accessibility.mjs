@@ -27,8 +27,8 @@ assert.match(source, /<h1 role="status" aria-live="polite">\{si \? "ප්‍ර
   "the localized result loading message must be announced politely");
 assert.match(source, /fallback=\{<main className="academy-page" aria-busy="true">/,
   "the suspense fallback must expose its busy state");
-assert.match(source, /<h1 role="status" aria-live="polite">Loading result…<\/h1>/,
-  "the suspense fallback loading message must be announced");
+assert.match(source, /\{si \? "ප්‍රතිඵල ලබාගනිමින්\.\.\." : "Loading result\.\.\."\}/,
+  "the suspense fallback loading message must be localized in Sinhala and English");
 
 assert.match(source, /const attemptId = searchParams\.get\("attempt"\)/,
   "the result page must read the requested attempt identifier from the URL");
