@@ -67,7 +67,7 @@ for (const course of courses) {
     for (const language of ["en", "si"]) assert(typeof course[field]?.[language] === "string" && course[field][language].trim(), `Missing ${language} ${field} for ${course.slug}`);
   }
   for (const language of ["en", "si"]) {
-    const description = course.description?.[language]?.trim().replace(/\\s+/g, " ").toLocaleLowerCase() ?? "";
+    const description = course.description?.[language]?.trim().replace(/\s+/g, " ").toLocaleLowerCase() ?? "";
     assert(description.length >= (language === "en" ? 35 : 20), `Course description is too short in ${language} for ${course.slug}`);
     assert(!courseDescriptions[language].has(description), `Repeated ${language} course description in ${course.slug}`);
     courseDescriptions[language].add(description);
