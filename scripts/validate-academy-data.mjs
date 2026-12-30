@@ -75,6 +75,7 @@ for (const course of courses) {
 }
 check(slugs.size === 15, "Course slugs are unique");
 check(courses.filter((course) => course.access === "free").length === 1, "Exactly one course is fully free");
+check(courses.find((course) => course.access === "free")?.slug === "computer-coding-fundamentals", "Computer & Coding Fundamentals must remain the only free course");
 check(courses.filter((course) => course.access === "premium").length === 14, "Exactly 14 courses are Premium");
 check(courses.find((course) => course.slug === "computer-coding-fundamentals")?.lessons === 4, "The complete free Fundamentals course must contain exactly four lessons");
 check(courses.reduce((total, course) => total + course.lessons, 0) === 111, "The 15-course catalogue must contain exactly 111 lessons");
