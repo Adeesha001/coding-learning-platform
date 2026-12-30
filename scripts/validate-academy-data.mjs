@@ -180,9 +180,10 @@ for (const course of courses) {
   const practiceQuestions = { en: new Set(), si: new Set() };
   const lessonExamples = [];
   let lessonMinutes = 0;
-  for (const lesson of lessons) {
+  for (const [lessonIndex, lesson] of lessons.entries()) {
     assert(lesson.id && !lessonIds.has(lesson.id), `Missing or duplicate lesson id in ${course.slug}: ${lesson.id}`);
     assert(typeof lesson.id === "string" && /^lesson-[1-9][0-9]*$/.test(lesson.id), `Lesson id is not route-safe in ${course.slug}: ${lesson.id}`);
+    assert(lesson.id === `lesson-${lessonIndex + 1}`, `Lesson IDs must be sequential and match curriculum order in ${course.slug}: expected lesson-${lessonIndex + 1}, received ${lesson.id}`);
     lessonIds.add(lesson.id);
     for (const language of ["en", "si"]) {
       const normalizedTitle = lesson.title?.[language]?.trim().replace(/\s+/g, " ").toLocaleLowerCase() ?? "";
