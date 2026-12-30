@@ -226,8 +226,8 @@ for (const course of courses) {
       const practice = lesson.practice;
       assert(typeof practice.question?.en === "string" && practice.question.en.trim(), `Missing English practice question in ${course.slug}/${lesson.id}`);
       assert(typeof practice.question?.si === "string" && practice.question.si.trim(), `Missing Sinhala practice question in ${course.slug}/${lesson.id}`);
-      assert(practice.question.en.trim().length >= 12, `English knowledge-check question is too short in ${course.slug}/${lesson.id}`);
-      assert(practice.question.si.trim().length >= 8, `Sinhala knowledge-check question is too short in ${course.slug}/${lesson.id}`);
+      assert((practice.question?.en?.trim().length ?? 0) >= 12, `English knowledge-check question is too short in ${course.slug}/${lesson.id}`);
+      assert((practice.question?.si?.trim().length ?? 0) >= 8, `Sinhala knowledge-check question is too short in ${course.slug}/${lesson.id}`);
       assert(typeof practice.explanation?.en === "string" && practice.explanation.en.trim().length >= 20, `English knowledge-check explanation is missing or too short in ${course.slug}/${lesson.id}`);
       assert(typeof practice.explanation?.si === "string" && practice.explanation.si.trim().length >= 12, `Sinhala knowledge-check explanation is missing or too short in ${course.slug}/${lesson.id}`);
       const hasEnglishOptions = Array.isArray(practice.options?.en);
