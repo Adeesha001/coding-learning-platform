@@ -7,6 +7,7 @@ const styles = fs.readFileSync(path.join(process.cwd(), "app/globals.css"), "utf
 
 assert.ok(page.includes('<div className="practice-file-tabs" role="tablist" aria-label={si ? "කේත ගොනු" : "Code files"}>'), "code file selector needs a localized tab-list name");
 assert.ok(page.includes('role="tab" aria-selected={activeFile === file}'), "file tabs must expose selected state");
+assert.ok(page.includes('aria-pressed={selectedId === item.id}'), "challenge selection buttons must expose their selected state to assistive technology");
 assert.ok(page.includes('<label className="practice-muted" htmlFor="practice-code">'), "code editor needs a visible label");
 assert.ok(page.includes('<textarea id="practice-code"'), "code editor must match its label ID");
 assert.ok(page.includes("maxLength={PRACTICE_DRAFT_MAX_LENGTH}"), "code editor must enforce the same size limit as draft storage");
