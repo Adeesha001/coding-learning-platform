@@ -30,6 +30,10 @@ assert.ok(course.includes('aria-valuenow={progressLoaded ? progressPercent : 0}'
 assert.ok(course.includes('aria-valuetext={progressLoaded ?'), "course progress must announce loading or its localized percentage");
 assert.ok(course.includes("const [progressError, setProgressError] = useState(false);"), "course detail must track saved-progress read failures separately from zero progress");
 assert.ok(course.includes("setProgressError(true);"), "course detail must record a failed browser-storage read");
+assert.ok(course.includes("const [progressRetry, setProgressRetry] = useState(0);"), "course detail must track explicit progress retry attempts");
+assert.ok(course.includes("params.courseSlug, course?.access, progressRetry"), "retrying progress must rerun the browser-storage read");
+assert.ok(course.includes("onClick={() => setProgressRetry((attempt) => attempt + 1)}"), "course storage errors must expose a working retry action");
+assert.ok(course.includes("Retry progress loading") && course.includes("නැවත උත්සාහ කරන්න"), "the progress retry action must be bilingual");
 assert.ok(course.includes("Saved progress is unavailable"), "course detail must explain unavailable progress in English");
 assert.ok(course.includes("සුරැකි ප්‍රගතිය ලබාගත නොහැකියි"), "course detail must explain unavailable progress in Sinhala");
 assert.ok(course.includes("{!progressError && <div className=\"dashboard-progress\""), "course detail must not display a false zero progress bar after a storage failure");
