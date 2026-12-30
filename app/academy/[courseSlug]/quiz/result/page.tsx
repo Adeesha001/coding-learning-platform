@@ -82,5 +82,7 @@ function AssessmentResultContent() {
 
 
 export default function AssessmentResultPage() {
-  return <Suspense fallback={<main className="academy-page" aria-busy="true"><div className="academy-container academy-not-found"><h1 role="status" aria-live="polite">Loading result…</h1></div></main>}><AssessmentResultContent /></Suspense>;
+  const { language } = useLanguage();
+  const si = language === "si";
+  return <Suspense fallback={<main className="academy-page" aria-busy="true"><div className="academy-container academy-not-found"><h1 role="status" aria-live="polite">{si ? "ප්‍රතිඵල ලබාගනිමින්..." : "Loading result..."}</h1></div></main>}><AssessmentResultContent /></Suspense>;
 }
