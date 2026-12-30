@@ -49,7 +49,10 @@ for (const slug of ["node-backend", "full-stack", "ai-app-development"]) {
     lessonCount: lessons.length,
     firstLessonId: lessons[0]?.id ?? null,
     firstCode: lessons[0]?.blocks?.map((block) => block.code ?? "").filter(Boolean).join("\\n").slice(0, 180) ?? null,
-    firstPracticeKeys: lessons[0]?.practice ? Object.keys(lessons[0].practice) : null,
+    practiceType: typeof lessons[0]?.practice,
+    practiceIsArray: Array.isArray(lessons[0]?.practice),
+    practicePreview: typeof lessons[0]?.practice === "string" ? lessons[0].practice.slice(0, 180) : null,
+    firstPracticeKeys: lessons[0]?.practice ? Object.keys(lessons[0].practice).slice(0, 12) : null,
     firstQuestion: lessons[0]?.practice?.question ?? null,
     firstOptionCounts: {
       en: lessons[0]?.practice?.options?.en?.length ?? null,
