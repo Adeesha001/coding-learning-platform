@@ -50,6 +50,9 @@ assert.match(source, /Browser Storage වෙත පිවිසීමට නො�
 assert.match(source, /storageError && <p role="alert" className="practice-code-note">/,
   "storage failures must be announced accessibly as an alert");
 
+assert.match(source, /<Link href="\/dashboard">\{si \? "Dashboard වෙත ආපසු" : "Back to dashboard"\} →<\/Link>/,
+  "learners without a saved result must have a clear route back to the dashboard");
+
 assert.match(source, /<section className="academy-container dashboard-content assessment-answer-review" aria-labelledby="assessment-answer-review-title">/,
   "the answer review section must use its responsive class and be programmatically associated with its heading");
 assert.match(source, /<h2 id="assessment-answer-review-title">\{si \? "පිළිතුරු සමාලෝචනය" : "Answer review"\}<\/h2>/,
