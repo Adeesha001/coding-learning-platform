@@ -56,12 +56,15 @@ function QuizContent() {
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setCompletedLessons(completed);
       setBestScore(typeof results === "number" && Number.isInteger(results) && results >= 0 && results <= assessmentQuestionCount ? results : null);
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setProgressLoadError(false);
     } catch {
       setCompletedLessons([]);
       setBestScore(null);
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setProgressLoadError(true);
     }
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setProgressLoaded(true);
   }, [params.courseSlug, assessmentQuestionCount, progressRetry]);
   if (!course) return <main className="academy-page"><div className="academy-container academy-not-found"><h1>{si ? "පාඨමාලාව හමු වුණේ නැහැ" : "Course not found"}</h1><Link className="academy-primary-button" href="/academy">Academy</Link></div></main>;
