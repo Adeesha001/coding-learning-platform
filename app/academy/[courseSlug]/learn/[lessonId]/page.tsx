@@ -172,7 +172,7 @@ function LessonContent() {
               return (
                 <div key={item.id} className="lesson-side-link locked" aria-disabled="true">
                   <span>{String(index + 1).padStart(2, "0")}</span>
-                  <span>{item.title[language]}</span>
+                  <span>{si ? "Premium පාඩම" : "Premium lesson"}</span>
                   <span aria-label={si ? "Premium පාඩම" : "Premium lesson"}>🔒</span>
                 </div>
               );
