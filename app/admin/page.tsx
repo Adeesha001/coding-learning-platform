@@ -17,6 +17,7 @@ export default function AdminDashboardPage() {
 
   const freeCourses = courses.filter((course) => course.access === "free").length;
   const premiumCourses = courses.filter((course) => course.access === "premium").length;
+  const totalLessons = courses.reduce((total, course) => total + getCourseLessons(course.slug).length, 0);
   const curriculumMismatches = countCurriculumMismatches(courses, getCourseLessons);
 
   const filteredCourses = useMemo(() => {
@@ -63,6 +64,7 @@ export default function AdminDashboardPage() {
           <article className="academy-detail-panel admin-stat"><span>{si ? "මුළු පාඨමාලා" : "TOTAL COURSES"}</span><strong>{courses.length}</strong><small>{si ? "පාඨමාලා දත්ත ගොනුවෙන්" : "From the course catalogue"}</small></article>
           <article className="academy-detail-panel admin-stat"><span>{si ? "නොමිලේ" : "FREE COURSES"}</span><strong>{freeCourses}</strong><small>{si ? "නොමිලේ ප්‍රවේශය" : "Free access"}</small></article>
           <article className="academy-detail-panel admin-stat"><span>{si ? "Premium" : "PREMIUM COURSES"}</span><strong>{premiumCourses}</strong><small>{si ? "Premium ප්‍රවේශය" : "Premium access"}</small></article>
+          <article className="academy-detail-panel admin-stat"><span>{si ? "මුළු පාඩම්" : "TOTAL LESSONS"}</span><strong>{totalLessons}</strong><small>{si ? "පාඨමාලා 15 පුරා ඇති පාඩම්" : "Across all 15 courses"}</small></article>
           <article className="academy-detail-panel admin-stat"><span>{si ? "පාඩම් ගුණාත්මකභාවය" : "LESSON QUALITY CHECK"}</span><strong>{curriculumMismatches === 0 ? (si ? "හරි" : "OK") : curriculumMismatches}</strong><small>{si ? "විෂයමාලාව, උදාහරණ සහ දැනුම් පරීක්ෂණ" : "Curriculum, code examples and knowledge checks"}</small></article>
         </div>
 
