@@ -20,6 +20,8 @@ assert.ok(page.includes("Completed challenges:"), "completion count must be visi
 assert.ok(page.includes("සම්පූර්ණ කළ අභියෝග:"), "completion count must be visible in Sinhala");
 assert.ok(page.includes("JavaScript is kept separate and is not executed"), "page must disclose JavaScript is not executed");
 assert.ok(page.includes(String.raw`/\.card\s*\{[^}]*\b(?:background(?:-color)?|background-image)\s*:/i`), "CSS background and background-image checks must be scoped to the .card rule");
+assert.ok(page.includes("background-color or background-image"), "CSS challenge hint must explain both accepted background options in English");
+assert.ok(page.includes("background-color හෝ background-image"), "CSS challenge hint must explain both accepted background options in Sinhala");
 assert.ok(page.includes(String.raw`/\.card\s*\{[^}]*\bpadding\s*:/i`), "CSS padding check must be scoped to the .card rule");
 assert.ok(page.includes(String.raw`/\.card\s*\{[^}]*\bborder-radius\s*:/i`), "CSS border-radius check must be scoped to the .card rule");
 assert.ok(styles.includes(".practice-workspace { display:grid; grid-template-columns:300px minmax(0,1fr);"), "workspace must retain its desktop two-column layout");
