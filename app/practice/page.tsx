@@ -50,7 +50,7 @@ const challenges = [
     description: { en: "Add a background, spacing and rounded corners to a content card.", si: "Content Card එකකට Background, ඉඩකඩ සහ වටකුරු කොන් එක් කරන්න." },
     starter: ".card {\n  /* Add your styles */\n}\n",
     hint: { en: "Try background-color, padding and border-radius declarations.", si: "background-color, padding සහ border-radius නියමයන් භාවිත කරන්න." },
-    checks: [/(?:background(?:-color)?|background-image)\s*:/i, /\bpadding\s*:/i, /\bborder-radius\s*:/i],
+    checks: [/\.card\s*\{[^}]*\bbackground(?:-color)?\s*:/i, /\.card\s*\{[^}]*\bpadding\s*:/i, /\.card\s*\{[^}]*\bborder-radius\s*:/i],
     success: { en: "Great! Your CSS includes the requested visual properties.", si: "නියමයි! අවශ්‍ය CSS සැකසුම් ඔබ එක් කර තිබෙනවා." },
     retry: { en: "Add a background, padding and border-radius to the card rule.", si: "Card Rule එකට Background, Padding සහ Border Radius එක් කරන්න." },
   },
