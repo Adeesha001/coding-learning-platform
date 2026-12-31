@@ -39,6 +39,7 @@ assert.ok(course.includes("සුරැකි ප්‍රගතිය ලබා
 assert.ok(course.includes("{!progressError && <div className=\"dashboard-progress\""), "course detail must not display a false zero progress bar after a storage failure");
 assert.ok(course.includes("{currentProgressLoaded && !progressError && <Link href={\"/academy/\" + course.slug + \"/quiz\"}"), "final assessment navigation must remain hidden until current-course progress is verified");
 assert.ok(course.includes('role={!currentProgressLoaded ? "status" : progressError ? "alert" : undefined}'), "course progress loading and storage-error messages must be announced for the current course only");
+assert.ok(course.includes('aria-live={!currentProgressLoaded ? "polite" : undefined}'), "course progress loading announcements must be polite and stop repeating after progress is loaded");
 assert.ok(course.includes('{currentProgressLoaded && !progressError && <Link href={"/academy/" + course.slug + "/learn/'), "continue learning must wait until current-course saved progress is successfully read");
 assert.ok(course.includes('{currentProgressLoaded && !progressError && <Link href={"/academy/" + course.slug + "/quiz"}'), "assessment navigation must wait until current-course saved progress is successfully read");
 assert.ok(lesson.includes('role="progressbar" aria-label={si ? "පාඩම් ප්‍රගතිය" : "Lesson progress"}'), "lesson progress must expose a localized progressbar name");
