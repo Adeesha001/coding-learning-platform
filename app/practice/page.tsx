@@ -165,7 +165,7 @@ export default function PracticePage() {
           <p className="academy-eyebrow">{si ? "කේතකරණ අභියෝග" : "CODE CHALLENGES"}</p>
           <h2>{si ? "අභියෝග තෝරන්න" : "Choose a challenge"}</h2>
           <p className="practice-muted">{si ? "ඔබට කැමති අභියෝගයක් තෝරා කේතය ලියන්න." : "Select a task and write your code in the editor."}</p>
-          <p className="practice-progress-count">{si ? `සම්පූර්ණ කළ අභියෝග: ${completedIds.length} / ${challenges.length}` : `Completed challenges: ${completedIds.length} / ${challenges.length}`}</p>
+          <p className="practice-progress-count" aria-live="polite" aria-atomic="true">{si ? `සම්පූර්ණ කළ අභියෝග: ${completedIds.length} / ${challenges.length}` : `Completed challenges: ${completedIds.length} / ${challenges.length}`}</p>
           {challenges.map((item, index) => (
             <button key={item.id} type="button" aria-pressed={selectedId === item.id} className={selectedId === item.id ? "practice-challenge active" : "practice-challenge"} onClick={() => chooseChallenge(item.id)}>
               <strong>{String(index + 1).padStart(2, "0")} · {item.title[language]}</strong>
