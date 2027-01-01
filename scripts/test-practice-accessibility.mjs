@@ -17,6 +17,7 @@ assert.ok(page.includes('onClick={() => setShowHint((value) => !value)}'), "hint
 assert.ok(page.includes('onClick={() => setShowPreview((value) => !value)}'), "preview visibility control must remain interactive");
 assert.ok(page.includes('onClick={() => { setChallengeDrafts((previous) => { const next = { ...previous, [selected.id]: selected.starter };'), "reset must restore the selected challenge starter");
 assert.ok(page.includes("Completed challenges:"), "completion count must be visible in English");
+assert.ok(page.includes('className="practice-progress-count" aria-live="polite" aria-atomic="true"'), "completion count changes must be announced politely and as one complete status");
 assert.ok(page.includes("සම්පූර්ණ කළ අභියෝග:"), "completion count must be visible in Sinhala");
 assert.ok(page.includes("JavaScript is kept separate and is not executed"), "page must disclose JavaScript is not executed");
 assert.ok(page.includes(String.raw`/\.card\s*\{[^}]*\b(?:background(?:-color)?|background-image)\s*:/i`), "CSS background and background-image checks must be scoped to the .card rule");
