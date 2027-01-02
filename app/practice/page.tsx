@@ -187,10 +187,10 @@ export default function PracticePage() {
           </div>
           <label className="practice-muted" htmlFor="practice-code">{si ? `${activeFile.toUpperCase()} කේතය` : `Your ${activeFile.toUpperCase()} code`}</label>
           <textarea id="practice-code" className="practice-editor" maxLength={PRACTICE_DRAFT_MAX_LENGTH} spellCheck={false} value={code} onChange={(event) => { if (activeFile === selected.file) { setChallengeDrafts((previous) => { const next = { ...previous, [selected.id]: event.target.value }; try { window.localStorage.setItem(practiceDraftsKey, serializePracticeDrafts(next, challenges.map((challenge) => challenge.id))); } catch { /* Keep editing available when storage is unavailable. */ } return next; }); } else { setFiles((previous) => ({ ...previous, [activeFile]: event.target.value })); } setFeedback(null); }} />
-          <section className="practice-preview">
+          <section id="practice-preview-panel" className="practice-preview">
             <div className="practice-toolbar">
               <div><p className="academy-eyebrow">{si ? "සජීවී ප්‍රතිඵලය" : "LIVE PREVIEW"}</p><h2>{si ? "ඔබේ වෙබ් පිටුව" : "Your web page"}</h2></div>
-              <button type="button" className="practice-preview-toggle" onClick={() => setShowPreview((value) => !value)}>{showPreview ? (si ? "සඟවන්න" : "Hide preview") : (si ? "පෙන්වන්න" : "Show preview")}</button>
+              <button type="button" className="practice-preview-toggle" aria-expanded={showPreview} aria-controls="practice-preview-panel" onClick={() => setShowPreview((value) => !value)}>{showPreview ? (si ? "සඟවන්න" : "Hide preview") : (si ? "පෙන්වන්න" : "Show preview")}</button>
             </div>
             {showPreview && <iframe title={si ? "කේතයේ පෙරදසුන" : "Code preview"} className="practice-preview-frame" sandbox="" referrerPolicy="no-referrer" srcDoc={previewDocument} />}
           </section>
