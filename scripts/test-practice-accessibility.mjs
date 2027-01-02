@@ -16,7 +16,7 @@ assert.ok(page.includes('className={feedback === "success" ? "practice-feedback 
 assert.ok(page.includes('onClick={() => setShowHint((value) => !value)}'), "hint control must remain interactive");
 assert.ok(page.includes('onClick={() => setShowPreview((value) => !value)}'), "preview visibility control must remain interactive");
 assert.ok(page.includes('aria-expanded={showPreview} aria-controls="practice-preview-panel"'), "preview toggle must expose its expanded state and controlled panel");
-assert.ok(page.includes('<section id="practice-preview-panel" className="practice-preview">'), "preview panel must have the ID referenced by its toggle");
+assert.ok(page.includes('<div id="practice-preview-panel">'), "preview toggle must control the preview content container, not its own ancestor");
 assert.ok(page.includes('onClick={() => { setChallengeDrafts((previous) => { const next = { ...previous, [selected.id]: selected.starter };'), "reset must restore the selected challenge starter");
 assert.ok(page.includes("Completed challenges:"), "completion count must be visible in English");
 assert.ok(page.includes('className="practice-progress-count" aria-live="polite" aria-atomic="true"'), "completion count changes must be announced politely and as one complete status");
